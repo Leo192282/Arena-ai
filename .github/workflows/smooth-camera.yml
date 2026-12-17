@@ -5,6 +5,8 @@ on:
       - 'smooth-camera/**'
       - '.github/workflows/smooth-camera.yml'
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -28,6 +30,11 @@ jobs:
             python3 -c 'import pathlib; s = pathlib.Path("build-output.log").read_text(errors="replace")[-18000:]; print("::error title=Android build failed::" + s.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))'
           fi
           exit "$result"
+      - name: Export debug APK for transfer
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 smooth-camera/export_apk_blob.py
       - name: APK checksum
         run: sha256sum smooth-camera/app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
