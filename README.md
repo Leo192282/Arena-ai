@@ -2,6 +2,8 @@
 
 **Work in progress, not a complete client.** This repository targets Minecraft Java 26.4 with Fabric. It is not compatible with 26.3 or 1.21.4. The Gradle build and tests have passed in GitHub Actions; the mod has not been tested in-game.
 
+Version 0.1.1 fixes the invalid unbound-key code used by 0.1.0 and repairs old Lunyx keybinds in `options.txt` on startup. If similar errors continue, other mods may also have invalid keybinds.
+
 ## Current implementation
 
 - Fabric client entrypoint and tick event bus with owner-scoped subscriptions.
