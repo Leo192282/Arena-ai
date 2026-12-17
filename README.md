@@ -1,6 +1,6 @@
 # Lunyx
 
-**Work in progress, not a complete client.** This repository targets Minecraft Java 26.4 with Fabric. It is not compatible with 26.3 or 1.21.4. The build has not been verified in the development environment.
+**Work in progress, not a complete client.** This repository targets Minecraft Java 26.4 with Fabric. It is not compatible with 26.3 or 1.21.4. The Gradle build and tests have passed in GitHub Actions; the mod has not been tested in-game.
 
 ## Current implementation
 
@@ -13,7 +13,7 @@
 
 ## Not implemented
 
-The requested ClickGUI, HUD editor and remaining HUD elements, mixin hooks, GUI controls, remaining events, and the other requested modules are not implemented. The friend list is persisted but no target filtering uses it yet. The panic command disables the HUD module along with the other modules. No compiled JAR is included.
+The requested ClickGUI, HUD editor and remaining HUD elements, mixin hooks, GUI controls, remaining events, and the other requested modules are not implemented. The friend list is persisted but no target filtering uses it yet. The panic command disables the HUD module along with the other modules. Compiled JARs are build artifacts, not committed to the repository.
 
 ## Build and run
 
@@ -24,7 +24,7 @@ Use JDK 25. Minecraft 26.1 and newer ship unobfuscated, so Yarn mappings are not
 ./gradlew runClient
 ```
 
-If the build succeeds, the distributable JAR is in `build/libs/` (not the sources JAR). Install Fabric Loader and Fabric API for 26.4 and place the JAR in the game's `mods` directory. The GitHub Actions workflow builds and uploads JARs on pushes and pull requests.
+If the build succeeds, the distributable JAR is in `build/libs/` (not the sources JAR). Install Fabric Loader 0.20.1 or newer and Fabric API 0.169.4+26.4 or newer for 26.4 and place the JAR in the game's `mods` directory. The GitHub Actions workflow builds and uploads JARs on pushes and pull requests.
 
 ## Adding a module
 

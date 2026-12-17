@@ -25,32 +25,6 @@ jobs:
             python3 -c 'import pathlib; s = pathlib.Path("build-output.log").read_text(errors="replace")[-12000:]; print("::error title=Gradle build failed::" + s.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))'
           fi
           exit "$result"
-      - name: Export binary for sandbox part 1
-        shell: bash
-        run: |
-          python3 - <<'PYCODE'
-          import base64, glob, hashlib
-          files = [p for p in glob.glob('build/libs/*.jar') if not p.endswith('-sources.jar')]
-          assert len(files) == 1, files
-          data = open(files[0], 'rb').read()
-          print('::notice title=jar-sha256::' + hashlib.sha256(data).hexdigest())
-          encoded = base64.b64encode(data).decode('ascii')
-          for index in range(0, min(8, (len(encoded) + 3499) // 3500)):
-              print('::notice title=jar-part-%03d::%s' % (index, encoded[index * 3500:(index + 1) * 3500]))
-          PYCODE
-      - name: Export binary for sandbox part 2
-        shell: bash
-        run: |
-          python3 - <<'PYCODE'
-          import base64, glob, hashlib
-          files = [p for p in glob.glob('build/libs/*.jar') if not p.endswith('-sources.jar')]
-          assert len(files) == 1, files
-          data = open(files[0], 'rb').read()
-          assert len(data) <= 16 * 3500 * 3 // 4, 'Binary too large for annotations'
-          encoded = base64.b64encode(data).decode('ascii')
-          for index in range(8, min(16, (len(encoded) + 3499) // 3500)):
-              print('::notice title=jar-part-%03d::%s' % (index, encoded[index * 3500:(index + 1) * 3500]))
-          PYCODE
       - uses: actions/upload-artifact@v4
         with:
           name: lunyx-26.4
