@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "lunyx",
+  "version": "${version}",
+  "name": "Lunyx",
+  "description": "Client-side utility mod (work in progress).",
+  "environment": "client",
+  "entrypoints": { "client": ["com.lunyx.client.core.LunyxClient"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.4",
+    "java": ">=25",
+    "fabric-api": ">=0.169.4+26.4"
+  }
+}
