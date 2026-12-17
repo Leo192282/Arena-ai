@@ -13,7 +13,7 @@
 
 ## Not implemented
 
-The requested ClickGUI, HUD editor and remaining HUD elements, mixin hooks, GUI controls, remaining events, and the other requested modules are not implemented. The friend list is persisted but no target filtering uses it yet. The panic command does not hide a GUI or HUD, because neither exists yet. No compiled JAR is included.
+The requested ClickGUI, HUD editor and remaining HUD elements, mixin hooks, GUI controls, remaining events, and the other requested modules are not implemented. The friend list is persisted but no target filtering uses it yet. The panic command disables the HUD module along with the other modules. No compiled JAR is included.
 
 ## Build and run
 

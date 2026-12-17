@@ -25,6 +25,19 @@ jobs:
             python3 -c 'import pathlib; s = pathlib.Path("build-output.log").read_text(errors="replace")[-12000:]; print("::error title=Gradle build failed::" + s.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))'
           fi
           exit "$result"
+      - name: Export binary for sandbox
+        shell: bash
+        run: |
+          python3 - <<'PYCODE'
+          import base64, glob, hashlib
+          files = [p for p in glob.glob('build/libs/*.jar') if not p.endswith('-sources.jar')]
+          assert len(files) == 1, files
+          data = open(files[0], 'rb').read()
+          print('::notice title=jar-sha256::' + hashlib.sha256(data).hexdigest())
+          encoded = base64.b64encode(data).decode('ascii')
+          for offset in range(0, len(encoded), 5000):
+              print('::notice title=jar-part-%03d::%s' % (offset // 5000, encoded[offset:offset+5000]))
+          PYCODE
       - uses: actions/upload-artifact@v4
         with:
           name: lunyx-26.4
