@@ -12,4 +12,4 @@ Model [ModelScope text-to-video-ms-1.7b](https://huggingface.co/ali-vilab/text-t
 
 ## Verifikasi
 
-Notebook divalidasi secara struktural dan sintaks Python diperiksa. Generasi video sebenarnya belum diuji: lingkungan pengembangan tidak memiliki GPU CUDA dan tidak memiliki akses ke Hugging Face/Colab.
+Format notebook divalidasi; sintaks dan alur generasi diuji secara offline dengan objek tiruan (`python3 -m unittest discover -s video-ai/tests`). Generasi video sebenarnya belum diuji: lingkungan pengembangan tidak memiliki GPU CUDA dan tidak memiliki akses ke Hugging Face/Colab.

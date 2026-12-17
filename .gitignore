@@ -41,3 +41,7 @@ replay_*.log
 
 # Local build deliverables
 artifacts/
+
+# Python
+__pycache__/
+*.py[cod]
