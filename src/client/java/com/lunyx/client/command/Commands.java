@@ -4,6 +4,7 @@ import com.lunyx.client.config.Profiles;
 import com.lunyx.client.module.Module;
 import com.lunyx.client.module.ModuleManager;
 import com.lunyx.client.setting.Setting;
+import com.lunyx.client.util.Keys;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.function.Consumer;
@@ -32,8 +33,14 @@ public final class Commands {
     }
     private void execute(String[] args) throws IOException {
         switch (args[0].toLowerCase(java.util.Locale.ROOT)) {
-            case "help" -> output.accept(".help, .toggle <module>, .set <module> <setting> <value>, .friend add/remove/list, .config save/load/list/delete, .modules, .panic");
+            case "help" -> output.accept(".help, .toggle <module>, .bind <module> <key>, .set <module> <setting> <value>, .friend add/remove/list, .config save/load/list/delete, .modules, .panic");
             case "toggle" -> { require(args, 2, ".toggle <module>"); module(args[1]).toggle(); }
+            case "bind" -> {
+                require(args, 3, ".bind <module> <key>");
+                Module target = module(args[1]);
+                target.key(Keys.parse(args[2]));
+                output.accept(target.name() + " bound to " + args[2].toUpperCase(java.util.Locale.ROOT));
+            }
             case "modules" -> output.accept(modules.all().stream().map(m -> m.name() + (m.enabled() ? " [on]" : " [off]")).collect(Collectors.joining(", ")));
             case "panic" -> { modules.disableAll(); output.accept("All modules disabled."); }
             case "set" -> {

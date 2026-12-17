@@ -7,12 +7,12 @@
 - Fabric client entrypoint and tick event bus with owner-scoped subscriptions.
 - Module manager, categories, toggle lifecycle, and typed settings with conditional visibility.
 - Sprint module; toggle it with `.toggle Sprint`. Its `StopOnSneak` setting is changed with `.set Sprint StopOnSneak true` or `false`.
-- Local chat commands: `.help`, `.toggle`, `.set`, `.friend add/remove/list`, `.config save/load/list/delete`, `.modules`, and `.panic` (disables modules).
+- Local chat commands: `.help`, `.toggle`, `.bind`, `.set`, `.friend add/remove/list`, `.config save/load/list/delete`, `.modules`, and `.panic` (disables modules).
 - JSON profiles in `.minecraft/lunyx/configs/`; `default` is loaded at startup when present and saved on shutdown. Friends are saved in profiles.
 
 ## Not implemented
 
-The requested ClickGUI, HUD/editor, mixin hooks, rebindable controls, key handling, `.bind`, remaining events, and the other requested modules are not implemented. The friend list is persisted but no target filtering uses it yet. The panic command does not hide a GUI or HUD, because neither exists yet. No compiled JAR is included.
+The requested ClickGUI, HUD/editor, mixin hooks, GUI controls, remaining events, and the other requested modules are not implemented. The friend list is persisted but no target filtering uses it yet. The panic command does not hide a GUI or HUD, because neither exists yet. No compiled JAR is included.
 
 ## Build and run
 

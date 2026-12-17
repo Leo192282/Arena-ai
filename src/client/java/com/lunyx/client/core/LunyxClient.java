@@ -27,7 +27,11 @@ public final class LunyxClient implements ClientModInitializer {
         try { if (profiles.exists("default")) profiles.load("default"); }
         catch (Exception e) { LOG.error("Could not load default profile", e); }
         ClientSendMessageEvents.ALLOW_CHAT.register(commands::allowChat);
-        ClientTickEvents.END_CLIENT_TICK.register(client -> events.post(new TickEvent(client)));
+        ModuleKeys keys = new ModuleKeys(modules);
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            keys.tick(client);
+            events.post(new TickEvent(client));
+        });
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
             try { profiles.save("default"); }
             catch (Exception e) { LOG.error("Could not save default profile", e); }
