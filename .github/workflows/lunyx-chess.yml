@@ -21,7 +21,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
       - name: Test and build game
         working-directory: lunyx-chess/web
         run: |
@@ -32,7 +32,16 @@ jobs:
           cp -r dist/. ../android/app/src/main/assets/
       - name: Build debug APK
         working-directory: lunyx-chess/android
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: |
+          chmod +x gradlew
+          set +e
+          ./gradlew assembleDebug --no-daemon --stacktrace --console=plain > build-output.log 2>&1
+          result=$?
+          tail -100 build-output.log
+          if (( result != 0 )); then
+            python3 -c 'import pathlib; s=pathlib.Path("build-output.log").read_text(errors="replace")[-18000:]; print("::error title=Android build failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+          fi
+          exit "$result"
       - uses: actions/upload-artifact@v4
         with:
           name: lunyx-catur-debug
