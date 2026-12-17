@@ -35,8 +35,8 @@ jobs:
           data = open(files[0], 'rb').read()
           print('::notice title=jar-sha256::' + hashlib.sha256(data).hexdigest())
           encoded = base64.b64encode(data).decode('ascii')
-          for offset in range(0, len(encoded), 5000):
-              print('::notice title=jar-part-%03d::%s' % (offset // 5000, encoded[offset:offset+5000]))
+          for offset in range(0, len(encoded), 3500):
+              print('::notice title=jar-part-%03d::%s' % (offset // 3500, encoded[offset:offset+3500]))
           PYCODE
       - uses: actions/upload-artifact@v4
         with:
