@@ -1,0 +1,43 @@
+name: Lunyx Catur Android
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lunyx-chess/**'
+      - '.github/workflows/lunyx-chess.yml'
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: lunyx-chess/web/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Test and build game
+        working-directory: lunyx-chess/web
+        run: |
+          npm ci
+          npm test
+          npm run build
+          mkdir -p ../android/app/src/main/assets
+          cp -r dist/. ../android/app/src/main/assets/
+      - name: Build debug APK
+        working-directory: lunyx-chess/android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lunyx-catur-debug
+          path: lunyx-chess/android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Export APK blob
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 lunyx-chess/export_apk_blob.py

@@ -1,0 +1,6 @@
+{
+  "name": "lunyx-chess", "version": "1.0.0", "private": true, "type": "module",
+  "scripts": { "dev": "vite --host 0.0.0.0", "build": "vite build", "test": "node --test" },
+  "dependencies": { "chess.js": "1.4.0", "three": "0.180.0" },
+  "devDependencies": { "vite": "8.4.4" }
+}

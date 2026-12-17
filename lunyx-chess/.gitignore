@@ -1,0 +1,5 @@
+web/node_modules/
+web/dist/
+android/app/src/main/assets/
+android/.gradle/
+android/local.properties
