@@ -6,6 +6,7 @@ import com.lunyx.client.event.EventBus;
 import com.lunyx.client.event.TickEvent;
 import com.lunyx.client.module.ModuleManager;
 import com.lunyx.client.module.movement.Sprint;
+import com.lunyx.client.module.render.Hud;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -22,6 +23,7 @@ public final class LunyxClient implements ClientModInitializer {
     private final ModuleManager modules = new ModuleManager();
     @Override public void onInitializeClient() {
         modules.register(new Sprint(events, LunyxClient::notifyPlayer));
+        modules.register(new Hud(events, modules, LunyxClient::notifyPlayer));
         Profiles profiles = new Profiles(FabricLoader.getInstance().getGameDir(), modules);
         Commands commands = new Commands(modules, profiles, LunyxClient::notifyPlayer);
         try { if (profiles.exists("default")) profiles.load("default"); }
