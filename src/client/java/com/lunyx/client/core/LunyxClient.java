@@ -41,7 +41,7 @@ public final class LunyxClient implements ClientModInitializer {
     }
     private static void notifyPlayer(String text) {
         var player = Minecraft.getInstance().player;
-        if (player != null) player.displayClientMessage(Component.literal("[Lunyx] " + text), false);
+        if (player != null) player.sendSystemMessage(Component.literal("[Lunyx] " + text));
         else LOG.info(text);
     }
 }

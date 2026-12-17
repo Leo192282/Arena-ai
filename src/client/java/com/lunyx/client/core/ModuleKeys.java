@@ -2,28 +2,41 @@ package com.lunyx.client.core;
 
 import com.lunyx.client.module.Module;
 import com.lunyx.client.module.ModuleManager;
-import java.util.HashSet;
-import java.util.Set;
+import com.mojang.blaze3d.platform.InputConstants;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingContext;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
 
-/** Poll each bound key once per tick and toggle on its rising edge. */
+/** Uses Minecraft's input system instead of a platform-specific native backend. */
 public final class ModuleKeys {
-    private final ModuleManager modules;
-    private Set<Integer> previous = Set.of();
-    public ModuleKeys(ModuleManager modules) { this.modules = modules; }
+    private final Map<Module, KeyMapping> keys = new LinkedHashMap<>();
+    private final Map<Module, Integer> applied = new LinkedHashMap<>();
+    public ModuleKeys(ModuleManager modules) {
+        for (Module module : modules.all()) {
+            KeyMapping key = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                    "key.lunyx." + module.name().toLowerCase(java.util.Locale.ROOT),
+                    InputConstants.Type.KEYBOARD, module.key(), KeyMapping.Category.MISC), KeyMappingContext.IN_GAME);
+            keys.put(module, key);
+            applied.put(module, module.key());
+        }
+    }
     public void tick(Minecraft client) {
-        Set<Integer> pressed = new HashSet<>();
-        if (client.isWindowActive()) {
-            for (Module module : modules.all()) {
-                int key = module.key();
-                if (key >= GLFW.GLFW_KEY_SPACE && key <= GLFW.GLFW_KEY_LAST
-                        && GLFW.glfwGetKey(client.getWindow().handle(), key) == GLFW.GLFW_PRESS) pressed.add(key);
+        boolean changed = false;
+        for (var entry : keys.entrySet()) {
+            Module module = entry.getKey();
+            KeyMapping mapping = entry.getValue();
+            if (!applied.get(module).equals(module.key())) {
+                mapping.setKey(InputConstants.Type.KEYBOARD.getOrCreate(module.key()));
+                applied.put(module, module.key());
+                changed = true;
             }
-            if (client.screen == null) for (Module module : modules.all()) {
-                if (pressed.contains(module.key()) && !previous.contains(module.key())) module.toggle();
+            while (mapping.consumeClick()) {
+                if (client.player != null && client.gui.screen() == null) module.toggle();
             }
         }
-        previous = pressed;
+        if (changed) KeyMapping.resetMapping();
     }
 }
