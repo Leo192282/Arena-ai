@@ -11,7 +11,20 @@ jobs:
           distribution: temurin
           java-version: '25'
       - uses: gradle/actions/setup-gradle@v4
-      - run: ./gradlew build
+      - name: Build
+        shell: bash
+        run: |
+          set +e
+          ./gradlew build --console=plain 2>&1 | tee build-output.log
+          result=${PIPESTATUS[0]}
+          if (( result != 0 )); then
+            echo '### Build output (last 100 lines)' >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            tail -n 100 build-output.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            python3 -c 'import pathlib; s = pathlib.Path("build-output.log").read_text(errors="replace")[-12000:]; print("::error title=Gradle build failed::" + s.replace("%", "%25").replace("\n", "%0A").replace("\r", "%0D"))'
+          fi
+          exit "$result"
       - uses: actions/upload-artifact@v4
         with:
           name: lunyx-26.4
