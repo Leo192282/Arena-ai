@@ -1,13 +1,5 @@
-# --- artefak besar / hasil render (tidak perlu masuk Git) ---
-build/frames/
-build/_render_frames.py
-build/_render_job*.log
-build/*.blend1
-build/premix.wav
-build/audio/*.wav
+build/hantu_frames/
+build/hantu_voices/_tmp.wav
 out/*.png
-
-# --- sampah python / OS ---
 __pycache__/
 *.pyc
-.DS_Store

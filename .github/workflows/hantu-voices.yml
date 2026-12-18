@@ -1,0 +1,64 @@
+name: Hantu Sekolah - dubbing Edge TTS
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "generate_voices_hantu.py"
+      - "generate_audio_hantu.py"
+      - ".github/workflows/hantu-voices.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: |
+          python -m pip install -q --upgrade pip
+          pip install -q edge-tts numpy imageio-ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librubberband-dev >/dev/null
+
+      - name: Check Edge TTS reachable
+        run: |
+          python - <<'PY'
+          import socket, ssl
+          ctx = ssl.create_default_context()
+          raw = socket.create_connection(("speech.platform.bing.com", 443), timeout=10)
+          ss = ctx.wrap_socket(raw, server_hostname="speech.platform.bing.com")
+          print("TLS OK:", ss.version()); ss.close()
+          PY
+
+      - name: Generate dubbing 22 dialog
+        run: |
+          python3 generate_voices_hantu.py 2>&1 | tail -40
+
+      - name: Commit audio + voices.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ls -la build/hantu_voices | head -8
+          git add build/hantu_audio.wav build/hantu_voices/
+          git commit -m "chore(hantu): dubbing Edge TTS 22 dialog + mix BGM/SFX [skip ci]" || echo "tidak ada perubahan"
+          git push
+
+      - name: Upload artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hantu-audio-voices
+          path: |
+            build/hantu_audio.wav
+            build/hantu_voices/
+          retention-days: 7
