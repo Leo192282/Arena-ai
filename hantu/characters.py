@@ -144,22 +144,23 @@ class Avatar:
         if glow:
             eye_mat = K.mat("EyeGlow", "#FFFFFF", 0.2, coat=0.0, emission="#FFFFFF", emit=15.0)
         # mata: bola pipih glossy + catchlight (glow_eyes: lebih besar & menyala)
-        er = 0.052 if glow else 0.042
+        er = 0.055 if glow else 0.045
+        ey = (fy + 0.004) if glow else (fy - 0.006)     # glow: menonjol di depan pelat wajah gelap
         for sgn, tag in ((-1, "L"), (1, "R")):
-            e = self.sp("Mata" + tag, er, (sgn * 0.095, fy - 0.012, 1.695), eye_mat, scale=(1.0, 0.55, 1.12))
+            e = self.sp("Mata" + tag, er, (sgn * 0.095, ey, 1.705), eye_mat, scale=(1.0, 0.55, 1.12))
             self.parts["eye" + tag] = e
             if not glow:
-                self.sp("CahayaMata" + tag, 0.014, (sgn * 0.095 - 0.014, fy + 0.012, 1.715), M.white)
-            self.parts["brow" + tag] = self.bx("Alis" + tag, (0.088, 0.022, 0.018),
-                                               (sgn * 0.095, fy, 1.757), M.black,
+                self.sp("CahayaMata" + tag, 0.015, (sgn * 0.095 - 0.015, ey + 0.022, 1.725), M.white)
+            self.parts["brow" + tag] = self.bx("Alis" + tag, (0.090, 0.022, 0.018),
+                                               (sgn * 0.095, fy, 1.768), M.black,
                                                rot=(0, R(-12 if sgn > 0 else 12), 0), bevel=0.006, segs=2)
         # mulut (pita melengkung senyum tipis) + bibir
-        v, f = K.ribbon_vf(0.078, 0.020, -150, -30, 0.018)
-        self.parts["mouth"] = K.mesh_obj(self._n("Mulut"), v, f, M.lip, (0, fy + 0.008, 1.712),
+        v, f = K.ribbon_vf(0.078, 0.020, -150, -30, 0.020)
+        self.parts["mouth"] = K.mesh_obj(self._n("Mulut"), v, f, M.lip, (0, fy + 0.010, 1.658),
                                          (0, 0, 0), (1, 1, 1), self.root, self.col, True, 0.0, 2)
         if pal["acc"] and ("blue_eyes" in pal["acc"] or "knee_socks" in pal["acc"] or "bow_chest" in pal["acc"]):
-            self.sp("PipiL", 0.035, (-0.155, fy - 0.03, 1.645), M.blush, scale=(1.2, 0.35, 0.7))
-            self.sp("PipiR", 0.035, (0.155, fy - 0.03, 1.645), M.blush, scale=(1.2, 0.35, 0.7))
+            self.sp("PipiL", 0.035, (-0.155, fy - 0.03, 1.635), M.blush, scale=(1.2, 0.35, 0.7))
+            self.sp("PipiR", 0.035, (0.155, fy - 0.03, 1.635), M.blush, scale=(1.2, 0.35, 0.7))
 
     # ---------- rambut
     def _hair(self):
@@ -182,16 +183,16 @@ class Avatar:
             self.bx("RambutBelakang", (0.46, 0.16, 0.85), (0, -0.20, 1.48), M.hair, bevel=0.07, segs=3)
             self.bx("RambutSisiL", (0.12, 0.30, 0.82), (-0.27, -0.02, 1.50), M.hair, bevel=0.05)
             self.bx("RambutSisiR", (0.12, 0.30, 0.82), (0.27, -0.02, 1.50), M.hair, bevel=0.05)
-            self.bx("RambutDepanL", (0.16, 0.09, 0.60), (-0.17, 0.19, 1.56), M.hair, rot=(0, 0, R(-6)), bevel=0.04)
-            self.bx("RambutDepanR", (0.16, 0.09, 0.60), (0.17, 0.19, 1.56), M.hair, rot=(0, 0, R(6)), bevel=0.04)
-            self.bx("Poni", (0.36, 0.08, 0.14), (0, 0.21, 1.80), M.hair, bevel=0.04)
+            self.bx("RambutDepanL", (0.075, 0.085, 0.58), (-0.222, 0.150, 1.52), M.hair, rot=(0, 0, R(-6)), bevel=0.035)
+            self.bx("RambutDepanR", (0.075, 0.085, 0.58), (0.222, 0.150, 1.52), M.hair, rot=(0, 0, R(6)), bevel=0.035)
+            self.bx("Poni", (0.36, 0.07, 0.11), (0, 0.205, 1.848), M.hair, bevel=0.035)
             # ujung rambut melengkung
             for sgn, tag in ((-1, "L"), (1, "R")):
                 self.cap("RambutUjung" + tag, 0.075, 0.55, (sgn * 0.27, -0.10, 1.05), M.hair)
         else:   # short_black
             self.bx("RambutTutup", (0.48, 0.46, 0.16), (0, -0.01, 1.845), M.hair, bevel=0.07, segs=4)
             self.bx("RambutBelakang", (0.44, 0.10, 0.26), (0, -0.19, 1.72), M.hair, bevel=0.04)
-            self.bx("Poni", (0.40, 0.09, 0.12), (0, 0.20, 1.79), M.hair, bevel=0.04)
+            self.bx("Poni", (0.40, 0.07, 0.10), (0, 0.205, 1.845), M.hair, bevel=0.035)
 
     # ---------- aksesori
     def _accessory(self, a):
@@ -205,11 +206,11 @@ class Avatar:
         gm = K.mat("M_Kacamata_Raka", "#15151A", 0.3, coat=0.4)
         lens = K.mat("M_Lensa_Raka", "#2A2A33", 0.08, coat=0.9, spec=0.9)
         for sgn, tag in ((-1, "L"), (1, "R")):
-            self.cy("KacamataRing" + tag, 0.070, 0.022, (sgn * 0.095, 0.232, 1.695), gm, axis="Y", segs=20)
-            self.cy("KacamataLensa" + tag, 0.058, 0.026, (sgn * 0.095, 0.236, 1.695), lens, axis="Y", segs=20)
-        self.bx("KacamataJembatan", (0.085, 0.022, 0.018), (0, 0.234, 1.700), gm, bevel=0.005, segs=2)
+            self.cy("KacamataRing" + tag, 0.072, 0.022, (sgn * 0.095, 0.236, 1.705), gm, axis="Y", segs=20)
+            self.cy("KacamataLensa" + tag, 0.060, 0.026, (sgn * 0.095, 0.240, 1.705), lens, axis="Y", segs=20)
+        self.bx("KacamataJembatan", (0.085, 0.022, 0.018), (0, 0.238, 1.710), gm, bevel=0.005, segs=2)
         for sgn, tag in ((-1, "L"), (1, "R")):
-            self.bx("KacamataTangkai" + tag, (0.018, 0.26, 0.018), (sgn * 0.215, 0.11, 1.700), gm, bevel=0.005, segs=2)
+            self.bx("KacamataTangkai" + tag, (0.018, 0.26, 0.018), (sgn * 0.215, 0.11, 1.710), gm, bevel=0.005, segs=2)
 
     def _acc_shades_head(self):
         gm = K.mat("M_KacamataZane", "#0C0C10", 0.18, coat=0.7)
@@ -217,39 +218,32 @@ class Avatar:
         self.bx("KacamataDahiBingkai", (0.48, 0.05, 0.028), (0, 0.185, 1.95), gm, bevel=0.01, segs=2)
 
     def _acc_bear_hat(self):
+        self._bear_hat()
+
+    def _bear_hat(self):
         hm = K.mat("M_TopiBeruang", "#F6F6F6", 0.85, coat=0.05, spec=0.25, noise=0.4, noise_scale=300)
-        self.sp("TopiBeruang", 0.245, (0, -0.01, 1.80), hm, scale=(1.02, 1.0, 0.85))
-        self.cy("TopiTepi", 0.255, 0.07, (0, -0.01, 1.735), hm, segs=28)
+        self.sp("TopiBeruang", 0.238, (0, -0.01, 1.895), hm, scale=(1.04, 1.0, 0.80))
+        self.cy("TopiTepi", 0.250, 0.055, (0, -0.01, 1.835), hm, segs=28)
         for sgn, tag in ((-1, "L"), (1, "R")):
-            self.sp("Telinga" + tag, 0.085, (sgn * 0.17, -0.02, 2.015), hm, scale=(1, 0.8, 1))
-            self.sp("TelingaDalam" + tag, 0.048, (sgn * 0.17, 0.015, 2.015), K.mat("M_TopiDalam", "#E8B4BC", 0.8),
+            self.sp("Telinga" + tag, 0.085, (sgn * 0.165, -0.02, 2.075), hm, scale=(1, 0.8, 1))
+            self.sp("TelingaDalam" + tag, 0.048, (sgn * 0.165, 0.012, 2.075), K.mat("M_TopiDalam", "#E8B4BC", 0.8),
                     scale=(1, 0.5, 1))
-        # wajah beruang kecil (hidung + mata)
+        # wajah beruang kecil (hidung + mata) di depan topi
         sm = K.mat("M_TopiHidung", "#2A2A2E", 0.35)
-        self.sp("TopiHidung", 0.030, (0, 0.245, 1.845), sm, scale=(1.2, 0.7, 0.9))
-        self.sp("TopiMataL", 0.014, (-0.062, 0.243, 1.885), sm)
-        self.sp("TopiMataR", 0.014, (0.062, 0.243, 1.885), sm)
-        self.sp("TopiMoncong", 0.060, (0, 0.235, 1.825), hm, scale=(1.1, 0.75, 0.85))
+        self.sp("TopiMoncong", 0.058, (0, 0.212, 1.872), hm, scale=(1.15, 0.75, 0.85))
+        self.sp("TopiHidung", 0.028, (0, 0.246, 1.882), sm, scale=(1.2, 0.7, 0.9))
+        self.sp("TopiMataL", 0.013, (-0.070, 0.222, 1.930), sm)
+        self.sp("TopiMataR", 0.013, (0.070, 0.222, 1.930), sm)
 
     def _acc_bear_hat_bibi(self):
-        hm = K.mat("M_TopiBeruang", "#F6F6F6", 0.85, coat=0.05, spec=0.25, noise=0.4, noise_scale=300)
-        self.sp("TopiBeruang", 0.245, (0, -0.01, 1.80), hm, scale=(1.02, 1.0, 0.85))
-        self.cy("TopiTepi", 0.255, 0.07, (0, -0.01, 1.735), hm, segs=28)
-        for sgn, tag in ((-1, "L"), (1, "R")):
-            self.sp("Telinga" + tag, 0.085, (sgn * 0.17, -0.02, 2.015), hm, scale=(1, 0.8, 1))
-            self.sp("TelingaDalam" + tag, 0.048, (sgn * 0.17, 0.015, 2.015), K.mat("M_TopiDalam", "#E8B4BC", 0.8),
-                    scale=(1, 0.5, 1))
-        sm = K.mat("M_TopiHidung", "#2A2A2E", 0.35)
-        self.sp("TopiHidung", 0.030, (0, 0.245, 1.845), sm, scale=(1.2, 0.7, 0.9))
-        self.sp("TopiMataL", 0.014, (-0.062, 0.243, 1.885), sm)
-        self.sp("TopiMataR", 0.014, (0.062, 0.243, 1.885), sm)
+        self._bear_hat()
 
     def _acc_cap_black(self):
         cm = K.mat("M_TopiHitam", "#12141B", 0.62, coat=0.15, noise=0.2, noise_scale=300)
-        self.sp("Topi", 0.24, (0, -0.01, 1.82), cm, scale=(1.02, 1.0, 0.78))
-        self.cy("TopiTepi", 0.25, 0.06, (0, -0.01, 1.765), cm, segs=28)
-        self.bx("TopiBrim", (0.40, 0.24, 0.035), (0, 0.30, 1.765), cm, rot=(R(-8), 0, 0), bevel=0.015)
-        self.sp("TopiLogo", 0.045, (0, 0.070, 2.005), K.mat("M_TopiLogo", "#3A4458", 0.4), scale=(1, 1, 0.5))
+        self.sp("Topi", 0.232, (0, -0.01, 1.885), cm, scale=(1.04, 1.0, 0.80))
+        self.cy("TopiTepi", 0.246, 0.055, (0, -0.01, 1.825), cm, segs=28)
+        self.bx("TopiBrim", (0.40, 0.24, 0.035), (0, 0.30, 1.822), cm, rot=(R(-8), 0, 0), bevel=0.015)
+        self.sp("TopiLogo", 0.045, (0, 0.070, 2.060), K.mat("M_TopiLogo", "#3A4458", 0.4), scale=(1, 1, 0.5))
 
     def _acc_horns_red(self):
         hm = K.mat("M_Tanduk_Merah", "#E11D48", 0.3, coat=0.4, emission="#E11D48", emit=2.5)
@@ -268,10 +262,10 @@ class Avatar:
 
     def _acc_mask_black(self):
         mm = K.mat("M_Masker", "#0E0E13", 0.8, coat=0.05, noise=0.35, noise_scale=300)
-        self.bx("Masker", (0.42, 0.10, 0.20), (0, 0.185, 1.625), mm, bevel=0.05, segs=4)
-        self.bx("MaskerHidung", (0.16, 0.06, 0.10), (0, 0.225, 1.685), mm, bevel=0.03)
+        self.bx("Masker", (0.42, 0.10, 0.19), (0, 0.188, 1.575), mm, bevel=0.05, segs=4)
+        self.bx("MaskerHidung", (0.15, 0.06, 0.085), (0, 0.226, 1.640), mm, bevel=0.03)
         for sgn, tag in ((-1, "L"), (1, "R")):
-            self.bx("MaskerTali" + tag, (0.02, 0.26, 0.03), (sgn * 0.205, 0.06, 1.69), mm, bevel=0.006, segs=2)
+            self.bx("MaskerTali" + tag, (0.02, 0.26, 0.03), (sgn * 0.205, 0.06, 1.655), mm, bevel=0.006, segs=2)
 
     def _acc_dark_face(self):
         dm = K.mat("M_WajahGelap", "#080B12", 0.9, coat=0.0, spec=0.15)

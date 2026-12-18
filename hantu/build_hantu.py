@@ -255,7 +255,7 @@ def build_cameras(sc, col, switch_f=1):
         if p[1] >= 0:
             pos.x = max(-4.65, min(4.65, pos.x))
         cd = bpy.data.cameras.new("CAM_CU_%d" % len(cams))
-        cd.lens = float(lens)
+        cd.lens = float(lens) * 0.65      # framing 2D: close-up memperlihatkan seluruh badan + margin
         cd.sensor_width = 36.0
         co = bpy.data.objects.new("CAM_CU_%d" % len(cams), cd)
         col.objects.link(co)
@@ -389,9 +389,27 @@ def setup_render(sc):
             gl.quality = "MEDIUM"
         except Exception:
             pass
-        cp = nt.nodes.new("CompositorNodeComposite"); cp.location = (280, 0)
         nt.links.new(rl.outputs["Image"], gl.inputs["Image"])
-        nt.links.new(gl.outputs["Image"], cp.inputs["Image"])
+        # keluaran: Blender 3.x/4.x pakai CompositorNodeComposite;
+        # Blender 5.x menghapus node itu -> pakai NodeGroupOutput + interface group
+        out_node = None
+        try:
+            out_node = nt.nodes.new("CompositorNodeComposite"); out_node.location = (280, 0)
+            out_sock = out_node.inputs["Image"]
+        except Exception:
+            out_node = None
+        if out_node is None:
+            try:
+                if hasattr(nt, "interface"):
+                    nt.interface.new_socket(name="Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+                out_node = nt.nodes.new("NodeGroupOutput"); out_node.location = (280, 0)
+                out_sock = out_node.inputs[0]
+                sc.compositing_node_group = nt
+            except Exception as e:
+                print("[warn] compositor output gagal:", e)
+                out_node = None
+        if out_node is not None:
+            nt.links.new(gl.outputs["Image"], out_sock)
     except Exception as e:
         print("[warn] compositor bloom gagal:", e)
     # world malam biru gelap (gradient halus lewat Background node)
