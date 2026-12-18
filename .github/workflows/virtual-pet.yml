@@ -1,0 +1,36 @@
+name: Virtual Pet phase 1
+on:
+  push:
+    paths:
+      - 'virtual-pet/**'
+      - '.github/workflows/virtual-pet.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: virtual-pet/package-lock.json
+      - name: Install, typecheck, and test
+        working-directory: virtual-pet
+        run: |
+          npm ci
+          npm run build
+          npm test
+          if ! npm run test:browser > smoke.log 2>&1; then
+            cat smoke.log
+            python3 -c 'import pathlib; s=pathlib.Path("smoke.log").read_text(errors="replace")[-16000:]; print("::error title=Browser smoke failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          cat smoke.log
+      - name: Export preview for visual check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 virtual-pet/export_preview.py
