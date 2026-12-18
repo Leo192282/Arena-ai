@@ -14,7 +14,7 @@ permissions:
   contents: write
 jobs:
   render:
-    if: ${{ !contains(github.event.head_commit.message, '[obby fast]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[obby fast]') && !contains(github.event.head_commit.message, '[obby merge]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -215,5 +215,66 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: obby-video-${{ github.run_id }}
+          path: obby-tersusah/out/budi-obby-remote.mp4
+          retention-days: 7
+  obby-recover:
+    if: ${{ contains(github.event.head_commit.message, '[obby merge]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+      - uses: actions/download-artifact@v4
+        with:
+          name: obby-scene-50266793014
+          run-id: 50266793014
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: obby-tersusah
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: obby-part-*-50266793014
+          run-id: 50266793014
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: obby-tersusah/chunks
+          merge-multiple: true
+      - name: Combine existing segments and verify
+        working-directory: obby-tersusah
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ls -l chunks/ build/
+          for i in {0..7}; do test -s "chunks/part-$i.mp4"; echo "file 'part-$i.mp4'" >> chunks/list.txt; done
+          ffmpeg -v error -y -f concat -safe 0 -i chunks/list.txt -c copy build/combined.mp4
+          mkdir -p out
+          ffmpeg -v error -y -i build/combined.mp4 -i build/master.wav -vf 'scale=1080:1920:flags=lanczos,ass=build/sub.ass' -c:v libx264 -preset ultrafast -crf 22 -pix_fmt yuv420p -c:a aac -shortest out/budi-obby-remote.mp4
+          ffmpeg -v error -i out/budi-obby-remote.mp4 -f null -
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames -of json out/budi-obby-remote.mp4 > build/probe.json
+          python - <<'PY'
+          import base64,hashlib,json,os,pathlib,urllib.request,zipfile,io
+          def export(data):
+              chunks=[]
+              for i in range(0,len(data),6*1024*1024):
+                  part=data[i:i+6*1024*1024]; body=json.dumps({'encoding':'base64','content':base64.b64encode(part).decode()}).encode()
+                  req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs',data=body,method='POST',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+                  with urllib.request.urlopen(req,timeout=240) as r: sha=json.load(r)['sha']
+                  chunks.append({'blob':sha,'sha256':hashlib.sha256(part).hexdigest(),'size':len(part)})
+              return {'sha256':hashlib.sha256(data).hexdigest(),'size':len(data),'chunks':chunks}
+          data=pathlib.Path('out/budi-obby-remote.mp4').read_bytes()
+          buff=io.BytesIO()
+          with zipfile.ZipFile(buff,'w',zipfile.ZIP_DEFLATED) as z:
+              for path in ('out/c1.png','out/c2.png','build/probe.json','build/timeline.json'):
+                  if pathlib.Path(path).exists(): z.write(path)
+          result={'video':export(data),'checks':export(buff.getvalue()),'probe':json.loads(pathlib.Path('build/probe.json').read_text()),'timeline':json.loads(pathlib.Path('build/timeline.json').read_text())['duration']}
+          print('::notice title=Obby recovery manifest::'+json.dumps(result,separators=(',',':')),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obby-final-${{ github.run_id }}
           path: obby-tersusah/out/budi-obby-remote.mp4
           retention-days: 7
