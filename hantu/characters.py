@@ -476,8 +476,8 @@ def build_teddy(tag, color="#B07A45", scale=1.0, col=None):
               axis="Y", parent=root, col=col, segs=14)
         K.cyl(tag + "_TelingaDalam" + t, 0.024 * s, 0.038 * s, (sgn * 0.075 * s, 0.004 * s, 0.465 * s), lm,
               axis="Y", parent=root, col=col, segs=12)
-        K.cap(tag + "_Tangan" + t, 0.045 * s, 0.16 * s, (sgn * 0.135 * s, 0.01 * s, 0.21 * s), bm, parent=root, col=col)
-        K.cap(tag + "_Kaki" + t, 0.05 * s, 0.13 * s, (sgn * 0.075 * s, 0.03 * s, 0.055 * s), bm, parent=root, col=col)
+        K.capsule(tag + "_Tangan" + t, 0.045 * s, 0.16 * s, (sgn * 0.135 * s, 0.01 * s, 0.21 * s), bm, "Z", (0, 0, 0), root, col)
+        K.capsule(tag + "_Kaki" + t, 0.05 * s, 0.13 * s, (sgn * 0.075 * s, 0.03 * s, 0.055 * s), bm, "Z", (0, 0, 0), root, col)
     K.sph(tag + "_Hidung", 0.022 * s, (0, 0.098 * s, 0.355 * s), em, scale=(1.3, 0.8, 0.8), parent=root, col=col)
     for sgn, t in ((-1, "L"), (1, "R")):
         K.sph(tag + "_Mata" + t, 0.014 * s, (sgn * 0.045 * s, 0.088 * s, 0.395 * s), em, parent=root, col=col)
