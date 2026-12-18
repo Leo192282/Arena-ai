@@ -1,0 +1,49 @@
+name: Hantu Sekolah - probe waktu render
+
+on:
+  push:
+    paths:
+      - ".github/workflows/hantu-probe.yml"
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg xvfb libgl1-mesa-dri
+      - name: Ukur waktu render 1080x1920
+        run: |
+          cat > /tmp/probe.py <<'PY'
+          import bpy, time
+          sc = bpy.context.scene
+          print("[probe] blender", bpy.app.version_string, "engine", sc.render.engine)
+          sc.render.resolution_x = 1080
+          sc.render.resolution_y = 1920
+          sc.render.resolution_percentage = 100
+          sc.render.image_settings.file_format = 'PNG'
+          for smp in (8, 16, 24):
+              sc.eevee.taa_render_samples = smp
+              for f in (300, 1035):
+                  sc.frame_set(f)
+                  sc.render.filepath = '/tmp/probe_%d_%d.png' % (smp, f)
+                  t0 = time.time()
+                  bpy.ops.render.render(write_still=True)
+                  print("[probe] samples=%d frame=%d waktu=%.1f dtk" % (smp, f, time.time() - t0))
+          PY
+          xvfb-run -a blender --background --factory-startup build/hantu/hantu-sekolah.blend --python-exit-code 1 --python /tmp/probe.py > /tmp/probe.log 2>&1 || true
+          grep -E "\[probe\]|Error|Traceback" /tmp/probe.log || true
+      - name: Commit log probe
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p build/hantu
+          cp /tmp/probe.log build/hantu/probe.log
+          git add -f build/hantu/probe.log
+          git commit -m "chore(hantu): log probe waktu render 1080x1920 [skip ci]" || echo "tidak ada perubahan"
+          for i in 1 2 3 4 5; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
