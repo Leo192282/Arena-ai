@@ -297,11 +297,12 @@ class Avatar:
             self.cy("EarCup" + tag, 0.115, 0.09, (sgn * 0.285, -0.01, 1.74), hm, axis="X", segs=24)
             self.cy("EarCupDalam" + tag, 0.070, 0.10, (sgn * 0.29, -0.01, 1.74), am, axis="X", segs=22)
             self.bx("HeadbandSisi" + tag, (0.05, 0.11, 0.34), (sgn * 0.255, -0.01, 1.90), hm, bevel=0.025)
-            # telinga kucing segitiga
-            self.cy("TelingaKucing" + tag, 0.085, 0.24, (sgn * 0.20, -0.01, 2.17), hm, radius2=0.004,
-                    rot=(0, R(0.22 * -sgn), 0), segs=4)
-            self.cy("TelingaKucingDalam" + tag, 0.045, 0.14, (sgn * 0.195, 0.025, 2.14), am, radius2=0.002,
-                    rot=(0, R(0.22 * -sgn), 0), segs=4)
+            # telinga kucing segitiga (lebar, menghadap depan-belakang)
+            for nm, rr, dep, mat, yy, dz in (("TelingaKucing", 0.105, 0.16, hm, -0.01, 0.0),
+                                             ("TelingaKucingDalam", 0.060, 0.10, am, 0.022, -0.012)):
+                ob = self.cy(nm + tag, rr, dep, (sgn * 0.185, yy, 2.14 + dz), mat, axis="Y",
+                             rot=(0, R(0.18 * -sgn), 0), segs=3)
+                ob.scale = (1.0, 1.0, 1.0)
 
     # == baju ==
     def _acc_hoodie_cross(self):
