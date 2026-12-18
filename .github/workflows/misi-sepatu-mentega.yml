@@ -159,7 +159,7 @@ jobs:
           import bpy, os, math
           s=bpy.context.scene; n=int(os.environ['PART']); end=s.frame_end; size=math.ceil(end/8)
           s.frame_start=n*size+1; s.frame_end=min((n+1)*size,end)
-          s.render.resolution_percentage=33
+          s.render.resolution_x=360; s.render.resolution_y=640; s.render.resolution_percentage=100
           if hasattr(s,'eevee'): s.eevee.taa_render_samples=4
           if hasattr(s.render,'use_motion_blur'): s.render.use_motion_blur=False
           s.render.threads_mode='FIXED'; s.render.threads=4
