@@ -358,10 +358,21 @@ def setup_render(sc):
         sc.view_settings.gamma = 1.0
     except Exception:
         pass
-    # compositor: bloom halus (Glare FOG_GLOW)
+    # compositor: bloom halus (Glare FOG_GLOW) — API 3.x/4.x (scene.node_tree) & 5.x (compositing_node_group)
+    nt = None
     try:
         sc.use_nodes = True
         nt = sc.node_tree
+    except Exception:
+        try:
+            nt = bpy.data.node_groups.new("Compositor_Hantu", "CompositorNodeTree")
+            sc.compositing_node_group = nt
+        except Exception as e:
+            print("[warn] compositor node group gagal:", e)
+            nt = None
+    try:
+        if nt is None:
+            raise RuntimeError("node_tree tidak tersedia")
         nt.nodes.clear()
         rl = nt.nodes.new("CompositorNodeRLayers"); rl.location = (-360, 0)
         gl = nt.nodes.new("CompositorNodeGlare"); gl.location = (-40, 0)

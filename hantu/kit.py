@@ -309,10 +309,37 @@ def _fcurves(idblock):
     return []
 
 
+def action_fcurves(action):
+    """Ambil semua fcurve dari Action — kompatibel Blender 3.x/4.x (legacy) dan 4.4+/5.x (layered action)."""
+    if action is None:
+        return []
+    try:
+        fcs = list(action.fcurves)
+        if fcs:
+            return fcs
+    except Exception:
+        pass
+    out = []
+    try:
+        slots = list(action.slots) if hasattr(action, "slots") else []
+        for layer in action.layers:
+            for strip in layer.strips:
+                for slot in slots:
+                    try:
+                        cb = strip.channelbag(slot)
+                    except Exception:
+                        cb = None
+                    if cb is not None:
+                        out.extend(list(cb.fcurves))
+    except Exception:
+        pass
+    return out
+
+
 def _set_interp_fcurves(anim_data, data_path, frame, interp, index=-1):
     if anim_data is None or anim_data.action is None:
         return
-    for fc in anim_data.action.fcurves:
+    for fc in action_fcurves(anim_data.action):
         if fc.data_path != data_path:
             continue
         if index >= 0 and fc.array_index != index:
@@ -433,7 +460,7 @@ def key_node(idblock, data_path, frame, value, interp="BEZIER"):
                 node.inputs[m.group(2)].keyframe_insert("default_value", frame=frame)
                 ad = nt.animation_data
                 if ad is not None and ad.action is not None:
-                    for fc in ad.action.fcurves:
+                    for fc in action_fcurves(ad.action):
                         if fc.data_path == data_path:
                             for kp in fc.keyframe_points:
                                 if abs(kp.co.x - frame) < 0.01:
