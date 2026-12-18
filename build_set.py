@@ -156,7 +156,7 @@ def setup_bloom(scene):
         glare.name = 'SET_HANTU_GLOW'
         glare['hs_owner'] = OWNER
         if 'Type' in glare.inputs:
-            glare.inputs['Type'].default_value = 'FOG_GLOW'
+            glare.inputs['Type'].default_value = 'Fog Glow'
         else:
             glare.glare_type = 'FOG_GLOW'
         if 'Threshold' in glare.inputs:
