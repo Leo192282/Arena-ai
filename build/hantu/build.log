@@ -2,12 +2,16 @@ Traceback (most recent call last):
   File "/home/runner/work/Arena-ai/Arena-ai/hantu_build.py", line 84, in <module>
     main()
     ~~~~^^
-  File "/home/runner/work/Arena-ai/Arena-ai/hantu_build.py", line 30, in main
-    from hantu import build_hantu
-  File "/home/runner/work/Arena-ai/Arena-ai/hantu/build_hantu.py", line 16, in <module>
-    from . import characters as C
-  File "/home/runner/work/Arena-ai/Arena-ai/hantu/characters.py", line 142
-    eye_mat = K.mat("M_%s_MataBiru" % self.name, "#2F6FD8", 0.12, coat=0.6, emit="#2F6FD8", emit=0.6)
-                                                                                            ^^^^^^^^
-SyntaxError: keyword argument repeated: emit
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu_build.py", line 31, in main
+    tl = build_hantu.build(clean=True)
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu/build_hantu.py", line 435, in build
+    C.build_all(C_CHAR)
+    ~~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu/characters.py", line 516, in build_all
+    tp = build_teddy("Teddy_Prop", "#B07A45", 1.0, col)
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu/characters.py", line 479, in build_teddy
+    K.cap(tag + "_Tangan" + t, 0.045 * s, 0.16 * s, (sgn * 0.135 * s, 0.01 * s, 0.21 * s), bm, parent=root, col=col)
+    ^^^^^
+AttributeError: module 'hantu.kit' has no attribute 'cap'
 Blender 5.0.1
+[set] 3D set dibuat
