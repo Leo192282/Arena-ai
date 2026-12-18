@@ -1,0 +1,68 @@
+[Script Info]
+Title: Obby Tersusah Demi 1 Hal
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Shorts,Impact,108, &H00FFFFFF, &H000000FF, &H00000000, &H96000000, -1, 0, 0, 0, 100, 100, 2, 0, 1, 6, 3, 2, 60, 60, 280, 1
+Style: ShortsPop,Impact,116, &H0000FFFF, &H000000FF, &H00000000, &H96000000, -1, 0, 0, 0, 100, 100, 2, 0, 1, 6, 3, 2, 60, 60, 280, 1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.15,0:00:01.31,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Budi baru aja {\c&H00FFFF&}BANGUN...{\c&HFFFFFF&}
+Dialogue: 0,0:00:01.31,0:00:02.51,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}dan langsung nemuin {\c&H00FFFF&}OBBY{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.51,0:00:03.54,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}paling {\c&H00FFFF&}GILA{\c&HFFFFFF&} sedunia!
+Dialogue: 0,0:00:03.70,0:00:05.05,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Di bawahnya lautan lava
+Dialogue: 0,0:00:05.05,0:00:06.30,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}menyala, dan di ujung
+Dialogue: 0,0:00:06.30,0:00:07.40,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}sana ada peti emas
+Dialogue: 0,0:00:07.40,0:00:09.01,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}bertuliskan: {\c&H00FFFF&}HADIAH{\c&HFFFFFF&} Rahasia!
+Dialogue: 0,0:00:09.36,0:00:10.46,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Demi {\c&H00FFFF&}HADIAH{\c&HFFFFFF&} itu, Budi
+Dialogue: 0,0:00:10.46,0:00:11.51,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}{\c&H00FFFF&}LANGSUNG{\c&HFFFFFF&} nekat lari!
+Dialogue: 0,0:00:11.51,0:00:12.87,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Baru injak balok pertama...
+Dialogue: 0,0:00:12.87,0:00:13.80,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}eh, licin banget!
+Dialogue: 0,0:00:13.96,0:00:15.27,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Dia hampir nyemplung sambil
+Dialogue: 0,0:00:15.27,0:00:16.25,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}gaya {\c&H00FFFF&}BALET{\c&HFFFFFF&} dadakan!
+Dialogue: 0,0:00:16.60,0:00:17.46,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Belum {\c&H00FFFF&}SELESAI!{\c&HFFFFFF&}
+Dialogue: 0,0:00:17.46,0:00:18.75,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Muncul dua {\c&H00FFFF&}PALU{\c&HFFFFFF&} raksasa
+Dialogue: 0,0:00:18.75,0:00:20.24,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}yang berayun secepat kilat!
+Dialogue: 0,0:00:20.40,0:00:21.51,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Budi langsung pasang mode
+Dialogue: 0,0:00:21.51,0:00:22.36,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}ninja... nunduk...
+Dialogue: 0,0:00:22.36,0:00:23.09,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}lompat... {\c&H00FFFF&}WUSH!{\c&HFFFFFF&}
+Dialogue: 0,0:00:23.09,0:00:24.32,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Hampir aja {\c&H00FFFF&}KEPALANYA{\c&HFFFFFF&} gepeng!
+Dialogue: 0,0:00:24.67,0:00:26.50,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Tinggal satu {\c&H00FFFF&}RINTANGAN{\c&HFFFFFF&} lagi:
+Dialogue: 0,0:00:26.50,0:00:27.99,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}jembatan setipis lidi!
+Dialogue: 0,0:00:27.99,0:00:30.05,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Keringat dingin Budi bercucuran.
+Dialogue: 0,0:00:30.21,0:00:31.07,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Satu langkah...
+Dialogue: 0,0:00:31.07,0:00:31.88,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}dua {\c&H00FFFF&}LANGKAH...{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.88,0:00:33.05,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}{\c&H00FFFF&}JANGAN{\c&HFFFFFF&} lihat ke bawah,
+Dialogue: 0,0:00:33.05,0:00:34.23,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}{\c&H00FFFF&}JANGAN{\c&HFFFFFF&} lihat ke bawah!
+Dialogue: 0,0:00:34.68,0:00:36.36,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Akhirnya! Budi melompat dramatis
+Dialogue: 0,0:00:36.36,0:00:37.54,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}dan mendarat mulus di
+Dialogue: 0,0:00:37.54,0:00:38.47,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}depan peti emas!
+Dialogue: 0,0:00:38.63,0:00:39.79,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}{\c&H00FFFF&}DENGAN{\c&HFFFFFF&} penuh haru, dia
+Dialogue: 0,0:00:39.79,0:00:40.67,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}buka {\c&H00FFFF&}TUTUPNYA...{\c&HFFFFFF&}
+Dialogue: 0,0:00:40.67,0:00:41.91,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}pasti {\c&H00FFFF&}ISINYA{\c&HFFFFFF&} sejuta koin
+Dialogue: 0,0:00:41.91,0:00:42.27,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}nih!
+Dialogue: 0,0:00:42.72,0:00:43.58,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Tunggu dulu...
+Dialogue: 0,0:00:43.58,0:00:44.63,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}kok isinya cuma...
+Dialogue: 0,0:00:44.63,0:00:45.35,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}{\c&H00FFFF&}REMOTE{\c&HFFFFFF&} TV?!
+Dialogue: 0,0:00:45.51,0:00:47.07,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}{\c&H00FFFF&}TIBA-TIBA{\c&HFFFFFF&} semua lampu menyala,
+Dialogue: 0,0:00:47.07,0:00:48.25,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}{\c&H00FFFF&}LAVA{\c&HFFFFFF&} di bawah langsung
+Dialogue: 0,0:00:48.25,0:00:49.53,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}mati... dan berubah jadi
+Dialogue: 0,0:00:49.53,0:00:50.54,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}karpet ruang tamu!
+Dialogue: 0,0:00:50.99,0:00:52.40,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Ternyata di sebelah peti,
+Dialogue: 0,0:00:52.40,0:00:53.48,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Riko si {\c&H00FFFF&}ADMIN{\c&HFFFFFF&} lagi
+Dialogue: 0,0:00:53.48,0:00:54.79,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}santai rebahan di {\c&H00FFFF&}SOFA!{\c&HFFFFFF&}
+Dialogue: 0,0:00:54.95,0:00:56.42,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}Wah, {\c&H00FFFF&}MAKASIH{\c&HFFFFFF&} ya Budi
+Dialogue: 0,0:00:56.42,0:00:58.08,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}udah mau ambilin remote
+Dialogue: 0,0:00:58.08,0:00:59.92,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}TV-ku... soalnya aku mager
+Dialogue: 0,0:00:59.92,0:01:01.02,ShortsPop,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}banget bangun.
+Dialogue: 0,0:01:01.18,0:01:02.26,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}{\c&H00FFFF&}MENDENGAR{\c&HFFFFFF&} itu, Budi nggak
+Dialogue: 0,0:01:02.26,0:01:03.15,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}bisa {\c&H00FFFF&}BERKATA-KATA...{\c&HFFFFFF&}
+Dialogue: 0,0:01:03.15,0:01:04.08,Shorts,,0,0,0,,{\an2\pos(540,1600)\fscx120\fscy120\t(0,110,\fscx100\fscy100)}dan langsung {\c&H00FFFF&}PINGSAN!{\c&HFFFFFF&}
