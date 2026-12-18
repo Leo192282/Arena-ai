@@ -1,9 +1,9 @@
-00:18.672  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png'
-00:25.491  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png'
-00:33.385  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png'
-00:41.596  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1545.png'
-00:50.077  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png'
-00:55.889  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png'
+00:18.344  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png'
+00:25.166  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png'
+00:33.039  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png'
+00:41.127  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1545.png'
+00:49.387  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png'
+00:55.118  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png'
 [set] 3D set dibuat
 [characters] 10 avatar + Teddy_Prop + C10_Teddy + C05_Sunglasses dibuat (792 objek)
 [anim] keyframe karakter + lampu + EyeGlow + visibilitas + lompat bicara selesai
