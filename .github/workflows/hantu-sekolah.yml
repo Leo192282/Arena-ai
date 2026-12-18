@@ -1,0 +1,41 @@
+name: Hantu Sekolah set check
+on:
+  push:
+    paths:
+      - build_set.py
+      - .github/workflows/hantu-sekolah.yml
+  workflow_dispatch:
+jobs:
+  check-set:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq blender
+      - name: Run set builder twice and check layout
+        run: |
+          cat > /tmp/check-school.py <<'PY'
+          import bpy, math
+          from collections import Counter
+          c = bpy.data.collections['SET_HANTU_SEKOLAH']
+          names = [o.name for o in c.objects]
+          assert len(names) == 21 and len(set(names)) == 21, names
+          for n in ('FLOOR_LORONG','FLOOR_HALAMAN','WALL_L','WALL_R','CEILING_LORONG','GATE_L','GATE_R','GATE_TOP','LIGHT_Lorong'):
+              assert n in names, n
+          for i in range(1, 7):
+              assert f'DOOR_{i:02d}' in names and f'DOOR_HANDLE_{i:02d}' in names
+          a=bpy.data.objects['FLOOR_LORONG']; assert all(abs(x-y)<1e-5 for x,y in zip(a.dimensions,(10,30,0.2)))
+          assert all(abs(a-b)<1e-5 for a,b in zip(bpy.data.objects['LIGHT_Lorong'].location,(0,15,3)))
+          assert bpy.data.lights['LIGHT_Lorong'].energy == 800
+          assert bpy.data.objects.get('Cube') is not None, 'unrelated object was removed'
+          for i in range(1,7):
+              door=bpy.data.objects[f'DOOR_{i:02d}']; assert abs(door.location.x)-door.dimensions.x/2 > 4.3
+          print('::notice title=Set check::Repeated build passed: 21 owned objects, 6 doors, clear path, unrelated object retained.')
+          PY
+          if ! blender --background --factory-startup --python-exit-code 1 --python build_set.py --python build_set.py --python /tmp/check-school.py > /tmp/school.log 2>&1; then
+            tail -80 /tmp/school.log
+            python -c 'import pathlib; s=pathlib.Path("/tmp/school.log").read_text(errors="replace")[-3000:]; print("::error title=Set check failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          cat /tmp/school.log
