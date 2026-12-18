@@ -43,6 +43,9 @@ jobs:
           fi
           cat generate.log
           npm run typecheck
+          if [[ "${{ inputs.task }}" == "video" || "${{ github.event.head_commit.message }}" == *"[render video]"* ]]; then
+            python3 -c 'import json; t=json.load(open("src/data/timeline.json")); missing=[s["id"] for s in t["scenes"] if not s["audio"]]; assert not missing, f"Narration missing for scenes: {missing}"'
+          fi
       - name: Export generated assets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
