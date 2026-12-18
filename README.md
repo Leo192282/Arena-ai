@@ -267,7 +267,15 @@ set halaman/gerbang sekolah + lorong 10×30 m dengan 6 pintu dan `LIGHT_Lorong` 
 | `render_hantu_mp4.py` | Renderer 2D prosedural (Pillow+numpy) → MP4, memakai timeline/kamera/dialog `roblox_story.py` |
 | `generate_audio_hantu.py` | BGM + SFX prosedural (numpy) → `build/hantu_audio.wav` |
 | `generate_voices_hantu.py` | Dubbing 22 dialog dengan **Edge TTS** per gaya suara karakter (butuh internet; dijalankan via `.github/workflows/hantu-voices.yml`) |
-| `out/hantu-sekolah-jam-12-malam.mp4` | **VIDEO FINAL** 90 dtk, 1080×1920, 30 fps, subtitle 22 dialog, dubbing, BGM, SFX |
+| `out/hantu-sekolah-jam-12-malam.mp4` | **VIDEO FINAL (2D)** 90 dtk, 1080×1920, 30 fps, subtitle 22 dialog, dubbing, BGM, SFX |
+| `hantu/kit.py` | Kit mesh & material PBR prosedural Blender (box/cyl/sph/capsule/ribbon, bevel, keyframe, lampu) — kompatibel Blender 3.6–5.x |
+| `hantu/characters.py` | 10 avatar R15 3D prosedural sesuai foto (775+ objek), `PAL` warna & aksesori per karakter, `Teddy_Prop`, `C10_Teddy`, `C05_Sunglasses` |
+| `hantu/anim.py` | Timeline animasi 3D (aturan gerak `roblox_story.py`), kamera per-shot, lampu berkedip, `EyeGlow` |
+| `hantu/build_hantu.py` | Pembangun scene 3D penuh: set halaman/gerbang/lorong, 10 karakter, animasi, 28 kamera + marker, lampu sinematik, render EEVEE + AgX + compositor Glare |
+| `hantu_build.py` | Entry point Blender: build → `build/hantu/hantu-sekolah.blend` → validasi → 6 frame uji `build/hantu/checks/check_*.png` |
+| `hantu_render.py` | Render satu blok frame dari `.blend` (env `HANTU_BLEND/START/END/RES/SAMPLES/OUT`) |
+| `hantu_overlay.py` | Tempel overlay teks (hook, subtitle 22 dialog, "PART 2?", watermark) ke frame hasil render 3D (Pillow) |
+| `out/hantu-sekolah-jam-12-malam-3d.mp4` | **VIDEO FINAL (3D Blender)** 90 dtk, 1080×1920, 30 fps, dubbing + BGM + SFX (dibuat `.github/workflows/hantu-blender.yml`) |
 
 ## Cara render
 
@@ -283,4 +291,14 @@ python3 generate_audio_hantu.py             # -> build/hantu_audio.wav (90 dtk, 
 # 3) render video (2700 frame, ±4–5 menit di CPU 2 core)
 python3 render_hantu_mp4.py --test 3        # 6 PNG uji -> out/hantu_check_*.png
 python3 render_hantu_mp4.py                 # -> out/hantu-sekolah-jam-12-malam.mp4 (otomatis pakai hantu_audio.wav)
+
+# 4) versi 3D Blender (butuh Blender 3.6 / 4.x / 5.x + ffmpeg + xvfb + Pillow)
+xvfb-run -a blender --background --factory-startup --python-exit-code 1 --python hantu_build.py
+# -> build/hantu/hantu-sekolah.blend + 6 frame uji build/hantu/checks/check_*.png
+xvfb-run -a blender --background build/hantu/hantu-sekolah.blend --python hantu_render.py   # 2700 PNG -> build/hantu/frames/
+python3 hantu_overlay.py --in build/hantu/frames --out build/hantu/frames_txt             # tempel teks overlay
+# Di CI: push commit dengan pesan berisi [render3d] (atau Actions -> workflow_dispatch dengan render=1)
+#   -> job scene (build .blend) -> job render (30 part x 90 frame paralel)
+#   -> job finish (decode PNG, overlay teks, gabung + audio) -> out/hantu-sekolah-jam-12-malam-3d.mp4
 ```
+
