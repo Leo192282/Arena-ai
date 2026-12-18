@@ -1,0 +1,222 @@
+[
+ {
+  "i": 1,
+  "who": "SHADOW",
+  "text": "...Akhirnya ada yang datang.",
+  "wav": "vo_01.wav",
+  "t0": 3.383,
+  "slot": 1.85,
+  "dur": 1.42,
+  "emosi": "berbisik misterius"
+ },
+ {
+  "i": 2,
+  "who": "LUNA",
+  "text": "Bibi, kamu kenapa dari tadi murung?",
+  "wav": "vo_02.wav",
+  "t0": 5.383,
+  "slot": 2.683,
+  "dur": 2.959,
+  "emosi": "lembut prihatin"
+ },
+ {
+  "i": 3,
+  "who": "BIBI",
+  "text": "Teddy aku ketinggalan di kelas... hiks.",
+  "wav": "vo_03.wav",
+  "t0": 8.05,
+  "slot": 3.35,
+  "dur": 2.35,
+  "emosi": "sedih terisak"
+ },
+ {
+  "i": 4,
+  "who": "DIMAS",
+  "text": "Hah?! Sekarang? Jam 12 malam?!",
+  "wav": "vo_04.wav",
+  "t0": 11.383,
+  "slot": 2.35,
+  "dur": 4.047,
+  "emosi": "panik kaget"
+ },
+ {
+  "i": 5,
+  "who": "RAKA",
+  "text": "Teddy itu penting buat Bibi. Kita ambil sekarang.",
+  "wav": "vo_05.wav",
+  "t0": 13.717,
+  "slot": 2.683,
+  "dur": 3.377,
+  "emosi": "tenang tegas"
+ },
+ {
+  "i": 6,
+  "who": "ZANE",
+  "text": "Santai. Gue pakai kacamata hitam, anti takut.",
+  "wav": "vo_06.wav",
+  "t0": 16.383,
+  "slot": 2.683,
+  "dur": 3.865,
+  "emosi": "santai sok cool"
+ },
+ {
+  "i": 7,
+  "who": "KAEL",
+  "text": "Di tempat gelap malah gak kelihatan, Zane.",
+  "wav": "vo_07.wav",
+  "t0": 19.05,
+  "slot": 2.35,
+  "dur": 2.306,
+  "emosi": "mengejek santai"
+ },
+ {
+  "i": 8,
+  "who": "MIKA",
+  "text": "Aku rekam ya! Konten malam nih!",
+  "wav": "vo_08.wav",
+  "t0": 21.383,
+  "slot": 2.683,
+  "dur": 2.85,
+  "emosi": "heboh semangat"
+ },
+ {
+  "i": 9,
+  "who": "NANA",
+  "text": "Ssst... kalian dengar? Ada suara langkah...",
+  "wav": "vo_09.wav",
+  "t0": 35.05,
+  "slot": 3.017,
+  "dur": 5.033,
+  "emosi": "berbisik tegang"
+ },
+ {
+  "i": 10,
+  "who": "NOEL",
+  "text": "Kok lampunya kedip-kedip sendiri?",
+  "wav": "vo_10.wav",
+  "t0": 38.05,
+  "slot": 2.183,
+  "dur": 1.604,
+  "emosi": "heran"
+ },
+ {
+  "i": 11,
+  "who": "DIMAS",
+  "text": "AAAA! ADA HANTUUU!",
+  "wav": "vo_11.wav",
+  "t0": 46.05,
+  "slot": 2.35,
+  "dur": 2.203,
+  "emosi": "teriak histeris"
+ },
+ {
+  "i": 12,
+  "who": "KAEL",
+  "text": "Mundur! Aku di depan.",
+  "wav": "vo_12.wav",
+  "t0": 48.383,
+  "slot": 2.35,
+  "dur": 2.265,
+  "emosi": "tegas"
+ },
+ {
+  "i": 13,
+  "who": "RAKA",
+  "text": "Tunggu... dia nggak menyerang.",
+  "wav": "vo_13.wav",
+  "t0": 52.05,
+  "slot": 2.35,
+  "dur": 1.473,
+  "emosi": "waspada"
+ },
+ {
+  "i": 14,
+  "who": "SHADOW",
+  "text": "...Ini punya siapa?",
+  "wav": "vo_14.wav",
+  "t0": 54.383,
+  "slot": 3.35,
+  "dur": 1.054,
+  "emosi": "dingin bertanya"
+ },
+ {
+  "i": 15,
+  "who": "BIBI",
+  "text": "TEDDY AKU!!",
+  "wav": "vo_15.wav",
+  "t0": 57.717,
+  "slot": 2.35,
+  "dur": 0.878,
+  "emosi": "gembira melompat"
+ },
+ {
+  "i": 16,
+  "who": "SHADOW",
+  "text": "Tadi siang jatuh di tangga. Aku Penjaga Malam, bukan hantu.",
+  "wav": "vo_16.wav",
+  "t0": 62.05,
+  "slot": 3.017,
+  "dur": 4.947,
+  "emosi": "kalem ramah"
+ },
+ {
+  "i": 17,
+  "who": "DIMAS",
+  "text": "Terus kenapa matamu menyala?!",
+  "wav": "vo_17.wav",
+  "t0": 65.05,
+  "slot": 2.683,
+  "dur": 1.194,
+  "emosi": "heran takut"
+ },
+ {
+  "i": 18,
+  "who": "SHADOW",
+  "text": "...Itu senter. Baterainya bocor.",
+  "wav": "vo_18.wav",
+  "t0": 67.717,
+  "slot": 2.35,
+  "dur": 3.185,
+  "emosi": "santai malu"
+ },
+ {
+  "i": 19,
+  "who": "LUNA",
+  "text": "Zane, coba buka kacamata kamu.",
+  "wav": "vo_19.wav",
+  "t0": 70.05,
+  "slot": 3.35,
+  "dur": 2.943,
+  "emosi": "menasihati"
+ },
+ {
+  "i": 20,
+  "who": "ZANE",
+  "text": "...Pantesan dari tadi gelap banget.",
+  "wav": "vo_20.wav",
+  "t0": 73.383,
+  "slot": 2.683,
+  "dur": 1.431,
+  "emosi": "kesadaran bodoh"
+ },
+ {
+  "i": 21,
+  "who": "MIKA",
+  "text": "Konten aman! Nggak ada hantu!",
+  "wav": "vo_21.wav",
+  "t0": 76.383,
+  "slot": 2.35,
+  "dur": 2.866,
+  "emosi": "lega heboh"
+ },
+ {
+  "i": 22,
+  "who": "SHADOW",
+  "text": "Besok jangan ketinggalan lagi ya... atau kusimpan.",
+  "wav": "vo_22.wav",
+  "t0": 80.717,
+  "slot": 3.017,
+  "dur": 2.718,
+  "emosi": "mengancam bercanda"
+ }
+]
