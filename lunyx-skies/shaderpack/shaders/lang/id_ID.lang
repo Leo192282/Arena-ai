@@ -1,0 +1,9 @@
+option.SOFT_SHADOWS=Bayangan Halus
+option.SHADOW_STRENGTH=Kekuatan Bayangan
+option.FOG_AMOUNT=Kabut Atmosfer
+option.WATER_SHIMMER=Kilau Air
+option.BLOOM_AMOUNT=Cahaya Bloom
+option.SATURATION=Saturasi Warna
+profile.PERFORMANCE=Performa
+profile.BALANCED=Seimbang
+profile.CINEMATIC=Sinematik

@@ -1,0 +1,9 @@
+option.SOFT_SHADOWS=Soft Shadows
+option.SHADOW_STRENGTH=Shadow Strength
+option.FOG_AMOUNT=Atmospheric Haze
+option.WATER_SHIMMER=Water Shimmer
+option.BLOOM_AMOUNT=Subtle Bloom
+option.SATURATION=Color Saturation
+profile.PERFORMANCE=Performance
+profile.BALANCED=Balanced
+profile.CINEMATIC=Cinematic

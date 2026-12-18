@@ -1,0 +1,32 @@
+name: Lunyx Skies shader validation
+on:
+  push:
+    paths:
+      - 'lunyx-skies/**'
+      - '.github/workflows/lunyx-skies.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned glslangValidator from npm
+        run: |
+          mkdir -p /tmp/glslang-validate && cd /tmp/glslang-validate
+          npm pack glslang-validator-prebuilt-predownloaded@0.0.2
+          tar -xzf glslang-validator-prebuilt-predownloaded-0.0.2.tgz
+          chmod +x package/bin/glslangValidator.linux
+      - name: Validate GLSL and package layout
+        run: |
+          GLSLANG_VALIDATOR=/tmp/glslang-validate/package/bin/glslangValidator.linux python3 lunyx-skies/tests/validate.py
+          python3 lunyx-skies/build.py
+          unzip -t lunyx-skies/download/Lunyx-Skies-0.1.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lunyx-Skies-0.1
+          path: lunyx-skies/download/Lunyx-Skies-0.1.zip
