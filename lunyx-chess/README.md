@@ -5,7 +5,10 @@ Game catur offline untuk Android 8.0+ dengan aset asli, terinspirasi oleh aplika
 ## Fitur
 - Lawan komputer (10 tingkat) atau dua pemain lokal, aturan legal lengkap melalui chess.js.
 - Petunjuk, undo, promosi bidak, penyimpanan permainan lokal, suara, dan tujuh tema papan.
-- Papan 3D yang dapat diputar, tampilan atas (2D), serta balik papan.
+- Papan 3D, tampilan atas (2D), serta balik papan.
+- Mode efek dramatis yang dapat dimatikan di menu dan disimpan: penanda ancaman, garis bidik, getaran bidak, peringatan ratu/raja, suara, efek tangkapan dan animasi skakmat.
+
+Peringatan hanya untuk pihak yang akan jalan (dalam mode komputer: hanya saat giliran pemain). Penyerang dihitung dari langkah tangkapan legal, termasuk en passant. Warna oranye berarti terdapat penjaga secara geometris, bukan jaminan bidak aman atau pertukaran menguntungkan; analisis tidak menghitung seluruh rangkaian pertukaran dan penjaga yang terikat masih dapat terhitung. Bidak yang tidak dijaga berwarna merah, ratu serta skak berwarna merah gelap. Pilihan hint tetap hijau.
 
 Puzzle, mata uang, dan sistem bintang tidak termasuk. WebGL dan Android System WebView yang cukup baru diperlukan. Kemampuan dan performa dapat berbeda menurut perangkat.
 
@@ -24,6 +27,6 @@ cd ../android
 ./gradlew assembleDebug
 ```
 
-APK debug ada di `android/app/build/outputs/apk/debug/app-debug.apk`. Build GitHub Actions juga menjalankan tes dan menyediakan artefak. APK debug ditandatangani dengan debug key, bukan untuk rilis Play Store. Size APK dan ruang terpasang bergantung pada build dan perangkat.
+APK debug ada di `android/app/build/outputs/apk/debug/app-debug.apk`. Build GitHub Actions juga menjalankan tes dan menyediakan artefak. APK debug ditandatangani dengan debug key CI, bukan untuk rilis Play Store. Setiap build CI dapat memiliki kunci berbeda: pemasangan di atas versi lama mungkin gagal dan mengharuskan menghapus versi lama (beserta penyimpanan lokalnya). Size APK dan ruang terpasang bergantung pada build dan perangkat.
 
 Dibuat dengan Three.js (MIT) dan chess.js (BSD-2-Clause); dependencies dan lisensinya tersedia di npm. Model buah dan papan dibuat secara prosedural dan ikon dibuat khusus untuk proyek ini.

@@ -28,6 +28,12 @@ jobs:
           npm ci
           npm test
           npm run build
+          if ! npm run test:browser > smoke.log 2>&1; then
+            cat smoke.log
+            python3 -c 'import pathlib; s=pathlib.Path("smoke.log").read_text(errors="replace")[-12000:]; print("::error title=Browser smoke failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          cat smoke.log
           mkdir -p ../android/app/src/main/assets
           cp -r dist/. ../android/app/src/main/assets/
       - name: Build debug APK
