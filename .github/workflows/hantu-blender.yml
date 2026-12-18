@@ -169,9 +169,9 @@ jobs:
           ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i /tmp/list.txt -c copy build/hantu/video_3d.mp4
           ls -la build/hantu/video_3d.mp4
           SH
-          bash /tmp/finish_overlay.sh > /tmp/finish.log 2>&1
-          rc=$?
-          tail -40 /tmp/finish.log
+          rc=0
+          bash /tmp/finish_overlay.sh > /tmp/finish.log 2>&1 || rc=$?
+          tail -60 /tmp/finish.log
           if [ "$rc" -ne 0 ]; then
             cp /tmp/finish.log build/hantu/finish.log || true
             git config user.name "github-actions[bot]"
