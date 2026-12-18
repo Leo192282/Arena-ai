@@ -50,7 +50,7 @@ jobs:
         run: |
           mkdir -p out/previews
           python3 - <<'PY'
-          import json,subprocess
+          import json,subprocess,re
           for story,comp in [('statue','StevePatung'),('cheese','SteveCheese')]:
            t=json.load(open('src/data/'+story+'.json'))
            for s in t['scenes']:
@@ -59,7 +59,7 @@ jobs:
             cmd=['npx','remotion','still','src/index.ts',comp,'out/previews/'+story+'-'+str(s['id'])+'.jpg','--frame='+str(f),'--scale=0.5','--browser-executable=/usr/bin/google-chrome']
             result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
             if result.returncode:
-             msg=result.stdout[-16000:].replace('%','%25').replace('\n','%0A').replace('\r','%0D');print('::error title=Preview failed::'+msg,flush=True);raise SystemExit(result.returncode)
+             clean=re.sub(r'\x1b\[[0-9;]*m','',result.stdout).replace('\r','\n'); i=clean.lower().find('error'); msg=(clean[max(0,i-300):i+2500] if i>=0 else clean[:2500]).replace('%','%25').replace('\n','%0A');print('::error title=Preview failed::'+msg,flush=True);raise SystemExit(result.returncode)
             print(story,s['id'],f,flush=True)
           PY
       - name: Export previews
