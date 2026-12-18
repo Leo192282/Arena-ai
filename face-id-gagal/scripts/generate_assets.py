@@ -82,6 +82,13 @@ def create_sfx(duration:float,folder:Path=AUDIO)->None:
         burst=(0<=t<.16) or (.23<=t<.39);return (.24*sin(2*pi*115*t)+.10*sin(2*pi*170*t))*(1 if burst else 0)*envelope(t,n/RATE)
     def tap(t,i,n):return .25*sin(2*pi*(1100*t-1500*t*t))*math.exp(-26*t)
     def whoosh(t,i,n):return (rng.uniform(-1,1)*.25+.12*sin(2*pi*(115*t+400*t*t)))*sin(pi*min(1,t/(n/RATE)))**1.4
+    def growl(t,i,n):
+        # Raspy, amplitude-modulated low tones: a stylized synthetic growl,
+        # not a recording of a dog. No third-party audio is needed.
+        phase=2*pi*(72*t+3*sin(2*pi*2.1*t)/(2*pi*2.1))
+        rasp=sin(phase)+.55*sin(2*phase)+.27*sin(3*phase)
+        breath=.11*rng.uniform(-1,1)
+        return (.18*rasp+breath)*(.65+.35*sin(2*pi*7.3*t))*envelope(t,n/RATE,.12,.30)
     def beep(t,i,n):return .24*sin(2*pi*880*t)*envelope(t,n/RATE,.012,.08)
     def flatline(t,i,n):return .20*sin(2*pi*880*t)*envelope(t,n/RATE,.02,.75)
     def notif(t,i,n):
@@ -89,7 +96,7 @@ def create_sfx(duration:float,folder:Path=AUDIO)->None:
         return (.18*sin(2*pi*(970 if phase==0 else 1250)*d)*math.exp(-14*max(d,0)) if d>=0 else 0)+(.035*sin(2*pi*110*t) if .31<t<.48 else 0)
     def glitch(t,i,n):return (.19*rng.uniform(-1,1)+.11*sin(2*pi*(70*t+1100*t*t)))*envelope(t,n/RATE,.006,.15)
     def power(t,i,n):return .28*sin(2*pi*(115*t-32*t*t))*envelope(t,n/RATE,.02,.65)
-    for name,dur,fn in [('bgm_drone.wav',duration+1,drone),('sfx_faceid_fail.wav',.46,fail),('sfx_tap.wav',.18,tap),('sfx_whoosh.wav',.65,whoosh),('sfx_ekg_beep.wav',.23,beep),('sfx_flatline.wav',3.0,flatline),('sfx_notif.wav',.55,notif),('sfx_glitch.wav',.70,glitch),('sfx_powerdown.wav',1.4,power)]:
+    for name,dur,fn in [('bgm_drone.wav',duration+1,drone),('sfx_faceid_fail.wav',.46,fail),('sfx_tap.wav',.18,tap),('sfx_whoosh.wav',.65,whoosh),('sfx_growl.wav',1.15,growl),('sfx_ekg_beep.wav',.23,beep),('sfx_flatline.wav',3.0,flatline),('sfx_notif.wav',.55,notif),('sfx_glitch.wav',.70,glitch),('sfx_powerdown.wav',1.4,power)]:
         write_wav(folder/name,dur,fn)
 
 def create_grain(path:Path)->None:

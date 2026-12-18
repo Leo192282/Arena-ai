@@ -16,7 +16,7 @@ class AssetTests(unittest.TestCase):
  def test_sound_and_grain_headers(self):
   with tempfile.TemporaryDirectory() as tmp:
    path=pathlib.Path(tmp);g.create_sfx(1.0,path);g.create_grain(path/'grain.png')
-   for name in ['bgm_drone.wav','sfx_faceid_fail.wav','sfx_tap.wav','sfx_whoosh.wav','sfx_ekg_beep.wav','sfx_flatline.wav','sfx_notif.wav','sfx_glitch.wav','sfx_powerdown.wav']:
+   for name in ['bgm_drone.wav','sfx_faceid_fail.wav','sfx_tap.wav','sfx_whoosh.wav','sfx_growl.wav','sfx_ekg_beep.wav','sfx_flatline.wav','sfx_notif.wav','sfx_glitch.wav','sfx_powerdown.wav']:
     with wave.open(str(path/name),'rb') as f:self.assertEqual(f.getframerate(),44100);self.assertGreater(f.getnframes(),0)
    self.assertEqual((path/'grain.png').read_bytes()[:8],b'\x89PNG\r\n\x1a\n')
 if __name__=='__main__':unittest.main()

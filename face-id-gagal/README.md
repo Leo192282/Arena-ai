@@ -18,7 +18,7 @@ npm run render
 
 Output: `out/face-id-gagal.mp4`, H.264/AAC, 1080×1920, 30 fps. Jika Chrome tidak terdeteksi: `npm run render -- --browser-executable=/path/to/chrome`. Penggunaan Remotion tunduk pada [ketentuan lisensi Remotion](https://www.remotion.dev/license).
 
-Generator menulis suara tiap adegan, 8 efek suara, drone dan grain, serta `public/audio/timeline.json` dan `src/data/timeline.json`. Komposisi mengikuti timeline hasil generator, sehingga durasi berubah bila durasi suara berubah. Countdown terakhir diberi ruang ekstra agar terbaca; tidak memotong VO untuk memaksakan target 55 detik. Semua aset visual berupa bentuk/SVG dan noise sintetis; font disediakan secara lokal oleh paket npm, bukan dimuat dari web saat render.
+Generator menulis suara tiap adegan, 9 efek suara, termasuk geraman sintetis, drone dan grain, serta `public/audio/timeline.json` dan `src/data/timeline.json`. Komposisi mengikuti timeline hasil generator, sehingga durasi berubah bila durasi suara berubah. Countdown terakhir diberi ruang ekstra agar terbaca; tidak memotong VO untuk memaksakan target 55 detik. Semua aset visual berupa bentuk/SVG dan noise sintetis; font disediakan secara lokal oleh paket npm, bukan dimuat dari web saat render.
 
 ## Sinkronisasi dan batasan
 
