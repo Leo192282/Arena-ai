@@ -72,7 +72,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
       - name: Install Blender and FFmpeg
         run: |
@@ -80,8 +80,8 @@ jobs:
           sudo apt-get install -y -qq blender ffmpeg xvfb libgl1-mesa-dri
       - uses: actions/download-artifact@v4
         with:
-          name: school-scene-50303926206
-          run-id: 50303926206
+          name: school-scene-50310119262
+          run-id: 50310119262
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: school
       - name: Render segment
@@ -92,10 +92,10 @@ jobs:
           mkdir -p frames
           cat > /tmp/school-render.py <<'PY'
           import bpy,os
-          scene=bpy.context.scene;n=int(os.environ['PART']);size=225
+          scene=bpy.context.scene;n=int(os.environ['PART']);size=135
           scene.frame_start=n*size+1;scene.frame_end=(n+1)*size
-          scene.render.resolution_x=360;scene.render.resolution_y=640;scene.render.resolution_percentage=100
-          if hasattr(scene,'eevee'):scene.eevee.taa_render_samples=4
+          scene.render.resolution_x=1080;scene.render.resolution_y=1920;scene.render.resolution_percentage=100
+          if hasattr(scene,'eevee'):scene.eevee.taa_render_samples=8
           if hasattr(scene.render,'use_motion_blur'):scene.render.use_motion_blur=False
           scene.render.threads_mode='FIXED';scene.render.threads=4
           scene.render.image_settings.file_format='PNG';scene.render.filepath=os.path.abspath('frames/frame')
@@ -107,7 +107,7 @@ jobs:
             exit 1
           fi
           ffmpeg -v error -y -framerate 30 -pattern_type glob -i 'frames/frame*.png' -c:v libx264 -preset ultrafast -crf 19 -pix_fmt yuv420p part-${PART}.mp4
-          count=$(find frames -name '*.png' | wc -l); test "$count" -eq 225
+          count=$(find frames -name '*.png' | wc -l); test "$count" -eq 135
       - uses: actions/upload-artifact@v4
         with:
           name: school-part-${{ matrix.part }}-${{ github.run_id }}
@@ -122,8 +122,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
       - uses: actions/download-artifact@v4
         with:
-          name: school-scene-50303926206
-          run-id: 50303926206
+          name: school-scene-50310119262
+          run-id: 50310119262
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: school
       - uses: actions/download-artifact@v4
@@ -136,9 +136,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for i in {0..11}; do test -s "parts/part-$i.mp4"; echo "file 'part-$i.mp4'" >> parts/list.txt; done
+          for i in {0..19}; do test -s "parts/part-$i.mp4"; echo "file 'part-$i.mp4'" >> parts/list.txt; done
           ffmpeg -v error -y -f concat -safe 0 -i parts/list.txt -c copy combined.mp4
-          ffmpeg -v error -y -i combined.mp4 -i master.wav -vf 'scale=1080:1920:flags=lanczos,ass=subtitles.ass' -c:v libx264 -preset ultrafast -crf 21 -pix_fmt yuv420p -c:a aac -shortest hantu-sekolah-jam-12.mp4
+          ffmpeg -v error -y -i combined.mp4 -i master.wav -vf 'ass=subtitles.ass' -c:v libx264 -preset veryfast -crf 23 -maxrate 7M -bufsize 14M -pix_fmt yuv420p -c:a aac -shortest hantu-sekolah-jam-12.mp4
           ffmpeg -v error -i hantu-sekolah-jam-12.mp4 -f null -
           ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames -of json hantu-sekolah-jam-12.mp4 > probe.json
           python - <<'PY'
