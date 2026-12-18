@@ -40,7 +40,7 @@ jobs:
       - name: Export generated assets before rendering
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 face-id-gagal/scripts/export_results.py
+        run: python3 face-id-gagal/scripts/export_results.py --only assets
       - name: Render portrait video
         working-directory: face-id-gagal
         env:
@@ -53,7 +53,7 @@ jobs:
           fi
           tail -25 render.log
           cd ..
-          python3 face-id-gagal/scripts/export_results.py
+          python3 face-id-gagal/scripts/export_results.py --only video
           cd face-id-gagal
           if ! python3 scripts/check_video.py > verify.log 2>&1; then
             cat verify.log
@@ -71,7 +71,7 @@ jobs:
       - name: Export video and visual checks
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 face-id-gagal/scripts/export_results.py
+        run: python3 face-id-gagal/scripts/export_results.py --only previews
       - uses: actions/upload-artifact@v4
         with:
           name: face-id-gagal
