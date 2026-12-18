@@ -117,7 +117,7 @@ jobs:
         run: |
           python make_audio.py
           python -c 'import json; t=json.load(open("build/timeline.json")); assert all(x["source"]=="edge-tts" for x in t["scenes"]), "Voice generation failed"'
-          if ! xvfb-run -a blender --background --python make_scene.py -- --preview > build/scene.log 2>&1; then
+          if ! xvfb-run -a blender --background --python-exit-code 1 --python make_scene.py -- --preview > build/scene.log 2>&1; then
             tail -80 build/scene.log
             python -c 'import pathlib; s=pathlib.Path("build/scene.log").read_text(errors="replace")[-3500:]; print("::error title=Blender failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
             exit 1
