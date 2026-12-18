@@ -11,7 +11,7 @@ export function Scene4Climax({scene}:{scene:SceneTiming}){
  <div style={{position:'absolute',top:180,left:45,font:'bold 19px JetBrains Mono,monospace',color:'#69ae93'}}>LEAD II <span style={{marginLeft:30,opacity:.7}}>25 mm/s</span></div>
  <svg viewBox="0 0 1000 300" style={{position:'absolute',top:380,left:0,width:'100%',height:300,overflow:'visible',filter:`drop-shadow(0 0 14px ${dead?'#ff274c':'#00ff88'})`}}>
  {!dead?<path d={path} fill="none" stroke={palette.green} strokeWidth="5" pathLength="1" strokeDasharray="1" strokeDashoffset={1-progress}/>:<path d="M0 150 L1000 150" fill="none" stroke={palette.red} strokeWidth="6"/>}</svg>
- <div style={{position:'absolute',bottom:150,right:70,textAlign:'right',fontFamily:'JetBrains Mono,monospace',color:dead?palette.red:palette.green,textShadow:`0 0 30px ${dead?'#ff2a4b88':'#00ff8866'}`}}><span style={{fontSize:150,fontWeight:900}}>{dead?'00':'72'}</span><span style={{fontSize:36}}> BPM</span></div>
+ <div style={{position:'absolute',top:750,right:70,textAlign:'right',fontFamily:'JetBrains Mono,monospace',color:dead?palette.red:palette.green,textShadow:`0 0 30px ${dead?'#ff2a4b88':'#00ff8866'}`}}><span style={{fontSize:150,fontWeight:900}}>{dead?'00':'72'}</span><span style={{fontSize:36}}> BPM</span></div>
  <div style={{position:'absolute',bottom:60,left:45,font:'20px JetBrains Mono,monospace',color:'#8ec8a5'}}>SPO₂ &nbsp; {dead?'--':'98'}% &nbsp; / &nbsp; SIGNAL {dead?'LOST':'STABLE'}</div>
  </div>
  <div style={{position:'absolute',inset:0,background:'#fff',opacity:interpolate(f,[flat,flat+2,flat+7],[0,.7,0],clamp),pointerEvents:'none'}}/>
