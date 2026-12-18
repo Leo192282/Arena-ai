@@ -68,8 +68,14 @@ python3 scripts/generate_audio.py
 
 Menghasilkan `build/master_audio.wav`, `build/audio/*`, `build/timeline.json`, `build/subtitles.ass`.
 - **Utama: Microsoft Edge TTS `id-ID-ArdiNeural`** (suara laki-laki Indonesia) — kecepatan & nada diubah
-  sedikit per adegan lewat `STYLES` (`rate` %, `pitch` Hz): hook `+14%/+6Hz`, story `+10%/+2Hz`, action `+18%/+7Hz`,
-  suspense `+0%/-2Hz`, shout `+20%/+10Hz`, admin `-4%/-8Hz`. Tanpa tag XML/SSML dalam teks.
+  **sedikit** per adegan lewat `STYLES` (`rate` %, `pitch` Hz): hook `+8%/+2Hz`, story `+5%/+0Hz`, action `+12%/+3Hz`,
+  suspense `-2%/-2Hz`, shout `+14%/+5Hz`, admin `-3%/-3Hz`. Tanpa tag XML/SSML dalam teks.
+  `out/budi-obby-remote.mp4` di repo ini **sudah memakai suara ini** (F0 ±144–154 Hz, `audio.voice = edge:id-ID-ArdiNeural`).
+- Kalau jaringan Anda memblokir endpoint Microsoft (TLS reset — seperti sandbox build ini), jalankan
+  **`.github/workflows/edge-tts.yml`** lewat tab Actions / `gh workflow run edge-tts.yml`: runner GitHub
+  memanggil Edge TTS lalu meng-commit `build/audio/*`, `master_audio.wav`, `timeline.json`, `subtitles.ass`
+  kembali ke branch. Setelah itu cukup encode ulang:
+  `python3 scripts/render_final.py --skip-build --skip-audio --skip-render --only-encode --percent 40`.
   Dipakai otomatis bila `edge-tts` terpasang dan endpoint `speech.platform.bing.com` bisa di-TLS-handshake:
   ```bash
   pip install edge-tts
