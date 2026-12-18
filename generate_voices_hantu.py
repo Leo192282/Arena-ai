@@ -170,7 +170,43 @@ def mix_into(master_wav, vo_wavs, offsets):
         w.writeframes((np.clip(st, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
+def fit_voices(plan):
+    """percepat VO yang lebih panjang dari slotnya (atempo maks 1.45) supaya tidak terpotong."""
+    ffx = ff()
+    for p in plan:
+        wav = VO_DIR / p["wav"]
+        dur = wav_duration(wav)
+        slot = p["slot"]
+        if dur > slot * 0.98:
+            tempo = min(1.60, dur / slot)
+            tmp = VO_DIR / "_fit.wav"
+            subprocess.run([ffx, "-y", "-hide_banner", "-loglevel", "error", "-i", str(wav),
+                            "-af", "atempo=%.4f,aresample=%d" % (tempo, SR),
+                            "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", str(tmp)], check=True)
+            wav.write_bytes(tmp.read_bytes())
+            tmp.unlink()
+            p["dur"] = round(wav_duration(wav), 3)
+            p["tempo"] = round(tempo, 3)
+        p["slot"] = slot
+    return plan
+
+
+def mix_only():
+    """pakai VO wav yang sudah ada (mis. hasil workflow) -> fit ke slot -> mix ulang BGM+SFX."""
+    import json as _json
+    JP = VO_DIR / "voices.json"
+    plan = _json.loads(JP.read_text(encoding="utf-8"))
+    plan = fit_voices(plan)
+    JP.write_text(_json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    subprocess.run(["python3", str(ROOT / "generate_audio_hantu.py")], check=True)
+    mix_into(BUILD / "hantu_audio.wav",
+             [(str(VO_DIR / p["wav"]), p["t0"], 0.95, p["slot"] + 0.25) for p in plan], None)
+    print("[MIX-ONLY] %d VO -> %s" % (len(plan), BUILD / "hantu_audio.wav"))
+
+
 def main():
+    if "--mix-only" in __import__("sys").argv:
+        return mix_only()
     ensure_voices(force="--force" in __import__("sys").argv)
     tmp_wav = VO_DIR / "_tmp.wav"
     plan = []
@@ -187,10 +223,12 @@ def main():
         plan.append(dict(i=i, who=who, text=text, wav=str(final_wav.name), t0=round(t0, 3),
                          slot=round(slot, 3), dur=round(dur, 3), emosi=EMO_TEXT.get(a, "")))
     (VO_DIR / "voices.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
+    plan = fit_voices(plan)
+    (VO_DIR / "voices.json").write_text(json.dumps(plan, ensure_ascii=False, indent=1), encoding="utf-8")
     # regenerate BGM+SFX lalu mix VO
     subprocess.run(["python3", str(ROOT / "generate_audio_hantu.py")], check=True)
     mix_into(BUILD / "hantu_audio.wav",
-             [(str(VO_DIR / p["wav"]), p["t0"], 0.95, p["slot"]) for p in plan], None)
+             [(str(VO_DIR / p["wav"]), p["t0"], 0.95, p["slot"] + 0.25) for p in plan], None)
     print("[MIX] %d VO dimix ke %s" % (len(plan), BUILD / "hantu_audio.wav"))
     if tmp_wav.exists():
         tmp_wav.unlink()

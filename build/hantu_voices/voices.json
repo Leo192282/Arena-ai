@@ -16,8 +16,9 @@
   "wav": "vo_02.wav",
   "t0": 5.383,
   "slot": 2.683,
-  "dur": 2.959,
-  "emosi": "lembut prihatin"
+  "dur": 2.681,
+  "emosi": "lembut prihatin",
+  "tempo": 1.0
  },
  {
   "i": 3,
@@ -36,8 +37,9 @@
   "wav": "vo_04.wav",
   "t0": 11.383,
   "slot": 2.35,
-  "dur": 4.047,
-  "emosi": "panik kaget"
+  "dur": 2.36,
+  "emosi": "panik kaget",
+  "tempo": 1.192
  },
  {
   "i": 5,
@@ -46,8 +48,9 @@
   "wav": "vo_05.wav",
   "t0": 13.717,
   "slot": 2.683,
-  "dur": 3.377,
-  "emosi": "tenang tegas"
+  "dur": 2.677,
+  "emosi": "tenang tegas",
+  "tempo": 1.001
  },
  {
   "i": 6,
@@ -56,8 +59,9 @@
   "wav": "vo_06.wav",
   "t0": 16.383,
   "slot": 2.683,
-  "dur": 3.865,
-  "emosi": "santai sok cool"
+  "dur": 2.678,
+  "emosi": "santai sok cool",
+  "tempo": 1.002
  },
  {
   "i": 7,
@@ -66,8 +70,9 @@
   "wav": "vo_07.wav",
   "t0": 19.05,
   "slot": 2.35,
-  "dur": 2.306,
-  "emosi": "mengejek santai"
+  "dur": 2.346,
+  "emosi": "mengejek santai",
+  "tempo": 0.996
  },
  {
   "i": 8,
@@ -76,8 +81,9 @@
   "wav": "vo_08.wav",
   "t0": 21.383,
   "slot": 2.683,
-  "dur": 2.85,
-  "emosi": "heboh semangat"
+  "dur": 2.675,
+  "emosi": "heboh semangat",
+  "tempo": 1.001
  },
  {
   "i": 9,
@@ -86,8 +92,9 @@
   "wav": "vo_09.wav",
   "t0": 35.05,
   "slot": 3.017,
-  "dur": 5.033,
-  "emosi": "berbisik tegang"
+  "dur": 3.033,
+  "emosi": "berbisik tegang",
+  "tempo": 1.152
  },
  {
   "i": 10,
@@ -156,8 +163,9 @@
   "wav": "vo_16.wav",
   "t0": 62.05,
   "slot": 3.017,
-  "dur": 4.947,
-  "emosi": "kalem ramah"
+  "dur": 3.017,
+  "emosi": "kalem ramah",
+  "tempo": 1.131
  },
  {
   "i": 17,
@@ -176,8 +184,9 @@
   "wav": "vo_18.wav",
   "t0": 67.717,
   "slot": 2.35,
-  "dur": 3.185,
-  "emosi": "santai malu"
+  "dur": 2.342,
+  "emosi": "santai malu",
+  "tempo": 1.002
  },
  {
   "i": 19,
@@ -206,8 +215,9 @@
   "wav": "vo_21.wav",
   "t0": 76.383,
   "slot": 2.35,
-  "dur": 2.866,
-  "emosi": "lega heboh"
+  "dur": 2.348,
+  "emosi": "lega heboh",
+  "tempo": 1.004
  },
  {
   "i": 22,
