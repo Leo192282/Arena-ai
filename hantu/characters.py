@@ -23,7 +23,7 @@ PAL = {
     "C01_Raka": dict(skin="#F2CBA8", top="#16161A", sleeve="#16161A", pants="#121216", shoes="#F2F2F2",
                      hair="#101014", hair_style="spiky_black", acc=["glasses_round", "cross_chain", "hoodie_cross"]),
     "C02_Luna": dict(skin="#F6D5B6", top="#F2EFE8", sleeve="#F2EFE8", pants="#EFEBE1", shoes="#F4F4F4",
-                     hair="#E9CB8C", hair_style="long_blonde", acc=["bear_hat", "bow_chest", "knit_set"]),
+                     hair="#F1D9A6", hair_style="long_blonde", acc=["bear_hat", "bow_chest", "knit_set"]),
     "C03_Kael": dict(skin="#F2CBA8", top="#121216", sleeve="#121216", pants="#0E0E12", shoes="#E9E9E9",
                      hair="#101014", hair_style="spiky_black", acc=["horns_red", "mask_black", "cracks_red", "belt"]),
     "C04_Mika": dict(skin="#F6D5B6", top="#F2E6E8", sleeve="#F4A9BC", pants="#F1F1F4", shoes="#F4A9BC",
@@ -39,7 +39,7 @@ PAL = {
     "C09_Noel": dict(skin="#F2CBA8", top="#0F1522", sleeve="#0F1522", pants="#0B1018", shoes="#DDE7F5",
                      hair="#101014", hair_style="spiky_black", acc=["horns_blue", "mask_black", "cracks_blue", "chain_pants"]),
     "C10_Bibi": dict(skin="#F6D5B6", top="#F5EEE1", sleeve="#F3E2CC", pants="#EFE3D2", shoes="#F4A9BC",
-                     hair="#E9CB8C", hair_style="long_blonde", acc=["bear_hat_bibi", "blue_eyes", "plaid_pants"]),
+                     hair="#F1D9A6", hair_style="long_blonde", acc=["bear_hat_bibi", "blue_eyes", "plaid_pants"]),
 }
 
 
@@ -180,15 +180,19 @@ class Avatar:
                         rot=(rx, ry, rz), segs=10)
         elif st.startswith("long"):
             self.bx("RambutTutup", (0.50, 0.48, 0.18), (0, -0.01, 1.855), M.hair, bevel=0.08, segs=4)
-            self.bx("RambutBelakang", (0.46, 0.16, 0.85), (0, -0.20, 1.48), M.hair, bevel=0.07, segs=3)
-            self.bx("RambutSisiL", (0.12, 0.30, 0.82), (-0.27, -0.02, 1.50), M.hair, bevel=0.05)
-            self.bx("RambutSisiR", (0.12, 0.30, 0.82), (0.27, -0.02, 1.50), M.hair, bevel=0.05)
-            self.bx("RambutDepanL", (0.075, 0.085, 0.58), (-0.222, 0.150, 1.52), M.hair, rot=(0, 0, R(-6)), bevel=0.035)
-            self.bx("RambutDepanR", (0.075, 0.085, 0.58), (0.222, 0.150, 1.52), M.hair, rot=(0, 0, R(6)), bevel=0.035)
+            self.bx("RambutBelakang", (0.38, 0.13, 0.78), (0, -0.185, 1.47), M.hair, bevel=0.06, segs=4)
+            self.cy("RambutBelakangAtas", 0.20, 0.14, (0, -0.16, 1.80), M.hair, axis="Z", segs=18,
+                    radius2=0.24, bevel=0.04)
+            for i, (x, z, ln) in enumerate(((-0.13, 1.12, 0.34), (0.0, 1.06, 0.40), (0.13, 1.12, 0.34))):
+                self.cy("RambutBelakangUjung%d" % i, 0.085, ln, (x, -0.175, z), M.hair, radius2=0.035, segs=12)
+            self.bx("RambutSisiL", (0.10, 0.28, 0.80), (-0.265, -0.02, 1.50), M.hair, bevel=0.05)
+            self.bx("RambutSisiR", (0.10, 0.28, 0.80), (0.265, -0.02, 1.50), M.hair, bevel=0.05)
+            self.bx("RambutDepanL", (0.070, 0.080, 0.56), (-0.232, 0.135, 1.53), M.hair, rot=(0, 0, R(-6)), bevel=0.033)
+            self.bx("RambutDepanR", (0.070, 0.080, 0.56), (0.232, 0.135, 1.53), M.hair, rot=(0, 0, R(6)), bevel=0.033)
             self.bx("Poni", (0.36, 0.07, 0.11), (0, 0.205, 1.848), M.hair, bevel=0.035)
             # ujung rambut melengkung
             for sgn, tag in ((-1, "L"), (1, "R")):
-                self.cap("RambutUjung" + tag, 0.075, 0.55, (sgn * 0.27, -0.10, 1.05), M.hair)
+                self.cap("RambutUjung" + tag, 0.068, 0.50, (sgn * 0.265, -0.06, 1.08), M.hair)
         else:   # short_black
             self.bx("RambutTutup", (0.48, 0.46, 0.16), (0, -0.01, 1.845), M.hair, bevel=0.07, segs=4)
             self.bx("RambutBelakang", (0.44, 0.10, 0.26), (0, -0.19, 1.72), M.hair, bevel=0.04)

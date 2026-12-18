@@ -223,6 +223,7 @@ def build_cameras(sc, col, switch_f=1):
         cd = bpy.data.cameras.new("CAM_%02d" % i)
         cd.lens = float(lens)
         cd.sensor_width = 36.0
+        cd.sensor_fit = "HORIZONTAL"     # FOV horizontal 36 mm -> sama dengan kamera 2D (1080 px)
         try:
             cd.clip_start = 0.05
             cd.clip_end = 200.0
@@ -255,8 +256,9 @@ def build_cameras(sc, col, switch_f=1):
         if p[1] >= 0:
             pos.x = max(-4.65, min(4.65, pos.x))
         cd = bpy.data.cameras.new("CAM_CU_%d" % len(cams))
-        cd.lens = float(lens) * 0.65      # framing 2D: close-up memperlihatkan seluruh badan + margin
+        cd.lens = float(lens)
         cd.sensor_width = 36.0
+        cd.sensor_fit = "HORIZONTAL"     # FOV horizontal 36 mm -> sama dengan kamera 2D (1080 px)
         co = bpy.data.objects.new("CAM_CU_%d" % len(cams), cd)
         col.objects.link(co)
         co.location = pos
