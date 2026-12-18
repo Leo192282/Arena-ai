@@ -1,0 +1,375 @@
++ ls parts
++ wc -l
+30
+++ ls parts
+++ wc -l
++ test 30 -eq 30
+++ seq 0 29
++ for i in $(seq 0 29)
++ mkdir -p png/0
++ ffmpeg -v warning -y -i parts/part-0.mp4 -start_number 1 png/0/frame_%04d.png
++ python3 hantu_overlay.py --in png/0 --out png/0
+[overlay] 90 frame diproses -> png/0
++ ls png/0
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/0/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-0.mp4
++ rm -rf png/0
++ for i in $(seq 0 29)
++ mkdir -p png/1
++ ffmpeg -v warning -y -i parts/part-1.mp4 -start_number 91 png/1/frame_%04d.png
++ python3 hantu_overlay.py --in png/1 --out png/1
+[overlay] 90 frame diproses -> png/1
++ ls png/1
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/1/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-1.mp4
++ rm -rf png/1
++ for i in $(seq 0 29)
++ mkdir -p png/2
++ ffmpeg -v warning -y -i parts/part-2.mp4 -start_number 181 png/2/frame_%04d.png
++ python3 hantu_overlay.py --in png/2 --out png/2
+[overlay] 90 frame diproses -> png/2
++ ls png/2
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/2/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-2.mp4
++ rm -rf png/2
++ for i in $(seq 0 29)
++ mkdir -p png/3
++ ffmpeg -v warning -y -i parts/part-3.mp4 -start_number 271 png/3/frame_%04d.png
++ python3 hantu_overlay.py --in png/3 --out png/3
+[overlay] 90 frame diproses -> png/3
++ ls png/3
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/3/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-3.mp4
++ rm -rf png/3
++ for i in $(seq 0 29)
++ mkdir -p png/4
++ ffmpeg -v warning -y -i parts/part-4.mp4 -start_number 361 png/4/frame_%04d.png
++ python3 hantu_overlay.py --in png/4 --out png/4
+[overlay] 90 frame diproses -> png/4
++ ls png/4
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/4/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-4.mp4
++ rm -rf png/4
++ for i in $(seq 0 29)
++ mkdir -p png/5
++ ffmpeg -v warning -y -i parts/part-5.mp4 -start_number 451 png/5/frame_%04d.png
++ python3 hantu_overlay.py --in png/5 --out png/5
+[overlay] 90 frame diproses -> png/5
++ ls png/5
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/5/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-5.mp4
++ rm -rf png/5
++ for i in $(seq 0 29)
++ mkdir -p png/6
++ ffmpeg -v warning -y -i parts/part-6.mp4 -start_number 541 png/6/frame_%04d.png
++ python3 hantu_overlay.py --in png/6 --out png/6
+[overlay] 90 frame diproses -> png/6
++ ls png/6
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/6/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-6.mp4
++ rm -rf png/6
++ for i in $(seq 0 29)
++ mkdir -p png/7
++ ffmpeg -v warning -y -i parts/part-7.mp4 -start_number 631 png/7/frame_%04d.png
++ python3 hantu_overlay.py --in png/7 --out png/7
+[overlay] 90 frame diproses -> png/7
++ ls png/7
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/7/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-7.mp4
++ rm -rf png/7
++ for i in $(seq 0 29)
++ mkdir -p png/8
++ ffmpeg -v warning -y -i parts/part-8.mp4 -start_number 721 png/8/frame_%04d.png
++ python3 hantu_overlay.py --in png/8 --out png/8
+[overlay] 90 frame diproses -> png/8
++ ls png/8
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/8/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-8.mp4
++ rm -rf png/8
++ for i in $(seq 0 29)
++ mkdir -p png/9
++ ffmpeg -v warning -y -i parts/part-9.mp4 -start_number 811 png/9/frame_%04d.png
++ python3 hantu_overlay.py --in png/9 --out png/9
+[overlay] 90 frame diproses -> png/9
++ ls png/9
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/9/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-9.mp4
++ rm -rf png/9
++ for i in $(seq 0 29)
++ mkdir -p png/10
++ ffmpeg -v warning -y -i parts/part-10.mp4 -start_number 901 png/10/frame_%04d.png
++ python3 hantu_overlay.py --in png/10 --out png/10
+[overlay] 90 frame diproses -> png/10
++ ls png/10
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/10/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-10.mp4
++ rm -rf png/10
++ for i in $(seq 0 29)
++ mkdir -p png/11
++ ffmpeg -v warning -y -i parts/part-11.mp4 -start_number 991 png/11/frame_%04d.png
++ python3 hantu_overlay.py --in png/11 --out png/11
+[overlay] 90 frame diproses -> png/11
++ ls png/11
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/11/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-11.mp4
++ rm -rf png/11
++ for i in $(seq 0 29)
++ mkdir -p png/12
++ ffmpeg -v warning -y -i parts/part-12.mp4 -start_number 1081 png/12/frame_%04d.png
++ python3 hantu_overlay.py --in png/12 --out png/12
+[overlay] 90 frame diproses -> png/12
++ ls png/12
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/12/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-12.mp4
++ rm -rf png/12
++ for i in $(seq 0 29)
++ mkdir -p png/13
++ ffmpeg -v warning -y -i parts/part-13.mp4 -start_number 1171 png/13/frame_%04d.png
++ python3 hantu_overlay.py --in png/13 --out png/13
+[overlay] 90 frame diproses -> png/13
++ ls png/13
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/13/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-13.mp4
++ rm -rf png/13
++ for i in $(seq 0 29)
++ mkdir -p png/14
++ ffmpeg -v warning -y -i parts/part-14.mp4 -start_number 1261 png/14/frame_%04d.png
++ python3 hantu_overlay.py --in png/14 --out png/14
+[overlay] 90 frame diproses -> png/14
++ ls png/14
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/14/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-14.mp4
++ rm -rf png/14
++ for i in $(seq 0 29)
++ mkdir -p png/15
++ ffmpeg -v warning -y -i parts/part-15.mp4 -start_number 1351 png/15/frame_%04d.png
++ python3 hantu_overlay.py --in png/15 --out png/15
+[overlay] 90 frame diproses -> png/15
++ ls png/15
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/15/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-15.mp4
++ rm -rf png/15
++ for i in $(seq 0 29)
++ mkdir -p png/16
++ ffmpeg -v warning -y -i parts/part-16.mp4 -start_number 1441 png/16/frame_%04d.png
++ python3 hantu_overlay.py --in png/16 --out png/16
+[overlay] 90 frame diproses -> png/16
++ ls png/16
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/16/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-16.mp4
++ rm -rf png/16
++ for i in $(seq 0 29)
++ mkdir -p png/17
++ ffmpeg -v warning -y -i parts/part-17.mp4 -start_number 1531 png/17/frame_%04d.png
++ python3 hantu_overlay.py --in png/17 --out png/17
+[overlay] 90 frame diproses -> png/17
++ ls png/17
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/17/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-17.mp4
++ rm -rf png/17
++ for i in $(seq 0 29)
++ mkdir -p png/18
++ ffmpeg -v warning -y -i parts/part-18.mp4 -start_number 1621 png/18/frame_%04d.png
++ python3 hantu_overlay.py --in png/18 --out png/18
+[overlay] 90 frame diproses -> png/18
++ ls png/18
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/18/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-18.mp4
++ rm -rf png/18
++ for i in $(seq 0 29)
++ mkdir -p png/19
++ ffmpeg -v warning -y -i parts/part-19.mp4 -start_number 1711 png/19/frame_%04d.png
++ python3 hantu_overlay.py --in png/19 --out png/19
+[overlay] 90 frame diproses -> png/19
++ ls png/19
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/19/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-19.mp4
++ rm -rf png/19
++ for i in $(seq 0 29)
++ mkdir -p png/20
++ ffmpeg -v warning -y -i parts/part-20.mp4 -start_number 1801 png/20/frame_%04d.png
++ python3 hantu_overlay.py --in png/20 --out png/20
+[overlay] 90 frame diproses -> png/20
++ ls png/20
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/20/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-20.mp4
++ rm -rf png/20
++ for i in $(seq 0 29)
++ mkdir -p png/21
++ ffmpeg -v warning -y -i parts/part-21.mp4 -start_number 1891 png/21/frame_%04d.png
++ python3 hantu_overlay.py --in png/21 --out png/21
+[overlay] 90 frame diproses -> png/21
++ ls png/21
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/21/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-21.mp4
++ rm -rf png/21
++ for i in $(seq 0 29)
++ mkdir -p png/22
++ ffmpeg -v warning -y -i parts/part-22.mp4 -start_number 1981 png/22/frame_%04d.png
++ python3 hantu_overlay.py --in png/22 --out png/22
+[overlay] 90 frame diproses -> png/22
++ ls png/22
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/22/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-22.mp4
++ rm -rf png/22
++ for i in $(seq 0 29)
++ mkdir -p png/23
++ ffmpeg -v warning -y -i parts/part-23.mp4 -start_number 2071 png/23/frame_%04d.png
++ python3 hantu_overlay.py --in png/23 --out png/23
+[overlay] 90 frame diproses -> png/23
++ ls png/23
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/23/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-23.mp4
++ rm -rf png/23
++ for i in $(seq 0 29)
++ mkdir -p png/24
++ ffmpeg -v warning -y -i parts/part-24.mp4 -start_number 2161 png/24/frame_%04d.png
++ python3 hantu_overlay.py --in png/24 --out png/24
+[overlay] 90 frame diproses -> png/24
++ ls png/24
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/24/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-24.mp4
++ rm -rf png/24
++ for i in $(seq 0 29)
++ mkdir -p png/25
++ ffmpeg -v warning -y -i parts/part-25.mp4 -start_number 2251 png/25/frame_%04d.png
++ python3 hantu_overlay.py --in png/25 --out png/25
+[overlay] 90 frame diproses -> png/25
++ ls png/25
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/25/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-25.mp4
++ rm -rf png/25
++ for i in $(seq 0 29)
++ mkdir -p png/26
++ ffmpeg -v warning -y -i parts/part-26.mp4 -start_number 2341 png/26/frame_%04d.png
++ python3 hantu_overlay.py --in png/26 --out png/26
+[overlay] 90 frame diproses -> png/26
++ ls png/26
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/26/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-26.mp4
++ rm -rf png/26
++ for i in $(seq 0 29)
++ mkdir -p png/27
++ ffmpeg -v warning -y -i parts/part-27.mp4 -start_number 2431 png/27/frame_%04d.png
++ python3 hantu_overlay.py --in png/27 --out png/27
+[overlay] 90 frame diproses -> png/27
++ ls png/27
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/27/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-27.mp4
++ rm -rf png/27
++ for i in $(seq 0 29)
++ mkdir -p png/28
++ ffmpeg -v warning -y -i parts/part-28.mp4 -start_number 2521 png/28/frame_%04d.png
++ python3 hantu_overlay.py --in png/28 --out png/28
+[overlay] 90 frame diproses -> png/28
++ ls png/28
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/28/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-28.mp4
++ rm -rf png/28
++ for i in $(seq 0 29)
++ mkdir -p png/29
++ ffmpeg -v warning -y -i parts/part-29.mp4 -start_number 2611 png/29/frame_%04d.png
++ python3 hantu_overlay.py --in png/29 --out png/29
+[overlay] 90 frame diproses -> png/29
++ ls png/29
++ wc -l
+90
++ ffmpeg -v warning -y -framerate 30 -pattern_type glob -i 'png/29/frame_*.png' -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-29.mp4
++ rm -rf png/29
+++ seq 0 29
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-0.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-1.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-2.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-3.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-4.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-5.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-6.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-7.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-8.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-9.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-10.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-11.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-12.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-13.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-14.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-15.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-16.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-17.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-18.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-19.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-20.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-21.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-22.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-23.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-24.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-25.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-26.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-27.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-28.mp4'\'''
++ for i in $(seq 0 29)
++ echo 'file '\''parts/ov-29.mp4'\'''
++ ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i /tmp/list.txt -c copy build/hantu/video_3d.mp4
+[concat @ 0x555dfca7cf00] Impossible to open '/tmp/parts/ov-0.mp4'
+[in#0 @ 0x555dfca7cc40] Error opening input: No such file or directory
+Error opening input file /tmp/list.txt.
+Error opening input files: No such file or directory
++ ls -la build/hantu/video_3d.mp4
+ls: cannot access 'build/hantu/video_3d.mp4': No such file or directory
