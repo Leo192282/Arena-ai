@@ -67,10 +67,21 @@ python3 scripts/generate_audio.py
 ```
 
 Menghasilkan `build/master_audio.wav`, `build/audio/*`, `build/timeline.json`, `build/subtitles.ass`.
-- Dubbing memakai **`edge-tts` voice `id-ID-ArdiNeural`** (teks polos, tanpa tag XML/SSML).
-- Bila internet tidak tersedia, otomatis jatuh ke **Piper** (`id_ID-news_tts-medium`) lalu **eSpeak**.
+- Bila internet tersedia, dubbing memakai **`edge-tts` voice `id-ID-ArdiNeural`** (pria, teks polos tanpa tag XML/SSML).
+- Bila offline (seperti sandbox ini), otomatis jatuh ke **Piper** (`id_ID-news_tts-medium`, suara sumber perempuan
+  F0 ≈ 260 Hz) lalu **eSpeak**. Karena model Piper lokal bersuara perempuan, `synth_piper()` menurunkan pitch
+  ±1 oktaf dengan **rubberband `formant=preserved`** (F0 hasil ±130–140 Hz → narator pria natural), lalu
+  menambah rantai "rasa iklan Shorts": kompresi ringan + bass 110 Hz + presence 3 kHz + treble 6,5 kHz.
+  Setel ulang di `MALE_VOICE` (`pitch_f0`, `formant`) dan `STYLES` (rate/pitch per gaya) di `scripts/generate_audio.py`.
   Paksa tanpa Edge: `python3 scripts/generate_audio.py --no-edge`.
-- Idempoten: potongan VO yang sudah ada di `build/audio/vo_cache` dipakai ulang.
+- Idempoten: potongan VO disimpan di `build/audio/vo_cache/vo_sNN_i_pria_shorts_v2.wav`
+  (nama ber-key versi suara — ganti `VOICE_CACHE_KEY` untuk memaksa regenerasi).
+- `--lock-timing`: kunci frame adegan/beat ke `build/timeline.json` yang sudah ada (cocok dengan animasi 3D);
+  VO yang lebih panjang dari slotnya di-tempo otomatis. Dipakai untuk mengganti suara tanpa menggeser animasi:
+  ```bash
+  python3 scripts/generate_audio.py --lock-timing
+  python3 scripts/render_final.py --skip-build --skip-audio --skip-render --only-encode --percent 40
+  ```
 
 ### 2. Bangun scene Blender
 

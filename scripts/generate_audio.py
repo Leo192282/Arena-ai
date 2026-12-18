@@ -41,6 +41,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 AUDIO = BUILD / "audio"
 CACHE = AUDIO / "vo_cache"
+
+# versi/pengaturan suara -> dipakai untuk nama file cache VO (ganti suara = regenerasi)
+VOICE_CACHE_KEY = "pria_shorts_v2"
 OUT = ROOT / "out"
 
 for _p in (BUILD, AUDIO, CACHE, OUT):
@@ -53,16 +56,46 @@ SR = 48000  # sample rate kerja (48 kHz mono -> stereo saat mastering)
 # --------------------------------------------------------------------------------------
 # NASKAH 7 ADEGAN  (gaya emosi -> rate / pitch ala YouTuber Shorts)
 # --------------------------------------------------------------------------------------
-# style: rate_pct (%), pitch_hz (relatif suara dasar), edge mengikuti permintaan spesifikasi
+# -- SUARA: laki-laki "ala video Shorts YouTube" --
+# Model TTS lokal (piper id_ID-news_tts-medium) adalah suara PEREMPUAN dengan F0 ±260 Hz
+# (terukur). Supaya jadi narator pria yang nyaring & bertenaga:
+#   1) pitch diturunkan ±1 oktaf (rasio 0.48-0.54) dengan rubberband (formant dipertahankan
+#      = "formant=preserved", jadi tetap terdengar pria natural, bukan chipmunk/robot),
+#   2) sedikit "rasa iklan": kompresi lembut (acompressor) + presence boost 3 kHz (treble)
+#      + bass hangat 110 Hz, lalu normalisasi.
+# Semua angka ada di STYLES / MALE_VOICE supaya gampang disetel ulang.
+MALE_VOICE = dict(
+    pitch_f0=132.0,     # F0 target narator pria (Hz). Naik-turun mengikuti gaya di STYLES.
+    formant="preserved",  # rubberband: 'preserved' (pria natural) | 'shifted' (lebih chipmunk)
+)
+
 STYLES = {
-    #            rate%  pitch(Hz)  base_f0(piper)  espeak_rate  espeak_pitch
-    "hook":     dict(rate=14, pitch=4,  f0=115.0, esp_r=190, esp_p=55),
-    "story":    dict(rate=10, pitch=1,  f0=115.0, esp_r=175, esp_p=48),
-    "action":   dict(rate=18, pitch=5,  f0=118.0, esp_r=205, esp_p=60),
-    "suspense": dict(rate=0,  pitch=-3, f0=112.0, esp_r=150, esp_p=40),
-    "shout":    dict(rate=20, pitch=7,  f0=122.0, esp_r=215, esp_p=68),
-    "admin":    dict(rate=-4, pitch=-11, f0=106.0, esp_r=140, esp_p=26),
+    #            rate%  pitch(Hz)  base_f0(source)  espeak_rate  espeak_pitch
+    "hook":     dict(rate=14, pitch=6,  f0=115.0, esp_r=190, esp_p=55),
+    "story":    dict(rate=10, pitch=2,  f0=115.0, esp_r=175, esp_p=48),
+    "action":   dict(rate=18, pitch=7,  f0=118.0, esp_r=205, esp_p=60),
+    "suspense": dict(rate=0,  pitch=-2, f0=112.0, esp_r=150, esp_p=40),
+    "shout":    dict(rate=20, pitch=10, f0=122.0, esp_r=215, esp_p=68),
+    "admin":    dict(rate=-4, pitch=-8, f0=106.0, esp_r=140, esp_p=26),
 }
+
+
+# "rasa iklan / Shorts": kompresi ringan + kejelasan + bass hangat
+MALE_POLISH_AF = [
+    "acompressor=threshold=-18dB:ratio=3:attack=6:release=120",
+    "equalizer=f=110:t=q:w=1.0:g=2.5",     # bass hangat
+    "equalizer=f=3000:t=q:w=1.2:g=2.0",    # presence / kejelasan
+    "treble=g=1.5:f=6500",
+    "alimiter=limit=0.95",
+]
+
+
+def male_pitch_ratio(style: dict) -> float:
+    """Rasio pitch untuk mengubah suara sumber (F0 ±260 Hz) menjadi narator pria.
+    Semua gaya diskalakan dengan rasio dasar yang sama (MALE_VOICE['pitch_f0'] / 260);
+    `style['pitch']` (Hz) dipakai sebagai variasi kecil antar-gaya (ikut dikonversi)."""
+    base = MALE_VOICE["pitch_f0"] / 260.0
+    return max(0.40, min(0.72, base + style["pitch"] / 260.0))
 
 SCENES = [
     dict(
@@ -288,16 +321,18 @@ def synth_piper(text: str, style: dict, out_wav: Path) -> bool:
         return False
     if not tmp.exists() or tmp.stat().st_size < 1000:
         return False
-    # pitch & tempo presisi pakai ffmpeg (rubberband bila ada)
-    ratio = (style["f0"] + style["pitch"]) / style["f0"]
+    # pitch & tempo presisi pakai ffmpeg (rubberband bila ada) -> suara pria ala Shorts
+    ratio = male_pitch_ratio(style)
     tempo = 1.0 + style["rate"] / 100.0
     af = []
     if HAS_RUBBERBAND:
-        af.append("rubberband=pitch=%.4f:tempo=%.4f" % (ratio, tempo))
+        af.append("rubberband=pitch=%.4f:tempo=%.4f:formant=%s" % (
+            ratio, tempo, MALE_VOICE.get("formant", "preserved")))
     else:
         af.append("asetrate=%d" % int(22050 * ratio))
         af.append("aresample=48000")
         af.append("atempo=%.4f" % max(0.5, min(2.0, tempo / ratio)))
+    af += MALE_POLISH_AF
     af += ["aresample=%d" % SR, "aformat=sample_fmts=s16:channel_layouts=mono"]
     run([FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-i", str(tmp),
          "-af", ",".join(af), "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", str(out_wav)])
@@ -380,6 +415,10 @@ def build_segment(idx: int, scene_id: int, seg_i: int, style_key: str, text: str
     wav_out = AUDIO / ("vo_s%02d_%d.wav" % (scene_id, seg_i))
     raw_mp3 = AUDIO / ("raw_s%02d_%d.mp3" % (scene_id, seg_i))
     raw_wav = AUDIO / ("raw_s%02d_%d.wav" % (scene_id, seg_i))
+    cached = CACHE / ("vo_s%02d_%d_%s.wav" % (scene_id, seg_i, VOICE_CACHE_KEY))
+    if wav_out.exists() and cached.exists() and wav_out.stat().st_size == cached.stat().st_size \
+            and wav_out.read_bytes() == cached.read_bytes():
+        return wav_out, "cache"
     style = STYLES[style_key]
 
     # 1) edge-tts (kualitas terbaik, butuh internet)
@@ -623,6 +662,37 @@ def gen_bgm_obby(path, duration: float, rng):
 # --------------------------------------------------------------------------------------
 # TIMELINE
 # --------------------------------------------------------------------------------------
+def _load_locked_frames():
+    """Baca frame adegan/beat terkunci dari build/timeline.json (bila ada).
+    Mode --lock-timing: adegan & beat TIDAK bergeser oleh durasi VO — VO ditaruh
+    presisi di atas frame kunci (startFrame/beats) yang dipakai build_blender_scene.py.
+    VO yang lebih panjang dari segmennya di-tempo (rubberband) agar tidak menabrak segmen berikut.
+    """
+    p = BUILD / "timeline.json"
+    if "--lock-timing" not in sys.argv or not p.exists():
+        return None
+    try:
+        tl = json.loads(p.read_text(encoding="utf-8"))
+        if not tl.get("scenes"):
+            return None
+        return tl
+    except Exception:
+        return None
+
+
+def _compute_scene_segment_slots(sc, sc_start, sc_end, n_seg):
+    """Bagi [sc_start, sc_end] jadi n_seg slot sesuai komposisi naskah."""
+    if n_seg <= 1:
+        return [(sc_start, sc_end)]
+    out = []
+    w = 1.0 / n_seg
+    for i in range(n_seg):
+        a = sc_start + i * w * (sc_end - sc_start)
+        b = sc_start + (i + 1) * w * (sc_end - sc_start)
+        out.append((a, b))
+    return out
+
+
 def build_timeline(seg_records):
     """seg_records: list of {scene_id, seg_i, style, text, wav, dur}"""
     by_scene = {}
@@ -672,10 +742,37 @@ def build_timeline(seg_records):
 
     total_seconds = round(cursor, 3)
     total_frames = int(round(total_seconds * FPS))
-    return dict(
+    tl = dict(
         fps=FPS, totalFrames=total_frames, totalSeconds=total_seconds,
         segments=timeline_segments, scenes=scenes_out,
     )
+
+    # ---- mode --lock-timing: pakai frame kunci dari timeline.json yang sudah ada ----
+    locked = _load_locked_frames()
+    if locked:
+        by_sc = {s["id"]: s for s in locked["scenes"]}
+        seg_out = []
+        for sc in SCENES:
+            lsc = by_sc.get(sc["id"])
+            if lsc is None:
+                continue
+            ss, se = lsc["startFrame"] / FPS, lsc["endFrame"] / FPS
+            recs = sorted(by_scene.get(sc["id"], []), key=lambda r: r["seg_i"])
+            slots = _compute_scene_segment_slots(sc, ss, se, len(recs))
+            for r, (a, b) in zip(recs, slots):
+                seg_out.append(dict(scene_id=sc["id"], seg_i=r["seg_i"], start=round(a, 3),
+                                    end=round(min(b, a + r["dur"]), 3), slotEnd=round(b, 3),
+                                    text=r["text"], style=r["style"]))
+        # rebuild segments (order: scene, seg_i)
+        timeline_segments = []
+        for so in seg_out:
+            timeline_segments.append(dict(scene_id=so["scene_id"], start=so["start"], end=so["end"],
+                                          slotEnd=so["slotEnd"], text=so["text"], style=so["style"],
+                                          startFrame=int(round(so["start"] * FPS)),
+                                          endFrame=int(round(so["end"] * FPS))))
+        tl = dict(fps=FPS, totalFrames=locked["totalFrames"], totalSeconds=locked["totalSeconds"],
+                  segments=timeline_segments, scenes=locked["scenes"], timingLocked=True)
+    return tl
 
 
 # --------------------------------------------------------------------------------------
@@ -839,7 +936,7 @@ def main():
                 engines_used.add(used_engine)
             if wav is None or not wav.exists():
                 # coba cache
-                cw = CACHE / ("vo_s%02d_%d.wav" % (sc["id"], i))
+                cw = CACHE / ("vo_s%02d_%d_%s.wav" % (sc["id"], i, VOICE_CACHE_KEY))
                 if cw.exists():
                     print("   -> pakai cache:", cw.name)
                     wav = cw
@@ -850,10 +947,10 @@ def main():
             print("   -> %.2fs  (%s)" % (dur, wav.name))
             seg_records.append(dict(scene_id=sc["id"], seg_i=i, style=style_key, text=text, wav=wav, dur=dur))
 
-    # simpan cache supaya run berikutnya offline-safe
+    # simpan cache supaya run berikutnya offline-safe (nama ber-key versi suara)
     for r in seg_records:
         try:
-            shutil.copyfile(r["wav"], CACHE / r["wav"].name)
+            shutil.copyfile(r["wav"], CACHE / ("%s_%s" % (r["wav"].stem, VOICE_CACHE_KEY)) + r["wav"].suffix)
         except Exception:
             pass
 
@@ -864,7 +961,32 @@ def main():
     tl = build_timeline(seg_records)
     total = tl["totalSeconds"]
     print("\n[timeline] total awal = %.2fs (target %.0f-%.0f)" % (total, TARGET_MIN, TARGET_MAX))
-    if total < TARGET_MIN - 0.2 or total > TARGET_MAX + 0.2:
+    if tl.get("timingLocked"):
+        # mode --lock-timing: frame adegan/beat tetap seperti di timeline.json (cocok dengan
+        # animasi 3D). VO yang lebih panjang dari slot segmennya di-tempo (rubberband) agar pas.
+        print("[timeline] LOCKED: %d frame / %.2fs — menyelaraskan VO ke slot kunci" % (tl["totalFrames"], total))
+        changed = False
+        for seg in tl["segments"]:
+            slot_end = seg.get("slotEnd", seg["end"])
+            dur = seg["end"] - seg["start"]
+            # VO asli durasinya bisa lebih panjang dari slot
+            rec = next((r for r in seg_records if r["text"] == seg["text"] and r["scene_id"] == seg["scene_id"]), None)
+            if rec is None:
+                continue
+            slot_len = max(0.35, slot_end - seg["start"])
+            if rec["dur"] > slot_len + 0.04:
+                tempo = rec["dur"] / slot_len
+                tempo = max(1.0, min(1.45, tempo))
+                if tempo > 1.02:
+                    tmp = rec["wav"].with_suffix(".tempo.wav")
+                    apply_tempo_to_file(rec["wav"], tmp, tempo)
+                    tmp.replace(rec["wav"])
+                    rec["dur"] = wav_duration(rec["wav"])
+                    changed = True
+        if changed:
+            tl = build_timeline(seg_records)
+        print("[timeline] LOCKED selesai: %d frame / %.2fs" % (tl["totalFrames"], tl["totalSeconds"]))
+    elif total < TARGET_MIN - 0.2 or total > TARGET_MAX + 0.2:
         # hitung faktor tempo global (hanya untuk bagian VO)
         vo_total = sum(r["dur"] for r in seg_records)
         fixed = total - vo_total
