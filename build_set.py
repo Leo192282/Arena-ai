@@ -155,11 +155,14 @@ def setup_bloom(scene):
         glare = nodes.new('CompositorNodeGlare')
         glare.name = 'SET_HANTU_GLOW'
         glare['hs_owner'] = OWNER
-        glare.glare_type = 'FOG_GLOW'
-        if hasattr(glare, 'threshold'):
-            glare.threshold = 1.0
-        elif 'Threshold' in glare.inputs:
+        if 'Type' in glare.inputs:
+            glare.inputs['Type'].default_value = 'FOG_GLOW'
+        else:
+            glare.glare_type = 'FOG_GLOW'
+        if 'Threshold' in glare.inputs:
             glare.inputs['Threshold'].default_value = 1.0
+        elif hasattr(glare, 'threshold'):
+            glare.threshold = 1.0
     image = output.inputs['Image']
     source = image.links[0].from_socket if image.links else None
     if source is not None and source.node == glare:
