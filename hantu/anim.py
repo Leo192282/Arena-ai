@@ -215,7 +215,7 @@ def apply(tl, col=None):
     if m is not None and m.node_tree:
         bsdf = K.get_bsdf(m)
         path = 'nodes["%s"].inputs["Emission Strength"].default_value' % bsdf.name
-        for f, v in ((1, 0.0), (70, 0.0), (80, 15.0), (1850, 4.0), (2600, 25.0)):
+        for f, v in ((1, 0.0), (70, 0.0), (80, 7.0), (1850, 2.5), (2600, 9.0)):
             K.key_node(m.node_tree, path, f, v, "CONSTANT")
 
     # ---- lampu berkedip (flicker())

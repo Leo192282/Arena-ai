@@ -250,11 +250,11 @@ class Avatar:
         self.sp("TopiLogo", 0.045, (0, 0.070, 2.060), K.mat("M_TopiLogo", "#3A4458", 0.4), scale=(1, 1, 0.5))
 
     def _acc_horns_red(self):
-        hm = K.mat("M_Tanduk_Merah", "#E11D48", 0.3, coat=0.4, emission="#E11D48", emit=2.5)
+        hm = K.mat("M_Tanduk_Merah", "#E11D48", 0.3, coat=0.4, emission="#E11D48", emit=1.0)
         self._horns(hm)
 
     def _acc_horns_blue(self):
-        hm = K.mat("M_Tanduk_Biru", "#3B82F6", 0.3, coat=0.4, emission="#3B82F6", emit=2.5)
+        hm = K.mat("M_Tanduk_Biru", "#3B82F6", 0.3, coat=0.4, emission="#3B82F6", emit=1.0)
         self._horns(hm)
 
     def _horns(self, hm):
@@ -411,13 +411,13 @@ class Avatar:
         self.bx("KepalaSabuk", (0.10, 0.03, 0.075), (0, 0.155, 0.885), self.M.silver, bevel=0.012, segs=2)
 
     def _acc_cracks_red(self):
-        self._cracks("#EF4444", 4.0)
+        self._cracks("#EF4444", 1.5)
 
     def _acc_cracks_blue(self):
-        self._cracks("#3B82F6", 4.0)
+        self._cracks("#3B82F6", 1.5)
 
     def _acc_cracks_white(self):
-        self._cracks("#F2F2F2", 1.6)
+        self._cracks("#F2F2F2", 0.45)
 
     def _cracks(self, hexc, emit):
         cm = K.mat("M_Retakan_%s" % hexc.strip("#"), hexc, 0.3, coat=0.3, emission=hexc, emit=emit)

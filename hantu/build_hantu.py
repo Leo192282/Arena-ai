@@ -382,7 +382,7 @@ def setup_render(sc):
             gl.glare_type = "FOG_GLOW"
         except Exception:
             pass
-        for attr, val in (("threshold", 1.15), ("mix", -0.55), ("size", 7)):
+        for attr, val in (("threshold", 1.6), ("mix", -0.72), ("size", 6)):
             try:
                 setattr(gl, attr, val)
             except Exception:
