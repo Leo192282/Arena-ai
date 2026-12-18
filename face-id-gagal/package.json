@@ -4,7 +4,7 @@
   "scripts": {
     "generate:assets": "python3 scripts/generate_assets.py",
     "preview": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts FaceIdGagal out/face-id-gagal.mp4 --codec h264 --pixel-format yuv420p --crf 19",
+    "render": "remotion render src/index.ts FaceIdGagal out/face-id-gagal.mp4 --codec h264 --pixel-format yuv420p --video-bitrate 4500k --max-rate 6000k --buffer-size 12000k",
     "typecheck": "tsc --noEmit",
     "test": "python3 -m unittest discover -s tests -v"
   },
