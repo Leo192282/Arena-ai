@@ -13,13 +13,22 @@ for item in node.value.elts:
     start,end,who,text=(ast.literal_eval(item.elts[i]) for i in range(4))
     lines.append((start,end,who,text))
 assert len(lines)==22
+# Dua suara dasar bahasa Indonesia; tiap karakter punya kombinasi pitch/rate/EQ sendiri.
 profiles={
- 'RAKA':('id-ID-ArdiNeural','+0%','-3Hz'), 'LUNA':('id-ID-GadisNeural','+0%','-4Hz'),
- 'KAEL':('id-ID-ArdiNeural','+3%','-7Hz'), 'MIKA':('id-ID-GadisNeural','+9%','+8Hz'),
- 'ZANE':('id-ID-ArdiNeural','+2%','-2Hz'), 'SHADOW':('id-ID-ArdiNeural','-5%','-14Hz'),
- 'NANA':('id-ID-GadisNeural','+2%','+5Hz'), 'DIMAS':('id-ID-ArdiNeural','+8%','+8Hz'),
- 'NOEL':('id-ID-ArdiNeural','+0%','-5Hz'), 'BIBI':('id-ID-GadisNeural','+0%','+7Hz'),
+ 'RAKA':('id-ID-ArdiNeural','+2%','-7Hz'), 'LUNA':('id-ID-GadisNeural','+2%','-9Hz'),
+ 'KAEL':('id-ID-ArdiNeural','+4%','-17Hz'), 'MIKA':('id-ID-GadisNeural','+12%','+20Hz'),
+ 'ZANE':('id-ID-ArdiNeural','+3%','+3Hz'), 'SHADOW':('id-ID-ArdiNeural','+0%','-24Hz'),
+ 'NANA':('id-ID-GadisNeural','+7%','+9Hz'), 'DIMAS':('id-ID-ArdiNeural','+12%','+18Hz'),
+ 'NOEL':('id-ID-ArdiNeural','+3%','-12Hz'), 'BIBI':('id-ID-GadisNeural','+4%','+16Hz'),
 }
+voice_filters={
+ 'RAKA':'equalizer=f=220:t=q:w=1:g=2', 'LUNA':'equalizer=f=2200:t=q:w=1:g=-1',
+ 'KAEL':'equalizer=f=140:t=q:w=1:g=3', 'MIKA':'equalizer=f=3000:t=q:w=1:g=2',
+ 'ZANE':'equalizer=f=950:t=q:w=1:g=-2', 'SHADOW':'lowpass=f=4000,aecho=0.8:0.4:75:0.13',
+ 'NANA':'equalizer=f=1800:t=q:w=1:g=2', 'DIMAS':'equalizer=f=2700:t=q:w=1:g=1.5',
+ 'NOEL':'equalizer=f=300:t=q:w=1:g=2.5', 'BIBI':'equalizer=f=2300:t=q:w=1:g=1.5',
+}
+
 sem=asyncio.Semaphore(4)
 async def make(i,item):
     _,_,who,text=item;voice,rate,pitch=profiles[who];dest=OUT/f'voice_{i:02d}.mp3'
@@ -57,13 +66,22 @@ def music(path):
             w.writeframesraw(buf)
 async def main():
     files=await asyncio.gather(*(make(i+1,item) for i,item in enumerate(lines)))
+    # Buang jeda hening panjang, bukan kata; kurangi percepatan yang dibutuhkan.
+    trimmed=[]
+    for i,path in enumerate(files):
+        dest=OUT/f'voice_trim_{i+1:02d}.wav'
+        subprocess.run(['ffmpeg','-v','error','-y','-i',str(path),'-af',
+            'silenceremove=stop_periods=-1:stop_duration=0.28:stop_threshold=-48dB',
+            '-ar','44100','-ac','1',str(dest)],check=True)
+        if duration(dest)<.15: raise RuntimeError(f'Trim terlalu pendek: {path}')
+        trimmed.append(dest)
     bg=OUT/'background.wav';music(bg)
     inputs=[];filters=[];labels=[];metrics=[]
-    for i,(item,path) in enumerate(zip(lines,files)):
+    for i,(item,path) in enumerate(zip(lines,trimmed)):
         a,b,who,text=item;slot=(b-a)/30;length=duration(path);tempo=max(1.0,length/max(.1,slot-.08))
         inputs.extend(['-i',str(path)]);delay=round(a/30*1000)
-        filters.append(f'[{i}:a]{tempo_filter(tempo)},apad,atrim=0:{slot:.4f},adelay={delay}:all=1[v{i}]')
-        labels.append(f'[v{i}]');metrics.append({'speaker':who,'frame_start':a,'frame_end':b,'source_seconds':round(length,3),'slot_seconds':round(slot,3),'tempo':round(tempo,3)})
+        filters.append(f'[{i}:a]{tempo_filter(tempo)},{voice_filters[who]},apad,atrim=0:{slot:.4f},adelay={delay}:all=1[v{i}]')
+        labels.append(f'[v{i}]');metrics.append({'speaker':who,'frame_start':a,'frame_end':b,'source_seconds':round(duration(files[i]),3),'trimmed_seconds':round(length,3),'slot_seconds':round(slot,3),'tempo':round(tempo,3)})
     inputs.extend(['-i',str(bg)]);filters.append(f'[{len(files)}:a]volume=0.30[bg]');labels.append('[bg]')
     filters.append(''.join(labels)+f'amix=inputs={len(labels)}:duration=longest:normalize=0,highpass=f=75,alimiter=limit=0.9[out]')
     subprocess.run(['ffmpeg','-v','error','-y',*inputs,'-filter_complex',';'.join(filters),'-map','[out]','-t','90','-ar','44100','-ac','2',str(OUT/'master.wav')],check=True)

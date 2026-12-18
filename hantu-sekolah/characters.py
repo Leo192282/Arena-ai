@@ -1,5 +1,5 @@
 """Placeholder 3D karakter, disederhanakan dari referensi; tanpa animasi."""
-import bpy, math
+import bpy, math, bmesh
 from mathutils import Vector
 
 CHARACTERS = [
@@ -21,6 +21,8 @@ PALETTE={
  'blonde':(.74,.61,.44,1),'brown':(.20,.105,.07,1),'cream':(.80,.73,.61,1),
  'red':(.75,.012,.014,1),'blue':(.015,.24,.8,1),'gold':(.70,.42,.09,1),
  'eye':(.012,.013,.02,1),'iris':(.02,.37,.85,1),'teddy':(.42,.21,.10,1),
+ 'blonde_hi':(.94,.78,.57,1),'pinkhair_hi':(1,.71,.79,1),
+ 'brown_hi':(.39,.22,.15,1),'dark_hi':(.075,.085,.11,1),'whitehair_hi':(1,1,1,1),
 }
 COLLECTION='SCHOOL_CHARACTERS_PROCEDURAL'
 
@@ -29,7 +31,9 @@ def material(name,color,emission=0):
     if mat is None: mat=bpy.data.materials.new(name)
     mat.diffuse_color=color; mat.use_nodes=True
     bsdf=mat.node_tree.nodes.get('Principled BSDF'); bsdf.inputs['Base Color'].default_value=color
-    bsdf.inputs['Roughness'].default_value=.56
+    bsdf.inputs['Roughness'].default_value=.38
+    for key in ('Coat Weight','Coat'):
+        if key in bsdf.inputs: bsdf.inputs[key].default_value=.18; break
     if emission:
         for key in ('Emission Color','Emission'):
             if key in bsdf.inputs: bsdf.inputs[key].default_value=color; break
@@ -42,7 +46,13 @@ def cube_mesh(name, dimensions):
     x,y,z=(d/2 for d in dimensions)
     vertices=[(-x,-y,-z),(x,-y,-z),(x,y,-z),(-x,y,-z),(-x,-y,z),(x,-y,z),(x,y,z),(-x,y,z)]
     faces=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
-    mesh=bpy.data.meshes.new(name+'Mesh'); mesh.from_pydata(vertices,[],faces);mesh.update();return mesh
+    mesh=bpy.data.meshes.new(name+'Mesh'); mesh.from_pydata(vertices,[],faces);mesh.update()
+    # Bake bevel into geometry: rounded Roblox-like edges without changing roots.
+    if min(dimensions) >= .10:
+        bm=bmesh.new();bm.from_mesh(mesh)
+        bmesh.ops.bevel(bm,geom=list(bm.edges),offset=min(.035,min(dimensions)*.16),segments=3,affect='EDGES')
+        bm.to_mesh(mesh);bm.free();mesh.update()
+    return mesh
 
 def part(col,parent,name,loc,dim,mat,rotation=None):
     o=bpy.data.objects.new(name,cube_mesh(name,dim));col.objects.link(o);o.parent=parent;o.location=loc;o.data.materials.append(M[mat])
@@ -56,6 +66,20 @@ def wedge(col,parent,name,loc,scale,mat,rotation=0):
     faces=[(0,3,2,1),(0,1,4),(1,2,4),(2,3,4),(3,0,4)]
     mesh=bpy.data.meshes.new(name+'Mesh');mesh.from_pydata(verts,[],faces);mesh.update()
     o=bpy.data.objects.new(name,mesh);col.objects.link(o);o.parent=parent;o.location=loc;o.rotation_euler[1]=rotation;o.data.materials.append(M[mat]);return o
+
+def hair_ribbon(col,parent,name,side,index,color,back=False):
+    # Thin sculpted, gently wavy locks; coordinates deterministic and centred on the head.
+    steps=8; verts=[];faces=[]
+    for j in range(steps+1):
+        t=j/steps; z=1.67-.78*t
+        x=side*(.19+.017*index+.025*math.sin(t*math.pi*2+index*.7))
+        y=(-.254 if back else .19)+.018*math.sin(t*math.pi*3+index*.6)
+        w=.013*(1-.30*t)
+        verts.extend([(x-w,y,z),(x+w,y,z)])
+        if j: q=2*(j-1);faces.append((q,q+1,q+3,q+2))
+    mesh=bpy.data.meshes.new(name+'Mesh');mesh.from_pydata(verts,[],faces);mesh.update()
+    obj=bpy.data.objects.new(name,mesh);col.objects.link(obj);obj.parent=parent;mesh.materials.append(M[color])
+    return obj
 
 def compound(col,parent,name,loc,boxes):
     # Satu mesh agar hide_render menyembunyikan seluruh prop sekaligus.
@@ -99,10 +123,21 @@ def create_character(col,spec):
     part(col,root,name+'_HairCap',(0,-.015,1.69),(.47,.42,.13),hair)
     if gender=='female':
         part(col,root,name+'_HairBack',(0,-.185,1.31),(.48,.14,.73),hair)
-        for side in (-1,1):part(col,root,name+'_HairSide',(side*.24,.02,1.34),(.12,.24,.68),hair)
+        for side in (-1,1):
+            part(col,root,name+'_HairSide',(side*.24,.02,1.34),(.12,.24,.68),hair)
+            for i in range(4):
+                highlight=hair+'_hi' if i%2==0 else hair
+                hair_ribbon(col,root,name+'_FrontLock',side,i,highlight)
+                hair_ribbon(col,root,name+'_BackLock',side,i,highlight,back=True)
     else:
         for i in range(5): wedge(col,root,name+'_HairSpikes',(-.20+i*.10,.02,1.77),(.13,.28,.22),hair,rotation=(i-2)*.11)
         for i in range(3): wedge(col,root,name+'_Fringe',(-.14+i*.14,.20,1.675),(.16,.045,.09),hair,rotation=(i-1)*.17)
+    # Layered clothing details give the 3D shapes readable, individual silhouettes.
+    part(col,root,name+'_Waistband',(0,.195,.68),(.60,.024,.055),'black' if pants=='black' else 'cream')
+    for side in (-1,1):
+        part(col,root,name+'_Cuff',(side*.43,.01,.70),(.205,.325,.065),shirt)
+        if pants=='black':
+            part(col,root,name+'_TrouserSeam',(side*.17,.19,.30),(.025,.018,.46),'gray')
     if style in ('redhorn','bluehorn'):
         color='red' if style=='redhorn' else 'blue'
         part(col,root,name+'_Mask',(0,.205,1.40),(.40,.05,.16),'black')
@@ -119,8 +154,13 @@ def create_character(col,spec):
         for side in (-1,1):part(col,root,name+'_Headphone',(side*.27,0,1.55),(.10,.27,.26),'white')
         part(col,root,name+'_HeadphoneBand',(0,0,1.76),(.60,.08,.06),'white')
     if style=='headphones':
+        for side in (-1,1):
+            part(col,root,name+'_HairBow',(side*.14,.19,1.72),(.13,.04,.10),'pink',rotation=(0,side*.3,0))
         part(col,root,name+'_Bow',(0,.21,1.07),(.22,.03,.08),'white')
         part(col,root,name+'_BowTie',(0,.23,1.07),(.05,.04,.10),'pink')
+    if style=='bear':
+        for side in (-1,1):part(col,root,name+'_HatEye',(side*.065,.236,1.79),(.022,.018,.022),'eye')
+        part(col,root,name+'_HatNose',(0,.239,1.76),(.04,.02,.03),'eye')
     if style=='cross':
         part(col,root,name+'_CrossV',(0,.198,1.06),(.035,.025,.23),'white')
         part(col,root,name+'_CrossH',(0,.201,1.10),(.13,.025,.035),'white')
@@ -148,9 +188,20 @@ def main():
         raise RuntimeError('Objek karakter/prop sudah ada; tidak akan ditimpa: '+str(collisions))
     col=bpy.data.collections.new(COLLECTION);bpy.context.scene.collection.children.link(col)
     for spec in CHARACTERS:create_character(col,spec)
-    fill_light(col,'LIGHT_Halaman_Fill',(-4.7,-14,4.5),3600,(0,-8,1))
-    fill_light(col,'LIGHT_Lorong_Fill_A',(-4.7,3.0,3.3),1800,(0,8,1))
-    fill_light(col,'LIGHT_Lorong_Fill_B',(4.7,16,3.3),1600,(0,12,1))
-    fill_light(col,'LIGHT_Akhir_Fill',(4.7,24,3.4),1400,(0,20,1))
+    # Floor gets a restrained reflective finish; no character motion or timing changes.
+    for name in ('MAT_HS_Floor','MAT_HS_Yard'):
+        mat=bpy.data.materials.get(name)
+        if mat and mat.use_nodes:
+            bsdf=mat.node_tree.nodes.get('Principled BSDF')
+            if bsdf:
+                bsdf.inputs['Roughness'].default_value=.27
+                bsdf.inputs['Metallic'].default_value=.12
+    for y in (5,15,25):
+        for side in (-1,1):
+            part(col,None,'LIGHT_FIXTURE', (side*4.5,y,3.43),(.34,1.0,.055),'white')
+    fill_light(col,'LIGHT_Halaman_Fill',(-4.7,-14,4.5),2100,(0,-8,1))
+    fill_light(col,'LIGHT_Lorong_Fill_A',(-4.7,3.0,3.3),1200,(0,8,1))
+    fill_light(col,'LIGHT_Lorong_Fill_B',(4.7,16,3.3),1200,(0,12,1))
+    fill_light(col,'LIGHT_Akhir_Fill',(4.7,24,3.4),1050,(0,20,1))
     print('Dibuat 10 avatar prosedural dan prop yang diperlukan; tidak ada keyframe baru.')
 if __name__=='__main__':main()

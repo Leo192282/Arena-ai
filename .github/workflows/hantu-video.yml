@@ -43,8 +43,8 @@ jobs:
           import base64,hashlib,io,json,os,pathlib,urllib.request,zipfile
           buf=io.BytesIO()
           with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
-              for p in pathlib.Path('hantu-sekolah/build').glob('check_*.png'): z.write(p,p.name)
-              for f in ('voice_report.json','subtitle.srt'):
+              for p in pathlib.Path('hantu-sekolah/build').glob('check_*'): z.write(p,p.name)
+              for f in ('voice_report.json','subtitle.srt','benchmark.json'):
                   p=pathlib.Path('hantu-sekolah/build')/f;z.write(p,p.name)
           data=buf.getvalue();assert len(data)<6*1024*1024
           body=json.dumps({'encoding':'base64','content':base64.b64encode(data).decode()}).encode()
@@ -62,6 +62,8 @@ jobs:
             hantu-sekolah/build/subtitles.ass
             hantu-sekolah/build/voice_report.json
             hantu-sekolah/build/check_*.png
+            hantu-sekolah/build/check_*.jpg
+            hantu-sekolah/build/benchmark.json
           retention-days: 5
   render:
     if: ${{ contains(github.event.head_commit.message, '[school render]') }}
