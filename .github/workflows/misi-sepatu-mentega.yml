@@ -1,7 +1,7 @@
 name: Misi Sepatu Mentega
 on:
   push:
-    paths: ['misi-sepatu-mentega/**', '.github/workflows/misi-sepatu-mentega.yml']
+    paths: ['misi-sepatu-mentega/**', 'obby-tersusah/**', '.github/workflows/misi-sepatu-mentega.yml']
   workflow_dispatch:
     inputs:
       task:
@@ -14,6 +14,7 @@ permissions:
   contents: write
 jobs:
   render:
+    if: ${{ !contains(github.event.head_commit.message, '[obby fast]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -100,3 +101,119 @@ jobs:
             misi-sepatu-mentega/out/previews/*.png
             misi-sepatu-mentega/src/data/timeline.json
           if-no-files-found: warn
+  obby-prepare:
+    if: ${{ contains(github.event.head_commit.message, '[obby fast]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender and dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg xvfb libgl1-mesa-dri
+          python -m pip install edge-tts
+      - name: Generate voice and scene
+        working-directory: obby-tersusah
+        run: |
+          python make_audio.py
+          python -c 'import json; t=json.load(open("build/timeline.json")); assert all(x["source"]=="edge-tts" for x in t["scenes"]), "Voice generation failed"'
+          if ! xvfb-run -a blender --background --python make_scene.py -- --preview > build/scene.log 2>&1; then
+            tail -80 build/scene.log
+            python -c 'import pathlib; s=pathlib.Path("build/scene.log").read_text(errors="replace")[-3500:]; print("::error title=Blender failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obby-scene-${{ github.run_id }}
+          path: |
+            obby-tersusah/build/budi_obby.blend
+            obby-tersusah/build/master.wav
+            obby-tersusah/build/sub.ass
+            obby-tersusah/build/timeline.json
+            obby-tersusah/out/*.png
+          retention-days: 2
+  obby-render:
+    needs: obby-prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - name: Install renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender xvfb libgl1-mesa-dri
+      - uses: actions/download-artifact@v4
+        with:
+          name: obby-scene-${{ github.run_id }}
+          path: obby-tersusah
+      - name: Render segment
+        env:
+          PART: ${{ matrix.part }}
+        working-directory: obby-tersusah
+        run: |
+          mkdir -p chunks
+          cat > /tmp/render_segment.py <<'PY'
+          import bpy, os, math
+          s=bpy.context.scene; n=int(os.environ['PART']); end=s.frame_end; size=math.ceil(end/8)
+          s.frame_start=n*size+1; s.frame_end=min((n+1)*size,end)
+          s.render.resolution_percentage=33
+          if hasattr(s,'eevee'): s.eevee.taa_render_samples=4
+          if hasattr(s.render,'use_motion_blur'): s.render.use_motion_blur=False
+          s.render.threads_mode='FIXED'; s.render.threads=4
+          s.render.filepath=os.path.abspath('chunks/part')
+          bpy.ops.render.render(animation=True)
+          PY
+          if ! xvfb-run -a blender --background build/budi_obby.blend --python /tmp/render_segment.py > /tmp/render-segment.log 2>&1; then
+            tail -80 /tmp/render-segment.log
+            python -c 'import pathlib; s=pathlib.Path("/tmp/render-segment.log").read_text(errors="replace")[-2500:]; print("::error title=Render failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          mv chunks/*.mp4 chunks/part-${PART}.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obby-part-${{ matrix.part }}-${{ github.run_id }}
+          path: obby-tersusah/chunks/*.mp4
+          retention-days: 2
+  obby-final:
+    needs: [obby-prepare, obby-render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: obby-scene-${{ github.run_id }}
+          path: obby-tersusah
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: obby-part-*-${{ github.run_id }}
+          path: obby-tersusah/chunks
+          merge-multiple: true
+      - name: Combine and verify
+        working-directory: obby-tersusah
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in {0..7}; do echo "file 'part-$i.mp4'" >> chunks/list.txt; done
+          ffmpeg -v error -y -f concat -safe 0 -i chunks/list.txt -c copy build/combined.mp4
+          mkdir -p out
+          ffmpeg -v error -y -i build/combined.mp4 -i build/master.wav -vf 'scale=1080:1920:flags=lanczos,ass=build/sub.ass' -c:v libx264 -preset ultrafast -crf 22 -pix_fmt yuv420p -c:a aac -shortest out/budi-obby-remote.mp4
+          ffmpeg -v error -i out/budi-obby-remote.mp4 -f null -
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of json out/budi-obby-remote.mp4
+          python - <<'PY'
+          import base64,hashlib,json,os,pathlib,urllib.request
+          p=pathlib.Path('out/budi-obby-remote.mp4'); data=p.read_bytes(); chunks=[]
+          for i in range(0,len(data),6*1024*1024):
+              part=data[i:i+6*1024*1024]; body=json.dumps({'encoding':'base64','content':base64.b64encode(part).decode()}).encode()
+              req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs',data=body,method='POST',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=240) as r: sha=json.load(r)['sha']
+              chunks.append({'blob':sha,'sha256':hashlib.sha256(part).hexdigest(),'size':len(part)})
+          print('::notice title=Obby MP4 manifest::'+json.dumps({'sha256':hashlib.sha256(data).hexdigest(),'size':len(data),'chunks':chunks},separators=(',',':')),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: obby-video-${{ github.run_id }}
+          path: obby-tersusah/out/budi-obby-remote.mp4
+          retention-days: 7
