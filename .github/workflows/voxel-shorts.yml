@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        story: [statue, cheese]
+        story: ${{ fromJSON(contains(github.event.head_commit.message, '[statue only]') && '["statue"]' || '["statue", "cheese"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 140
     steps:
