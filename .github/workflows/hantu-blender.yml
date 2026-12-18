@@ -165,7 +165,7 @@ jobs:
               -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-${i}.mp4
             rm -rf png/$i
           done
-          for i in $(seq 0 29); do echo "file 'parts/ov-${i}.mp4'"; done > /tmp/list.txt
+          for i in $(seq 0 29); do echo "file '${PWD}/parts/ov-${i}.mp4'"; done > /tmp/list.txt
           ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i /tmp/list.txt -c copy build/hantu/video_3d.mp4
           ls -la build/hantu/video_3d.mp4
           SH
