@@ -1,0 +1,732 @@
+{
+  "title": "Face ID Gagal",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 2221,
+  "totalSeconds": 74.033,
+  "voice": "id-ID-ArdiNeural",
+  "voiceRate": "-6%",
+  "voicePitch": "-2Hz",
+  "scenes": [
+    {
+      "id": 1,
+      "text": "Sejak pulang dari kecelakaan tiga hari lalu... Face ID HP-ku tidak mau mengenaliku.",
+      "audio": "audio/scene_1.mp3",
+      "duration": 6.624,
+      "audioFrames": 199,
+      "pauseAfter": 0.4,
+      "actualPauseAfter": 0.4,
+      "durationFrames": 211,
+      "startFrame": 0,
+      "timingSource": "WordBoundary",
+      "words": [
+        {
+          "text": "Sejak",
+          "start": 0.1016,
+          "end": 0.4872
+        },
+        {
+          "text": "pulang",
+          "start": 0.4873,
+          "end": 0.7931
+        },
+        {
+          "text": "dari",
+          "start": 0.7931,
+          "end": 0.9394
+        },
+        {
+          "text": "kecelakaan",
+          "start": 0.9394,
+          "end": 1.5377
+        },
+        {
+          "text": "tiga",
+          "start": 1.5377,
+          "end": 1.7904
+        },
+        {
+          "text": "hari",
+          "start": 1.7904,
+          "end": 1.9899
+        },
+        {
+          "text": "lalu",
+          "start": 1.9899,
+          "end": 2.5085
+        },
+        {
+          "text": "Face",
+          "start": 3.4027,
+          "end": 3.7218
+        },
+        {
+          "text": "ID",
+          "start": 3.7218,
+          "end": 4.0143
+        },
+        {
+          "text": "HP-ku",
+          "start": 4.0144,
+          "end": 4.4931
+        },
+        {
+          "text": "tidak",
+          "start": 4.4931,
+          "end": 4.759
+        },
+        {
+          "text": "mau",
+          "start": 4.759,
+          "end": 4.9319
+        },
+        {
+          "text": "mengenaliku",
+          "start": 4.9319,
+          "end": 5.7298
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "text": "Dokter bilang aku cuma gegar otak ringan. Tidak ada satu pun luka di wajahku. Jadi aku masuk pakai PIN. Tapi... anjingku menggeram setiap aku mendekat. Dan istriku selalu memelukku terlalu erat sambil berbisik... Syukurlah kamu masih di sini.",
+      "audio": "audio/scene_2.mp3",
+      "duration": 18.792,
+      "audioFrames": 564,
+      "pauseAfter": 0.4,
+      "actualPauseAfter": 0.4,
+      "durationFrames": 576,
+      "startFrame": 211,
+      "timingSource": "WordBoundary",
+      "words": [
+        {
+          "text": "Dokter",
+          "start": 0.1016,
+          "end": 0.567
+        },
+        {
+          "text": "bilang",
+          "start": 0.567,
+          "end": 0.8197
+        },
+        {
+          "text": "aku",
+          "start": 0.8197,
+          "end": 1.0058
+        },
+        {
+          "text": "cuma",
+          "start": 1.0058,
+          "end": 1.2452
+        },
+        {
+          "text": "gegar",
+          "start": 1.2452,
+          "end": 1.551
+        },
+        {
+          "text": "otak",
+          "start": 1.5511,
+          "end": 1.7771
+        },
+        {
+          "text": "ringan",
+          "start": 1.7771,
+          "end": 2.3223
+        },
+        {
+          "text": "Tidak",
+          "start": 3.2165,
+          "end": 3.4958
+        },
+        {
+          "text": "ada",
+          "start": 3.4958,
+          "end": 3.6686
+        },
+        {
+          "text": "satu",
+          "start": 3.6686,
+          "end": 3.908
+        },
+        {
+          "text": "pun",
+          "start": 3.908,
+          "end": 4.0675
+        },
+        {
+          "text": "luka",
+          "start": 4.0675,
+          "end": 4.3468
+        },
+        {
+          "text": "di",
+          "start": 4.3468,
+          "end": 4.4399
+        },
+        {
+          "text": "wajahku",
+          "start": 4.4399,
+          "end": 5.1712
+        },
+        {
+          "text": "Jadi",
+          "start": 6.0614,
+          "end": 6.4337
+        },
+        {
+          "text": "aku",
+          "start": 6.4338,
+          "end": 6.6332
+        },
+        {
+          "text": "masuk",
+          "start": 6.6333,
+          "end": 6.9125
+        },
+        {
+          "text": "pakai",
+          "start": 6.9125,
+          "end": 7.1917
+        },
+        {
+          "text": "PIN",
+          "start": 7.1917,
+          "end": 7.6306
+        },
+        {
+          "text": "Tapi",
+          "start": 8.5223,
+          "end": 9.0675
+        },
+        {
+          "text": "anjingku",
+          "start": 9.2537,
+          "end": 9.7723
+        },
+        {
+          "text": "menggeram",
+          "start": 9.7723,
+          "end": 10.158
+        },
+        {
+          "text": "setiap",
+          "start": 10.158,
+          "end": 10.5303
+        },
+        {
+          "text": "aku",
+          "start": 10.5303,
+          "end": 10.7298
+        },
+        {
+          "text": "mendekat",
+          "start": 10.7298,
+          "end": 11.3415
+        },
+        {
+          "text": "Dan",
+          "start": 12.2325,
+          "end": 12.4851
+        },
+        {
+          "text": "istriku",
+          "start": 12.4851,
+          "end": 12.9373
+        },
+        {
+          "text": "selalu",
+          "start": 12.9373,
+          "end": 13.2564
+        },
+        {
+          "text": "memelukku",
+          "start": 13.2564,
+          "end": 13.6819
+        },
+        {
+          "text": "terlalu",
+          "start": 13.6819,
+          "end": 14.041
+        },
+        {
+          "text": "erat",
+          "start": 14.041,
+          "end": 14.267
+        },
+        {
+          "text": "sambil",
+          "start": 14.267,
+          "end": 14.5596
+        },
+        {
+          "text": "berbisik",
+          "start": 14.5596,
+          "end": 15.2644
+        },
+        {
+          "text": "Syukurlah",
+          "start": 16.1537,
+          "end": 16.7787
+        },
+        {
+          "text": "kamu",
+          "start": 16.7787,
+          "end": 17.0048
+        },
+        {
+          "text": "masih",
+          "start": 17.0048,
+          "end": 17.284
+        },
+        {
+          "text": "di",
+          "start": 17.284,
+          "end": 17.3638
+        },
+        {
+          "text": "sini",
+          "start": 17.3638,
+          "end": 17.8825
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "text": "Merasa ada yang aneh, malam ini aku membuka folder Baru Dihapus di galeriku. Ada satu video, direkam tepat di hari kecelakaanku. Begitu aku putar...",
+      "audio": "audio/scene_3.mp3",
+      "duration": 11.664,
+      "audioFrames": 350,
+      "pauseAfter": 0.5,
+      "actualPauseAfter": 0.5,
+      "durationFrames": 365,
+      "startFrame": 787,
+      "timingSource": "WordBoundary",
+      "words": [
+        {
+          "text": "Merasa",
+          "start": 0.1016,
+          "end": 0.4473
+        },
+        {
+          "text": "ada",
+          "start": 0.4473,
+          "end": 0.5936
+        },
+        {
+          "text": "yang",
+          "start": 0.5936,
+          "end": 0.7266
+        },
+        {
+          "text": "aneh",
+          "start": 0.7266,
+          "end": 1.2452
+        },
+        {
+          "text": "malam",
+          "start": 1.5511,
+          "end": 1.7904
+        },
+        {
+          "text": "ini",
+          "start": 1.7904,
+          "end": 2.0298
+        },
+        {
+          "text": "aku",
+          "start": 2.0298,
+          "end": 2.216
+        },
+        {
+          "text": "membuka",
+          "start": 2.216,
+          "end": 2.5484
+        },
+        {
+          "text": "folder",
+          "start": 2.5484,
+          "end": 2.841
+        },
+        {
+          "text": "Baru",
+          "start": 2.841,
+          "end": 3.0936
+        },
+        {
+          "text": "Dihapus",
+          "start": 3.0936,
+          "end": 3.5856
+        },
+        {
+          "text": "di",
+          "start": 3.5856,
+          "end": 3.6787
+        },
+        {
+          "text": "galeriku",
+          "start": 3.6787,
+          "end": 4.3702
+        },
+        {
+          "text": "Ada",
+          "start": 5.2644,
+          "end": 5.5569
+        },
+        {
+          "text": "satu",
+          "start": 5.5569,
+          "end": 5.7963
+        },
+        {
+          "text": "video",
+          "start": 5.7963,
+          "end": 6.4213
+        },
+        {
+          "text": "direkam",
+          "start": 6.7005,
+          "end": 7.0862
+        },
+        {
+          "text": "tepat",
+          "start": 7.0862,
+          "end": 7.3787
+        },
+        {
+          "text": "di",
+          "start": 7.3787,
+          "end": 7.4851
+        },
+        {
+          "text": "hari",
+          "start": 7.4851,
+          "end": 7.7112
+        },
+        {
+          "text": "kecelakaanku",
+          "start": 7.7112,
+          "end": 8.6287
+        },
+        {
+          "text": "Begitu",
+          "start": 9.5181,
+          "end": 9.9835
+        },
+        {
+          "text": "aku",
+          "start": 9.9835,
+          "end": 10.1697
+        },
+        {
+          "text": "putar",
+          "start": 10.1697,
+          "end": 10.7548
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "text": "Terdengar suara monitor ICU... berhenti berbunyi. Di layar, istriku menangis di samping jasad pria... dengan wajahku sendiri.",
+      "audio": "audio/scene_4.mp3",
+      "duration": 8.952,
+      "audioFrames": 269,
+      "pauseAfter": 1.2,
+      "actualPauseAfter": 1.2,
+      "durationFrames": 305,
+      "startFrame": 1152,
+      "timingSource": "WordBoundary",
+      "words": [
+        {
+          "text": "Terdengar",
+          "start": 0.1016,
+          "end": 0.5803
+        },
+        {
+          "text": "suara",
+          "start": 0.5803,
+          "end": 0.8729
+        },
+        {
+          "text": "monitor",
+          "start": 0.8729,
+          "end": 1.2186
+        },
+        {
+          "text": "ICU",
+          "start": 1.2186,
+          "end": 1.6575
+        },
+        {
+          "text": "berhenti",
+          "start": 1.6973,
+          "end": 2.176
+        },
+        {
+          "text": "berbunyi",
+          "start": 2.1761,
+          "end": 2.8543
+        },
+        {
+          "text": "Di",
+          "start": 3.7484,
+          "end": 3.9346
+        },
+        {
+          "text": "layar",
+          "start": 3.9346,
+          "end": 4.4931
+        },
+        {
+          "text": "istriku",
+          "start": 4.8122,
+          "end": 5.1979
+        },
+        {
+          "text": "menangis",
+          "start": 5.1979,
+          "end": 5.5968
+        },
+        {
+          "text": "di",
+          "start": 5.5968,
+          "end": 5.6633
+        },
+        {
+          "text": "samping",
+          "start": 5.6633,
+          "end": 5.9957
+        },
+        {
+          "text": "jasad",
+          "start": 5.9958,
+          "end": 6.3149
+        },
+        {
+          "text": "pria",
+          "start": 6.3149,
+          "end": 6.7271
+        },
+        {
+          "text": "dengan",
+          "start": 6.7271,
+          "end": 7.0064
+        },
+        {
+          "text": "wajahku",
+          "start": 7.0064,
+          "end": 7.4319
+        },
+        {
+          "text": "sendiri",
+          "start": 7.4319,
+          "end": 8.0436
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "text": "Tiba-tiba HP-ku bergetar. Satu pesan masuk darinya. Jangan keluar dari kamar mandi. Yang asli tidak selamat. Dan kamu... sudah yang keempat.",
+      "audio": "audio/scene_5.mp3",
+      "duration": 13.152,
+      "audioFrames": 395,
+      "pauseAfter": 0.6,
+      "actualPauseAfter": 0.6,
+      "durationFrames": 413,
+      "startFrame": 1457,
+      "timingSource": "WordBoundary",
+      "words": [
+        {
+          "text": "Tiba-tiba",
+          "start": 0.1008,
+          "end": 0.7258
+        },
+        {
+          "text": "HP-ku",
+          "start": 0.7258,
+          "end": 1.1114
+        },
+        {
+          "text": "bergetar",
+          "start": 1.1114,
+          "end": 1.8295
+        },
+        {
+          "text": "Satu",
+          "start": 2.7237,
+          "end": 3.0827
+        },
+        {
+          "text": "pesan",
+          "start": 3.0827,
+          "end": 3.4019
+        },
+        {
+          "text": "masuk",
+          "start": 3.4019,
+          "end": 3.6944
+        },
+        {
+          "text": "darinya",
+          "start": 3.6944,
+          "end": 4.346
+        },
+        {
+          "text": "Jangan",
+          "start": 5.237,
+          "end": 5.6758
+        },
+        {
+          "text": "keluar",
+          "start": 5.6758,
+          "end": 6.0348
+        },
+        {
+          "text": "dari",
+          "start": 6.0348,
+          "end": 6.2742
+        },
+        {
+          "text": "kamar",
+          "start": 6.2742,
+          "end": 6.5269
+        },
+        {
+          "text": "mandi",
+          "start": 6.5269,
+          "end": 7.112
+        },
+        {
+          "text": "Yang",
+          "start": 8.0029,
+          "end": 8.2556
+        },
+        {
+          "text": "asli",
+          "start": 8.2556,
+          "end": 8.588
+        },
+        {
+          "text": "tidak",
+          "start": 8.588,
+          "end": 8.8407
+        },
+        {
+          "text": "selamat",
+          "start": 8.8407,
+          "end": 9.4923
+        },
+        {
+          "text": "Dan",
+          "start": 10.3833,
+          "end": 10.6758
+        },
+        {
+          "text": "kamu",
+          "start": 10.6758,
+          "end": 11.1412
+        },
+        {
+          "text": "sudah",
+          "start": 11.1944,
+          "end": 11.5136
+        },
+        {
+          "text": "yang",
+          "start": 11.5136,
+          "end": 11.6598
+        },
+        {
+          "text": "keempat",
+          "start": 11.6598,
+          "end": 12.2582
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "text": "Belum sempat aku berteriak, pandanganku langsung gelap. Lalu sebuah teks muncul di depan mataku...",
+      "audio": "audio/scene_6.mp3",
+      "duration": 7.2,
+      "audioFrames": 216,
+      "pauseAfter": 2.2,
+      "actualPauseAfter": 4.5,
+      "durationFrames": 351,
+      "startFrame": 1870,
+      "timingSource": "WordBoundary",
+      "words": [
+        {
+          "text": "Belum",
+          "start": 0.1016,
+          "end": 0.3542
+        },
+        {
+          "text": "sempat",
+          "start": 0.3543,
+          "end": 0.6601
+        },
+        {
+          "text": "aku",
+          "start": 0.6601,
+          "end": 0.8197
+        },
+        {
+          "text": "berteriak",
+          "start": 0.8197,
+          "end": 1.4845
+        },
+        {
+          "text": "pandanganku",
+          "start": 1.7638,
+          "end": 2.3622
+        },
+        {
+          "text": "langsung",
+          "start": 2.3622,
+          "end": 2.708
+        },
+        {
+          "text": "gelap",
+          "start": 2.708,
+          "end": 3.2
+        },
+        {
+          "text": "Lalu",
+          "start": 4.0933,
+          "end": 4.3992
+        },
+        {
+          "text": "sebuah",
+          "start": 4.3992,
+          "end": 4.7317
+        },
+        {
+          "text": "teks",
+          "start": 4.7317,
+          "end": 4.9577
+        },
+        {
+          "text": "muncul",
+          "start": 4.9577,
+          "end": 5.3167
+        },
+        {
+          "text": "di",
+          "start": 5.3167,
+          "end": 5.4098
+        },
+        {
+          "text": "depan",
+          "start": 5.4098,
+          "end": 5.6359
+        },
+        {
+          "text": "mataku",
+          "start": 5.6359,
+          "end": 6.2875
+        }
+      ]
+    }
+  ]
+}

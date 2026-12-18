@@ -23,3 +23,7 @@ Generator menulis suara tiap adegan, 9 efek suara, termasuk geraman sintetis, dr
 ## Sinkronisasi dan batasan
 
 Subtitel mengikuti `WordBoundary` dari Edge TTS; jika kosong/tidak valid generator memakai estimasi proporsional berdasarkan durasi ffprobe dan menandainya `estimated` pada timeline. Keduanya tidak menjamin sinkronisasi 100%; periksa final secara visual dan audio. Cuplikan menggunakan grafik motion design 2D, bukan rekaman orang/film, dan berisi kilatan/glitch. Pilihan output, kualitas, dan kecepatan tergantung hardware. `npm test` menguji pembuatan timing, WAV dan PNG sintetis; uji video tetap dibutuhkan setelah render.
+
+## Hasil render
+
+`download/face-id-gagal.mp4` adalah render contoh, 1080×1920, 30 fps, H.264/AAC dan sekitar 74 detik. Durasi melampaui target ±55 detik karena naskah dibacakan utuh pada tempo yang diminta. Efek geraman disintesis, bukan rekaman anjing. CI memeriksa format, durasi, dan keberadaan audio; pemeriksaan tersebut tidak menjamin sinkronisasi atau kualitas artistik di seluruh video. Aset yang dipakai render disertakan supaya proyek bisa dipratinjau tanpa membuat ulang suara; generator hanya diperlukan untuk regenerasi.

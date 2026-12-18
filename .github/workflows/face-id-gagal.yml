@@ -2,7 +2,7 @@ name: Face ID Gagal render
 on:
   workflow_dispatch:
   push:
-    paths: ['face-id-gagal/**', '!face-id-gagal/public/audio/**', '!face-id-gagal/public/visual/**', '!face-id-gagal/src/data/timeline.json', '.github/workflows/face-id-gagal.yml']
+    paths: ['face-id-gagal/**', '!face-id-gagal/public/audio/**', '!face-id-gagal/public/visual/**', '!face-id-gagal/src/data/timeline.json', '!face-id-gagal/download/**', '.github/workflows/face-id-gagal.yml']
 permissions:
   contents: write
 jobs:
