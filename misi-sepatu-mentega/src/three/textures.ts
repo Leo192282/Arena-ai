@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 export type Tex='skin'|'hair'|'jacket'|'pants'|'scarf'|'ice'|'butter'|'wood'|'stone'|'carpet'|'tv'|'snow'|'gold'|'black'|'metal';
-const palette:Record<Tex,[number,number,number]>={skin:[190,137,98],hair:[64,40,26],jacket:[20,139,153],pants:[95,60,44],scarf:[236,113,27],ice:[131,211,230],butter:[249,210,75],wood:[121,78,47],stone:[83,86,115],carpet:[156,27,56],tv:[30,41,69],snow:[222,240,255],gold:[219,161,31],black:[28,36,58],metal:[112,132,151]};
+const palette:Record<Tex,[number,number,number]>={skin:[158,105,72],hair:[64,40,26],jacket:[20,139,153],pants:[95,60,44],scarf:[236,113,27],ice:[72,150,185],butter:[249,210,75],wood:[121,78,47],stone:[83,86,115],carpet:[156,27,56],tv:[30,41,69],snow:[222,240,255],gold:[219,161,31],black:[28,36,58],metal:[112,132,151]};
 const cache=new Map<string,THREE.CanvasTexture>();
 function pixelNoise(x:number,y:number,seed:number){let v=(x*374761393+y*668265263+seed*362437)|0;v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967295}
 export function createPixelTexture(kind:Tex){return texture(kind,false)}
