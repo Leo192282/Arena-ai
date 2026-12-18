@@ -1,0 +1,200 @@
+name: Hantu Sekolah - render Blender 3D
+
+on:
+  workflow_dispatch:
+    inputs:
+      render:
+        description: "Render 2700 frame + gabung MP4"
+        default: "1"
+        required: false
+  push:
+    paths:
+      - "hantu/**"
+      - "hantu_build.py"
+      - "hantu_render.py"
+      - ".github/workflows/hantu-blender.yml"
+
+permissions:
+  contents: write
+
+env:
+  OUT_BLEND: build/hantu/hantu-sekolah.blend
+  OUT_MP4: out/hantu-sekolah-jam-12-malam-3d.mp4
+
+jobs:
+  scene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install Blender + ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg xvfb libgl1-mesa-dri
+          blender --version | head -2
+      - name: Build scene + check frames
+        run: |
+          mkdir -p build/hantu/checks
+          if ! xvfb-run -a blender --background --factory-startup --python-exit-code 1 --python hantu_build.py > /tmp/hantu-build.log 2>&1; then
+            tail -100 /tmp/hantu-build.log
+            python - <<'PY'
+            import pathlib
+            s = pathlib.Path('/tmp/hantu-build.log').read_text(errors='replace')[-3000:]
+            print('::error title=Build gagal::' + s.replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D'))
+            PY
+            exit 1
+          fi
+          grep -E "\[timeline\]|=== VALIDASI|\[check\]|\[build\]|\[characters\]|\[set\]|\[camera\]|\[OK\]|\[anim\]" /tmp/hantu-build.log || true
+          ls -la build/hantu build/hantu/checks | head -30
+      - name: Commit .blend + checks + log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build/hantu/hantu-sekolah.blend build/hantu/checks build/hantu/build.log 2>/dev/null || true
+          cp /tmp/hantu-build.log build/hantu/build.log || true
+          git add build/hantu/build.log 2>/dev/null || true
+          git commit -m "chore(hantu): build scene Blender 3D + frame uji [skip ci]" || echo "tidak ada perubahan"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hantu-scene-check-${{ github.run_id }}
+          path: |
+            build/hantu/hantu-sekolah.blend
+            build/hantu/checks/
+            build/hantu/build.log
+          retention-days: 7
+
+  render:
+    needs: scene
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.render != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - name: Install Blender + ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg xvfb libgl1-mesa-dri
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-scene-check-${{ github.run_id }}
+          path: scene
+      - name: Render 225 frame
+        env:
+          PART: ${{ matrix.part }}
+        working-directory: scene
+        run: |
+          mkdir -p frames
+          cat > /tmp/part.py <<'PY'
+          import bpy, os
+          sc = bpy.context.scene
+          n = int(os.environ['PART']); size = 225
+          sc.frame_start = n * size + 1
+          sc.frame_end = (n + 1) * size
+          sc.render.resolution_x = 1080
+          sc.render.resolution_y = 1920
+          sc.render.resolution_percentage = 100
+          if hasattr(sc, 'eevee'): sc.eevee.taa_render_samples = 24
+          sc.render.image_settings.file_format = 'PNG'
+          sc.render.filepath = os.path.abspath('frames/frame_')
+          bpy.ops.render.render(animation=True)
+          PY
+          if ! xvfb-run -a blender --background --factory-startup build/hantu/hantu-sekolah.blend --python-exit-code 1 --python /tmp/part.py > /tmp/part.log 2>&1; then
+            tail -60 /tmp/part.log; exit 1
+          fi
+          ffmpeg -v error -y -framerate 30 -pattern_type glob -i 'frames/frame_*.png' -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p part-${PART}.mp4
+          count=$(find frames -name '*.png' | wc -l); echo "frame: $count"; test "$count" -eq 225
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hantu-part-${{ matrix.part }}-${{ github.run_id }}
+          path: scene/part-${{ matrix.part }}.mp4
+          retention-days: 3
+
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-0-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-1-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-2-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-3-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-4-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-5-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-6-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-7-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-8-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-9-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-10-${{ github.run_id }}
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: hantu-part-11-${{ github.run_id }}
+          path: parts
+      - name: Gabung + audio + MP4 final
+        run: |
+          ls -la parts | head -20
+          for i in $(seq 0 11); do echo "file 'parts/part-${i}.mp4'"; done > /tmp/list.txt
+          ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i /tmp/list.txt -c copy build/hantu/video_3d.mp4
+          ls -la build/hantu/video_3d.mp4
+          if [ -f build/hantu_audio.wav ]; then
+            ffmpeg -y -hide_banner -loglevel error -i build/hantu/video_3d.mp4 -i build/hantu_audio.wav \
+              -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 160k -ar 48000 -ac 2 -shortest -movflags +faststart "${OUT_MP4}"
+          else
+            cp build/hantu/video_3d.mp4 "${OUT_MP4}"
+          fi
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate -of default=nw=1 "${OUT_MP4}" || true
+      - name: Commit MP4
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${OUT_MP4}" 2>/dev/null || true
+          git commit -m "feat(hantu): MP4 3D Blender render selesai (1080x1920 90 dtk) [skip ci]" || echo "tidak ada perubahan"
+          git push
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hantu-mp4-3d-${{ github.run_id }}
+          path: out/hantu-sekolah-jam-12-malam-3d.mp4
+          retention-days: 7
