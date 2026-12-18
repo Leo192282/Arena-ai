@@ -93,6 +93,9 @@ jobs:
         working-directory: scene
         run: |
           mkdir -p frames
+          # .blend hasil artifact letaknya langsung di direktori kerja (atau di build/hantu/)
+          BLEND=hantu-sekolah.blend; [ -f "$BLEND" ] || BLEND=build/hantu/hantu-sekolah.blend
+          ls -la . | head -10
           cat > /tmp/part.py <<'PY'
           import bpy, os
           sc = bpy.context.scene
@@ -107,7 +110,7 @@ jobs:
           sc.render.filepath = os.path.abspath('frames/frame_')
           bpy.ops.render.render(animation=True)
           PY
-          if ! xvfb-run -a blender --background --factory-startup build/hantu/hantu-sekolah.blend --python-exit-code 1 --python /tmp/part.py > /tmp/part.log 2>&1; then
+          if ! xvfb-run -a blender --background --factory-startup "$BLEND" --python-exit-code 1 --python /tmp/part.py > /tmp/part.log 2>&1; then
             tail -60 /tmp/part.log; exit 1
           fi
           ffmpeg -v error -y -framerate 30 -pattern_type glob -i 'frames/frame_*.png' -c:v libx264 -preset veryfast -crf 18 -pix_fmt yuv420p part-${PART}.mp4
