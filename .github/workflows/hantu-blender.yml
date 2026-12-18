@@ -152,20 +152,35 @@ jobs:
           run-id: 50320650462
       - name: Tempel overlay teks (hook, subtitle, PART 2, watermark)
         run: |
-          set +o pipefail
+          cat > /tmp/finish_overlay.sh <<'SH'
+          set -x
           ls parts | wc -l
           test "$(ls parts | wc -l)" -eq 30
           for i in $(seq 0 29); do
             mkdir -p png/$i
-            ffmpeg -v error -y -i parts/part-${i}.mp4 -start_number $((i * 90 + 1)) png/$i/frame_%04d.png
+            ffmpeg -v warning -y -i parts/part-${i}.mp4 -start_number $((i * 90 + 1)) png/$i/frame_%04d.png
             python3 hantu_overlay.py --in png/$i --out png/$i
-            ffmpeg -v error -y -framerate 30 -pattern_type glob -i "png/$i/frame_*.png" \
+            ls png/$i | wc -l
+            ffmpeg -v warning -y -framerate 30 -pattern_type glob -i "png/$i/frame_*.png" \
               -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -g 60 parts/ov-${i}.mp4
             rm -rf png/$i
           done
           for i in $(seq 0 29); do echo "file 'parts/ov-${i}.mp4'"; done > /tmp/list.txt
           ffmpeg -y -hide_banner -loglevel error -f concat -safe 0 -i /tmp/list.txt -c copy build/hantu/video_3d.mp4
           ls -la build/hantu/video_3d.mp4
+          SH
+          bash /tmp/finish_overlay.sh > /tmp/finish.log 2>&1
+          rc=$?
+          tail -40 /tmp/finish.log
+          if [ "$rc" -ne 0 ]; then
+            cp /tmp/finish.log build/hantu/finish.log || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -f build/hantu/finish.log || true
+            git commit -m "chore(hantu): log kegagalan finish [skip ci]" || true
+            for k in 1 2 3 4 5; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
+            exit 1
+          fi
       - name: Gabung + audio + MP4 final
         run: |
           if [ -f build/hantu_audio.wav ]; then
