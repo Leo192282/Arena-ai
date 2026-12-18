@@ -1,0 +1,154 @@
+"""Placeholder 3D karakter, disederhanakan dari referensi; tanpa animasi."""
+import bpy, math
+from mathutils import Vector
+
+CHARACTERS = [
+ ('C01_Raka','male','dark','black','black','skin','cross'),
+ ('C02_Luna','female','blonde','white','white','skin','bear'),
+ ('C03_Kael','male','dark','black','black','skin','redhorn'),
+ ('C04_Mika','female','brown','pink','white','skin','headphones'),
+ ('C05_Zane','male','whitehair','white','black','skin','shades'),
+ ('C06_Penjaga','male','dark','black','black','shadow','guard'),
+ ('C07_Nana','female','pinkhair','white','white','skin','cat'),
+ ('C08_Dimas','male','dark','gray','black','skin','star'),
+ ('C09_Noel','male','dark','black','black','skin','bluehorn'),
+ ('C10_Bibi','female','blonde','cream','cream','skin','bear'),
+]
+PALETTE={
+ 'skin':(.68,.45,.32,1), 'shadow':(.004,.005,.008,1), 'dark':(.012,.014,.02,1),
+ 'black':(.014,.018,.025,1),'white':(.85,.86,.85,1),'whitehair':(.83,.85,.86,1),
+ 'gray':(.44,.45,.47,1),'pink':(.85,.42,.57,1),'pinkhair':(.88,.53,.65,1),
+ 'blonde':(.74,.61,.44,1),'brown':(.20,.105,.07,1),'cream':(.80,.73,.61,1),
+ 'red':(.75,.012,.014,1),'blue':(.015,.24,.8,1),'gold':(.70,.42,.09,1),
+ 'eye':(.012,.013,.02,1),'iris':(.02,.37,.85,1),'teddy':(.42,.21,.10,1),
+}
+COLLECTION='SCHOOL_CHARACTERS_PROCEDURAL'
+
+def material(name,color,emission=0):
+    mat=bpy.data.materials.get(name)
+    if mat is None: mat=bpy.data.materials.new(name)
+    mat.diffuse_color=color; mat.use_nodes=True
+    bsdf=mat.node_tree.nodes.get('Principled BSDF'); bsdf.inputs['Base Color'].default_value=color
+    bsdf.inputs['Roughness'].default_value=.56
+    if emission:
+        for key in ('Emission Color','Emission'):
+            if key in bsdf.inputs: bsdf.inputs[key].default_value=color; break
+        if 'Emission Strength' in bsdf.inputs: bsdf.inputs['Emission Strength'].default_value=emission
+    return mat
+M={k:material('HS_CHAR_'+k,v) for k,v in PALETTE.items()}
+M['glow']=material('EyeGlow',(1,1,1,1),1)
+
+def cube_mesh(name, dimensions):
+    x,y,z=(d/2 for d in dimensions)
+    vertices=[(-x,-y,-z),(x,-y,-z),(x,y,-z),(-x,y,-z),(-x,-y,z),(x,-y,z),(x,y,z),(-x,y,z)]
+    faces=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+    mesh=bpy.data.meshes.new(name+'Mesh'); mesh.from_pydata(vertices,[],faces);mesh.update();return mesh
+
+def part(col,parent,name,loc,dim,mat,rotation=None):
+    o=bpy.data.objects.new(name,cube_mesh(name,dim));col.objects.link(o);o.parent=parent;o.location=loc;o.data.materials.append(M[mat])
+    if rotation:o.rotation_euler=rotation
+    return o
+
+def wedge(col,parent,name,loc,scale,mat,rotation=0):
+    # Tapered tufts/horns; shapes are deterministic, not randomly scattered.
+    x,y,z=(v/2 for v in scale)
+    verts=[(-x,-y,-z),(x,-y,-z),(x,y,-z),(-x,y,-z),(0,0,z)]
+    faces=[(0,3,2,1),(0,1,4),(1,2,4),(2,3,4),(3,0,4)]
+    mesh=bpy.data.meshes.new(name+'Mesh');mesh.from_pydata(verts,[],faces);mesh.update()
+    o=bpy.data.objects.new(name,mesh);col.objects.link(o);o.parent=parent;o.location=loc;o.rotation_euler[1]=rotation;o.data.materials.append(M[mat]);return o
+
+def compound(col,parent,name,loc,boxes):
+    # Satu mesh agar hide_render menyembunyikan seluruh prop sekaligus.
+    vertices=[];faces=[];mat_indices=[]; names=[]
+    for center,dim,mat in boxes:
+        if mat not in names:names.append(mat)
+        x,y,z=(v/2 for v in dim);cx,cy,cz=center;off=len(vertices)
+        vertices += [(cx+dx,cy+dy,cz+dz) for dx,dy,dz in [(-x,-y,-z),(x,-y,-z),(x,y,-z),(-x,y,-z),(-x,-y,z),(x,-y,z),(x,y,z),(-x,y,z)]]
+        faces += [tuple(off+i for i in f) for f in [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]]
+        mat_indices += [names.index(mat)]*6
+    mesh=bpy.data.meshes.new(name+'Mesh');mesh.from_pydata(vertices,[],faces);mesh.update()
+    obj=bpy.data.objects.new(name,mesh);col.objects.link(obj);obj.parent=parent;obj.location=loc
+    for n in names:mesh.materials.append(M[n])
+    for poly,idx in zip(mesh.polygons,mat_indices):poly.material_index=idx
+    return obj
+
+def teddy(col,root,name,position):
+    boxes=[((0,0,0),(.20,.12,.24),'teddy'),((0,0,.19),(.18,.13,.17),'teddy'),
+       ((-.075,0,.30),(.06,.1,.06),'teddy'),((.075,0,.30),(.06,.1,.06),'teddy'),
+       ((-.135,0,.025),(.075,.10,.17),'teddy'),((.135,0,.025),(.075,.1,.17),'teddy'),
+       ((-.045,.07,.20),(.025,.015,.025),'eye'),((.045,.07,.20),(.025,.015,.025),'eye'),
+       ((0,.075,.16),(.045,.02,.03),'cream')]
+    return compound(col,root,name,position,boxes)
+
+def create_character(col,spec):
+    name,gender,hair,shirt,pants,skin,style=spec
+    root=bpy.data.objects.new(name,None);col.objects.link(root);root.empty_display_type='PLAIN_AXES'
+    for side in (-1,1):
+        part(col,root,name+'_Leg',(side*.17,0,.31),(.31,.36,.62),pants)
+        part(col,root,name+'_Shoe',(side*.17,.035,.055),(.32,.42,.11),'white' if pants=='white' else 'black')
+        part(col,root,name+'_Arm',(side*.43,0,.91),(.20,.32,.57),shirt)
+        part(col,root,name+'_Hand',(side*.43,0,.59),(.19,.29,.12),skin)
+    part(col,root,name+'_Torso',(0,0,.93),(.65,.37,.64),shirt)
+    part(col,root,name+'_Head',(0,0,1.47),(.42,.38,.43),skin)
+    for side in (-1,1):
+        part(col,root,name+'_Eye',(side*.09,.196,1.51),(.045,.018,.065),'glow' if style=='guard' else ('iris' if name=='C10_Bibi' else 'eye'))
+        if style!='guard':part(col,root,name+'_EyeLight',(side*.09-.01,.207,1.53),(.013,.008,.014),'white')
+    if style not in ('guard','redhorn','bluehorn'):
+        part(col,root,name+'_Mouth',(0,.197,1.40),(.09,.012,.015),'eye')
+    # Rambut memanjang untuk karakter perempuan, rambut berujung runcing untuk laki-laki.
+    part(col,root,name+'_HairCap',(0,-.015,1.69),(.47,.42,.13),hair)
+    if gender=='female':
+        part(col,root,name+'_HairBack',(0,-.185,1.31),(.48,.14,.73),hair)
+        for side in (-1,1):part(col,root,name+'_HairSide',(side*.24,.02,1.34),(.12,.24,.68),hair)
+    else:
+        for i in range(5): wedge(col,root,name+'_HairSpikes',(-.20+i*.10,.02,1.77),(.13,.28,.22),hair,rotation=(i-2)*.11)
+        for i in range(3): wedge(col,root,name+'_Fringe',(-.14+i*.14,.20,1.59),(.16,.045,.22),hair,rotation=(i-1)*.17)
+    if style in ('redhorn','bluehorn'):
+        color='red' if style=='redhorn' else 'blue'
+        part(col,root,name+'_Mask',(0,.205,1.40),(.40,.05,.16),'black')
+        for side in (-1,1):
+            wedge(col,root,name+'_Horn',(side*.20,-.01,1.84),(.13,.14,.39),color,rotation=side*.3)
+            part(col,root,name+'_JacketMark',(side*.18,.192,.94),(.035,.015,.48),color,rotation=(0,side*.4,0))
+    if style in ('bear','cat'):
+        color='white' if style=='bear' else 'pink'
+        part(col,root,name+'_Hat',(0,0,1.76),(.52,.46,.16),color)
+        for side in (-1,1):
+            if style=='bear':part(col,root,name+'_BearEar',(side*.20,0,1.88),(.15,.16,.13),'white')
+            else:wedge(col,root,name+'_CatEar',(side*.20,0,1.91),(.14,.15,.26),'pink')
+    if style=='headphones' or style=='cat':
+        for side in (-1,1):part(col,root,name+'_Headphone',(side*.27,0,1.55),(.10,.27,.26),'white')
+        part(col,root,name+'_HeadphoneBand',(0,0,1.76),(.60,.08,.06),'white')
+    if style=='headphones':
+        part(col,root,name+'_Bow',(0,.21,1.07),(.22,.03,.08),'white')
+        part(col,root,name+'_BowTie',(0,.23,1.07),(.05,.04,.10),'pink')
+    if style=='cross':
+        part(col,root,name+'_CrossV',(0,.198,1.06),(.035,.025,.23),'white')
+        part(col,root,name+'_CrossH',(0,.201,1.10),(.13,.025,.035),'white')
+    if style=='star':
+        for a in (0,.785,1.57,2.355):part(col,root,name+'_Star',(0,.195,1.03),(.17,.02,.035),'black',rotation=(0,a,0))
+    if style=='shades':
+        compound(col,root,'C05_Sunglasses',(0,.215,1.52),[((-.10,0,0),(.16,.04,.08),'black'),((.10,0,0),(.16,.04,.08),'black'),((0,0,0),(.08,.04,.025),'black')])
+    if style=='guard':
+        part(col,root,name+'_Cap',(0,0,1.76),(.52,.47,.14),'black')
+        part(col,root,name+'_CapBrim',(0,.24,1.71),(.55,.18,.035),'black')
+        teddy(col,root,'Teddy_Prop',(0,.55,1.1))
+    if name=='C10_Bibi':
+        part(col,root,name+'_Bag',(0,-.23,1.00),(.32,.12,.33),'cream')
+        teddy(col,root,'C10_Teddy',(0,.40,1.12))
+    return root
+
+def fill_light(col,name,loc,energy):
+    data=bpy.data.lights.new(name,'AREA');data.energy=energy;data.color=(.55,.68,1);data.shape='DISK';data.size=7
+    o=bpy.data.objects.new(name,data);col.objects.link(o);o.location=loc
+    target=Vector((0,loc[1],1));o.rotation_euler=(target-o.location).to_track_quat('-Z','Y').to_euler()
+
+def main():
+    collisions=[n for n,*_ in CHARACTERS if bpy.data.objects.get(n)]
+    if bpy.data.collections.get(COLLECTION) or collisions or any(bpy.data.objects.get(n) for n in ('Teddy_Prop','C10_Teddy','C05_Sunglasses')):
+        raise RuntimeError('Objek karakter/prop sudah ada; tidak akan ditimpa: '+str(collisions))
+    col=bpy.data.collections.new(COLLECTION);bpy.context.scene.collection.children.link(col)
+    for spec in CHARACTERS:create_character(col,spec)
+    fill_light(col,'LIGHT_Halaman_Fill',(-4.7,-7,3.4),850)
+    fill_light(col,'LIGHT_Akhir_Fill',(4.7,24,3.4),600)
+    print('Dibuat 10 avatar prosedural dan prop yang diperlukan; tidak ada keyframe baru.')
+if __name__=='__main__':main()

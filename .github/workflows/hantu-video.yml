@@ -1,0 +1,65 @@
+name: Hantu Sekolah video
+on:
+  push:
+    paths:
+      - 'hantu-sekolah/**'
+      - '.github/workflows/hantu-video.yml'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preview:
+    if: ${{ contains(github.event.head_commit.message, '[school preview]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender, video tools, and voice package
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg xvfb libgl1-mesa-dri
+          python -m pip install edge-tts
+      - name: Make voice and subtitles
+        run: python hantu-sekolah/make_voices.py
+      - name: Build and validate Blender scene
+        run: |
+          mkdir -p hantu-sekolah/build
+          if ! xvfb-run -a blender --background --factory-startup --python-exit-code 1 --python-expr "import bpy; bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)" --python build_set.py --python hantu-sekolah/characters.py --python-expr "import bpy,os; bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('hantu-sekolah/build/hantu-sekolah.blend'))" --python roblox_story.py --python hantu-sekolah/prepare_scene.py > /tmp/school-build.log 2>&1; then
+            tail -80 /tmp/school-build.log
+            python -c 'import pathlib; s=pathlib.Path("/tmp/school-build.log").read_text(errors="replace")[-3500:]; print("::error title=School scene failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          if ! grep -q '=== VALIDASI: AMAN' /tmp/school-build.log; then
+            grep -A 35 '=== VALIDASI:' /tmp/school-build.log | tail -36
+            python -c 'import pathlib; s=pathlib.Path("/tmp/school-build.log").read_text(errors="replace"); i=s.find("=== VALIDASI:"); s=s[i:i+3000] if i>=0 else s[-3000:];print("::error title=Validation failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          grep '=== VALIDASI:' /tmp/school-build.log
+      - name: Export preview frames
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import base64,hashlib,io,json,os,pathlib,urllib.request,zipfile
+          buf=io.BytesIO()
+          with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in pathlib.Path('hantu-sekolah/build').glob('check_*.png'): z.write(p,p.name)
+              for f in ('voice_report.json','subtitle.srt'):
+                  p=pathlib.Path('hantu-sekolah/build')/f;z.write(p,p.name)
+          data=buf.getvalue();assert len(data)<6*1024*1024
+          body=json.dumps({'encoding':'base64','content':base64.b64encode(data).decode()}).encode()
+          req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs',data=body,method='POST',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+          with urllib.request.urlopen(req) as r:sha=json.load(r)['sha']
+          print('::notice title=Preview manifest::'+json.dumps({'blob':sha,'sha256':hashlib.sha256(data).hexdigest(),'size':len(data)},separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: school-scene-${{ github.run_id }}
+          path: |
+            hantu-sekolah/build/hantu-sekolah.blend
+            hantu-sekolah/build/master.wav
+            hantu-sekolah/build/subtitle.srt
+            hantu-sekolah/build/subtitles.ass
+            hantu-sekolah/build/voice_report.json
+            hantu-sekolah/build/check_*.png
+          retention-days: 5
