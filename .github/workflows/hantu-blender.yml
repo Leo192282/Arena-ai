@@ -48,14 +48,14 @@ jobs:
           grep -E "\[timeline\]|=== VALIDASI|\[check\]|\[build\]|\[characters\]|\[set\]|\[camera\]|\[OK\]|\[anim\]" /tmp/hantu-build.log || true
           ls -la build/hantu build/hantu/checks | head -30
       - name: Commit .blend + checks + log
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp /tmp/hantu-build.log build/hantu/build.log 2>/dev/null || true
           git add build/hantu/hantu-sekolah.blend build/hantu/checks build/hantu/build.log 2>/dev/null || true
-          cp /tmp/hantu-build.log build/hantu/build.log || true
-          git add build/hantu/build.log 2>/dev/null || true
-          git commit -m "chore(hantu): build scene Blender 3D + frame uji [skip ci]" || echo "tidak ada perubahan"
-          git push
+          git commit -m "chore(hantu): build scene Blender 3D + frame uji + log [skip ci]" || echo "tidak ada perubahan"
+          git push || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
