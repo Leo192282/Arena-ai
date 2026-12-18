@@ -1,0 +1,9 @@
+import React from 'react';
+import {Box} from './Primitives';
+export function PenguinKing3D({frame,press=false}:{frame:number;press?:boolean}){const bob=Math.sin(frame*.07)*.035,flap=press?-.9:Math.sin(frame*.09)*.25;return <group position={[0,1.2+bob,0]}>
+ <Box position={[0,.62,0]} size={[1.65,1.55,.95]} tex="black"/><Box position={[0,.58,.5]} size={[1.12,1.14,.12]} tex="snow"/><Box position={[0,1.65,.05]} size={[1.25,1.0,1.02]} tex="black"/>
+ <Box position={[0,1.48,.63]} size={[.58,.20,.42]} color="#e78d21"/><Box position={[0,1.34+Math.sin(frame*.1)*.03,.62]} size={[.55,.12,.37]} color="#ce7117"/>
+ {[-1,1].map(side=><React.Fragment key={side}><Box position={[side*.32,1.76,.58]} size={[.52,.25,.10]} tex="metal" metalness={.8} roughness={.18}/><Box position={[side*.32,1.76,.65]} size={[.39,.16,.05]} color="#080d1a" metalness={.7} roughness={.14}/><Box position={[side*.42,-.18,.18]} size={[.55,.22,.72]} color="#d88824"/><group position={[side*.95,1.13,0]} rotation={[side<0?-.3:flap,0,side*.5]}><Box position={[side*.16,-.42,0]} size={[.42,.95,.4]} tex="black"/>{side<0&&<group position={[-.2,-.9,.1]}><Box position={[0,0,0]} size={[.62,.65,.6]} color="#f5efe1"/>{[-.2,0,.2].map((x,i)=><Box key={i} position={[x,0,.31]} size={[.09,.62,.03]} color="#d6313d"/>)}{[-.2,0,.2].map((x,i)=><Box key={i} position={[x,.4,0]} size={[.16,.16,.16]} color="#fff3c3"/>)}</group>}</group></React.Fragment>)}
+ <Box position={[0,2.21,0]} size={[1.38,.22,1.1]} tex="gold" metalness={.9} roughness={.18}/>{[-.55,0,.55].map((x,i)=><Box key={i} position={[x,2.43,.43]} size={[.24,.35,.20]} tex="gold" metalness={.9} roughness={.18}/>)}<Box position={[0,2.22,.58]} size={[.16,.13,.09]} color="#ff323a" emissive="#d12128" emissiveIntensity={.5}/>
+ <Box position={[0,.7,-.56]} size={[1.82,1.55,.16]} tex="carpet"/><Box position={[0,1.34,-.61]} size={[1.92,.17,.22]} tex="snow"/>
+ </group>}

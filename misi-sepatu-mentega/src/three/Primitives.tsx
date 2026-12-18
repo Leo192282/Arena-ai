@@ -1,0 +1,4 @@
+import React from 'react';
+import {createPixelTexture,createBumpTexture,type Tex} from './textures';
+export type Vec=[number,number,number];
+export function Box({position,size,tex,color,rotation,metalness=0,roughness=.8,emissive,emissiveIntensity=0,opacity=1}:{position:Vec;size:Vec;tex?:Tex;color?:string;rotation?:Vec;metalness?:number;roughness?:number;emissive?:string;emissiveIntensity?:number;opacity?:number}){return <mesh position={position} rotation={rotation} castShadow receiveShadow><boxGeometry args={size}/><meshStandardMaterial color={color??'#ffffff'} map={tex?createPixelTexture(tex):undefined} bumpMap={tex?createBumpTexture(tex):undefined} bumpScale={tex?.018:0} metalness={metalness} roughness={roughness} emissive={emissive??'#000'} emissiveIntensity={emissiveIntensity} transparent={opacity<1} opacity={opacity}/></mesh>}

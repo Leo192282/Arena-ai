@@ -1,0 +1,15 @@
+{
+  "name": "misi-sepatu-mentega", "version": "1.0.0", "private": true, "type": "module",
+  "scripts": {
+    "generate:assets": "python3 scripts/generate_assets.py",
+    "preview": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts MisiSepatuMentega out/misi-sepatu-mentega.mp4 --codec h264 --pixel-format yuv420p --video-bitrate 4500k --max-rate 6000k --buffer-size 12000k",
+    "typecheck": "tsc --noEmit", "test": "python3 -m unittest discover -s tests -v"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550", "@remotion/three": "4.0.550", "remotion": "4.0.550",
+    "react": "^18.3.1", "react-dom": "^18.3.1", "three": "^0.169.0", "@react-three/fiber": "^8.17.10", "@fontsource/inter": "5.3.2"
+  },
+  "devDependencies": {"@types/react": "^18.3.0", "@types/react-dom": "^18.3.0", "@types/three": "^0.169.0", "typescript": "^5.8.3"},
+  "overrides": {"@remotion/cli":{"semver":"^7.8.6"},"@remotion/studio":{"semver":"^7.8.6"},"@remotion/studio-server":{"semver":"^7.8.6"}}
+}

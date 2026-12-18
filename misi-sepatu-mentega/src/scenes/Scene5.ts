@@ -1,0 +1,4 @@
+import type {ShotContext,Shot} from '../types';
+import {anchor,base,cue,fade,mix} from './common';
+import {easeInBack,easeOutBounce} from '../three/animUtils';
+export function Scene5({frame,scene}:ShotContext):Shot{const orig=anchor(15),sneeze=cue(scene,'hatchiii',.84),anticipate=fade(frame,Math.max(0,sneeze-85),60),hit=fade(frame,sneeze,7),slide=fade(frame,sneeze+11,58),pos:[number,number,number]=[0,orig[1]-slide*3.3,orig[2]+slide*6.5],o=base(pos);o.pose={position:pos,rotation:[slide*Math.PI*2,0,0],head:[-anticipate*.3+hit*.8,0,0],face:slide>.15?'scream':'sneeze',leftArmZ:.55+slide*.5,rightArmZ:-.55-slide*.5,leftElbow:.8,rightElbow:.8,scaleAmount:anticipate*.18-hit*.4,sweat:true,wind:slide};o.snowOnNose=hit<.3;o.speedLines=slide>.1;o.comic=hit>.1&&slide<.8?'HATCHI!':undefined;o.burst=hit>.2&&slide<.5?slide+.2:0;o.camera=mix([2,orig[1]+3,orig[2]+5.2],[5,pos[1]+4,pos[2]+8],slide);o.target=mix([0,orig[1]+2.4,orig[2]],[0,pos[1]+1.5,pos[2]],slide);return o}

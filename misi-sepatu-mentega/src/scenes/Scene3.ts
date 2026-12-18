@@ -1,0 +1,4 @@
+import type {ShotContext,Shot} from '../types';
+import {anchor,base,cue,fade} from './common';
+import {runCycle,easeInBack,easeOutBack} from '../three/animUtils';
+export function Scene3({frame,scene}:ShotContext):Shot{const pos=anchor(13),o=base(pos),start=cue(scene,'berlari',.25),run=fade(frame,start,15),cycle=runCycle(frame,.45,run),anticipation=easeInBack(fade(frame,0,20));o.pose={position:[0,pos[1]-.14*(1-run)+cycle.hip,pos[2]],rotation:[-.32*run,0,0],torso:cycle.torso,head:[cycle.head,Math.sin(frame*.04)*.1,0],face:run>.2?'determined':'confused',leftArm:cycle.leftArm,rightArm:cycle.rightArm,leftElbow:cycle.leftElbow,rightElbow:cycle.rightElbow,leftThigh:cycle.leftThigh,rightThigh:cycle.rightThigh,leftKnee:cycle.leftKnee,rightKnee:cycle.rightKnee,sweat:run>.4,wind:run,scaleAmount:anticipation*.02};o.treadOffset=run*(frame-start)*.045;o.speedLines=run>.5;o.camera=[3.5,pos[1]+3,pos[2]+7.8];return o}

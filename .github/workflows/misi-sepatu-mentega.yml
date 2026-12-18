@@ -1,0 +1,97 @@
+name: Misi Sepatu Mentega
+on:
+  push:
+    paths: ['misi-sepatu-mentega/**', '.github/workflows/misi-sepatu-mentega.yml']
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'previews or video'
+        required: true
+        type: choice
+        options: [previews, video]
+        default: previews
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: misi-sepatu-mentega/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install and test
+        working-directory: misi-sepatu-mentega
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci
+          python -m pip install -r requirements.txt
+          npm test && npm run typecheck
+      - name: Generate voices and audio
+        working-directory: misi-sepatu-mentega
+        run: |
+          if ! npm run generate:assets > generate.log 2>&1; then
+            cat generate.log
+            python3 -c 'import pathlib; s=pathlib.Path("generate.log").read_text(errors="replace")[-2600:]; print("::error title=Generate failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          cat generate.log
+          npm run typecheck
+      - name: Export generated assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 misi-sepatu-mentega/scripts/export_ci.py assets
+      - name: Render three preview frames
+        if: ${{ inputs.task == 'previews' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[render video]')) }}
+        working-directory: misi-sepatu-mentega
+        run: |
+          mkdir -p out/previews
+          python3 - <<'PY'
+          import json,subprocess,re
+          timeline=json.load(open('src/data/timeline.json'))
+          for idx,name,frac in [(0,'test-1-intro',.45),(1,'test-2-butter',.53),(6,'test-3-twist',.75)]:
+           scene=timeline['scenes'][idx];f=scene['startFrame']+int(scene['durationFrames']*frac)
+           cmd=['npx','remotion','still','src/index.ts','MisiSepatuMentega','out/previews/'+name+'.png','--frame='+str(f),'--scale=0.5','--browser-executable=/usr/bin/google-chrome','--gl=swangle','--timeout=120000']
+           r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+           if r.returncode:
+            s=re.sub(r'\x1b\[[0-9;]*m','',r.stdout).replace('\r','\n');i=s.lower().find('error');msg=(s[max(0,i-200):i+2600] if i>=0 else s[:2600]).replace('%','%25').replace('\n','%0A');print('::error title=Preview failed::'+msg,flush=True);raise SystemExit(r.returncode)
+           print('preview',name,'frame',f,flush=True)
+          PY
+      - name: Export visual checks
+        if: ${{ inputs.task == 'previews' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[render video]')) }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 misi-sepatu-mentega/scripts/export_ci.py previews
+      - name: Render and verify MP4
+        if: ${{ inputs.task == 'video' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[render video]')) }}
+        working-directory: misi-sepatu-mentega
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! npm run render -- --concurrency=2 --browser-executable=/usr/bin/google-chrome --gl=swangle --timeout=120000 > render.log 2>&1; then
+            tail -100 render.log
+            python3 -c 'import pathlib,re; s=re.sub(r"\x1b\[[0-9;]*m","",pathlib.Path("render.log").read_text(errors="replace")); i=s.lower().find("error"); s=(s[max(0,i-200):i+2600] if i>=0 else s[-2600:]);print("::error title=Video render failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          if ! python3 scripts/check_video.py > verify.log 2>&1; then
+            cat verify.log
+            python3 -c 'import pathlib;s=pathlib.Path("verify.log").read_text(errors="replace")[-2600:];print("::error title=Verification failed::"+s.replace("%","%25").replace("\n","%0A"))'
+            exit 1
+          fi
+          cat verify.log
+          cd .. && python3 misi-sepatu-mentega/scripts/export_ci.py video
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: misi-sepatu-mentega-${{ github.run_id }}
+          path: |
+            misi-sepatu-mentega/out/*.mp4
+            misi-sepatu-mentega/out/previews/*.png
+            misi-sepatu-mentega/src/data/timeline.json
+          if-no-files-found: warn

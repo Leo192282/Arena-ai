@@ -1,0 +1,4 @@
+import json,pathlib,subprocess
+root=pathlib.Path(__file__).resolve().parents[1];t=json.loads((root/'src/data/timeline.json').read_text());p=root/'out/misi-sepatu-mentega.mp4'
+r=subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(p)],check=True,capture_output=True,text=True);d=json.loads(r.stdout);v=next(s for s in d['streams'] if s['codec_type']=='video');a=next(s for s in d['streams'] if s['codec_type']=='audio');dur=float(d['format']['duration']);assert (v['width'],v['height'])==(1080,1920);assert v['codec_name']=='h264' and v['avg_frame_rate']=='30/1' and v['pix_fmt'] in ('yuv420p','yuvj420p');assert a['codec_name']=='aac';assert abs(dur-t['totalSeconds'])<.2 and t['totalFrames']>=2160
+print('::notice title=Video verified::'+json.dumps({'duration':dur,'width':v['width'],'height':v['height'],'fps':v['avg_frame_rate'],'codec':v['codec_name'],'audio':a['codec_name'],'frames':t['totalFrames'],'size':p.stat().st_size}),flush=True)

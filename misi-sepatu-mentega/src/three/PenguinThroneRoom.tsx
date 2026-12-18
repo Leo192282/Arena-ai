@@ -1,0 +1,12 @@
+import React,{useMemo} from 'react';
+import * as THREE from 'three';
+import {Box} from './Primitives';
+import {Glow} from './Atmosphere';
+import {PenguinKing3D} from './PenguinKing3D';
+function TV({mode}:{mode:'show'|'low'|'run'}){const map=useMemo(()=>{const c=document.createElement('canvas');c.width=512;c.height=288;const ctx=c.getContext('2d')!;ctx.fillStyle=mode==='low'?'#25030c':'#0c1f3b';ctx.fillRect(0,0,512,288);ctx.textAlign='center';if(mode==='show'){ctx.fillStyle='#c4a184';ctx.fillRect(90,70,75,75);ctx.fillStyle='#6fc7cb';ctx.fillRect(90,145,75,105);ctx.fillStyle='#deb28c';ctx.fillRect(320,72,75,75);ctx.fillStyle='#d2698d';ctx.fillRect(320,147,75,103);ctx.fillStyle='#fff3b8';ctx.font='bold 32px monospace';ctx.fillText('SINETRON!',256,45)}else{ctx.fillStyle=mode==='low'?'#ff465f':'#ffdf40';ctx.font='bold 48px monospace';ctx.fillText(mode==='low'?'LOW BATTERY':'LARIIII!',256,130);if(mode==='low')ctx.fillText('1%',256,205)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;return t},[mode]);return <group position={[2.7,2.6,.4]}><Box position={[0,0,0]} size={[2.6,1.8,.28]} tex="black"/><mesh position={[0,0,.15]}><planeGeometry args={[2.32,1.54]}/><meshBasicMaterial map={map}/></mesh><Glow position={[0,0,.2]} scale={4} color={mode==='low'?'#ff3c55':'#6bd6ff'} opacity={.24}/><Box position={[0,-1.15,0]} size={[.3,.55,.3]} tex="metal"/><Box position={[0,-1.45,0]} size={[1.5,.1,.7]} tex="metal"/></group>}
+export function PenguinThroneRoom({frame,mode,press}:{frame:number;mode:'show'|'low'|'run';press:boolean}){return <group position={[8,2,-3]}>
+ <Box position={[0,-.35,0]} size={[8,.7,6]} tex="stone"/><Box position={[0,.02,0]} size={[6.5,.06,4.5]} tex="carpet"/><Box position={[0,.45,-.5]} size={[2.4,.7,1.6]} tex="carpet"/><Box position={[0,1.35,-1.15]} size={[2.5,2.1,.35]} tex="carpet"/><Box position={[0,2.4,-1.15]} size={[2.7,.18,.4]} tex="gold" metalness={.8}/>
+ {[-2.8,2.8].map(x=><group key={x}><Box position={[x,.8,-2]} size={[.27,1.6,.27]} tex="gold" metalness={.75}/><Box position={[x,1.7,-2]} size={[.48,.25,.48]} tex="gold" metalness={.8}/></group>)}
+ <PenguinKing3D frame={frame} press={press}/><TV mode={mode}/>
+ <group position={[1.6,.15,1.6]}><Box position={[0,.45,0]} size={[.9,.9,.9]} tex="wood"/><Box position={[0,.95,0]} size={[.9,.1,.9]} tex="gold"/><mesh castShadow receiveShadow position={[0,1.08-(press?.1:0),0]}><cylinderGeometry args={[.27,.3,.22,16]}/><meshStandardMaterial color="#ff3339" emissive="#d80012" emissiveIntensity={.7}/></mesh></group>
+ </group>}

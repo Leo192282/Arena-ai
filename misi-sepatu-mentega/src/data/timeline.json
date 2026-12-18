@@ -1,0 +1,1375 @@
+{
+  "title": "Misi Sepatu Mentega",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 3496,
+  "totalSeconds": 116.533,
+  "voice": "id-ID-ArdiNeural",
+  "voiceRate": "+1%",
+  "voicePitch": "+0Hz",
+  "scenes": [
+    {
+      "id": 1,
+      "text": "Di sebuah tempat aneh di atas awan, Raka terbangun di puncak gunung tangga es kaca yang menjulang sampai langit. Di depannya, cuma sepuluh langkah lagi, pintu portal pulang sudah bersinar terang benderang!",
+      "audio": null,
+      "duration": 14.08,
+      "audioFrames": 423,
+      "pauseAfter": 0.4,
+      "actualPauseAfter": 0.42,
+      "startFrame": 0,
+      "durationFrames": 435,
+      "words": [
+        {
+          "text": "Di",
+          "start": 0,
+          "end": 0.1666
+        },
+        {
+          "text": "sebuah",
+          "start": 0.1666,
+          "end": 0.6665
+        },
+        {
+          "text": "tempat",
+          "start": 0.6665,
+          "end": 1.1664
+        },
+        {
+          "text": "aneh",
+          "start": 1.1664,
+          "end": 1.4996
+        },
+        {
+          "text": "di",
+          "start": 1.4996,
+          "end": 1.6663
+        },
+        {
+          "text": "atas",
+          "start": 1.6663,
+          "end": 1.9995
+        },
+        {
+          "text": "awan,",
+          "start": 1.9995,
+          "end": 2.3328
+        },
+        {
+          "text": "Raka",
+          "start": 2.3328,
+          "end": 2.666
+        },
+        {
+          "text": "terbangun",
+          "start": 2.666,
+          "end": 3.4159
+        },
+        {
+          "text": "di",
+          "start": 3.4159,
+          "end": 3.5825
+        },
+        {
+          "text": "puncak",
+          "start": 3.5825,
+          "end": 4.0824
+        },
+        {
+          "text": "gunung",
+          "start": 4.0824,
+          "end": 4.5822
+        },
+        {
+          "text": "tangga",
+          "start": 4.5822,
+          "end": 5.0821
+        },
+        {
+          "text": "es",
+          "start": 5.0821,
+          "end": 5.2488
+        },
+        {
+          "text": "kaca",
+          "start": 5.2488,
+          "end": 5.582
+        },
+        {
+          "text": "yang",
+          "start": 5.582,
+          "end": 5.9153
+        },
+        {
+          "text": "menjulang",
+          "start": 5.9153,
+          "end": 6.6651
+        },
+        {
+          "text": "sampai",
+          "start": 6.6651,
+          "end": 7.165
+        },
+        {
+          "text": "langit.",
+          "start": 7.165,
+          "end": 7.6649
+        },
+        {
+          "text": "Di",
+          "start": 7.6649,
+          "end": 7.8315
+        },
+        {
+          "text": "depannya,",
+          "start": 7.8315,
+          "end": 8.498
+        },
+        {
+          "text": "cuma",
+          "start": 8.498,
+          "end": 8.8312
+        },
+        {
+          "text": "sepuluh",
+          "start": 8.8312,
+          "end": 9.4144
+        },
+        {
+          "text": "langkah",
+          "start": 9.4144,
+          "end": 9.9976
+        },
+        {
+          "text": "lagi,",
+          "start": 9.9976,
+          "end": 10.3309
+        },
+        {
+          "text": "pintu",
+          "start": 10.3309,
+          "end": 10.7475
+        },
+        {
+          "text": "portal",
+          "start": 10.7475,
+          "end": 11.2473
+        },
+        {
+          "text": "pulang",
+          "start": 11.2473,
+          "end": 11.7472
+        },
+        {
+          "text": "sudah",
+          "start": 11.7472,
+          "end": 12.1638
+        },
+        {
+          "text": "bersinar",
+          "start": 12.1638,
+          "end": 12.8303
+        },
+        {
+          "text": "terang",
+          "start": 12.8303,
+          "end": 13.3302
+        },
+        {
+          "text": "benderang!",
+          "start": 13.3302,
+          "end": 14.08
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 2,
+      "text": "Raka tersenyum percaya diri dan langsung melangkah maju dengan gaya pahlawan. Tapi baru satu langkah, kakinya langsung meluncur liar! Saat menengok ke bawah, ternyata sepatunya sudah tertukar dengan dua balok mentega yang meleleh!",
+      "audio": null,
+      "duration": 14.52,
+      "audioFrames": 436,
+      "pauseAfter": 0.4,
+      "actualPauseAfter": 0.413,
+      "startFrame": 435,
+      "durationFrames": 448,
+      "words": [
+        {
+          "text": "Raka",
+          "start": 0,
+          "end": 0.3009
+        },
+        {
+          "text": "tersenyum",
+          "start": 0.3009,
+          "end": 0.978
+        },
+        {
+          "text": "percaya",
+          "start": 0.978,
+          "end": 1.5047
+        },
+        {
+          "text": "diri",
+          "start": 1.5047,
+          "end": 1.8056
+        },
+        {
+          "text": "dan",
+          "start": 1.8056,
+          "end": 2.0313
+        },
+        {
+          "text": "langsung",
+          "start": 2.0313,
+          "end": 2.6332
+        },
+        {
+          "text": "melangkah",
+          "start": 2.6332,
+          "end": 3.3103
+        },
+        {
+          "text": "maju",
+          "start": 3.3103,
+          "end": 3.6112
+        },
+        {
+          "text": "dengan",
+          "start": 3.6112,
+          "end": 4.0626
+        },
+        {
+          "text": "gaya",
+          "start": 4.0626,
+          "end": 4.3635
+        },
+        {
+          "text": "pahlawan.",
+          "start": 4.3635,
+          "end": 4.9654
+        },
+        {
+          "text": "Tapi",
+          "start": 4.9654,
+          "end": 5.2663
+        },
+        {
+          "text": "baru",
+          "start": 5.2663,
+          "end": 5.5673
+        },
+        {
+          "text": "satu",
+          "start": 5.5673,
+          "end": 5.8682
+        },
+        {
+          "text": "langkah,",
+          "start": 5.8682,
+          "end": 6.3948
+        },
+        {
+          "text": "kakinya",
+          "start": 6.3948,
+          "end": 6.9215
+        },
+        {
+          "text": "langsung",
+          "start": 6.9215,
+          "end": 7.5233
+        },
+        {
+          "text": "meluncur",
+          "start": 7.5233,
+          "end": 8.1252
+        },
+        {
+          "text": "liar!",
+          "start": 8.1252,
+          "end": 8.4261
+        },
+        {
+          "text": "Saat",
+          "start": 8.4261,
+          "end": 8.727
+        },
+        {
+          "text": "menengok",
+          "start": 8.727,
+          "end": 9.3289
+        },
+        {
+          "text": "ke",
+          "start": 9.3289,
+          "end": 9.4794
+        },
+        {
+          "text": "bawah,",
+          "start": 9.4794,
+          "end": 9.8555
+        },
+        {
+          "text": "ternyata",
+          "start": 9.8555,
+          "end": 10.4574
+        },
+        {
+          "text": "sepatunya",
+          "start": 10.4574,
+          "end": 11.1345
+        },
+        {
+          "text": "sudah",
+          "start": 11.1345,
+          "end": 11.5107
+        },
+        {
+          "text": "tertukar",
+          "start": 11.5107,
+          "end": 12.1125
+        },
+        {
+          "text": "dengan",
+          "start": 12.1125,
+          "end": 12.5639
+        },
+        {
+          "text": "dua",
+          "start": 12.5639,
+          "end": 12.7896
+        },
+        {
+          "text": "balok",
+          "start": 12.7896,
+          "end": 13.1658
+        },
+        {
+          "text": "mentega",
+          "start": 13.1658,
+          "end": 13.6924
+        },
+        {
+          "text": "yang",
+          "start": 13.6924,
+          "end": 13.9934
+        },
+        {
+          "text": "meleleh!",
+          "start": 13.9934,
+          "end": 14.52
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 3,
+      "text": "Tidak mau menyerah, Raka mengambil ancang-ancang dan berlari sekuat tenaga! Kakinya bergerak secepat kilat, syalnya berkibar kencang, tapi anehnya dia sama sekali tidak maju walau cuma satu senti!",
+      "audio": null,
+      "duration": 12.32,
+      "audioFrames": 370,
+      "pauseAfter": 0.4,
+      "actualPauseAfter": 0.413,
+      "startFrame": 883,
+      "durationFrames": 382,
+      "words": [
+        {
+          "text": "Tidak",
+          "start": 0,
+          "end": 0.3779
+        },
+        {
+          "text": "mau",
+          "start": 0.3779,
+          "end": 0.6047
+        },
+        {
+          "text": "menyerah,",
+          "start": 0.6047,
+          "end": 1.2093
+        },
+        {
+          "text": "Raka",
+          "start": 1.2093,
+          "end": 1.5117
+        },
+        {
+          "text": "mengambil",
+          "start": 1.5117,
+          "end": 2.1919
+        },
+        {
+          "text": "ancang-ancang",
+          "start": 2.1919,
+          "end": 3.0989
+        },
+        {
+          "text": "dan",
+          "start": 3.0989,
+          "end": 3.3256
+        },
+        {
+          "text": "berlari",
+          "start": 3.3256,
+          "end": 3.8547
+        },
+        {
+          "text": "sekuat",
+          "start": 3.8547,
+          "end": 4.3082
+        },
+        {
+          "text": "tenaga!",
+          "start": 4.3082,
+          "end": 4.7617
+        },
+        {
+          "text": "Kakinya",
+          "start": 4.7617,
+          "end": 5.2908
+        },
+        {
+          "text": "bergerak",
+          "start": 5.2908,
+          "end": 5.8955
+        },
+        {
+          "text": "secepat",
+          "start": 5.8955,
+          "end": 6.4245
+        },
+        {
+          "text": "kilat,",
+          "start": 6.4245,
+          "end": 6.8025
+        },
+        {
+          "text": "syalnya",
+          "start": 6.8025,
+          "end": 7.3315
+        },
+        {
+          "text": "berkibar",
+          "start": 7.3315,
+          "end": 7.9362
+        },
+        {
+          "text": "kencang,",
+          "start": 7.9362,
+          "end": 8.4653
+        },
+        {
+          "text": "tapi",
+          "start": 8.4653,
+          "end": 8.7676
+        },
+        {
+          "text": "anehnya",
+          "start": 8.7676,
+          "end": 9.2967
+        },
+        {
+          "text": "dia",
+          "start": 9.2967,
+          "end": 9.5234
+        },
+        {
+          "text": "sama",
+          "start": 9.5234,
+          "end": 9.8258
+        },
+        {
+          "text": "sekali",
+          "start": 9.8258,
+          "end": 10.2793
+        },
+        {
+          "text": "tidak",
+          "start": 10.2793,
+          "end": 10.6572
+        },
+        {
+          "text": "maju",
+          "start": 10.6572,
+          "end": 10.9595
+        },
+        {
+          "text": "walau",
+          "start": 10.9595,
+          "end": 11.3374
+        },
+        {
+          "text": "cuma",
+          "start": 11.3374,
+          "end": 11.6398
+        },
+        {
+          "text": "satu",
+          "start": 11.6398,
+          "end": 11.9421
+        },
+        {
+          "text": "senti!",
+          "start": 11.9421,
+          "end": 12.32
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 4,
+      "text": "Oke, ganti strategi! Raka tiarap dan merangkak pelan-pelan seperti cicak ninja. Satu tangga, dua tangga, tiga tangga... keringat dingin menetes deras, dan ujung jarinya hampir menyentuh portal emas itu!",
+      "audio": null,
+      "duration": 12.76,
+      "audioFrames": 383,
+      "pauseAfter": 0.5,
+      "actualPauseAfter": 0.507,
+      "startFrame": 1265,
+      "durationFrames": 398,
+      "words": [
+        {
+          "text": "Oke,",
+          "start": 0,
+          "end": 0.2348
+        },
+        {
+          "text": "ganti",
+          "start": 0.2348,
+          "end": 0.6263
+        },
+        {
+          "text": "strategi!",
+          "start": 0.6263,
+          "end": 1.2525
+        },
+        {
+          "text": "Raka",
+          "start": 1.2525,
+          "end": 1.5656
+        },
+        {
+          "text": "tiarap",
+          "start": 1.5656,
+          "end": 2.0353
+        },
+        {
+          "text": "dan",
+          "start": 2.0353,
+          "end": 2.2702
+        },
+        {
+          "text": "merangkak",
+          "start": 2.2702,
+          "end": 2.9747
+        },
+        {
+          "text": "pelan-pelan",
+          "start": 2.9747,
+          "end": 3.7575
+        },
+        {
+          "text": "seperti",
+          "start": 3.7575,
+          "end": 4.3055
+        },
+        {
+          "text": "cicak",
+          "start": 4.3055,
+          "end": 4.6969
+        },
+        {
+          "text": "ninja.",
+          "start": 4.6969,
+          "end": 5.0883
+        },
+        {
+          "text": "Satu",
+          "start": 5.0883,
+          "end": 5.4015
+        },
+        {
+          "text": "tangga,",
+          "start": 5.4015,
+          "end": 5.8712
+        },
+        {
+          "text": "dua",
+          "start": 5.8712,
+          "end": 6.106
+        },
+        {
+          "text": "tangga,",
+          "start": 6.106,
+          "end": 6.5757
+        },
+        {
+          "text": "tiga",
+          "start": 6.5757,
+          "end": 6.8888
+        },
+        {
+          "text": "tangga...",
+          "start": 6.8888,
+          "end": 7.3585
+        },
+        {
+          "text": "keringat",
+          "start": 7.3585,
+          "end": 7.9848
+        },
+        {
+          "text": "dingin",
+          "start": 7.9848,
+          "end": 8.4545
+        },
+        {
+          "text": "menetes",
+          "start": 8.4545,
+          "end": 9.0025
+        },
+        {
+          "text": "deras,",
+          "start": 9.0025,
+          "end": 9.3939
+        },
+        {
+          "text": "dan",
+          "start": 9.3939,
+          "end": 9.6287
+        },
+        {
+          "text": "ujung",
+          "start": 9.6287,
+          "end": 10.0201
+        },
+        {
+          "text": "jarinya",
+          "start": 10.0201,
+          "end": 10.5681
+        },
+        {
+          "text": "hampir",
+          "start": 10.5681,
+          "end": 11.0378
+        },
+        {
+          "text": "menyentuh",
+          "start": 11.0378,
+          "end": 11.7423
+        },
+        {
+          "text": "portal",
+          "start": 11.7423,
+          "end": 12.212
+        },
+        {
+          "text": "emas",
+          "start": 12.212,
+          "end": 12.5252
+        },
+        {
+          "text": "itu!",
+          "start": 12.5252,
+          "end": 12.76
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 5,
+      "text": "Sedikit lagi! Tapi tepat di detik terakhir, sebutir salju mungil jatuh tepat di ujung hidungnya. Raka menarik napas dalam-dalam, berusaha mati-matian menahannya... lalu... HATCHIII!",
+      "audio": null,
+      "duration": 10.56,
+      "audioFrames": 317,
+      "pauseAfter": 0.4,
+      "actualPauseAfter": 2.507,
+      "startFrame": 1663,
+      "durationFrames": 392,
+      "words": [
+        {
+          "text": "Sedikit",
+          "start": 0,
+          "end": 0.5098
+        },
+        {
+          "text": "lagi!",
+          "start": 0.5098,
+          "end": 0.8011
+        },
+        {
+          "text": "Tapi",
+          "start": 0.8011,
+          "end": 1.0924
+        },
+        {
+          "text": "tepat",
+          "start": 1.0924,
+          "end": 1.4566
+        },
+        {
+          "text": "di",
+          "start": 1.4566,
+          "end": 1.6022
+        },
+        {
+          "text": "detik",
+          "start": 1.6022,
+          "end": 1.9663
+        },
+        {
+          "text": "terakhir,",
+          "start": 1.9663,
+          "end": 2.549
+        },
+        {
+          "text": "sebutir",
+          "start": 2.549,
+          "end": 3.0588
+        },
+        {
+          "text": "salju",
+          "start": 3.0588,
+          "end": 3.4229
+        },
+        {
+          "text": "mungil",
+          "start": 3.4229,
+          "end": 3.8599
+        },
+        {
+          "text": "jatuh",
+          "start": 3.8599,
+          "end": 4.224
+        },
+        {
+          "text": "tepat",
+          "start": 4.224,
+          "end": 4.5881
+        },
+        {
+          "text": "di",
+          "start": 4.5881,
+          "end": 4.7338
+        },
+        {
+          "text": "ujung",
+          "start": 4.7338,
+          "end": 5.0979
+        },
+        {
+          "text": "hidungnya.",
+          "start": 5.0979,
+          "end": 5.7534
+        },
+        {
+          "text": "Raka",
+          "start": 5.7534,
+          "end": 6.0447
+        },
+        {
+          "text": "menarik",
+          "start": 6.0447,
+          "end": 6.5545
+        },
+        {
+          "text": "napas",
+          "start": 6.5545,
+          "end": 6.9186
+        },
+        {
+          "text": "dalam-dalam,",
+          "start": 6.9186,
+          "end": 7.6469
+        },
+        {
+          "text": "berusaha",
+          "start": 7.6469,
+          "end": 8.2295
+        },
+        {
+          "text": "mati-matian",
+          "start": 8.2295,
+          "end": 8.9578
+        },
+        {
+          "text": "menahannya...",
+          "start": 8.9578,
+          "end": 9.6861
+        },
+        {
+          "text": "lalu...",
+          "start": 9.6861,
+          "end": 9.9774
+        },
+        {
+          "text": "HATCHIII!",
+          "start": 9.9774,
+          "end": 10.56
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 6,
+      "text": "Raka menghantam tumpukan salju di bawah sambil pusing tujuh keliling. Tapi saat melihat ke samping tangga, matanya langsung melotot! Kenapa ada roda gigi raksasa dan kabel listrik kuning di gunung es ini?",
+      "audio": null,
+      "duration": 14.08,
+      "audioFrames": 423,
+      "pauseAfter": 0.5,
+      "actualPauseAfter": 0.52,
+      "startFrame": 2055,
+      "durationFrames": 438,
+      "words": [
+        {
+          "text": "Raka",
+          "start": 0,
+          "end": 0.3333
+        },
+        {
+          "text": "menghantam",
+          "start": 0.3333,
+          "end": 1.1664
+        },
+        {
+          "text": "tumpukan",
+          "start": 1.1664,
+          "end": 1.8329
+        },
+        {
+          "text": "salju",
+          "start": 1.8329,
+          "end": 2.2495
+        },
+        {
+          "text": "di",
+          "start": 2.2495,
+          "end": 2.4161
+        },
+        {
+          "text": "bawah",
+          "start": 2.4161,
+          "end": 2.8327
+        },
+        {
+          "text": "sambil",
+          "start": 2.8327,
+          "end": 3.3325
+        },
+        {
+          "text": "pusing",
+          "start": 3.3325,
+          "end": 3.8324
+        },
+        {
+          "text": "tujuh",
+          "start": 3.8324,
+          "end": 4.249
+        },
+        {
+          "text": "keliling.",
+          "start": 4.249,
+          "end": 4.9155
+        },
+        {
+          "text": "Tapi",
+          "start": 4.9155,
+          "end": 5.2488
+        },
+        {
+          "text": "saat",
+          "start": 5.2488,
+          "end": 5.582
+        },
+        {
+          "text": "melihat",
+          "start": 5.582,
+          "end": 6.1652
+        },
+        {
+          "text": "ke",
+          "start": 6.1652,
+          "end": 6.3318
+        },
+        {
+          "text": "samping",
+          "start": 6.3318,
+          "end": 6.915
+        },
+        {
+          "text": "tangga,",
+          "start": 6.915,
+          "end": 7.4149
+        },
+        {
+          "text": "matanya",
+          "start": 7.4149,
+          "end": 7.9981
+        },
+        {
+          "text": "langsung",
+          "start": 7.9981,
+          "end": 8.6646
+        },
+        {
+          "text": "melotot!",
+          "start": 8.6646,
+          "end": 9.2478
+        },
+        {
+          "text": "Kenapa",
+          "start": 9.2478,
+          "end": 9.7477
+        },
+        {
+          "text": "ada",
+          "start": 9.7477,
+          "end": 9.9976
+        },
+        {
+          "text": "roda",
+          "start": 9.9976,
+          "end": 10.3309
+        },
+        {
+          "text": "gigi",
+          "start": 10.3309,
+          "end": 10.6641
+        },
+        {
+          "text": "raksasa",
+          "start": 10.6641,
+          "end": 11.2473
+        },
+        {
+          "text": "dan",
+          "start": 11.2473,
+          "end": 11.4973
+        },
+        {
+          "text": "kabel",
+          "start": 11.4973,
+          "end": 11.9138
+        },
+        {
+          "text": "listrik",
+          "start": 11.9138,
+          "end": 12.497
+        },
+        {
+          "text": "kuning",
+          "start": 12.497,
+          "end": 12.9969
+        },
+        {
+          "text": "di",
+          "start": 12.9969,
+          "end": 13.1636
+        },
+        {
+          "text": "gunung",
+          "start": 13.1636,
+          "end": 13.6634
+        },
+        {
+          "text": "es",
+          "start": 13.6634,
+          "end": 13.8301
+        },
+        {
+          "text": "ini?",
+          "start": 13.8301,
+          "end": 14.08
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 7,
+      "text": "Kamera pun mundur jauh... dan ternyata, gunung es ini bukan tempat magis, melainkan treadmill raksasa! Portal emasnya cuma lampu neon dilakban! Dan listriknya dipakai menyalakan TV milik seekor Raja Penguin yang asyik menonton sinetron sambil makan popcorn!",
+      "audio": null,
+      "duration": 16.28,
+      "audioFrames": 489,
+      "pauseAfter": 0.5,
+      "actualPauseAfter": 0.52,
+      "startFrame": 2493,
+      "durationFrames": 504,
+      "words": [
+        {
+          "text": "Kamera",
+          "start": 0,
+          "end": 0.4586
+        },
+        {
+          "text": "pun",
+          "start": 0.4586,
+          "end": 0.6879
+        },
+        {
+          "text": "mundur",
+          "start": 0.6879,
+          "end": 1.1465
+        },
+        {
+          "text": "jauh...",
+          "start": 1.1465,
+          "end": 1.4522
+        },
+        {
+          "text": "dan",
+          "start": 1.4522,
+          "end": 1.6815
+        },
+        {
+          "text": "ternyata,",
+          "start": 1.6815,
+          "end": 2.293
+        },
+        {
+          "text": "gunung",
+          "start": 2.293,
+          "end": 2.7515
+        },
+        {
+          "text": "es",
+          "start": 2.7515,
+          "end": 2.9044
+        },
+        {
+          "text": "ini",
+          "start": 2.9044,
+          "end": 3.1337
+        },
+        {
+          "text": "bukan",
+          "start": 3.1337,
+          "end": 3.5159
+        },
+        {
+          "text": "tempat",
+          "start": 3.5159,
+          "end": 3.9745
+        },
+        {
+          "text": "magis,",
+          "start": 3.9745,
+          "end": 4.3566
+        },
+        {
+          "text": "melainkan",
+          "start": 4.3566,
+          "end": 5.0445
+        },
+        {
+          "text": "treadmill",
+          "start": 5.0445,
+          "end": 5.7324
+        },
+        {
+          "text": "raksasa!",
+          "start": 5.7324,
+          "end": 6.2674
+        },
+        {
+          "text": "Portal",
+          "start": 6.2674,
+          "end": 6.726
+        },
+        {
+          "text": "emasnya",
+          "start": 6.726,
+          "end": 7.261
+        },
+        {
+          "text": "cuma",
+          "start": 7.261,
+          "end": 7.5668
+        },
+        {
+          "text": "lampu",
+          "start": 7.5668,
+          "end": 7.9489
+        },
+        {
+          "text": "neon",
+          "start": 7.9489,
+          "end": 8.2546
+        },
+        {
+          "text": "dilakban!",
+          "start": 8.2546,
+          "end": 8.8661
+        },
+        {
+          "text": "Dan",
+          "start": 8.8661,
+          "end": 9.0954
+        },
+        {
+          "text": "listriknya",
+          "start": 9.0954,
+          "end": 9.8597
+        },
+        {
+          "text": "dipakai",
+          "start": 9.8597,
+          "end": 10.3947
+        },
+        {
+          "text": "menyalakan",
+          "start": 10.3947,
+          "end": 11.1591
+        },
+        {
+          "text": "TV",
+          "start": 11.1591,
+          "end": 11.3119
+        },
+        {
+          "text": "milik",
+          "start": 11.3119,
+          "end": 11.6941
+        },
+        {
+          "text": "seekor",
+          "start": 11.6941,
+          "end": 12.1527
+        },
+        {
+          "text": "Raja",
+          "start": 12.1527,
+          "end": 12.4584
+        },
+        {
+          "text": "Penguin",
+          "start": 12.4584,
+          "end": 12.9934
+        },
+        {
+          "text": "yang",
+          "start": 12.9934,
+          "end": 13.2992
+        },
+        {
+          "text": "asyik",
+          "start": 13.2992,
+          "end": 13.6813
+        },
+        {
+          "text": "menonton",
+          "start": 13.6813,
+          "end": 14.2928
+        },
+        {
+          "text": "sinetron",
+          "start": 14.2928,
+          "end": 14.9042
+        },
+        {
+          "text": "sambil",
+          "start": 14.9042,
+          "end": 15.3628
+        },
+        {
+          "text": "makan",
+          "start": 15.3628,
+          "end": 15.745
+        },
+        {
+          "text": "popcorn!",
+          "start": 15.745,
+          "end": 16.28
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 8,
+      "text": "Tiba-tiba layar TV mati dan muncul tulisan baterai lemah karena Raka berhenti lari! Sang Raja Penguin dengan santai menekan tombol merah besar, tangga kembali berputar kencang, dan dia berteriak: Ayo lari lagi, sinetronku lagi seru-serunya!",
+      "audio": null,
+      "duration": 15.4,
+      "audioFrames": 462,
+      "pauseAfter": 1.2,
+      "actualPauseAfter": 1.233,
+      "startFrame": 2997,
+      "durationFrames": 499,
+      "words": [
+        {
+          "text": "Tiba-tiba",
+          "start": 0,
+          "end": 0.6222
+        },
+        {
+          "text": "layar",
+          "start": 0.6222,
+          "end": 1.0111
+        },
+        {
+          "text": "TV",
+          "start": 1.0111,
+          "end": 1.1667
+        },
+        {
+          "text": "mati",
+          "start": 1.1667,
+          "end": 1.4778
+        },
+        {
+          "text": "dan",
+          "start": 1.4778,
+          "end": 1.7111
+        },
+        {
+          "text": "muncul",
+          "start": 1.7111,
+          "end": 2.1778
+        },
+        {
+          "text": "tulisan",
+          "start": 2.1778,
+          "end": 2.7222
+        },
+        {
+          "text": "baterai",
+          "start": 2.7222,
+          "end": 3.2667
+        },
+        {
+          "text": "lemah",
+          "start": 3.2667,
+          "end": 3.6556
+        },
+        {
+          "text": "karena",
+          "start": 3.6556,
+          "end": 4.1222
+        },
+        {
+          "text": "Raka",
+          "start": 4.1222,
+          "end": 4.4333
+        },
+        {
+          "text": "berhenti",
+          "start": 4.4333,
+          "end": 5.0556
+        },
+        {
+          "text": "lari!",
+          "start": 5.0556,
+          "end": 5.3667
+        },
+        {
+          "text": "Sang",
+          "start": 5.3667,
+          "end": 5.6778
+        },
+        {
+          "text": "Raja",
+          "start": 5.6778,
+          "end": 5.9889
+        },
+        {
+          "text": "Penguin",
+          "start": 5.9889,
+          "end": 6.5333
+        },
+        {
+          "text": "dengan",
+          "start": 6.5333,
+          "end": 7.0
+        },
+        {
+          "text": "santai",
+          "start": 7.0,
+          "end": 7.4667
+        },
+        {
+          "text": "menekan",
+          "start": 7.4667,
+          "end": 8.0111
+        },
+        {
+          "text": "tombol",
+          "start": 8.0111,
+          "end": 8.4778
+        },
+        {
+          "text": "merah",
+          "start": 8.4778,
+          "end": 8.8667
+        },
+        {
+          "text": "besar,",
+          "start": 8.8667,
+          "end": 9.2556
+        },
+        {
+          "text": "tangga",
+          "start": 9.2556,
+          "end": 9.7222
+        },
+        {
+          "text": "kembali",
+          "start": 9.7222,
+          "end": 10.2667
+        },
+        {
+          "text": "berputar",
+          "start": 10.2667,
+          "end": 10.8889
+        },
+        {
+          "text": "kencang,",
+          "start": 10.8889,
+          "end": 11.4333
+        },
+        {
+          "text": "dan",
+          "start": 11.4333,
+          "end": 11.6667
+        },
+        {
+          "text": "dia",
+          "start": 11.6667,
+          "end": 11.9
+        },
+        {
+          "text": "berteriak:",
+          "start": 11.9,
+          "end": 12.6
+        },
+        {
+          "text": "Ayo",
+          "start": 12.6,
+          "end": 12.8333
+        },
+        {
+          "text": "lari",
+          "start": 12.8333,
+          "end": 13.1444
+        },
+        {
+          "text": "lagi,",
+          "start": 13.1444,
+          "end": 13.4556
+        },
+        {
+          "text": "sinetronku",
+          "start": 13.4556,
+          "end": 14.2333
+        },
+        {
+          "text": "lagi",
+          "start": 14.2333,
+          "end": 14.5444
+        },
+        {
+          "text": "seru-serunya!",
+          "start": 14.5444,
+          "end": 15.4
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    }
+  ]
+}
