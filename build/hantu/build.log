@@ -1,16 +1,14 @@
-00:18.998  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png'
-00:26.022  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png'
-00:33.508  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png'
-00:40.381  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1545.png'
-00:47.444  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png'
-00:52.755  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png'
+00:19.707  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png'
+00:26.861  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png'
+00:34.459  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png'
+00:41.425  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1545.png'
+00:48.489  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png'
+00:53.864  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png'
 [set] 3D set dibuat
-[characters] 10 avatar + Teddy_Prop + C10_Teddy + C05_Sunglasses dibuat (775 objek)
+[characters] 10 avatar + Teddy_Prop + C10_Teddy + C05_Sunglasses dibuat (776 objek)
 [anim] keyframe karakter + lampu + EyeGlow + visibilitas + lompat bicara selesai
 [camera] 28 kamera, 28 marker
-[warn] compositor bloom gagal: Error: Node type CompositorNodeComposite undefined
-
-[build] scene selesai: 814 objek, 191 material
+[build] scene selesai: 815 objek, 191 material
 Info: Saved as "hantu-sekolah.blend"
 [OK] .blend tersimpan: /home/runner/work/Arena-ai/Arena-ai/build/hantu/hantu-sekolah.blend
 [timeline] march=1035 shadow_walk=1545 bibi_run=829 shadow_leave=2579
