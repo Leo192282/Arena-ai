@@ -1,0 +1,6 @@
+node_modules/
+out/
+public/audio/
+src/data/timeline.json
+__pycache__/
+*.pyc

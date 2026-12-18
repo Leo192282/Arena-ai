@@ -8,26 +8,61 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: face-id-gagal/package-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Check Edge voice connectivity
+      - name: Install dependencies and test generator
+        working-directory: face-id-gagal
         run: |
-          python -m pip install 'edge-tts>=7.2,<8'
-          python - <<'PY'
-          import asyncio,edge_tts
-          async def check():
-              try:
-                  size=0
-                  async for part in edge_tts.Communicate('Halo, tes suara.', 'id-ID-ArdiNeural', boundary='WordBoundary', connect_timeout=15, receive_timeout=30, max_retries=1).stream():
-                      if part['type']=='audio': size+=len(part['data'])
-                  if not size: raise RuntimeError('No audio received')
-                  print(f'::notice title=Edge Voice::Successfully generated {size} audio bytes')
-              except Exception as e:
-                  print('::error title=Edge Voice failed::'+str(e).replace('%','%25').replace('\n','%0A'))
-                  raise
-          asyncio.run(check())
+          npm ci
+          python -m pip install -r requirements.txt
+          npm test
+      - name: Generate voice and sound
+        working-directory: face-id-gagal
+        run: |
+          if ! npm run generate:assets > generate.log 2>&1; then
+            cat generate.log
+            python3 -c 'import pathlib; s=pathlib.Path("generate.log").read_text(errors="replace")[-16000:]; print("::error title=Audio generation failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          cat generate.log
+          npm run typecheck
+      - name: Export generated assets before rendering
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 face-id-gagal/scripts/export_results.py
+      - name: Render portrait video
+        working-directory: face-id-gagal
+        run: |
+          if ! npm run render -- --concurrency=2 --browser-executable=/usr/bin/google-chrome --chrome-mode=chrome-for-testing > render.log 2>&1; then
+            tail -100 render.log
+            python3 -c 'import pathlib; s=pathlib.Path("render.log").read_text(errors="replace")[-18000:]; print("::error title=Render failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          tail -25 render.log
+          python3 scripts/check_video.py
+          python3 - <<'PY'
+          import json,subprocess
+          t=json.load(open('src/data/timeline.json'))
+          for index,name in [(0,'hook'),(3,'icu'),(4,'twist')]:
+              scene=t['scenes'][index];at=(scene['startFrame']+int(scene['audioFrames']*.65))/30
+              subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',str(at),'-i','out/face-id-gagal.mp4','-frames:v','1','-q:v','3',f'out/preview-{name}.jpg'],check=True)
           PY
+      - name: Export video and visual checks
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 face-id-gagal/scripts/export_results.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: face-id-gagal
+          path: |
+            face-id-gagal/out/face-id-gagal.mp4
+            face-id-gagal/out/generated-assets.zip

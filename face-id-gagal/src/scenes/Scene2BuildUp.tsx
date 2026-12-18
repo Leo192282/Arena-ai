@@ -1,0 +1,15 @@
+import {interpolate,useCurrentFrame} from 'remotion';
+import type {SceneTiming} from '../types';
+import {clamp,cue,fade} from '../util';
+import {PhoneMockup} from '../components/PhoneMockup';
+import {SceneFrame,MicroLabel} from '../components/SceneFrame';
+export function Scene2BuildUp({scene}:{scene:SceneTiming}){
+ const f=useCurrentFrame(),dog=cue(scene,'anjingku',.48),wife=cue(scene,'istriku',.75),pin=cue(scene,'PIN',.30);
+ const showPin=1-fade(f,dog,12),showDog=fade(f,dog,12)*(1-fade(f,wife,12)),showQuote=fade(f,wife,18);
+ return <SceneFrame frames={scene.durationFrames} tint="#744150"><MicroLabel number="02" title="GEJALA"/>
+ <div style={{opacity:showPin}}><PhoneMockup><div style={{position:'absolute',inset:0,background:'linear-gradient(#101b28,#080a0f)'}}/><div style={{position:'absolute',top:188,width:'100%',textAlign:'center',fontSize:29,color:'#e7eef8'}}>Masukkan Kode Sandi</div><div style={{position:'absolute',top:290,left:0,right:0,display:'flex',justifyContent:'center',gap:27}}>{[0,1,2,3,4,5].map(i=><div key={i} style={{width:20,height:20,border:'2px solid #f5f8fa',borderRadius:'50%',background:f>=pin+i*4?'#f5f8fa':'transparent'}}/>)}</div><div style={{position:'absolute',top:430,left:105,right:105,display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'30px 24px'}}>{['1','2','3','4','5','6','7','8','9','','0',''].map((v,i)=><div key={i} style={{width:100,height:100,borderRadius:'50%',background:v?'#ffffff16':'transparent',display:'grid',placeItems:'center',fontSize:43,color:'#fafafa'}}>{v}</div>)}</div></PhoneMockup></div>
+ <div style={{position:'absolute',inset:0,opacity:showDog,background:'radial-gradient(ellipse at center,#66152388,transparent 65%)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:60}}><div style={{fontFamily:'JetBrains Mono,monospace',color:'#ff5468',fontSize:20,letterSpacing:6}}>SESUATU TERASA SALAH</div><div style={{height:210,display:'flex',alignItems:'center',gap:7}}>{[...Array(37)].map((_,i)=><div key={i} style={{width:8,height:18+Math.abs(Math.sin(i*1.3+f*.35))*150*Math.sin(Math.PI*i/36),borderRadius:8,background:`rgba(255,65,80,${.3+(i%3)*.15})`}}/>)}</div><div style={{fontSize:22,letterSpacing:3,color:'#e6c1c3aa'}}>SUARA DI BALIK PINTU</div></div>
+ <div style={{position:'absolute',inset:0,opacity:showQuote,display:'flex',flexDirection:'column',justifyContent:'center',alignItems:'center',padding:'0 100px',textAlign:'center',background:'radial-gradient(ellipse at center,#30344388,transparent 65%)'}}><div style={{color:'#ff8290',fontSize:25,letterSpacing:5,marginBottom:50}}>SUARA ISTRIKU</div><div style={{fontFamily:'Georgia, serif',fontStyle:'italic',fontSize:80,lineHeight:1.18,color:'#fff6f2'}}>“Syukurlah kamu masih di sini.”</div><div style={{height:2,width:100,background:'#ff6873',marginTop:65}}/></div>
+ {[...Array(18)].map((_,i)=><div key={i} style={{opacity:showQuote*.4,position:'absolute',left:`${(i*41)%100}%`,top:`${20+((i*37+f*.15)%60)}%`,width:4,height:4,borderRadius:'50%',background:'#fff8e7'}}/>)}
+ </SceneFrame>;
+}
