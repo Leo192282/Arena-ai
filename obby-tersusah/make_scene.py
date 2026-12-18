@@ -88,15 +88,16 @@ def pose(o,f,loc=None,rot=None,scale=None,interp='BEZIER'):
     if rot is not None:key(o,'rotation_euler',f,rot,interp)
     if scale is not None:key(o,'scale',f,scale,interp)
 
-def anim_run(c,f0,f1,slow=False):
+def anim_run(c,f0,f1,slow=False,arms=True):
     # Opposed, smooth arm/leg swings; knees flex on the swing, not on the planted leg.
     period=40 if slow else 24
     for f in range(f0,f1+1,2):
         phase=2*math.pi*(f-f0)/period
         for k,side in enumerate((-1,1)):
             swing=math.sin(phase)*side
-            pose(c.arms[k],f,rot=(-.46*swing-.12,0,.1*side),interp='LINEAR')
-            pose(c.elbows[k],f,rot=(-.35-.2*max(0,swing),0,0),interp='LINEAR')
+            if arms:
+                pose(c.arms[k],f,rot=(-.46*swing-.12,0,.1*side),interp='LINEAR')
+                pose(c.elbows[k],f,rot=(-.35-.2*max(0,swing),0,0),interp='LINEAR')
             pose(c.legs[k],f,rot=(.34*swing,0,0),interp='LINEAR')
             pose(c.knees[k],f,rot=(.04+.28*max(0,-swing),0,0),interp='LINEAR')
 
@@ -214,7 +215,7 @@ jump(budi,at(2,.74),at(2,.92),15,17.2,.20,.215,.55)
 pose(budi.torso,at(2,.31),scale=(1,1,.83)); pose(budi.torso,at(2,.39),scale=(1,1,1))
 # Use small mirrored strides on a bridge wide enough for both feet.
 pose(budi.root,start(3),loc=(0,18.2,.25),rot=(0,0,math.pi),interp='LINEAR')
-pose(budi.root,end(3),loc=(0,21.8,.25),interp='LINEAR'); anim_run(budi,start(3),end(3),True)
+pose(budi.root,end(3),loc=(0,21.8,.25),interp='LINEAR'); anim_run(budi,start(3),end(3),True,arms=False)
 for side,a in zip((-1,1),budi.arms):
     for f in range(start(3),end(3)+1,6): pose(a,f,rot=(.08*math.sin(f*.08),side*(1.0+.08*math.sin(f*.1)),0),interp='LINEAR')
 pose(budi.root,start(4),loc=(0,21.8,.25),rot=(0,0,math.pi))
