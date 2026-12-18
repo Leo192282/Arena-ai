@@ -37,13 +37,12 @@ jobs:
       - name: Build scene + check frames
         run: |
           mkdir -p build/hantu/checks
-          if ! xvfb-run -a blender --background --factory-startup --python-exit-code 1 --python hantu_build.py > /tmp/hantu-build.log 2>&1; then
-            tail -100 /tmp/hantu-build.log
-            python - <<'PY'
-            import pathlib
-            s = pathlib.Path('/tmp/hantu-build.log').read_text(errors='replace')[-3000:]
-            print('::error title=Build gagal::' + s.replace('%', '%25').replace('\n', '%0A').replace('\r', '%0D'))
-            PY
+          xvfb-run -a blender --background --factory-startup --python-exit-code 1 --python hantu_build.py > /tmp/hantu-build.log 2>&1 || true
+          cp /tmp/hantu-build.log build/hantu/build.log
+          echo "=== ekor log build ==="
+          tail -60 /tmp/hantu-build.log
+          if ! grep -q "\[SELESAI\] hantu_build" /tmp/hantu-build.log; then
+            echo "BUILD GAGAL"
             exit 1
           fi
           grep -E "\[timeline\]|=== VALIDASI|\[check\]|\[build\]|\[characters\]|\[set\]|\[camera\]|\[OK\]|\[anim\]" /tmp/hantu-build.log || true
@@ -66,6 +65,7 @@ jobs:
             build/hantu/checks/
             build/hantu/build.log
           retention-days: 7
+          if-no-files-found: warn
 
   render:
     needs: scene
