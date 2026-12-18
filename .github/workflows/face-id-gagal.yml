@@ -2,7 +2,7 @@ name: Face ID Gagal render
 on:
   workflow_dispatch:
   push:
-    paths: ['face-id-gagal/**', '.github/workflows/face-id-gagal.yml']
+    paths: ['face-id-gagal/**', '!face-id-gagal/public/audio/**', '!face-id-gagal/public/visual/**', '!face-id-gagal/src/data/timeline.json', '.github/workflows/face-id-gagal.yml']
 permissions:
   contents: write
 jobs:
@@ -43,6 +43,8 @@ jobs:
         run: python3 face-id-gagal/scripts/export_results.py
       - name: Render portrait video
         working-directory: face-id-gagal
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if ! npm run render -- --concurrency=2 --browser-executable=/usr/bin/google-chrome --chrome-mode=chrome-for-testing > render.log 2>&1; then
             tail -100 render.log
@@ -50,7 +52,15 @@ jobs:
             exit 1
           fi
           tail -25 render.log
-          python3 scripts/check_video.py
+          cd ..
+          python3 face-id-gagal/scripts/export_results.py
+          cd face-id-gagal
+          if ! python3 scripts/check_video.py > verify.log 2>&1; then
+            cat verify.log
+            python3 -c 'import pathlib; s=pathlib.Path("verify.log").read_text(errors="replace")[-12000:]; print("::error title=Video verification failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          cat verify.log
           python3 - <<'PY'
           import json,subprocess
           t=json.load(open('src/data/timeline.json'))
