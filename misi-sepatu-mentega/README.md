@@ -21,3 +21,7 @@ Output `out/misi-sepatu-mentega.mp4`. Bila Edge TTS gagal, generator tetap membu
 Durasi dihitung dari narasi penuh dan jeda, minimal 2160 frame. Target 72–85 detik tidak dipaksakan jika bacaan utuh lebih panjang; scene bersin memiliki tail tambahan untuk aksi meluncur. Timing WordBoundary tidak menjamin kesesuaian auditori sempurna.
 
 Konfigurasi default memakai `Config.setChromiumOpenGlRenderer('angle')`. Pada Linux tanpa GPU bisa coba `--gl=swiftshader` atau `--gl=swangle` (SwiftShader di atas ANGLE), misalnya `npm run render -- --gl=swangle --concurrency=2`. Render 3D software pada 1080×1920 dapat memakan waktu lama. Kesesuaian dengan lisensi Remotion berlaku: https://www.remotion.dev/license.
+
+## Frame uji
+
+Tiga frame hasil `remotion still` tersedia di `previews/test-1-intro.png`, `previews/test-2-butter.png`, dan `previews/test-3-twist.png` (pratinjau 540×960). Uji visual tersebut adalah sampel, bukan bukti semua frame atau campuran suara sudah sempurna. Versi aset Ardi yang disertakan menghasilkan timeline 3394 frame (113,13 detik): lebih lama dari sasaran 72–85 detik karena naskah tidak dipotong.
