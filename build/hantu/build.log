@@ -1,17 +1,31 @@
-Traceback (most recent call last):
-  File "/home/runner/work/Arena-ai/Arena-ai/hantu_build.py", line 84, in <module>
-    main()
-    ~~~~^^
-  File "/home/runner/work/Arena-ai/Arena-ai/hantu_build.py", line 31, in main
-    tl = build_hantu.build(clean=True)
-  File "/home/runner/work/Arena-ai/Arena-ai/hantu/build_hantu.py", line 435, in build
-    C.build_all(C_CHAR)
-    ~~~~~~~~~~~^^^^^^^^
-  File "/home/runner/work/Arena-ai/Arena-ai/hantu/characters.py", line 516, in build_all
-    tp = build_teddy("Teddy_Prop", "#B07A45", 1.0, col)
-  File "/home/runner/work/Arena-ai/Arena-ai/hantu/characters.py", line 479, in build_teddy
-    K.cap(tag + "_Tangan" + t, 0.045 * s, 0.16 * s, (sgn * 0.135 * s, 0.01 * s, 0.21 * s), bm, parent=root, col=col)
-    ^^^^^
-AttributeError: module 'hantu.kit' has no attribute 'cap'
-Blender 5.0.1
+00:14.970  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png'
+00:22.022  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png'
+00:29.827  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png'
+00:36.674  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1545.png'
+00:43.661  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png'
+00:48.984  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png'
 [set] 3D set dibuat
+[characters] 10 avatar + Teddy_Prop + C10_Teddy + C05_Sunglasses dibuat (775 objek)
+[kit] key_node gagal: nodes["Principled BSDF"].inputs["Emission Strength"].default_value 'Action' object has no attribute 'fcurves'
+[kit] key_node gagal: nodes["Principled BSDF"].inputs["Emission Strength"].default_value 'Action' object has no attribute 'fcurves'
+[kit] key_node gagal: nodes["Principled BSDF"].inputs["Emission Strength"].default_value 'Action' object has no attribute 'fcurves'
+[kit] key_node gagal: nodes["Principled BSDF"].inputs["Emission Strength"].default_value 'Action' object has no attribute 'fcurves'
+[kit] key_node gagal: nodes["Principled BSDF"].inputs["Emission Strength"].default_value 'Action' object has no attribute 'fcurves'
+[anim] keyframe karakter + lampu + EyeGlow + visibilitas + lompat bicara selesai
+[camera] 28 kamera, 28 marker
+[warn] compositor bloom gagal: 'Scene' object has no attribute 'node_tree'
+[build] scene selesai: 814 objek, 191 material
+Info: Saved as "hantu-sekolah.blend"
+[OK] .blend tersimpan: /home/runner/work/Arena-ai/Arena-ai/build/hantu/hantu-sekolah.blend
+[timeline] march=1035 shadow_walk=1545 bibi_run=829 shadow_leave=2579
+=== VALIDASI: AMAN
+[check] frame 30 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png (cam CAM_00)
+[check] frame 300 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png (cam CAM_CU_9)
+[check] frame 1035 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png (cam CAM_03)
+[check] frame 1545 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1545.png (cam CAM_05)
+[check] frame 1845 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png (cam CAM_06)
+[check] frame 2620 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png (cam CAM_08)
+[SELESAI] hantu_build
+Blender 5.0.1
+
+Blender quit
