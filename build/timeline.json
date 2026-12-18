@@ -6,12 +6,12 @@
     {
       "scene_id": 1,
       "start": 0.133,
-      "end": 3.853,
+      "end": 3.09,
       "slotEnd": 4.75,
       "text": "Budi baru aja bangun... dan langsung nemuin Obby paling gila sedunia!",
       "style": "hook",
       "startFrame": 4,
-      "endFrame": 116
+      "endFrame": 93
     },
     {
       "scene_id": 1,
@@ -36,22 +36,22 @@
     {
       "scene_id": 2,
       "start": 12.983,
-      "end": 15.381,
+      "end": 14.951,
       "slotEnd": 16.6,
       "text": "Dia hampir nyemplung sambil gaya balet dadakan!",
       "style": "shout",
       "startFrame": 389,
-      "endFrame": 461
+      "endFrame": 449
     },
     {
       "scene_id": 3,
       "start": 16.6,
-      "end": 20.46,
+      "end": 20.585,
       "slotEnd": 20.633,
       "text": "Belum selesai! Muncul dua palu raksasa yang berayun secepat kilat!",
       "style": "story",
       "startFrame": 498,
-      "endFrame": 614
+      "endFrame": 618
     },
     {
       "scene_id": 3,
@@ -76,12 +76,12 @@
     {
       "scene_id": 4,
       "start": 29.667,
-      "end": 33.791,
+      "end": 33.664,
       "slotEnd": 34.667,
       "text": "Satu langkah... dua langkah... jangan lihat ke bawah, jangan lihat ke bawah!",
       "style": "suspense",
       "startFrame": 890,
-      "endFrame": 1014
+      "endFrame": 1010
     },
     {
       "scene_id": 5,
@@ -96,22 +96,22 @@
     {
       "scene_id": 5,
       "start": 38.683,
-      "end": 42.57,
+      "end": 42.191,
       "slotEnd": 42.7,
       "text": "Dengan penuh haru, dia buka tutupnya... pasti isinya sejuta koin nih!",
       "style": "story",
       "startFrame": 1160,
-      "endFrame": 1277
+      "endFrame": 1266
     },
     {
       "scene_id": 6,
       "start": 42.7,
-      "end": 45.308,
+      "end": 45.259,
       "slotEnd": 46.85,
       "text": "Tunggu dulu... kok isinya cuma... remote TV?!",
       "style": "suspense",
       "startFrame": 1281,
-      "endFrame": 1359
+      "endFrame": 1358
     },
     {
       "scene_id": 6,
@@ -126,32 +126,32 @@
     {
       "scene_id": 7,
       "start": 51.0,
-      "end": 55.269,
+      "end": 54.424,
       "slotEnd": 55.822,
       "text": "Ternyata di sebelah peti, Riko si Admin lagi santai rebahan di sofa!",
       "style": "story",
       "startFrame": 1530,
-      "endFrame": 1658
+      "endFrame": 1633
     },
     {
       "scene_id": 7,
       "start": 55.822,
-      "end": 60.644,
+      "end": 60.537,
       "slotEnd": 60.644,
       "text": "Wah, makasih ya Budi udah mau ambilin remote TV-ku... soalnya aku mager banget bangun.",
       "style": "admin",
       "startFrame": 1675,
-      "endFrame": 1819
+      "endFrame": 1816
     },
     {
       "scene_id": 7,
       "start": 60.644,
-      "end": 63.864,
+      "end": 63.767,
       "slotEnd": 65.467,
       "text": "Mendengar itu, Budi nggak bisa berkata-kata... dan langsung pingsan!",
       "style": "shout",
       "startFrame": 1819,
-      "endFrame": 1916
+      "endFrame": 1913
     }
   ],
   "scenes": [
@@ -361,7 +361,7 @@
   "timingLocked": true,
   "audio": {
     "master": "build/master_audio.wav",
-    "voice": "piper:id_ID-news_tts-medium.onnx",
+    "voice": "edge:id-ID-ArdiNeural",
     "bgm": "build/audio/bgm_obby.wav",
     "bgmGain": 0.1,
     "sfxCues": [
