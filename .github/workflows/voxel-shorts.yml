@@ -1,5 +1,7 @@
 name: Voxel shorts
 on:
+  push:
+    paths: ['voxel-shorts/**', '.github/workflows/voxel-shorts.yml']
   workflow_dispatch:
     inputs:
       task:
@@ -43,7 +45,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 voxel-shorts/scripts/export_ci.py assets
       - name: Render previews
-        if: ${{ inputs.task == 'previews' }}
+        if: ${{ inputs.task == 'previews' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[render videos]')) }}
         working-directory: voxel-shorts
         run: |
           mkdir -p out/previews
@@ -61,12 +63,12 @@ jobs:
             print(story,s['id'],f,flush=True)
           PY
       - name: Export previews
-        if: ${{ inputs.task == 'previews' }}
+        if: ${{ inputs.task == 'previews' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[render videos]')) }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 voxel-shorts/scripts/export_ci.py previews
       - name: Render videos
-        if: ${{ inputs.task == 'videos' }}
+        if: ${{ inputs.task == 'videos' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[render videos]')) }}
         working-directory: voxel-shorts
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -83,7 +85,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:
-          name: voxel-shorts-${{ inputs.task }}
+          name: voxel-shorts-${{ github.run_id }}
           path: |
             voxel-shorts/out/*.mp4
             voxel-shorts/out/previews/*.jpg
