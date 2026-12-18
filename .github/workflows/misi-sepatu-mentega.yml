@@ -14,7 +14,7 @@ permissions:
   contents: write
 jobs:
   render:
-    if: ${{ !contains(github.event.head_commit.message, '[obby fast]') && !contains(github.event.head_commit.message, '[obby merge]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[obby fast]') && !contains(github.event.head_commit.message, '[obby merge]') && !contains(github.event.head_commit.message, '[obby preview]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -102,7 +102,7 @@ jobs:
             misi-sepatu-mentega/src/data/timeline.json
           if-no-files-found: warn
   obby-prepare:
-    if: ${{ contains(github.event.head_commit.message, '[obby fast]') }}
+    if: ${{ contains(github.event.head_commit.message, '[obby fast]') || contains(github.event.head_commit.message, '[obby preview]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -133,6 +133,7 @@ jobs:
             obby-tersusah/out/*.png
           retention-days: 2
   obby-render:
+    if: ${{ contains(github.event.head_commit.message, '[obby fast]') }}
     needs: obby-prepare
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -191,6 +192,8 @@ jobs:
           pattern: obby-part-*-${{ github.run_id }}
           path: obby-tersusah/chunks
           merge-multiple: true
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Combine and verify
         working-directory: obby-tersusah
         env:
@@ -278,3 +281,27 @@ jobs:
           name: obby-final-${{ github.run_id }}
           path: obby-tersusah/out/budi-obby-remote.mp4
           retention-days: 7
+  obby-motion-checks:
+    if: ${{ contains(github.event.head_commit.message, '[obby preview]') }}
+    needs: obby-prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: obby-scene-${{ github.run_id }}
+          path: scene
+      - name: Export visual checks
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os, json, zipfile, io, pathlib, base64, hashlib, urllib.request
+          buf=io.BytesIO()
+          with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
+              for p in pathlib.Path('scene/out').glob('*.png'): z.write(p,p.name)
+          data=buf.getvalue(); assert len(data)<6*1024*1024
+          body=json.dumps({'encoding':'base64','content':base64.b64encode(data).decode()}).encode()
+          req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs',data=body,method='POST',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+          with urllib.request.urlopen(req) as r: sha=json.load(r)['sha']
+          print('::notice title=Motion frames::'+json.dumps({'blob':sha,'sha256':hashlib.sha256(data).hexdigest(),'size':len(data)}))
+          PY
