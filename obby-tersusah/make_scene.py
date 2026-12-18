@@ -16,8 +16,8 @@ except TypeError: scene.render.engine='BLENDER_EEVEE'
 if hasattr(scene,'eevee'): scene.eevee.taa_render_samples=24
 scene.render.resolution_x=1080; scene.render.resolution_y=1920; scene.render.resolution_percentage=100
 scene.render.fps=30; scene.frame_start=1; scene.frame_end=F(timeline['duration'])
-scene.render.image_settings.file_format='FFMPEG'; scene.render.ffmpeg.format='MPEG4'; scene.render.ffmpeg.codec='H264'
-scene.render.filepath='//video_only.mp4'
+scene.render.image_settings.file_format='PNG'
+scene.render.filepath='//frames/frame'
 try: scene.view_settings.view_transform='AgX'
 except TypeError:
     try: scene.view_settings.view_transform='Filmic'

@@ -144,7 +144,7 @@ jobs:
       - name: Install renderer
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq blender xvfb libgl1-mesa-dri
+          sudo apt-get install -y -qq blender ffmpeg xvfb libgl1-mesa-dri
       - uses: actions/download-artifact@v4
         with:
           name: obby-scene-${{ github.run_id }}
@@ -163,7 +163,7 @@ jobs:
           if hasattr(s,'eevee'): s.eevee.taa_render_samples=4
           if hasattr(s.render,'use_motion_blur'): s.render.use_motion_blur=False
           s.render.threads_mode='FIXED'; s.render.threads=4
-          s.render.filepath=os.path.abspath('chunks/part')
+          s.render.filepath=os.path.abspath('chunks/frame')
           bpy.ops.render.render(animation=True)
           PY
           if ! xvfb-run -a blender --background build/budi_obby.blend --python /tmp/render_segment.py > /tmp/render-segment.log 2>&1; then
@@ -171,7 +171,7 @@ jobs:
             python -c 'import pathlib; s=pathlib.Path("/tmp/render-segment.log").read_text(errors="replace")[-2500:]; print("::error title=Render failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
             exit 1
           fi
-          mv chunks/*.mp4 chunks/part-${PART}.mp4
+          ffmpeg -v error -y -framerate 30 -pattern_type glob -i 'chunks/frame*.png' -c:v libx264 -preset ultrafast -crf 20 -pix_fmt yuv420p chunks/part-${PART}.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: obby-part-${{ matrix.part }}-${{ github.run_id }}
