@@ -1,0 +1,1 @@
+Optional TFLite model location: place a compatible model here as `super_res.tflite`. The model is intentionally not bundled. See `scripts/get_model_info.md` for the input/output contract and setup steps.
