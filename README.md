@@ -248,3 +248,39 @@ out/
 - Seluruh kode, naskah, dan aset di repo ini dibuat 100% prosedural (tanpa aset pihak ketiga).
 - Font bawaan Blender (`Bfont`) untuk teks neon; font subtitle memakai DejaVu/Arial (fallback fontconfig).
 - Model suara Piper `id_ID-news_tts-medium` hanya dipakai sebagai fallback TTS lokal saat offline.
+
+
+---
+
+# 🎬 PROYEK 2 — "HANTU SEKOLAH JAM 12 MALAM" (Roblox Short, 90 dtk)
+
+Video vertikal **1080×1920, 30 fps, 90 dtk (2700 frame)**, horor-komedi twist, 10 avatar Roblox
+(`C01_Raka` … `C10_Bibi`) + properti `Teddy_Prop`, `C10_Teddy`, `C05_Sunglasses`, material `EyeGlow`,
+set halaman/gerbang sekolah + lorong 10×30 m dengan 6 pintu dan `LIGHT_Lorong` (0,15,3) 800 W biru dingin.
+
+| Berkas | Isi |
+|---|---|
+| `roblox_story.py` | Animasi utama (VERBATIM sesuai spesifikasi Bagian G — jangan diubah tanpa izin) |
+| `build_set.py` | Pembangun SET low-poly, idempotent, bloom adaptif (EEVEE 3.6–4.1 / Compositor Glare 4.2+) |
+| `build_characters.py` | 10 avatar prosedural (Empty root + child mesh, rotasi 0 = hadap +Y) sesuai foto & tabel C |
+| `check_chars.py` | Laporan `[OK]` / `[MASALAH]` karakter + properti + `EyeGlow` + `LIGHT_Lorong` (tidak mengubah scene) |
+| `render_hantu_mp4.py` | Renderer 2D prosedural (Pillow+numpy) → MP4, memakai timeline/kamera/dialog `roblox_story.py` |
+| `generate_audio_hantu.py` | BGM + SFX prosedural (numpy) → `build/hantu_audio.wav` |
+| `generate_voices_hantu.py` | Dubbing 22 dialog dengan **Edge TTS** per gaya suara karakter (butuh internet; dijalankan via `.github/workflows/hantu-voices.yml`) |
+| `out/hantu-sekolah-jam-12-malam.mp4` | **VIDEO FINAL** 90 dtk, 1080×1920, 30 fps, subtitle 22 dialog, dubbing, BGM, SFX |
+
+## Cara render
+
+```bash
+# 1) (opsional) dubbing Edge TTS — butuh internet, atau jalankan workflow "Hantu Sekolah - dubbing Edge TTS"
+pip install edge-tts numpy imageio-ffmpeg
+python3 generate_voices_hantu.py            # -> build/hantu_voices/vo_XX.{mp3,wav} + mix ke build/hantu_audio.wav
+python3 generate_voices_hantu.py --mix-only # mix ulang VO yang sudah ada ke BGM+SFX
+
+# 2) BGM+SFX saja (tanpa dubbing)
+python3 generate_audio_hantu.py             # -> build/hantu_audio.wav (90 dtk, 48 kHz stereo)
+
+# 3) render video (2700 frame, ±4–5 menit di CPU 2 core)
+python3 render_hantu_mp4.py --test 3        # 6 PNG uji -> out/hantu_check_*.png
+python3 render_hantu_mp4.py                 # -> out/hantu-sekolah-jam-12-malam.mp4 (otomatis pakai hantu_audio.wav)
+```
