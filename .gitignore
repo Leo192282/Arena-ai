@@ -1,3 +1,11 @@
+# Obby (lama)
+build/frames/
+build/_render_frames.py
+build/*.blend1
+build/premix.wav
+build/audio/*.wav
+**/*.log
+# Hantu Sekolah
 build/hantu_frames/
 build/hantu_voices/_tmp.wav
 out/*.png

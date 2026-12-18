@@ -1,0 +1,430 @@
+{
+  "fps": 30,
+  "totalFrames": 1964,
+  "totalSeconds": 65.483,
+  "segments": [
+    {
+      "scene_id": 1,
+      "start": 0.133,
+      "end": 3.09,
+      "slotEnd": 4.75,
+      "text": "Budi baru aja bangun... dan langsung nemuin Obby paling gila sedunia!",
+      "style": "hook",
+      "startFrame": 4,
+      "endFrame": 93
+    },
+    {
+      "scene_id": 1,
+      "start": 4.75,
+      "end": 9.367,
+      "slotEnd": 9.367,
+      "text": "Di bawahnya lautan lava menyala, dan di ujung sana ada peti emas bertuliskan: Hadiah Rahasia!",
+      "style": "story",
+      "startFrame": 142,
+      "endFrame": 281
+    },
+    {
+      "scene_id": 2,
+      "start": 9.367,
+      "end": 12.983,
+      "slotEnd": 12.983,
+      "text": "Demi hadiah itu, Budi langsung nekat lari! Baru injak balok pertama... eh, licin banget!",
+      "style": "action",
+      "startFrame": 281,
+      "endFrame": 389
+    },
+    {
+      "scene_id": 2,
+      "start": 12.983,
+      "end": 14.951,
+      "slotEnd": 16.6,
+      "text": "Dia hampir nyemplung sambil gaya balet dadakan!",
+      "style": "shout",
+      "startFrame": 389,
+      "endFrame": 449
+    },
+    {
+      "scene_id": 3,
+      "start": 16.6,
+      "end": 20.585,
+      "slotEnd": 20.633,
+      "text": "Belum selesai! Muncul dua palu raksasa yang berayun secepat kilat!",
+      "style": "story",
+      "startFrame": 498,
+      "endFrame": 618
+    },
+    {
+      "scene_id": 3,
+      "start": 20.633,
+      "end": 24.667,
+      "slotEnd": 24.667,
+      "text": "Budi langsung pasang mode ninja... nunduk... lompat... Wush! Hampir aja kepalanya gepeng!",
+      "style": "action",
+      "startFrame": 619,
+      "endFrame": 740
+    },
+    {
+      "scene_id": 4,
+      "start": 24.667,
+      "end": 29.667,
+      "slotEnd": 29.667,
+      "text": "Tinggal satu rintangan lagi: jembatan setipis lidi! Keringat dingin Budi bercucuran.",
+      "style": "suspense",
+      "startFrame": 740,
+      "endFrame": 890
+    },
+    {
+      "scene_id": 4,
+      "start": 29.667,
+      "end": 33.664,
+      "slotEnd": 34.667,
+      "text": "Satu langkah... dua langkah... jangan lihat ke bawah, jangan lihat ke bawah!",
+      "style": "suspense",
+      "startFrame": 890,
+      "endFrame": 1010
+    },
+    {
+      "scene_id": 5,
+      "start": 34.667,
+      "end": 38.683,
+      "slotEnd": 38.683,
+      "text": "Akhirnya! Budi melompat dramatis dan mendarat mulus di depan peti emas!",
+      "style": "hook",
+      "startFrame": 1040,
+      "endFrame": 1160
+    },
+    {
+      "scene_id": 5,
+      "start": 38.683,
+      "end": 42.191,
+      "slotEnd": 42.7,
+      "text": "Dengan penuh haru, dia buka tutupnya... pasti isinya sejuta koin nih!",
+      "style": "story",
+      "startFrame": 1160,
+      "endFrame": 1266
+    },
+    {
+      "scene_id": 6,
+      "start": 42.7,
+      "end": 45.259,
+      "slotEnd": 46.85,
+      "text": "Tunggu dulu... kok isinya cuma... remote TV?!",
+      "style": "suspense",
+      "startFrame": 1281,
+      "endFrame": 1358
+    },
+    {
+      "scene_id": 6,
+      "start": 46.85,
+      "end": 51.0,
+      "slotEnd": 51.0,
+      "text": "Tiba-tiba semua lampu menyala, lava di bawah langsung mati... dan berubah jadi karpet ruang tamu!",
+      "style": "hook",
+      "startFrame": 1406,
+      "endFrame": 1530
+    },
+    {
+      "scene_id": 7,
+      "start": 51.0,
+      "end": 54.424,
+      "slotEnd": 55.822,
+      "text": "Ternyata di sebelah peti, Riko si Admin lagi santai rebahan di sofa!",
+      "style": "story",
+      "startFrame": 1530,
+      "endFrame": 1633
+    },
+    {
+      "scene_id": 7,
+      "start": 55.822,
+      "end": 60.537,
+      "slotEnd": 60.644,
+      "text": "Wah, makasih ya Budi udah mau ambilin remote TV-ku... soalnya aku mager banget bangun.",
+      "style": "admin",
+      "startFrame": 1675,
+      "endFrame": 1816
+    },
+    {
+      "scene_id": 7,
+      "start": 60.644,
+      "end": 63.767,
+      "slotEnd": 65.467,
+      "text": "Mendengar itu, Budi nggak bisa berkata-kata... dan langsung pingsan!",
+      "style": "shout",
+      "startFrame": 1819,
+      "endFrame": 1913
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "name": "obby_reveal",
+      "startFrame": 4,
+      "endFrame": 281,
+      "durationInFrames": 277,
+      "startSeconds": 0.15,
+      "durationSeconds": 9.206,
+      "segments": [
+        {
+          "start": 0.15,
+          "end": 3.538,
+          "text": "Budi baru aja bangun... dan langsung nemuin Obby paling gila sedunia!",
+          "style": "hook"
+        },
+        {
+          "start": 3.698,
+          "end": 9.006,
+          "text": "Di bawahnya lautan lava menyala, dan di ujung sana ada peti emas bertuliskan: Hadiah Rahasia!",
+          "style": "story"
+        }
+      ],
+      "beats": {
+        "budi_jump": 13,
+        "budi_point": 238
+      }
+    },
+    {
+      "id": 2,
+      "name": "slippery_block",
+      "startFrame": 281,
+      "endFrame": 498,
+      "durationInFrames": 217,
+      "startSeconds": 9.356,
+      "durationSeconds": 7.244,
+      "segments": [
+        {
+          "start": 9.356,
+          "end": 13.798,
+          "text": "Demi hadiah itu, Budi langsung nekat lari! Baru injak balok pertama... eh, licin banget!",
+          "style": "action"
+        },
+        {
+          "start": 13.958,
+          "end": 16.249,
+          "text": "Dia hampir nyemplung sambil gaya balet dadakan!",
+          "style": "shout"
+        }
+      ],
+      "beats": {
+        "run_start": 281,
+        "slip": 387,
+        "ballet": 423
+      }
+    },
+    {
+      "id": 3,
+      "name": "giant_hammers",
+      "startFrame": 498,
+      "endFrame": 740,
+      "durationInFrames": 242,
+      "startSeconds": 16.599,
+      "durationSeconds": 8.067,
+      "segments": [
+        {
+          "start": 16.599,
+          "end": 20.235,
+          "text": "Belum selesai! Muncul dua palu raksasa yang berayun secepat kilat!",
+          "style": "story"
+        },
+        {
+          "start": 20.395,
+          "end": 24.316,
+          "text": "Budi langsung pasang mode ninja... nunduk... lompat... Wush! Hampir aja kepalanya gepeng!",
+          "style": "action"
+        }
+      ],
+      "beats": {
+        "run_start": 612,
+        "duck": 652,
+        "jump": 685,
+        "whoosh": 699
+      }
+    },
+    {
+      "id": 4,
+      "name": "thin_bridge",
+      "startFrame": 740,
+      "endFrame": 1040,
+      "durationInFrames": 300,
+      "startSeconds": 24.666,
+      "durationSeconds": 10.011,
+      "segments": [
+        {
+          "start": 24.666,
+          "end": 30.049,
+          "text": "Tinggal satu rintangan lagi: jembatan setipis lidi! Keringat dingin Budi bercucuran.",
+          "style": "suspense"
+        },
+        {
+          "start": 30.209,
+          "end": 34.227,
+          "text": "Satu langkah... dua langkah... jangan lihat ke bawah, jangan lihat ke bawah!",
+          "style": "suspense"
+        }
+      ],
+      "beats": {
+        "walk_start": 740,
+        "sweat": 829,
+        "wobble": 918
+      }
+    },
+    {
+      "id": 5,
+      "name": "golden_chest",
+      "startFrame": 1040,
+      "endFrame": 1281,
+      "durationInFrames": 241,
+      "startSeconds": 34.677,
+      "durationSeconds": 8.039,
+      "segments": [
+        {
+          "start": 34.677,
+          "end": 38.473,
+          "text": "Akhirnya! Budi melompat dramatis dan mendarat mulus di depan peti emas!",
+          "style": "hook"
+        },
+        {
+          "start": 38.633,
+          "end": 42.266,
+          "text": "Dengan penuh haru, dia buka tutupnya... pasti isinya sejuta koin nih!",
+          "style": "story"
+        }
+      ],
+      "beats": {
+        "jump": 1074,
+        "land": 1111,
+        "open": 1231
+      }
+    },
+    {
+      "id": 6,
+      "name": "remote_twist",
+      "startFrame": 1281,
+      "endFrame": 1530,
+      "durationInFrames": 249,
+      "startSeconds": 42.716,
+      "durationSeconds": 8.271,
+      "segments": [
+        {
+          "start": 42.716,
+          "end": 45.354,
+          "text": "Tunggu dulu... kok isinya cuma... remote TV?!",
+          "style": "suspense"
+        },
+        {
+          "start": 45.514,
+          "end": 50.537,
+          "text": "Tiba-tiba semua lampu menyala, lava di bawah langsung mati... dan berubah jadi karpet ruang tamu!",
+          "style": "hook"
+        }
+      ],
+      "beats": {
+        "lift_remote": 1285,
+        "switch": 1393
+      }
+    },
+    {
+      "id": 7,
+      "name": "admin_riko",
+      "startFrame": 1530,
+      "endFrame": 1964,
+      "durationInFrames": 434,
+      "startSeconds": 50.987,
+      "durationSeconds": 14.496,
+      "segments": [
+        {
+          "start": 50.987,
+          "end": 54.793,
+          "text": "Ternyata di sebelah peti, Riko si Admin lagi santai rebahan di sofa!",
+          "style": "story"
+        },
+        {
+          "start": 54.953,
+          "end": 61.024,
+          "text": "Wah, makasih ya Budi udah mau ambilin remote TV-ku... soalnya aku mager banget bangun.",
+          "style": "admin"
+        },
+        {
+          "start": 61.184,
+          "end": 64.083,
+          "text": "Mendengar itu, Budi nggak bisa berkata-kata... dan langsung pingsan!",
+          "style": "shout"
+        }
+      ],
+      "beats": {
+        "riko_wave": 1581,
+        "freeze": 1836,
+        "fall": 1881,
+        "oof": 1898
+      }
+    }
+  ],
+  "timingLocked": true,
+  "audio": {
+    "master": "build/master_audio.wav",
+    "voice": "edge:id-ID-ArdiNeural",
+    "bgm": "build/audio/bgm_obby.wav",
+    "bgmGain": 0.1,
+    "sfxCues": [
+      {
+        "file": "sfx_slip.wav",
+        "frame": 387,
+        "seconds": 12.9,
+        "gain": 1.0
+      },
+      {
+        "file": "sfx_slip.wav",
+        "frame": 427,
+        "seconds": 14.233,
+        "gain": 0.7
+      },
+      {
+        "file": "sfx_whoosh.wav",
+        "frame": 652,
+        "seconds": 21.733,
+        "gain": 0.9
+      },
+      {
+        "file": "sfx_whoosh.wav",
+        "frame": 685,
+        "seconds": 22.833,
+        "gain": 1.0
+      },
+      {
+        "file": "sfx_whoosh.wav",
+        "frame": 699,
+        "seconds": 23.3,
+        "gain": 1.0
+      },
+      {
+        "file": "sfx_sparkle.wav",
+        "frame": 1233,
+        "seconds": 41.1,
+        "gain": 1.0
+      },
+      {
+        "file": "sfx_switch.wav",
+        "frame": 1393,
+        "seconds": 46.433,
+        "gain": 1.0
+      },
+      {
+        "file": "sfx_twist.wav",
+        "frame": 1575,
+        "seconds": 52.5,
+        "gain": 0.9
+      },
+      {
+        "file": "sfx_oof.wav",
+        "frame": 1881,
+        "seconds": 62.7,
+        "gain": 1.0
+      },
+      {
+        "file": "sfx_oof.wav",
+        "frame": 1898,
+        "seconds": 63.267,
+        "gain": 1.0
+      }
+    ]
+  }
+}
