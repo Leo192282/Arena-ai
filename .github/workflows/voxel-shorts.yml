@@ -56,7 +56,7 @@ jobs:
            for s in t['scenes']:
             f=s['startFrame']+int(s['durationFrames']*.52)
             if story=='cheese' and s['id']==6:f=s['startFrame']+int(s['durationFrames']*.48)
-            cmd=['npx','remotion','still','src/index.ts',comp,'out/previews/'+story+'-'+str(s['id'])+'.jpg','--frame='+str(f),'--scale=0.5','--browser-executable=/usr/bin/google-chrome']
+            cmd=['npx','remotion','still','src/index.ts',comp,'out/previews/'+story+'-'+str(s['id'])+'.jpg','--frame='+str(f),'--scale=0.5','--browser-executable=/usr/bin/google-chrome','--gl=swangle','--timeout=120000']
             result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
             if result.returncode:
              clean=re.sub(r'\x1b\[[0-9;]*m','',result.stdout).replace('\r','\n'); i=clean.lower().find('error'); msg=(clean[max(0,i-300):i+2500] if i>=0 else clean[:2500]).replace('%','%25').replace('\n','%0A');print('::error title=Preview failed::'+msg,flush=True);raise SystemExit(result.returncode)
@@ -74,7 +74,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           for story in statue cheese; do
-            if ! npm run "render:$story" -- --concurrency=2 --browser-executable=/usr/bin/google-chrome > "$story.log" 2>&1; then
+            if ! npm run "render:$story" -- --concurrency=1 --browser-executable=/usr/bin/google-chrome --gl=swangle --timeout=120000 > "$story.log" 2>&1; then
               tail -100 "$story.log"
               STORY="$story" python3 -c 'import os,pathlib;s=pathlib.Path(os.environ["STORY"]+".log").read_text(errors="replace")[-18000:];print("::error title=Video render failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
               exit 1
