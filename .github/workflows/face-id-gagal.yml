@@ -1,0 +1,33 @@
+name: Face ID Gagal render
+on:
+  workflow_dispatch:
+  push:
+    paths: ['face-id-gagal/**', '.github/workflows/face-id-gagal.yml']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check Edge voice connectivity
+        run: |
+          python -m pip install 'edge-tts>=7.2,<8'
+          python - <<'PY'
+          import asyncio,edge_tts
+          async def check():
+              try:
+                  size=0
+                  async for part in edge_tts.Communicate('Halo, tes suara.', 'id-ID-ArdiNeural', boundary='WordBoundary', connect_timeout=15, receive_timeout=30, max_retries=1).stream():
+                      if part['type']=='audio': size+=len(part['data'])
+                  if not size: raise RuntimeError('No audio received')
+                  print(f'::notice title=Edge Voice::Successfully generated {size} audio bytes')
+              except Exception as e:
+                  print('::error title=Edge Voice failed::'+str(e).replace('%','%25').replace('\n','%0A'))
+                  raise
+          asyncio.run(check())
+          PY
