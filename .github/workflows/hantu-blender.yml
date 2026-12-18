@@ -12,6 +12,8 @@ on:
       - "hantu/**"
       - "hantu_build.py"
       - "hantu_render.py"
+      - "hantu_overlay.py"
+      - ".github/hantu_finish.txt"
       - ".github/workflows/hantu-blender.yml"
 
 permissions:
@@ -23,6 +25,7 @@ env:
 
 jobs:
   scene:
+    if: ${{ !contains(github.event.head_commit.message, '[finishonly]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -71,7 +74,7 @@ jobs:
 
   render:
     needs: scene
-    if: ${{ (github.event_name == 'workflow_dispatch' && github.event.inputs.render != '0') || contains(github.event.head_commit.message, '[render3d]') }}
+    if: ${{ !contains(github.event.head_commit.message, '[finishonly]') && ((github.event_name == 'workflow_dispatch' && github.event.inputs.render != '0') || contains(github.event.head_commit.message, '[render3d]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -122,7 +125,8 @@ jobs:
           retention-days: 3
 
   finish:
-    needs: render
+    needs: [scene, render]
+    if: ${{ always() && (needs.render.result == 'success' || contains(github.event.head_commit.message, '[finishonly]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -132,13 +136,25 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg python3-pil
       - uses: actions/download-artifact@v4
+        if: ${{ needs.render.result == 'success' }}
         with:
           pattern: hantu-part-*-${{ github.run_id }}
           path: parts
           merge-multiple: true
+      # finish-only: pakai artifact dari run render yang sudah selesai (id di .github/hantu_finish.txt)
+      - uses: actions/download-artifact@v4
+        if: ${{ contains(github.event.head_commit.message, '[finishonly]') }}
+        with:
+          pattern: hantu-part-*-50320650462
+          path: parts
+          merge-multiple: true
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 50320650462
       - name: Tempel overlay teks (hook, subtitle, PART 2, watermark)
         run: |
-          ls -la parts | head -20
+          set +o pipefail
+          ls parts | wc -l
+          test "$(ls parts | wc -l)" -eq 30
           for i in $(seq 0 29); do
             mkdir -p png/$i
             ffmpeg -v error -y -i parts/part-${i}.mp4 -start_number $((i * 90 + 1)) png/$i/frame_%04d.png
