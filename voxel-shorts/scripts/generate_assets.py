@@ -80,7 +80,7 @@ async def main(no_tts):
    result=await voice(folder/f'scene_{i+1}.mp3',text,no_tts)
    if result is None:
     duration=max(3.6,len(text.split())/2.5);result={'duration':duration,'words':estimate(text,duration),'source':'estimated-no-voice','audio':None}
-   frames=max(math.ceil((result['duration']+pause)*FPS),216 if story=='cheese' else 195)
+   frames=max(math.ceil((result['duration']+pause)*FPS),216 if story=='cheese' else 240)
    timeline.append({'id':i+1,'text':text,'audio':result['audio'],'duration':result['duration'],'audioFrames':math.ceil(result['duration']*FPS),'startFrame':cursor,'durationFrames':frames,'pauseAfter':pause,'words':result['words'],'timingSource':result['source']});cursor+=frames
   out={'title':story,'fps':FPS,'totalFrames':cursor,'totalSeconds':cursor/FPS,'scenes':timeline};DATA.mkdir(parents=True,exist_ok=True);(DATA/f'{story}.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n');sound(folder,cursor/FPS)
   print(story,round(cursor/FPS,2),[s['timingSource'] for s in timeline],flush=True)
