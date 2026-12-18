@@ -20,7 +20,7 @@ try{
  await page.getByRole('button',{name:'Pergi ke halaman'}).click();assert.equal(await page.locator('h1').innerText(),'Halaman');await page.getByRole('button',{name:'Kembali ke ruang santai'}).click();
  await page.getByRole('button',{name:'Pengaturan'}).click();await page.locator('#pet-name').fill('Bimo');await page.getByRole('button',{name:'Simpan',exact:true}).click();await page.getByRole('button',{name:'Tutup pengaturan'}).click();
  await page.locator('nav button').nth(1).click();await page.reload({waitUntil:'networkidle'});assert.equal(await page.locator('h1').innerText(),'Dapur');assert.match(await page.locator('.profile-text').innerText(),/Bimo/);
- await page.evaluate(()=>{const key='lunyx.virtual-pet.v1';const saved=JSON.parse(localStorage.getItem(key));saved.state.lastSavedTimestamp=Date.now()-100000;saved.state.stats.hunger=80;localStorage.setItem(key,JSON.stringify(saved));});
+ await page.addInitScript(()=>{const key='lunyx.virtual-pet.v1';const saved=JSON.parse(localStorage.getItem(key));if(saved){saved.state.lastSavedTimestamp=Date.now()-100000;saved.state.stats.hunger=80;localStorage.setItem(key,JSON.stringify(saved));}});
  await page.reload({waitUntil:'networkidle'});assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('lunyx.virtual-pet.v1')).state.stats.hunger)<78);
  assert.deepEqual(errors,[]);console.log('Browser: WebGL, lima ruangan, nama, simpan dan waktu offline lulus.');
 }finally{await browser?.close();server.kill();}
