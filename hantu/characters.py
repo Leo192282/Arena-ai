@@ -139,7 +139,7 @@ class Avatar:
         fy = 0.212
         eye_mat = K.mat("M_%s_Mata" % self.name, "#0B0B0E", 0.12, coat=0.6, spec=0.7)
         if "blue_eyes" in pal["acc"]:
-            eye_mat = K.mat("M_%s_MataBiru" % self.name, "#2F6FD8", 0.12, coat=0.6, emit="#2F6FD8", emit=0.6)
+            eye_mat = K.mat("M_%s_MataBiru" % self.name, "#2F6FD8", 0.12, coat=0.6, emission="#2F6FD8", emit=0.6)
         glow = "glow_eyes" in pal["acc"]
         if glow:
             eye_mat = K.mat("EyeGlow", "#FFFFFF", 0.2, coat=0.0, emission="#FFFFFF", emit=15.0)
