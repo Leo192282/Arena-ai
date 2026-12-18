@@ -118,8 +118,8 @@ class RobloxCharacter:
     def __init__(self,name,skin,shirt,pants,riko=False):
         self.root=empty(name); self.pelvis=empty(name+' pelvis',(0,0,.83),self.root)
         cube(name+' hips',(0,0,0),(.64,.34,.25),pants,self.pelvis)
-        self.torso=empty(name+' torso',(0,0,.16),self.pelvis); cube(name+' body',(0,0,.37),(.8,.38,.7),shirt,self.torso)
-        self.head=empty(name+' head',(0,0,.83),self.torso); cyl(name+' head mesh',(0,0,.3),.34,.6,skin,self.head)
+        self.torso=empty(name+' torso',(0,0,.105),self.pelvis); cube(name+' body',(0,0,.37),(.8,.38,.7),shirt,self.torso)
+        self.head=empty(name+' head',(0,0,.73),self.torso); cyl(name+' head mesh',(0,0,.3),.34,.6,skin,self.head)
         self.arms=[]; self.elbows=[]; self.legs=[]; self.knees=[]
         for side in (-1,1):
             a=empty(name+' shoulder',(.5*side,0,.65),self.torso); self.arms.append(a); cube('upper arm',(0,0,-.2),(.22,.25,.44),shirt,a)
@@ -216,7 +216,7 @@ pose(budi.torso,at(2,.31),scale=(1,1,.83)); pose(budi.torso,at(2,.39),scale=(1,1
 pose(budi.root,start(3),loc=(0,18.2,.25),rot=(0,0,math.pi),interp='LINEAR')
 pose(budi.root,end(3),loc=(0,21.8,.25),interp='LINEAR'); anim_run(budi,start(3),end(3),True)
 for side,a in zip((-1,1),budi.arms):
-    for f in range(start(3),end(3)+1,6): pose(a,f,rot=(.08*math.sin(f*.08),0,side*(1.0+.08*math.sin(f*.1))),interp='LINEAR')
+    for f in range(start(3),end(3)+1,6): pose(a,f,rot=(.08*math.sin(f*.08),side*(1.0+.08*math.sin(f*.1)),0),interp='LINEAR')
 pose(budi.root,start(4),loc=(0,21.8,.25),rot=(0,0,math.pi))
 jump(budi,at(4,.08),at(4,.35),21.8,23.55,.25,.27,.62)
 pose(budi.root,end(4),loc=(0,23.55,.27)); squash(budi,at(4,.35))
@@ -233,14 +233,20 @@ for hammer in (o for o in bpy.data.objects if 'hammer_y' in o):
         blend=max(0,min(1,(2.3-dist)/.9)); swing=math.sin((f-start(2))*.08)*.8
         pose(hammer,f,rot=(0,swing*(1-blend)+1.15*blend,0),interp='LINEAR')
 # One tracked camera; location and target cut at scene boundaries.
-camdata=bpy.data.cameras.new('MainCamera'); cam=bpy.data.objects.new('MainCamera',camdata); scene.collection.objects.link(cam); scene.camera=cam; camdata.lens=32
+camdata=bpy.data.cameras.new('MainCamera'); cam=bpy.data.objects.new('MainCamera',camdata); scene.collection.objects.link(cam); scene.camera=cam; camdata.lens=29
 focus=empty('CamTarget',(0,0,1)); track=cam.constraints.new('TRACK_TO'); track.target=focus; track.track_axis='TRACK_NEGATIVE_Z'; track.up_axis='UP_Y'
-shots=[((2.8,-5,3.1),(0,0,1.2)),((3.2,4.6,2.9),(0,0,1.1)),((3.8,14.0,3.1),(0,10,1.1)),((3,22.3,2.8),(0,18.2,1.1)),((3.5,26.0,3.2),(0,22,1.0)),((3.2,20.1,2.9),(0,24,1.2)),((5.4,22.0,3.0),(2.7,27,1.3)),((5.4,22.0,3.0),(2.7,27,1.3)),((3.2,20.0,3.4),(0,23.5,1))]
+# The camera and target follow the root in moving shots, so jumps cannot leave frame.
+for obj in (cam,focus):
+    c=obj.constraints.new('COPY_LOCATION'); c.name='Follow Budi'; c.target=budi.root; c.use_offset=True
+    c.influence=1; c.keyframe_insert(data_path='influence',frame=1)
+    c.influence=1; c.keyframe_insert(data_path='influence',frame=start(4)-1)
+    c.influence=0; c.keyframe_insert(data_path='influence',frame=start(4))
+# Copy-location must precede track-to for camera orientation.
+cam.constraints.move(len(cam.constraints)-1,0)
+shots=[((2.8,-5,3.1),(0,0,1.1)),((3.4,5.3,3.0),(0,0,1.1)),((3.8,5.2,3.2),(0,0,1.1)),((3.2,5.0,3.0),(0,0,1.0)),((3.5,26.0,3.2),(0,22,1.0)),((3.2,20.1,2.9),(0,24,1.2)),((6,20.3,3.8),(3,27,1.3)),((6,20.3,3.8),(3,27,1.3)),((4.8,19.0,4.6),(.4,23.55,.9))]
 for i,(loc,target) in enumerate(shots):
     pose(cam,start(i),loc=loc,interp='BEZIER'); pose(focus,start(i),loc=target,interp='BEZIER')
-    advance=(7.8 if i==1 else 7.0 if i==2 else 3.5 if i==3 else 1.0 if i==4 else 0)
-    pose(cam,end(i),loc=(loc[0],loc[1]+advance,loc[2]),interp='CONSTANT')
-    pose(focus,end(i),loc=(target[0],target[1]+advance,target[2]),interp='CONSTANT')
+    pose(cam,end(i),loc=loc,interp='CONSTANT'); pose(focus,end(i),loc=target,interp='CONSTANT')
 scene.frame_set(1); Path('build').mkdir(exist_ok=True); bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'build/budi_obby.blend'))
 if '--preview' in sys.argv:
     scene.render.resolution_x=360; scene.render.resolution_y=640; scene.render.resolution_percentage=100
