@@ -65,25 +65,28 @@ SR = 48000  # sample rate kerja (48 kHz mono -> stereo saat mastering)
 #      + bass hangat 110 Hz, lalu normalisasi.
 # Semua angka ada di STYLES / MALE_VOICE supaya gampang disetel ulang.
 MALE_VOICE = dict(
-    pitch_f0=132.0,     # F0 target narator pria (Hz). Naik-turun mengikuti gaya di STYLES.
+    pitch_f0=150.0,     # F0 target narator pria MENENGAH-MUDA (Hz). 132 = berat, 150 = ringan.
     formant="preserved",  # rubberband: 'preserved' (pria natural) | 'shifted' (lebih chipmunk)
 )
 
 STYLES = {
+    # rate/pitch = perubahan kecil per adegan untuk Edge TTS (id-ID-ArdiNeural, pria).
+    #   hook/action/shout  -> sedikit lebih cepat & sedikit lebih tinggi (semangat)
+    #   suspense/admin     -> sedikit lebih pelan & lebih rendah (tenang / santai)
     #            rate%  pitch(Hz)  base_f0(source)  espeak_rate  espeak_pitch
-    "hook":     dict(rate=14, pitch=6,  f0=115.0, esp_r=190, esp_p=55),
-    "story":    dict(rate=10, pitch=2,  f0=115.0, esp_r=175, esp_p=48),
-    "action":   dict(rate=18, pitch=7,  f0=118.0, esp_r=205, esp_p=60),
-    "suspense": dict(rate=0,  pitch=-2, f0=112.0, esp_r=150, esp_p=40),
-    "shout":    dict(rate=20, pitch=10, f0=122.0, esp_r=215, esp_p=68),
-    "admin":    dict(rate=-4, pitch=-8, f0=106.0, esp_r=140, esp_p=26),
+    "hook":     dict(rate=8,  pitch=2,  f0=115.0, esp_r=190, esp_p=55),
+    "story":    dict(rate=5,  pitch=0,  f0=115.0, esp_r=175, esp_p=48),
+    "action":   dict(rate=12, pitch=3,  f0=118.0, esp_r=205, esp_p=60),
+    "suspense": dict(rate=-2, pitch=-2, f0=112.0, esp_r=150, esp_p=40),
+    "shout":    dict(rate=14, pitch=5,  f0=122.0, esp_r=215, esp_p=68),
+    "admin":    dict(rate=-3, pitch=-3, f0=106.0, esp_r=140, esp_p=26),
 }
 
 
 # "rasa iklan / Shorts": kompresi ringan + kejelasan + bass hangat
 MALE_POLISH_AF = [
-    "acompressor=threshold=-18dB:ratio=3:attack=6:release=120",
-    "equalizer=f=110:t=q:w=1.0:g=2.5",     # bass hangat
+    "acompressor=threshold=-18dB:ratio=2.5:attack=6:release=120",
+    "equalizer=f=110:t=q:w=1.0:g=1.0",     # bass hangat (ringan saja)
     "equalizer=f=3000:t=q:w=1.2:g=2.0",    # presence / kejelasan
     "treble=g=1.5:f=6500",
     "alimiter=limit=0.95",
