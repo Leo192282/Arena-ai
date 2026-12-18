@@ -45,7 +45,27 @@ jobs:
           ./gradlew --version
 
       - name: Build debug APK
-        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
+        shell: bash
+        run: |
+          set +e
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug > gradle-build.log 2>&1
+          result=$?
+          cat gradle-build.log
+          if [[ $result -ne 0 ]]; then
+            diagnostics="$(grep -E '(^e: |error:|FAILURE:|What went wrong:|Execution failed for task|^> )' gradle-build.log | tail -n 30)"
+            if [[ -z "$diagnostics" ]]; then
+              diagnostics="$(tail -n 30 gradle-build.log)"
+            fi
+            {
+              echo '## Gradle build diagnostic'
+              echo '```text'
+              printf '%s\n' "$diagnostics"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            escaped_diagnostics="$(printf '%s' "$diagnostics" | python3 -c 'import sys; print(sys.stdin.read().replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))')"
+            echo "::error title=Gradle build failed::$escaped_diagnostics"
+            exit "$result"
+          fi
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
