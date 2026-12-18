@@ -1347,6 +1347,20 @@ def build_lights(col, switch_frame):
         pl["lava_glow"] = True
     lights["lava_glows"] = [o for o in bpy.data.objects if o.type == "LIGHT" and o.get("lava_glow")]
 
+    # Fill sun dari kiri-depan: penyinaran rata (tanpa falloff) untuk karakter yang
+    # berjalan menjauhi kamera di S2-S5 (sebelumnya badan Budi nyaris silhouette).
+    # arah sinar: dari kiri-depan-atas (searah kamera), supaya sisi depan karakter kena cahaya
+    ffill_sun = add_light(col, "FillSun_Left", "SUN", (-8, -6, 8), 1.15,
+                          color=(0.72, 0.82, 1.0), rot=(50.1, -0.0, -144.0))
+    lights["front_sun"] = ffill_sun
+
+    # Front fill: menyinari karakter yang berjalan ke +Y (kamera ada di -Y, jadi wajah
+    # karakternya menghadap kamera). KeyLight (SUN) datang dari depan-atas, tapi sisi
+    # karakter yang menghadap kamera masih gelap tanpa lampu ini.
+    ffill = add_light(col, "FrontFill_Cool", "AREA", (0.0, 6.0, 3.2), 700, color=(0.88, 0.93, 1.0), size=8.0)
+    point_at(ffill, (0.0, 0.5, 1.1))
+    lights["front_fill"] = ffill
+
     # Cahaya dalam peti emas (nyala saat dibuka)
     chest_light = add_light(col, "ChestLight", "POINT", (0, Y_CHEST - 0.05, 0.95), 0.0, color=(1.0, 0.86, 0.45), radius=0.35)
     lights["chest"] = chest_light
@@ -1562,14 +1576,18 @@ def build():
     set_key(lights["room_fill"].data, "energy", 0, 0.0, "CONSTANT")
     set_key(lights["room_fill"].data, "energy", switch_f, 420.0, "CONSTANT")
     # key light hangat sedikit diredupkan saat ruang tamu menyala, fill dingin dimatikan
-    set_key(lights["key"].data, "energy", 0, 2.6, "CONSTANT")
-    set_key(lights["key"].data, "energy", switch_f, 3.4, "CONSTANT")
-    set_key(lights["fill"].data, "energy", 0, 320.0, "CONSTANT")
-    set_key(lights["fill"].data, "energy", switch_f, 40.0, "CONSTANT")
+    # (nilai dibaca dari lampu itu sendiri supaya tidak menduplikasi angka default)
+    key_e0 = lights["key"].data.energy
+    fill_e0 = lights["fill"].data.energy
+    set_key(lights["key"].data, "energy", 0, key_e0, "CONSTANT")
+    set_key(lights["key"].data, "energy", switch_f, round(key_e0 * 1.31, 2), "CONSTANT")
+    set_key(lights["fill"].data, "energy", 0, fill_e0, "CONSTANT")
+    set_key(lights["fill"].data, "energy", switch_f, round(fill_e0 * 0.125, 1), "CONSTANT")
 
     # lava glow mati saat twist
     for i, gl in enumerate(lights["lava_glows"]):
-        set_key(gl.data, "energy", 0, 220.0, "CONSTANT")
+        gl_e0 = gl.data.energy
+        set_key(gl.data, "energy", 0, gl_e0, "CONSTANT")
         set_key(gl.data, "energy", switch_f, 0.0, "CONSTANT")
 
     # ruang tamu (dinding, sofa, TV, dekor) -> hide_render sampai switch
@@ -1594,6 +1612,7 @@ def build():
     # KAMERA + KOREORAFI 7 ADEGAN
     # ==================================================================================
     choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lights, rig, switch_f)
+    _finalize_root_locations(budi, rig)
 
     # frame 0: semua nilai awal beres
     sc.frame_set(0)
@@ -1604,6 +1623,64 @@ def build():
 # --------------------------------------------------------------------------------------
 # KOREORAFI
 # --------------------------------------------------------------------------------------
+def root_pos_at(budi, frame):
+    """Perkiraan posisi root Budi pada `frame` (interpolasi linear antar-key).
+    Dipakai untuk menaruh kamera supaya mengikuti Budi. Key CONSTANT "hold" (jarak <=2 frame)
+    diabaikan supaya nilai di sela adegan tidak memantul."""
+    v = [0.0, 0.0, 0.0]
+    for fc in _fcurves_of(budi.root):
+        if fc.data_path != "location" or not (0 <= fc.array_index < 3):
+            continue
+        kps = sorted(fc.keyframe_points, key=lambda k: k.co[0])
+        if not kps:
+            continue
+        f = float(frame)
+        if f <= kps[0].co[0]:
+            v[fc.array_index] = kps[0].co[1]
+            continue
+        if f >= kps[-1].co[0]:
+            v[fc.array_index] = kps[-1].co[1]
+            continue
+        for a, b in zip(kps, kps[1:]):
+            if a.co[0] <= f <= b.co[0]:
+                span = max(1e-6, b.co[0] - a.co[0])
+                t = (f - a.co[0]) / span
+                v[fc.array_index] = a.co[1] + (b.co[1] - a.co[1]) * t
+                break
+    return Vector(v)
+
+
+def _finalize_root_locations(budi, rig):
+    """Rapikan interpolasi key `location` milik budi.root setelah semua adegan dibuat.
+
+    Aturan (per key, adegan ditentukan dari startFrame tiap adegan di SC):
+      - "hold" 1-2 frame (jarak ke key berikutnya <= 2)            -> CONSTANT (snap cut)
+      - key yang diikuti key milik adegan BERBEDA (teleport antar-adegan) -> CONSTANT,
+        supaya Budi menunggu di posisi akhir adegannya lalu melompat (cut) di frame
+        pertama adegan berikutnya -- bukan meluncur pelan keluar frame.
+      - sisanya (termasuk key pertama adegan)                      -> BEZIER
+    """
+    starts = sorted(int(SC[i]["startFrame"]) for i in SC if i in SC)
+
+    def scene_of(f):
+        return max([k for k, st in enumerate(starts) if f >= st - 1] or [0])
+
+    for fc in _fcurves_of(budi.root):
+        if fc.data_path != "location":
+            continue
+        kps = sorted(fc.keyframe_points, key=lambda k: k.co[0])
+        for i, kp in enumerate(kps):
+            nxt = kps[i + 1] if i + 1 < len(kps) else None
+            if nxt is None:
+                continue
+            f0, f1 = kp.co[0], nxt.co[0]
+            if abs(f1 - f0) <= 2.0 or scene_of(f0) != scene_of(f1):
+                kp.interpolation = "CONSTANT"
+            else:
+                kp.interpolation = "BEZIER"
+        fc.update()
+
+
 def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lights, rig, switch_f):
     # ---------- helper umum ----------
     def hammer_anim(f0, f1, step=4):
@@ -1615,9 +1692,24 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
 
     hammer_anim(0, TOTAL_FRAMES + 6, step=4)
 
+    # FrontFill_Cool: menyala penuh saat obby (S1-S5), diredupkan saat ruang tamu menyala
+    fsun = bpy.data.objects.get("FillSun_Left")
+    if fsun is not None and hasattr(fsun.data, "energy"):
+        fs_e0 = fsun.data.energy
+        set_key(fsun.data, "energy", 0, fs_e0, "CONSTANT")
+        set_key(fsun.data, "energy", switch_f, 0.0, "CONSTANT")
+
+    ff = bpy.data.objects.get("FrontFill_Cool")
+    if ff is not None and hasattr(ff.data, "energy"):
+        ff_e0 = ff.data.energy
+        set_key(ff.data, "energy", 0, ff_e0, "CONSTANT")
+        set_key(ff.data, "energy", switch_f, 40, "CONSTANT")
+
     # ==================================================================================
     # SCENE 1 — Orbit-zoom arena, Budi lompat semangat & menunjuk ke depan
     # ==================================================================================
+    # (Scene 1: Budi menghadap +Y, kamera mengorbit dari -Y jadi ia terlihat dari depan-belakang;
+    #  FrontFill_Cool memastikan badannya tetap terbaca.)
     s1a, s1b = SC[1]["startFrame"], SC[1]["endFrame"]
     f_jump = beat(1, "budi_jump", 0.06)
     f_point = beat(1, "budi_point", 0.8)
@@ -1647,11 +1739,12 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
         key_rot(budi.p["lower_arm_R"], f, (R(-8), 0, 0), "BEZIER")
     anim_blink(budi, s1a, s1b, spacing=78, offset=30)
 
-    # kamera: orbit-zoom dari atas arena -> depan Budi
-    rig.key(s1a, (11.0, -6.0, 9.5), (0.0, 11.0, 0.5))
-    rig.key(s1a + int(dur1 * 0.30), (9.5, 2.0, 7.0), (0.0, 9.0, 0.2))
-    rig.key(s1a + int(dur1 * 0.62), (4.6, 6.4, 3.4), (0.0, 3.0, 0.6))
-    rig.key(s1a + int(dur1 * 0.86), (2.6, 3.7, 1.95), (0.0, 0.4, 1.0))
+    # kamera: orbit-zoom arena -> mendekat ke Budi (Budi tetap di frame sepanjang orbit)
+    rig.key(s1a, (9.0, -7.0, 8.0), (0.0, 2.4, 0.6))
+    rig.key(s1a + int(dur1 * 0.22), (7.6, -1.2, 6.4), (0.0, 2.0, 0.7))
+    rig.key(s1a + int(dur1 * 0.48), (5.4, 2.2, 4.4), (0.0, 1.5, 0.85))
+    rig.key(s1a + int(dur1 * 0.72), (3.7, 3.6, 2.9), (0.0, 1.0, 1.0))
+    rig.key(s1a + int(dur1 * 0.88), (2.7, 3.7, 2.0), (0.0, 0.4, 1.02))
     rig.key(s1b - 2, (2.2, 3.1, 1.75), (0.0, 0.35, 1.05))
 
     # ==================================================================================
@@ -1664,9 +1757,9 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
     y_start2, y_block = 0.9, Y_BLOCKS[0] - 0.15
 
     # lari
-    budi.place(y=y_start2, x=0.0, z=0.0, yaw_deg=180.0, frame=s2a - 1)
+    budi.place(y=y_start2, x=0.0, z=0.0, yaw_deg=180.0, frame=s2a)
     budi.place(y=y_block, x=0.0, z=0.0, yaw_deg=180.0, frame=f_slip - 2, interp="BEZIER")
-    set_key(budi.root, "location", s2a - 1, Vector((0, y_start2, 0.0)), "CONSTANT")
+    set_key(budi.root, "location", s2a, Vector((0, y_start2, 0.0)), "CONSTANT")
     anim_run(budi, s2a, f_slip - 2, speed=1.0)
     budi.set_face(s2a, "determined")
     budi.set_sweat(s2a, False)
@@ -1713,9 +1806,13 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
     budi.set_face(s2b, "panic", sweat=True)
     anim_blink(budi, s2a, s2b, spacing=110, offset=20)
 
-    # kamera scene 2: ikut dari belakang-kiri lalu zoom saat terpeleset
-    rig.key(s2a, (-2.6, -0.4, 2.5), (0.0, 2.2, 0.8), cut=True)
-    rig.key(s2a + int((f_slip - s2a) * 0.55), (-2.35, 2.6, 2.3), (0.0, 3.7, 0.85))
+    # kamera scene 2: ikut dari kiri-depan mengikuti Budi yang lari, lalu zoom saat terpeleset.
+    # Posisi kamera dihitung relatif terhadap posisi Budi pada frame kunci (lihat root_pos_at).
+    s2_cam_keys = ((0.00, 2.4, -1.0, 2.5), (0.35, 2.3, -1.05, 2.35), (0.70, 2.15, -1.0, 2.15))
+    for i, (frac, dx, dy, cz) in enumerate(s2_cam_keys):
+        fk = int(s2a + (f_slip - s2a) * frac)
+        yb = root_pos_at(budi, fk).y
+        rig.key(fk, (-dx, yb + dy, cz), (0.0, yb + 0.45, 0.95), cut=(i == 0))
     rig.key(f_slip - 4, (-1.75, 6.6, 1.95), (0.05, 4.6, 0.95))
     rig.key(f_slip + 8, (-1.35, 6.9, 1.6), (0.15, 4.75, 1.0))
     rig.key(s2b - 2, (-1.25, 7.0, 1.55), (0.15, 4.8, 1.02))
@@ -1730,9 +1827,9 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
     f_jump3 = max(f_jump3, f_duck + 34)
     y_s3, y_duck, y_jump_from, y_jump_to = 8.6, Y_HAMMER1 - 0.25, Y_HAMMER2 - 0.65, Y_HAMMER2 + 1.15
 
-    budi.place(y=y_s3, x=0.0, z=0.0, yaw_deg=180.0, frame=s3a - 1)
-    set_key(budi.root, "location", s3a - 1, Vector((0, y_s3, 0.0)), "CONSTANT")
-    set_key(budi.root, "rotation_quaternion", s3a - 1, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
+    budi.place(y=y_s3, x=0.0, z=0.0, yaw_deg=180.0, frame=s3a)
+    set_key(budi.root, "location", s3a, Vector((0, y_s3, 0.0)), "CONSTANT")
+    set_key(budi.root, "rotation_quaternion", s3a, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
     budi.set_face(s3a, "determined")
     budi.set_sweat(s3a, False)
 
@@ -1786,14 +1883,17 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
     anim_idle(budi, f_land3 + 8, s3b, amp=1.1)
     anim_blink(budi, s3a, s3b, spacing=90, offset=16)
 
-    # kamera scene 3: samping kiri, ikut ke palu 2
-    rig.key(s3a, (-5.0, 9.4, 3.4), (0.0, 11.2, 1.3), cut=True)
-    rig.key(f_duck - 2, (-4.4, 10.3, 3.0), (0.0, 12.0, 1.15))
-    rig.key(f_duck + 8, (-3.6, 11.2, 2.1), (0.05, 12.2, 0.95))
-    rig.key(f_jump3 - 4, (-4.3, 12.4, 2.9), (0.05, 14.2, 1.6))
-    rig.key(f_jump3 + int(jump_dur * 0.5), (-4.5, 13.3, 3.1), (0.05, 15.2, 2.1))
-    rig.key(f_land3 + 4, (-4.4, 14.3, 3.0), (0.05, 16.3, 1.35))
-    rig.key(s3b - 2, (-4.1, 14.9, 2.9), (0.05, 16.7, 1.25))
+    # kamera scene 3: samping kiri, mengikuti Budi dari lari -> nunduk -> lompat -> mendarat.
+    # (Kamera TIDAK boleh berada di belakang Budi: di S3 ia lari ke +Y, jadi kamera ikut
+    #  bergerak ke +Y bersama target supaya Budi selalu di dalam frame.)
+    rig.key(s3a, (-4.6, 6.9, 2.9), (0.0, 8.7, 1.0), cut=True)
+    rig.key(f_duck - 10, (-4.35, 9.7, 2.9), (0.0, 11.35, 0.95))
+    rig.key(f_duck + 8, (-4.05, 10.8, 2.6), (0.05, 12.15, 0.85))
+    rig.key(f_duck_end + 12, (-4.35, 12.1, 2.85), (0.05, 13.65, 1.1))
+    rig.key(f_jump3 - 4, (-4.5, 12.7, 3.0), (0.05, 14.35, 1.45))
+    rig.key(f_jump3 + int(jump_dur * 0.5), (-4.6, 13.45, 3.2), (0.05, 15.25, 1.95))
+    rig.key(f_land3 + 4, (-4.6, 14.6, 3.0), (0.05, 16.6, 1.25))
+    rig.key(s3b - 2, (-4.4, 15.2, 2.9), (0.05, 17.2, 1.2))
 
     # ==================================================================================
     # SCENE 4 — Jembatan tipis: jalan super pelan, tangan merentang, keringat dingin
@@ -1803,9 +1903,9 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
     f_wob = beat(4, "wobble", 0.1)
     y_b0, y_b1 = Y_BRIDGE[0] - 0.55, Y_BRIDGE[-1] + 0.25
 
-    budi.place(y=y_b0, x=0.0, z=0.0, yaw_deg=180.0, frame=s4a - 1)
-    set_key(budi.root, "location", s4a - 1, Vector((0, y_b0, 0.0)), "CONSTANT")
-    set_key(budi.root, "rotation_quaternion", s4a - 1, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
+    budi.place(y=y_b0, x=0.0, z=0.0, yaw_deg=180.0, frame=s4a)
+    set_key(budi.root, "location", s4a, Vector((0, y_b0, 0.0)), "CONSTANT")
+    set_key(budi.root, "rotation_quaternion", s4a, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
     budi.set_face(s4a, "panic", sweat=False)
     budi.set_sweat(f_sweat, True)
     # wajah panic sepanjang adegan
@@ -1836,11 +1936,14 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
             set_key(sw, "location", f0 + 22, Vector((0.30 * sgn, -0.02, 0.38)), "CONSTANT")
     anim_blink(budi, s4a, s4b, spacing=64, offset=12)
 
-    # kamera close-up depan-samping mengikuti perlahan
-    rig.key(s4a, (1.75, 19.7, 1.35), (0.0, 18.05, 1.05), cut=True)
-    rig.key(s4a + int((s4b - s4a) * 0.35), (1.85, 21.1, 1.4), (0.0, 19.7, 1.08))
-    rig.key(s4a + int((s4b - s4a) * 0.70), (1.8, 22.5, 1.4), (0.0, 21.1, 1.1))
-    rig.key(s4b - 2, (1.7, 23.15, 1.38), (-0.02, 21.85, 1.12))
+    # kamera close-up depan-samping: posisi relatif terhadap Budi (jarak ~2 satuan) supaya
+    # ia TIDAK PERNAH keluar frame saat berjalan super pelan.
+    for frac, y_off, cx, cz in ((0.00, 1.66, 1.75, 1.35), (0.28, 1.64, 1.72, 1.36),
+                                (0.58, 1.62, 1.69, 1.38), (0.85, 1.60, 1.67, 1.36),
+                                (0.985, 1.58, 1.64, 1.35)):
+        fk = s4b - 2 if frac > 0.98 else int(s4a + (s4b - s4a) * frac)
+        yb = root_pos_at(budi, fk).y
+        rig.key(fk, (cx, yb + y_off, cz), (0.0, yb + 0.10, 1.06), cut=(frac == 0.0))
 
     # ==================================================================================
     # SCENE 5 — Lompat dramatis ke finish, buka peti emas, cahaya menyinari wajah
@@ -1853,9 +1956,9 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
     y_s5 = y_b1
     y_land5 = Y_CHEST - 0.78
 
-    budi.place(y=y_s5, x=0.0, z=0.0, yaw_deg=180.0, frame=s5a - 1)
-    set_key(budi.root, "location", s5a - 1, Vector((0, y_s5, 0.0)), "CONSTANT")
-    set_key(budi.root, "rotation_quaternion", s5a - 1, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
+    budi.place(y=y_s5, x=0.0, z=0.0, yaw_deg=180.0, frame=s5a)
+    set_key(budi.root, "location", s5a, Vector((0, y_s5, 0.0)), "CONSTANT")
+    set_key(budi.root, "rotation_quaternion", s5a, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
     budi.set_face(s5a, "determined", sweat=False)
     budi.set_sweat(s5a, False)
 
@@ -1908,9 +2011,14 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
         key_rot(budi.p["lower_arm_" + side], s5b, (R(-20), 0, 0), "BEZIER")
 
     # kamera scene 5: dari samping-belakang melengkung ke depan menghadap wajah Budi + peti
-    rig.key(s5a, (-3.0, 20.4, 2.15), (0.0, 22.4, 1.05), cut=True)
-    rig.key(f_jump5 + int(jump5_dur * 0.45), (-3.2, 21.4, 2.45), (0.0, 23.6, 1.45))
-    rig.key(f_land5_actual + 4, (-2.7, 26.45, 2.05), (-0.15, 24.7, 1.1))
+    for i, (fk, dx, dy, cz, tdy, tz) in enumerate((
+            (s5a, -3.0, -1.35, 2.15, 0.65, 1.05),
+            (f_jump5, -3.15, -1.5, 2.35, 0.55, 1.25),
+            (f_jump5 + int(jump5_dur * 0.5), -3.2, -1.6, 2.5, 0.35, 1.55),
+            (f_land5_actual + 4, -2.7, 1.75, 2.05, -0.05, 1.1))):
+        bp = root_pos_at(budi, fk)
+        tx = -0.15 if i == 3 else 0.0
+        rig.key(fk, (dx, bp.y + dy, cz), (tx, bp.y + tdy, tz), cut=(i == 0))
     rig.key(f_open - 8, (-2.35, 27.0, 1.78), (-0.2, 25.2, 1.02))
     rig.key(f_open + 12, (-2.05, 27.2, 1.62), (-0.25, 25.25, 1.0))
     rig.key(s5b - 2, (-1.95, 27.3, 1.56), (-0.28, 25.25, 1.02))
@@ -1923,8 +2031,8 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
     f_sw = switch_f
 
     # Budi berdiri di depan peti, masih memegang remote
-    set_key(budi.root, "location", s6a - 1, Vector((0, y_land5, 0.0)), "CONSTANT")
-    set_key(budi.root, "rotation_quaternion", s6a - 1, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
+    set_key(budi.root, "location", s6a, Vector((0, y_land5, 0.0)), "CONSTANT")
+    set_key(budi.root, "rotation_quaternion", s6a, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
     budi.set_face(s6a, "happy", sweat=False)
     budi.set_sweat(s6a, False)
 
@@ -1980,11 +2088,11 @@ def choreography(sc, budi, riko, lay_pivot, remote, chest, lid_piv, hammers, lig
 
     # Budi memegang remote, membeku dengan wajah derp
     X_FALL = -1.18
-    set_key(budi.root, "location", s7a - 1, Vector((0, y_land5, 0.0)), "CONSTANT")
+    set_key(budi.root, "location", s7a, Vector((0, y_land5, 0.0)), "CONSTANT")
     # pindah ke kiri tepat saat cut ke Budi (tidak terlihat karena cut)
     set_key(budi.root, "location", f_freeze - 2, Vector((0, y_land5, 0.0)), "CONSTANT")
     set_key(budi.root, "location", f_freeze - 1, Vector((X_FALL, y_land5, 0.0)), "CONSTANT")
-    set_key(budi.root, "rotation_quaternion", s7a - 1, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
+    set_key(budi.root, "rotation_quaternion", s7a, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
     set_key(budi.root, "rotation_quaternion", f_fall - 1, RobloxCharacter.quat(180.0, 0.0, 0.0), "CONSTANT")
     key_loc(budi.p["pelvis"], s7a, (0, 0, PELVIS_Z), "BEZIER")
     budi.set_face(s7a, "derp", sweat=False)
