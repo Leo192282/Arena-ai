@@ -55,7 +55,7 @@ jobs:
           python3 - <<'PY'
           import json,subprocess,re
           timeline=json.load(open('src/data/timeline.json'))
-          for idx,name,frac in [(0,'test-1-intro',.45),(1,'test-2-butter',.53),(6,'test-3-twist',.75)]:
+          for idx,name,frac in [(0,'test-1-intro',.45),(1,'test-2-butter',.53),(6,'test-3-twist',.75),(2,'check-3-run',.5),(3,'check-4-crawl',.5),(4,'check-5-sneeze',.85),(5,'check-6-gears',.65),(7,'check-8-low',.25),(7,'check-8-run',.75)]:
            scene=timeline['scenes'][idx];f=scene['startFrame']+int(scene['durationFrames']*frac)
            cmd=['npx','remotion','still','src/index.ts','MisiSepatuMentega','out/previews/'+name+'.png','--frame='+str(f),'--scale=0.5','--browser-executable=/usr/bin/google-chrome','--gl=swangle','--timeout=120000']
            r=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
