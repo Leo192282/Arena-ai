@@ -1,0 +1,39 @@
+name: Export completed Misi video
+on:
+  push:
+    paths: ['.github/workflows/recover-misi-video.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified render
+        uses: actions/download-artifact@v4
+        with:
+          name: misi-sepatu-mentega-50237029992
+          run-id: 50237029992
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: recovered
+      - name: Export video chunks
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, urllib.request
+          matches=list(pathlib.Path('recovered').rglob('misi-sepatu-mentega.mp4'))
+          assert len(matches)==1, matches
+          data=matches[0].read_bytes()
+          assert len(data)==65562684, len(data)
+          chunks=[]
+          for i in range(0,len(data),6*1024*1024):
+              part=data[i:i+6*1024*1024]
+              body=json.dumps({'encoding':'base64','content':base64.b64encode(part).decode()}).encode()
+              req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs',data=body,method='POST',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=240) as r: sha=json.load(r)['sha']
+              chunks.append({'blob':sha,'sha256':hashlib.sha256(part).hexdigest(),'size':len(part)})
+          result={'sha256':hashlib.sha256(data).hexdigest(),'size':len(data),'chunks':chunks}
+          print('::notice title=Video manifest::'+json.dumps(result,separators=(',',':')),flush=True)
+          PY
