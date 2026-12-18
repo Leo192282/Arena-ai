@@ -9,7 +9,8 @@ if(!executablePath)throw new Error('Chrome/Chromium executable not found');
 const server=spawn(process.execPath,['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','18888','--strictPort'],{stdio:['ignore','pipe','pipe']});
 let browser;
 try {
- await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(new Error('vite startup timeout')),15000);server.stdout.on('data',d=>{if(d.toString().includes('Local:')){clearTimeout(timeout);resolve();}});server.on('exit',()=>reject(new Error('vite exited')));server.stderr.on('data',d=>process.stderr.write(d));});
+ server.stderr.on('data',d=>process.stderr.write(d));
+ let ready=false;for(let i=0;i<80;i++){if(server.exitCode!==null)throw new Error('vite exited');try{const response=await fetch('http://127.0.0.1:18888/');if(response.ok){ready=true;break;}}catch{}await new Promise(r=>setTimeout(r,250));}if(!ready)throw new Error('vite startup timeout');
  browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:18888/',{waitUntil:'networkidle'});await page.locator('#loading').waitFor({state:'hidden'});
