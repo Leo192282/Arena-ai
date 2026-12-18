@@ -3,3 +3,4 @@ web/dist/
 android/app/src/main/assets/
 android/.gradle/
 android/local.properties
+web/smoke-preview.png

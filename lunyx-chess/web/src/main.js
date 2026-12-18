@@ -2,6 +2,7 @@ import './style.css';
 import { Chess } from 'chess.js';
 import { createBoard } from './board.js';
 import { findThreats, checkedKing } from './threats.js';
+import { animationDuration } from './motion.js';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='lunyx.chess.v1';let game=new Chess(), board,selected=null,last=null,hintMove=null,promotion=null,worker=null,thinking=false,soundOn=true,view='3d',pendingMode='ai',effectsOn=true,animating=false,moveGeneration=0,threats=[],threatPreview=false;
 let options={mode:'ai',level:3,color:'w',theme:'walnut'};
@@ -47,7 +48,7 @@ function afterMoveEffects(){
  else {const queen=threats.find(t=>t.type==='q');if(queen)dramaticAlert('RATU TERANCAM!', 'queen',queen);else if(threats.length)audioEffect('pawn');}
 }
 function applyMove(move){let result;try{result=game.move(move);}catch{toast('Langkah tidak valid.');return false;}
- selected=null;hintMove=null;last={from:result.from,to:result.to};const mate=game.isCheckmate(),king=checkedKing(game);const duration=effectsOn?(mate?1450:result.captured?650:280):280;const token=++moveGeneration;animating=true;threats=[];threatPreview=false;
+ selected=null;hintMove=null;last={from:result.from,to:result.to};const mate=game.isCheckmate(),king=checkedKing(game);const duration=animationDuration(result,effectsOn,mate);const token=++moveGeneration;animating=true;threats=[];threatPreview=false;
  board.setPieces(game,result,{effects:effectsOn,mate,king,onImpact:()=>{audioEffect('impact');animateClass($('#board-stage'),'impact');}});
  if(!result.captured||!effectsOn)playSound(result.captured?'capture':'move');save();update();
  setTimeout(()=>{if(token!==moveGeneration)return;animating=false;afterMoveEffects();if(game.isGameOver()){setTimeout(()=>{if(token===moveGeneration&&game.isGameOver())showResult();},effectsOn&&mate?850:450);}else scheduleAi();},duration+30);
