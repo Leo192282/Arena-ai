@@ -26,9 +26,7 @@ export function CheeseWorld({frame,scene,progress}:{frame:number;scene:number;pr
  {Array.from({length:25},(_,i)=>{const x=i%5-2,z=Math.floor(i/5)-2;if(x*x+z*z>7)return null;return <Box key={'b'+i} p={[x,-1.5,z]} s={[.96,.98,.96]}/>})}
  {(scene===3||scene===4)&&Array.from({length:7},(_,i)=><Box key={'crack'+i} p={[-2+i*.6,.02,1+Math.sin(i)*.3]} s={[.72,.035,.055]} tex="stone" rot={[0,i%2?.4:-.4,0]}/>)}
  </group>
- <Spoon/><Dragon frame={frame} progress={scene===6?progress:0}/>
- <pointLight position={[5,1,9]} color="#c985ff" intensity={scene===6?90:8} distance={17}/>
- <group><Box p={[6,-2.7,2.5]} s={[.8,.8,5.8]} tex="dragon" rot={[0,-.65,0]}/>{[-.35,0,.35].map((z,i)=><Box key={'claw'+i} p={[8,-1.8,z]} s={[.45,.55,.24]} tex="stone"/>)}</group>
+ <Spoon/>{scene>=6&&<><Dragon frame={frame} progress={progress}/><pointLight position={[5,1,9]} color="#c985ff" intensity={90} distance={17}/><group><Box p={[6,-2.7,2.5]} s={[.8,.8,5.8]} tex="dragon" rot={[0,-.65,0]}/>{[-.35,0,.35].map((z,i)=><Box key={'claw'+i} p={[8,-1.8,z]} s={[.45,.55,.24]} tex="stone"/>)}</group></>}
  {Array.from({length:7},(_,i)=><Box key={'float'+i} p={[Math.sin(i*2.4)*8,-3-(i%3),Math.cos(i*2.4)*7]} s={[.4+i%2*.3,.4,.4]} tex="stone" rot={[i,.1*i,.2*i]}/>)}
  </>;
 }
