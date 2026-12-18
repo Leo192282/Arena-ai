@@ -18,3 +18,7 @@ npm run render:cheese   # out/steve-cheese.mp4
 ```
 
 `python3 scripts/generate_assets.py --no-tts` membuat versi offline tanpa narasi. Durasi dihitung dari audio sebenarnya, dengan waktu minimum per adegan; hasil dapat berbeda dari durasi sasaran. Timeline mencatat apakah timing memakai WordBoundary atau estimasi. Audio dan tekstur bersifat sintetis; efeknya bukan rekaman foley sesungguhnya. Render WebGL memerlukan Chrome dan dukungan ANGLE; kinerja sangat bergantung pada GPU/perangkat lunak. CI menyediakan pengujian preview dan render terpisah secara manual.
+
+## Render yang tersedia
+
+`download/steve-cheese.mp4`: versi 1080×1920, 30 fps, sekitar 44 detik, dibuat dari adegan 3D prosedural. Bayangan dan beberapa frame dari masing-masing adegan diperiksa; animasi dan model tetap disederhanakan dan bukan animasi game studio. Aset narasi dan timeline yang disertakan cocok dengan render contoh. Subtitle memakai WordBoundary, tetapi ketepatan artistik tidak dijamin 100%.

@@ -1,446 +1,446 @@
 {
   "title": "cheese",
   "fps": 30,
-  "totalFrames": 1317,
-  "totalSeconds": 43.9,
+  "totalFrames": 1319,
+  "totalSeconds": 43.96666666666667,
   "scenes": [
     {
       "id": 1,
       "text": "Steve terbangun di pulau melayang yang seluruh bloknya terbuat dari keju raksasa!",
-      "audio": null,
-      "duration": 4.8,
-      "audioFrames": 144,
+      "audio": "audio/cheese/scene_1.mp3",
+      "duration": 4.512,
+      "audioFrames": 136,
       "startFrame": 0,
       "durationFrames": 216,
       "pauseAfter": 0.5,
       "words": [
         {
           "text": "Steve",
-          "start": 0,
-          "end": 0.3478
+          "start": 0.099,
+          "end": 0.3995
         },
         {
           "text": "terbangun",
-          "start": 0.3478,
-          "end": 0.9739
+          "start": 0.3995,
+          "end": 0.7961
         },
         {
           "text": "di",
-          "start": 0.9739,
-          "end": 1.113
+          "start": 0.7962,
+          "end": 0.8682
         },
         {
           "text": "pulau",
-          "start": 1.113,
-          "end": 1.4609
+          "start": 0.8682,
+          "end": 1.0846
         },
         {
           "text": "melayang",
-          "start": 1.4609,
-          "end": 2.0174
+          "start": 1.0846,
+          "end": 1.4692
         },
         {
           "text": "yang",
-          "start": 2.0174,
-          "end": 2.2957
+          "start": 1.4692,
+          "end": 1.5894
         },
         {
           "text": "seluruh",
-          "start": 2.2957,
-          "end": 2.7826
+          "start": 1.5894,
+          "end": 1.8899
         },
         {
           "text": "bloknya",
-          "start": 2.7826,
-          "end": 3.2696
+          "start": 1.8899,
+          "end": 2.2865
         },
         {
           "text": "terbuat",
-          "start": 3.2696,
-          "end": 3.7565
+          "start": 2.2865,
+          "end": 2.6712
         },
         {
           "text": "dari",
-          "start": 3.7565,
-          "end": 4.0348
+          "start": 2.6712,
+          "end": 2.8394
         },
         {
           "text": "keju",
-          "start": 4.0348,
-          "end": 4.313
+          "start": 2.8394,
+          "end": 3.0918
         },
         {
-          "text": "raksasa!",
-          "start": 4.313,
-          "end": 4.8
+          "text": "raksasa",
+          "start": 3.0918,
+          "end": 3.7048
         }
       ],
-      "timingSource": "estimated-no-voice"
+      "timingSource": "WordBoundary"
     },
     {
       "id": 2,
       "text": "Wanginya bikin lapar. Baru saja Steve mau mencicipi, perutnya tiba-tiba keroncongan keras!",
-      "audio": null,
-      "duration": 4.8,
-      "audioFrames": 144,
+      "audio": "audio/cheese/scene_2.mp3",
+      "duration": 6.504,
+      "audioFrames": 196,
       "startFrame": 216,
       "durationFrames": 216,
       "pauseAfter": 0.4,
       "words": [
         {
           "text": "Wanginya",
-          "start": 0,
-          "end": 0.512
+          "start": 0.1,
+          "end": 0.6168
         },
         {
           "text": "bikin",
-          "start": 0.512,
-          "end": 0.832
+          "start": 0.6168,
+          "end": 0.8692
         },
         {
-          "text": "lapar.",
-          "start": 0.832,
-          "end": 1.152
+          "text": "lapar",
+          "start": 0.8692,
+          "end": 1.3981
         },
         {
           "text": "Baru",
-          "start": 1.152,
-          "end": 1.408
+          "start": 2.2115,
+          "end": 2.4038
         },
         {
           "text": "saja",
-          "start": 1.408,
-          "end": 1.664
+          "start": 2.4038,
+          "end": 2.7283
         },
         {
           "text": "Steve",
-          "start": 1.664,
-          "end": 1.984
+          "start": 2.7284,
+          "end": 2.9808
         },
         {
           "text": "mau",
-          "start": 1.984,
-          "end": 2.176
+          "start": 2.9808,
+          "end": 3.0889
         },
         {
-          "text": "mencicipi,",
-          "start": 2.176,
-          "end": 2.752
+          "text": "mencicipi",
+          "start": 3.089,
+          "end": 3.774
         },
         {
           "text": "perutnya",
-          "start": 2.752,
-          "end": 3.264
+          "start": 4.0505,
+          "end": 4.387
         },
         {
           "text": "tiba-tiba",
-          "start": 3.264,
-          "end": 3.776
+          "start": 4.387,
+          "end": 4.8197
         },
         {
           "text": "keroncongan",
-          "start": 3.776,
-          "end": 4.48
+          "start": 4.8197,
+          "end": 5.2284
         },
         {
-          "text": "keras!",
-          "start": 4.48,
-          "end": 4.8
+          "text": "keras",
+          "start": 5.2284,
+          "end": 5.6971
         }
       ],
-      "timingSource": "estimated-no-voice"
+      "timingSource": "WordBoundary"
     },
     {
       "id": 3,
       "text": "Suara itu mengguncang pulau! Blok keju mulai retak dan berjatuhan.",
-      "audio": null,
-      "duration": 4.0,
-      "audioFrames": 120,
+      "audio": "audio/cheese/scene_3.mp3",
+      "duration": 5.136,
+      "audioFrames": 155,
       "startFrame": 432,
       "durationFrames": 216,
       "pauseAfter": 0.4,
       "words": [
         {
           "text": "Suara",
-          "start": 0,
-          "end": 0.3636
+          "start": 0.0995,
+          "end": 0.424
         },
         {
           "text": "itu",
-          "start": 0.3636,
-          "end": 0.5818
+          "start": 0.424,
+          "end": 0.6284
         },
         {
           "text": "mengguncang",
-          "start": 0.5818,
-          "end": 1.3818
+          "start": 0.6284,
+          "end": 1.037
         },
         {
-          "text": "pulau!",
-          "start": 1.3818,
-          "end": 1.7455
+          "text": "pulau",
+          "start": 1.037,
+          "end": 1.5298
         },
         {
           "text": "Blok",
-          "start": 1.7455,
-          "end": 2.0364
+          "start": 2.3327,
+          "end": 2.5971
         },
         {
           "text": "keju",
-          "start": 2.0364,
-          "end": 2.3273
+          "start": 2.5971,
+          "end": 2.8615
         },
         {
           "text": "mulai",
-          "start": 2.3273,
-          "end": 2.6909
+          "start": 2.8615,
+          "end": 3.0779
         },
         {
           "text": "retak",
-          "start": 2.6909,
-          "end": 3.0545
+          "start": 3.0779,
+          "end": 3.3784
         },
         {
           "text": "dan",
-          "start": 3.0545,
-          "end": 3.2727
+          "start": 3.3784,
+          "end": 3.5587
         },
         {
-          "text": "berjatuhan.",
-          "start": 3.2727,
-          "end": 4.0
+          "text": "berjatuhan",
+          "start": 3.5587,
+          "end": 4.3279
         }
       ],
-      "timingSource": "estimated-no-voice"
+      "timingSource": "WordBoundary"
     },
     {
       "id": 4,
       "text": "Steve terpeleset ke tepi pulau dan hampir jatuh ke dalam kekosongan!",
-      "audio": null,
-      "duration": 4.4,
-      "audioFrames": 132,
+      "audio": "audio/cheese/scene_4.mp3",
+      "duration": 3.888,
+      "audioFrames": 117,
       "startFrame": 648,
       "durationFrames": 216,
       "pauseAfter": 0.4,
       "words": [
         {
           "text": "Steve",
-          "start": 0,
-          "end": 0.386
+          "start": 0.099,
+          "end": 0.3995
         },
         {
           "text": "terpeleset",
-          "start": 0.386,
-          "end": 1.1579
+          "start": 0.3995,
+          "end": 0.8322
         },
         {
           "text": "ke",
-          "start": 1.1579,
-          "end": 1.3123
+          "start": 0.8322,
+          "end": 0.8923
         },
         {
           "text": "tepi",
-          "start": 1.3123,
-          "end": 1.6211
+          "start": 0.8923,
+          "end": 1.0726
         },
         {
           "text": "pulau",
-          "start": 1.6211,
-          "end": 2.007
+          "start": 1.0726,
+          "end": 1.4332
         },
         {
           "text": "dan",
-          "start": 2.007,
-          "end": 2.2386
+          "start": 1.4332,
+          "end": 1.5774
         },
         {
           "text": "hampir",
-          "start": 2.2386,
-          "end": 2.7018
+          "start": 1.5774,
+          "end": 1.8298
         },
         {
           "text": "jatuh",
-          "start": 2.7018,
-          "end": 3.0877
+          "start": 1.8298,
+          "end": 2.1543
         },
         {
           "text": "ke",
-          "start": 3.0877,
-          "end": 3.2421
+          "start": 2.1543,
+          "end": 2.2144
         },
         {
           "text": "dalam",
-          "start": 3.2421,
-          "end": 3.6281
+          "start": 2.2144,
+          "end": 2.4187
         },
         {
-          "text": "kekosongan!",
-          "start": 3.6281,
-          "end": 4.4
+          "text": "kekosongan",
+          "start": 2.4188,
+          "end": 3.0798
         }
       ],
-      "timingSource": "estimated-no-voice"
+      "timingSource": "WordBoundary"
     },
     {
       "id": 5,
       "text": "Setelah berhasil naik, Steve mengintip ke bawah... lalu wajahnya langsung pucat.",
-      "audio": null,
-      "duration": 4.4,
-      "audioFrames": 132,
+      "audio": "audio/cheese/scene_5.mp3",
+      "duration": 5.112,
+      "audioFrames": 154,
       "startFrame": 864,
       "durationFrames": 216,
       "pauseAfter": 0.5,
       "words": [
         {
           "text": "Setelah",
-          "start": 0,
-          "end": 0.4738
+          "start": 0.099,
+          "end": 0.4476
         },
         {
           "text": "berhasil",
-          "start": 0.4738,
-          "end": 1.0154
+          "start": 0.4476,
+          "end": 0.8202
         },
         {
-          "text": "naik,",
-          "start": 1.0154,
-          "end": 1.2862
+          "text": "naik",
+          "start": 0.8202,
+          "end": 1.2168
         },
         {
           "text": "Steve",
-          "start": 1.2862,
-          "end": 1.6246
+          "start": 1.4332,
+          "end": 1.6976
         },
         {
           "text": "mengintip",
-          "start": 1.6246,
-          "end": 2.2338
+          "start": 1.6976,
+          "end": 2.0101
         },
         {
           "text": "ke",
-          "start": 2.2338,
-          "end": 2.3692
+          "start": 2.0101,
+          "end": 2.0702
         },
         {
-          "text": "bawah...",
-          "start": 2.3692,
-          "end": 2.7077
+          "text": "bawah",
+          "start": 2.0702,
+          "end": 2.551
         },
         {
           "text": "lalu",
-          "start": 2.7077,
-          "end": 2.9785
+          "start": 2.9235,
+          "end": 3.1519
         },
         {
           "text": "wajahnya",
-          "start": 2.9785,
-          "end": 3.52
+          "start": 3.1519,
+          "end": 3.5365
         },
         {
           "text": "langsung",
-          "start": 3.52,
-          "end": 4.0615
+          "start": 3.5365,
+          "end": 3.813
         },
         {
-          "text": "pucat.",
-          "start": 4.0615,
-          "end": 4.4
+          "text": "pucat",
+          "start": 3.813,
+          "end": 4.3058
         }
       ],
-      "timingSource": "estimated-no-voice"
+      "timingSource": "WordBoundary"
     },
     {
       "id": 6,
       "text": "Ternyata itu bukan pulau! Pulau keju itu hanyalah camilan di atas sendok raksasa milik Ender Dragon!",
-      "audio": null,
-      "duration": 6.4,
-      "audioFrames": 192,
+      "audio": "audio/cheese/scene_6.mp3",
+      "duration": 6.456,
+      "audioFrames": 194,
       "startFrame": 1080,
-      "durationFrames": 237,
+      "durationFrames": 239,
       "pauseAfter": 1.5,
       "words": [
         {
           "text": "Ternyata",
-          "start": 0,
-          "end": 0.6169
+          "start": 0.0995,
+          "end": 0.4961
         },
         {
           "text": "itu",
-          "start": 0.6169,
-          "end": 0.8482
+          "start": 0.4962,
+          "end": 0.7125
         },
         {
           "text": "bukan",
-          "start": 0.8482,
-          "end": 1.2337
+          "start": 0.7125,
+          "end": 0.9649
         },
         {
-          "text": "pulau!",
-          "start": 1.2337,
-          "end": 1.6193
+          "text": "pulau",
+          "start": 0.9649,
+          "end": 1.4577
         },
         {
           "text": "Pulau",
-          "start": 1.6193,
-          "end": 2.0048
+          "start": 2.2606,
+          "end": 2.537
         },
         {
           "text": "keju",
-          "start": 2.0048,
-          "end": 2.3133
+          "start": 2.537,
+          "end": 2.7533
         },
         {
           "text": "itu",
-          "start": 2.3133,
-          "end": 2.5446
+          "start": 2.7534,
+          "end": 2.9817
         },
         {
           "text": "hanyalah",
-          "start": 2.5446,
-          "end": 3.1614
+          "start": 2.9817,
+          "end": 3.2942
         },
         {
           "text": "camilan",
-          "start": 3.1614,
-          "end": 3.7012
+          "start": 3.2942,
+          "end": 3.6909
         },
         {
           "text": "di",
-          "start": 3.7012,
-          "end": 3.8554
+          "start": 3.6909,
+          "end": 3.751
         },
         {
           "text": "atas",
-          "start": 3.8554,
-          "end": 4.1639
+          "start": 3.751,
+          "end": 3.9553
         },
         {
           "text": "sendok",
-          "start": 4.1639,
-          "end": 4.6265
+          "start": 3.9553,
+          "end": 4.2197
         },
         {
           "text": "raksasa",
-          "start": 4.6265,
-          "end": 5.1663
+          "start": 4.2197,
+          "end": 4.6163
         },
         {
           "text": "milik",
-          "start": 5.1663,
-          "end": 5.5518
+          "start": 4.6163,
+          "end": 4.8327
         },
         {
           "text": "Ender",
-          "start": 5.5518,
-          "end": 5.9373
+          "start": 4.8327,
+          "end": 5.049
         },
         {
-          "text": "Dragon!",
-          "start": 5.9373,
-          "end": 6.4
+          "text": "Dragon",
+          "start": 5.049,
+          "end": 5.638
         }
       ],
-      "timingSource": "estimated-no-voice"
+      "timingSource": "WordBoundary"
     }
   ]
 }
