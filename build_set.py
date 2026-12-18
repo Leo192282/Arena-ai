@@ -124,14 +124,30 @@ def setup_bloom(scene):
         eevee.use_bloom = True
         print('[OK] Bloom Eevee aktif')
         return
-    scene.use_nodes = True
-    tree = scene.node_tree
+    if hasattr(scene, 'compositing_node_group'):
+        # Blender 5: compositor adalah node group tersendiri.
+        tree = scene.compositing_node_group
+        if tree is None:
+            tree = bpy.data.node_groups.new('COMPOSITOR_HantuSekolah', 'CompositorNodeTree')
+            tree['hs_owner'] = OWNER
+            scene.compositing_node_group = tree
+        if hasattr(scene.render, 'use_compositing'):
+            scene.render.use_compositing = True
+        outputs = [item for item in tree.interface.items_tree
+                   if item.item_type == 'SOCKET' and item.in_out == 'OUTPUT' and item.name == 'Image']
+        if not outputs:
+            tree.interface.new_socket(name='Image', in_out='OUTPUT', socket_type='NodeSocketColor')
+        output_type, output_node = 'GROUP_OUTPUT', 'NodeGroupOutput'
+    else:
+        scene.use_nodes = True
+        tree = scene.node_tree
+        output_type, output_node = 'COMPOSITE', 'CompositorNodeComposite'
     nodes, links = tree.nodes, tree.links
-    output = next((n for n in nodes if n.type == 'COMPOSITE' and n.is_active_output), None)
+    output = next((n for n in nodes if n.type == output_type and getattr(n, 'is_active_output', False)), None)
     if output is None:
-        output = next((n for n in nodes if n.type == 'COMPOSITE'), None)
+        output = next((n for n in nodes if n.type == output_type), None)
     if output is None:
-        output = nodes.new('CompositorNodeComposite')
+        output = nodes.new(output_node)
     glare = nodes.get('SET_HANTU_GLOW')
     if glare and not is_owned(glare):
         raise RuntimeError('Node SET_HANTU_GLOW sudah ada dan bukan milik script ini.')
@@ -140,7 +156,10 @@ def setup_bloom(scene):
         glare.name = 'SET_HANTU_GLOW'
         glare['hs_owner'] = OWNER
         glare.glare_type = 'FOG_GLOW'
-        glare.threshold = 1.0
+        if hasattr(glare, 'threshold'):
+            glare.threshold = 1.0
+        elif 'Threshold' in glare.inputs:
+            glare.inputs['Threshold'].default_value = 1.0
     image = output.inputs['Image']
     source = image.links[0].from_socket if image.links else None
     if source is not None and source.node == glare:
