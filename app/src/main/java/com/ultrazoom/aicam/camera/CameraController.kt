@@ -8,7 +8,6 @@ import androidx.camera.camera2.interop.Camera2CameraInfo
 import androidx.camera.camera2.interop.Camera2Interop
 import androidx.camera.core.Camera
 import androidx.camera.core.CameraSelector
-import androidx.camera.core.ExperimentalExposureCompensation
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
@@ -60,7 +59,6 @@ data class CameraUiState(
 )
 
 /** CameraX binding, Camera2 request interop, focus/exposure, zoom and capture orchestration. */
-@OptIn(ExperimentalExposureCompensation::class)
 class CameraController(
     context: Context,
     private val videoController: VideoController,

@@ -52,7 +52,7 @@ jobs:
           result=$?
           cat gradle-build.log
           if [[ $result -ne 0 ]]; then
-            diagnostics="$(grep -E '(^e: |error:|FAILURE:|What went wrong:|Execution failed for task|^> )' gradle-build.log | tail -n 30)"
+            diagnostics="$(grep -E '(^e: |error:|Duplicate class|is also present|is defined multiple times|FAILURE:|What went wrong:|Execution failed for task|^> )' gradle-build.log | tail -n 50)"
             if [[ -z "$diagnostics" ]]; then
               diagnostics="$(tail -n 30 gradle-build.log)"
             fi
