@@ -132,7 +132,9 @@ if fast:
             setattr(ee, k, v)
         except Exception:
             pass
-    sc.render.use_persistent_data = True
+    # NOTE: use_persistent_data sengaja TIDAK dinyalakan — pada RAM kecil (<=4 GB) cache
+    # data render menumpuk antar-frame hingga OOM; untung kecepatannya hanya ~8%.
+    sc.render.use_persistent_data = False
     sc.render.use_motion_blur = False
     try:
         sc.node_tree.nodes["BloomGlare"].quality = "MEDIUM"
@@ -209,7 +211,14 @@ def render_frames(args, blender: str | None):
     env.setdefault("PYTHONUNBUFFERED", "1")
 
     if jobs == 1:
-        run(_worker_cmd(helper, blender, blend, f_start, f_end, args), env=env)
+        # satu proses per blok frame: memori OSMesa/EEVEE dibebaskan tiap blok
+        # (mencegah OOM di mesin RAM kecil). Frame yang sudah ada otomatis dilewati.
+        chunk = max(1, int(args.chunk))
+        cur = f_start
+        while cur <= f_end:
+            hi = min(cur + chunk - 1, f_end)
+            run(_worker_cmd(helper, blender, blend, cur, hi, args), env=env)
+            cur = hi + 1
         return
 
     # pecah rentang frame ke beberapa proses paralel (interleaved agar beban mirip)

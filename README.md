@@ -83,7 +83,7 @@ python3 scripts/build_blender_scene.py           # build + 3 PNG uji (≈3–4 m
 python3 scripts/build_blender_scene.py -- --no-checks   # build cepat (≈1 dtk), tanpa render uji
 ```
 
-Hasil: `build/budi_obby.blend` (≈255 objek, 49 material) + `out/check-1-obby.png`,
+Hasil: `build/budi_obby.blend` (258 objek, 49 material) + `out/check-1-obby.png`,
 `out/check-2-chest.png`, `out/check-3-twist.png`.
 
 ### 3. Lihat scene di viewport Blender (Spacebar = main)
@@ -191,6 +191,10 @@ python3 scripts/render_final.py --skip-build --skip-audio --skip-render --only-e
 - Untuk mesin tanpa GPU, `render_final.py --fast --percent 40 --samples 2` mempercepat jauh
   (±1.8 dtk/frame) dengan kualitas masih baik setelah upscale lanczos 1080×1920.
 - Render bersifat **resume-friendly**: hentikan kapan pun (`Ctrl+C`), jalankan ulang, frame yang sudah ada dilewati.
+- `--chunk N` menjalankan satu proses Blender per blok N frame sehingga memori OSMesa/EEVEE dibebaskan tiap blok (wajib untuk mesin RAM ≤ 4 GB).
+- `out/budi-obby-remote.mp4` di repo ini dirender di sandbox 2 vCPU / 3 GB RAM tanpa GPU memakai
+  `--percent 40 --samples 2 --fast` (1964 frame ≈ 55 menit), lalu di-upscale lanczos ke 1080×1920 saat encode.
+  Di mesin ber-GPU, jalankan tanpa `--fast`/`--percent` untuk 1080×1920 32 spp asli.
 - Semua angka waktu di atas diukur pada 2 vCPU + 3 GB RAM dengan EEVEE Next via OSMesa/llvmpipe.
 
 ---
