@@ -1,0 +1,91 @@
+name: Voxel shorts
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'previews or videos'
+        required: true
+        type: choice
+        options: [previews, videos]
+        default: previews
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: voxel-shorts/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install and check
+        working-directory: voxel-shorts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm ci
+          pip install -r requirements.txt
+          npm test
+          npm run typecheck
+      - name: Generate assets
+        working-directory: voxel-shorts
+        run: |
+          npm run generate:assets > generation.log 2>&1 || { cat generation.log; exit 1; }
+          cat generation.log
+          npm run typecheck
+      - name: Export assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 voxel-shorts/scripts/export_ci.py assets
+      - name: Render previews
+        if: ${{ inputs.task == 'previews' }}
+        working-directory: voxel-shorts
+        run: |
+          mkdir -p out/previews
+          python3 - <<'PY'
+          import json,subprocess
+          for story,comp in [('statue','StevePatung'),('cheese','SteveCheese')]:
+           t=json.load(open('src/data/'+story+'.json'))
+           for s in t['scenes']:
+            f=s['startFrame']+int(s['durationFrames']*.52)
+            if story=='cheese' and s['id']==6:f=s['startFrame']+int(s['durationFrames']*.48)
+            cmd=['npx','remotion','still','src/index.ts',comp,'out/previews/'+story+'-'+str(s['id'])+'.jpg','--frame='+str(f),'--scale=0.5','--browser-executable=/usr/bin/google-chrome']
+            result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+            if result.returncode:
+             msg=result.stdout[-16000:].replace('%','%25').replace('\n','%0A').replace('\r','%0D');print('::error title=Preview failed::'+msg,flush=True);raise SystemExit(result.returncode)
+            print(story,s['id'],f,flush=True)
+          PY
+      - name: Export previews
+        if: ${{ inputs.task == 'previews' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 voxel-shorts/scripts/export_ci.py previews
+      - name: Render videos
+        if: ${{ inputs.task == 'videos' }}
+        working-directory: voxel-shorts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for story in statue cheese; do
+            if ! npm run "render:$story" -- --concurrency=2 --browser-executable=/usr/bin/google-chrome > "$story.log" 2>&1; then
+              tail -100 "$story.log"
+              STORY="$story" python3 -c 'import os,pathlib;s=pathlib.Path(os.environ["STORY"]+".log").read_text(errors="replace")[-18000:];print("::error title=Video render failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+              exit 1
+            fi
+            STORY="$story" python3 scripts/check_video.py
+            cd ..; python3 voxel-shorts/scripts/export_ci.py "$story"; cd voxel-shorts
+          done
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: voxel-shorts-${{ inputs.task }}
+          path: |
+            voxel-shorts/out/*.mp4
+            voxel-shorts/out/previews/*.jpg
+            voxel-shorts/src/data/*.json
+          if-no-files-found: warn

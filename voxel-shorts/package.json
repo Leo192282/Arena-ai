@@ -1,0 +1,7 @@
+{
+ "name":"voxel-shorts","version":"1.0.0","private":true,"type":"module",
+ "scripts":{"generate:assets":"python3 scripts/generate_assets.py","preview":"remotion studio src/index.ts","render:statue":"remotion render src/index.ts StevePatung out/steve-patung.mp4 --codec h264 --video-bitrate 4500k","render:cheese":"remotion render src/index.ts SteveCheese out/steve-cheese.mp4 --codec h264 --video-bitrate 4500k","render":"npm run render:statue && npm run render:cheese","typecheck":"tsc --noEmit","test":"python3 -m unittest discover -s tests -v"},
+ "dependencies":{"@remotion/cli":"4.0.550","@remotion/three":"4.0.550","remotion":"4.0.550","react":"19.3.1","react-dom":"19.3.1","@react-three/fiber":"9.8.2","three":"0.187.0","@fontsource/inter":"5.3.2"},
+ "devDependencies":{"@types/react":"19.3.4","@types/react-dom":"19.3.0","@types/three":"0.183.1","typescript":"7.1.2"},
+ "overrides":{"@remotion/cli":{"semver":"^7.8.6"},"@remotion/studio":{"semver":"^7.8.6"},"@remotion/studio-server":{"semver":"^7.8.6"}}
+}

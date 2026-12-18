@@ -1,0 +1,586 @@
+{
+  "title": "statue",
+  "fps": 30,
+  "totalFrames": 1338,
+  "totalSeconds": 44.6,
+  "scenes": [
+    {
+      "id": 1,
+      "text": "Steve nyasar ke kota bawah tanah misterius yang seluruh warganya adalah penjaga blok tanah super galak!",
+      "audio": null,
+      "duration": 6.4,
+      "audioFrames": 192,
+      "startFrame": 0,
+      "durationFrames": 201,
+      "pauseAfter": 0.3,
+      "words": [
+        {
+          "text": "Steve",
+          "start": 0,
+          "end": 0.3678
+        },
+        {
+          "text": "nyasar",
+          "start": 0.3678,
+          "end": 0.8092
+        },
+        {
+          "text": "ke",
+          "start": 0.8092,
+          "end": 0.9563
+        },
+        {
+          "text": "kota",
+          "start": 0.9563,
+          "end": 1.2506
+        },
+        {
+          "text": "bawah",
+          "start": 1.2506,
+          "end": 1.6184
+        },
+        {
+          "text": "tanah",
+          "start": 1.6184,
+          "end": 1.9862
+        },
+        {
+          "text": "misterius",
+          "start": 1.9862,
+          "end": 2.6483
+        },
+        {
+          "text": "yang",
+          "start": 2.6483,
+          "end": 2.9425
+        },
+        {
+          "text": "seluruh",
+          "start": 2.9425,
+          "end": 3.4575
+        },
+        {
+          "text": "warganya",
+          "start": 3.4575,
+          "end": 4.046
+        },
+        {
+          "text": "adalah",
+          "start": 4.046,
+          "end": 4.4874
+        },
+        {
+          "text": "penjaga",
+          "start": 4.4874,
+          "end": 5.0023
+        },
+        {
+          "text": "blok",
+          "start": 5.0023,
+          "end": 5.2966
+        },
+        {
+          "text": "tanah",
+          "start": 5.2966,
+          "end": 5.6644
+        },
+        {
+          "text": "super",
+          "start": 5.6644,
+          "end": 6.0322
+        },
+        {
+          "text": "galak!",
+          "start": 6.0322,
+          "end": 6.4
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 2,
+      "text": "Sialnya, tanpa sengaja kaki Steve menginjak satu-satunya blok rumput keramat di kota itu!",
+      "audio": null,
+      "duration": 5.2,
+      "audioFrames": 156,
+      "startFrame": 201,
+      "durationFrames": 195,
+      "pauseAfter": 0.3,
+      "words": [
+        {
+          "text": "Sialnya,",
+          "start": 0,
+          "end": 0.4919
+        },
+        {
+          "text": "tanpa",
+          "start": 0.4919,
+          "end": 0.8432
+        },
+        {
+          "text": "sengaja",
+          "start": 0.8432,
+          "end": 1.3351
+        },
+        {
+          "text": "kaki",
+          "start": 1.3351,
+          "end": 1.6162
+        },
+        {
+          "text": "Steve",
+          "start": 1.6162,
+          "end": 1.9676
+        },
+        {
+          "text": "menginjak",
+          "start": 1.9676,
+          "end": 2.6
+        },
+        {
+          "text": "satu-satunya",
+          "start": 2.6,
+          "end": 3.373
+        },
+        {
+          "text": "blok",
+          "start": 3.373,
+          "end": 3.6541
+        },
+        {
+          "text": "rumput",
+          "start": 3.6541,
+          "end": 4.0757
+        },
+        {
+          "text": "keramat",
+          "start": 4.0757,
+          "end": 4.5676
+        },
+        {
+          "text": "di",
+          "start": 4.5676,
+          "end": 4.7081
+        },
+        {
+          "text": "kota",
+          "start": 4.7081,
+          "end": 4.9892
+        },
+        {
+          "text": "itu!",
+          "start": 4.9892,
+          "end": 5.2
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 3,
+      "text": "Biar tidak ditangkap, Steve langsung membeku pura-pura jadi patung dengan pose paling konyol selama lima jam penuh!",
+      "audio": null,
+      "duration": 6.8,
+      "audioFrames": 204,
+      "startFrame": 396,
+      "durationFrames": 216,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Biar",
+          "start": 0,
+          "end": 0.2833
+        },
+        {
+          "text": "tidak",
+          "start": 0.2833,
+          "end": 0.6375
+        },
+        {
+          "text": "ditangkap,",
+          "start": 0.6375,
+          "end": 1.275
+        },
+        {
+          "text": "Steve",
+          "start": 1.275,
+          "end": 1.6292
+        },
+        {
+          "text": "langsung",
+          "start": 1.6292,
+          "end": 2.1958
+        },
+        {
+          "text": "membeku",
+          "start": 2.1958,
+          "end": 2.6917
+        },
+        {
+          "text": "pura-pura",
+          "start": 2.6917,
+          "end": 3.2583
+        },
+        {
+          "text": "jadi",
+          "start": 3.2583,
+          "end": 3.5417
+        },
+        {
+          "text": "patung",
+          "start": 3.5417,
+          "end": 3.9667
+        },
+        {
+          "text": "dengan",
+          "start": 3.9667,
+          "end": 4.3917
+        },
+        {
+          "text": "pose",
+          "start": 4.3917,
+          "end": 4.675
+        },
+        {
+          "text": "paling",
+          "start": 4.675,
+          "end": 5.1
+        },
+        {
+          "text": "konyol",
+          "start": 5.1,
+          "end": 5.525
+        },
+        {
+          "text": "selama",
+          "start": 5.525,
+          "end": 5.95
+        },
+        {
+          "text": "lima",
+          "start": 5.95,
+          "end": 6.2333
+        },
+        {
+          "text": "jam",
+          "start": 6.2333,
+          "end": 6.4458
+        },
+        {
+          "text": "penuh!",
+          "start": 6.4458,
+          "end": 6.8
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 4,
+      "text": "Sang kepala penjaga mendekat... menatap wajah Steve lima senti di depan hidungnya... sampai tiba-tiba...",
+      "audio": null,
+      "duration": 5.6,
+      "audioFrames": 168,
+      "startFrame": 612,
+      "durationFrames": 195,
+      "pauseAfter": 0.4,
+      "words": [
+        {
+          "text": "Sang",
+          "start": 0,
+          "end": 0.2765
+        },
+        {
+          "text": "kepala",
+          "start": 0.2765,
+          "end": 0.6914
+        },
+        {
+          "text": "penjaga",
+          "start": 0.6914,
+          "end": 1.1753
+        },
+        {
+          "text": "mendekat...",
+          "start": 1.1753,
+          "end": 1.7284
+        },
+        {
+          "text": "menatap",
+          "start": 1.7284,
+          "end": 2.2123
+        },
+        {
+          "text": "wajah",
+          "start": 2.2123,
+          "end": 2.558
+        },
+        {
+          "text": "Steve",
+          "start": 2.558,
+          "end": 2.9037
+        },
+        {
+          "text": "lima",
+          "start": 2.9037,
+          "end": 3.1802
+        },
+        {
+          "text": "senti",
+          "start": 3.1802,
+          "end": 3.5259
+        },
+        {
+          "text": "di",
+          "start": 3.5259,
+          "end": 3.6642
+        },
+        {
+          "text": "depan",
+          "start": 3.6642,
+          "end": 4.0099
+        },
+        {
+          "text": "hidungnya...",
+          "start": 4.0099,
+          "end": 4.6321
+        },
+        {
+          "text": "sampai",
+          "start": 4.6321,
+          "end": 5.0469
+        },
+        {
+          "text": "tiba-tiba...",
+          "start": 5.0469,
+          "end": 5.6
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 5,
+      "text": "HATCHIII! Topeng tanah si penjaga terpental lepas... dan ternyata isinya pemain culun yang sama-sama nyasar!",
+      "audio": null,
+      "duration": 6.0,
+      "audioFrames": 180,
+      "startFrame": 807,
+      "durationFrames": 195,
+      "pauseAfter": 0.5,
+      "words": [
+        {
+          "text": "HATCHIII!",
+          "start": 0,
+          "end": 0.5455
+        },
+        {
+          "text": "Topeng",
+          "start": 0.5455,
+          "end": 0.9545
+        },
+        {
+          "text": "tanah",
+          "start": 0.9545,
+          "end": 1.2955
+        },
+        {
+          "text": "si",
+          "start": 1.2955,
+          "end": 1.4318
+        },
+        {
+          "text": "penjaga",
+          "start": 1.4318,
+          "end": 1.9091
+        },
+        {
+          "text": "terpental",
+          "start": 1.9091,
+          "end": 2.5227
+        },
+        {
+          "text": "lepas...",
+          "start": 2.5227,
+          "end": 2.8636
+        },
+        {
+          "text": "dan",
+          "start": 2.8636,
+          "end": 3.0682
+        },
+        {
+          "text": "ternyata",
+          "start": 3.0682,
+          "end": 3.6136
+        },
+        {
+          "text": "isinya",
+          "start": 3.6136,
+          "end": 4.0227
+        },
+        {
+          "text": "pemain",
+          "start": 4.0227,
+          "end": 4.4318
+        },
+        {
+          "text": "culun",
+          "start": 4.4318,
+          "end": 4.7727
+        },
+        {
+          "text": "yang",
+          "start": 4.7727,
+          "end": 5.0455
+        },
+        {
+          "text": "sama-sama",
+          "start": 5.0455,
+          "end": 5.5909
+        },
+        {
+          "text": "nyasar!",
+          "start": 5.5909,
+          "end": 6.0
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    },
+    {
+      "id": 6,
+      "text": "Mendengar itu, seluruh patung di kota ikut melepas topeng dan berteriak lega... karena ternyata mereka semua sesama pemain nyasar yang takut bergerak sejak tahun lalu!",
+      "audio": null,
+      "duration": 10.0,
+      "audioFrames": 300,
+      "startFrame": 1002,
+      "durationFrames": 336,
+      "pauseAfter": 1.2,
+      "words": [
+        {
+          "text": "Mendengar",
+          "start": 0,
+          "end": 0.6522
+        },
+        {
+          "text": "itu,",
+          "start": 0.6522,
+          "end": 0.8696
+        },
+        {
+          "text": "seluruh",
+          "start": 0.8696,
+          "end": 1.3768
+        },
+        {
+          "text": "patung",
+          "start": 1.3768,
+          "end": 1.8116
+        },
+        {
+          "text": "di",
+          "start": 1.8116,
+          "end": 1.9565
+        },
+        {
+          "text": "kota",
+          "start": 1.9565,
+          "end": 2.2464
+        },
+        {
+          "text": "ikut",
+          "start": 2.2464,
+          "end": 2.5362
+        },
+        {
+          "text": "melepas",
+          "start": 2.5362,
+          "end": 3.0435
+        },
+        {
+          "text": "topeng",
+          "start": 3.0435,
+          "end": 3.4783
+        },
+        {
+          "text": "dan",
+          "start": 3.4783,
+          "end": 3.6957
+        },
+        {
+          "text": "berteriak",
+          "start": 3.6957,
+          "end": 4.3478
+        },
+        {
+          "text": "lega...",
+          "start": 4.3478,
+          "end": 4.6377
+        },
+        {
+          "text": "karena",
+          "start": 4.6377,
+          "end": 5.0725
+        },
+        {
+          "text": "ternyata",
+          "start": 5.0725,
+          "end": 5.6522
+        },
+        {
+          "text": "mereka",
+          "start": 5.6522,
+          "end": 6.087
+        },
+        {
+          "text": "semua",
+          "start": 6.087,
+          "end": 6.4493
+        },
+        {
+          "text": "sesama",
+          "start": 6.4493,
+          "end": 6.8841
+        },
+        {
+          "text": "pemain",
+          "start": 6.8841,
+          "end": 7.3188
+        },
+        {
+          "text": "nyasar",
+          "start": 7.3188,
+          "end": 7.7536
+        },
+        {
+          "text": "yang",
+          "start": 7.7536,
+          "end": 8.0435
+        },
+        {
+          "text": "takut",
+          "start": 8.0435,
+          "end": 8.4058
+        },
+        {
+          "text": "bergerak",
+          "start": 8.4058,
+          "end": 8.9855
+        },
+        {
+          "text": "sejak",
+          "start": 8.9855,
+          "end": 9.3478
+        },
+        {
+          "text": "tahun",
+          "start": 9.3478,
+          "end": 9.7101
+        },
+        {
+          "text": "lalu!",
+          "start": 9.7101,
+          "end": 10.0
+        }
+      ],
+      "timingSource": "estimated-no-voice"
+    }
+  ]
+}
