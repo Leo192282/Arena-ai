@@ -102,7 +102,7 @@ def create_character(col,spec):
         for side in (-1,1):part(col,root,name+'_HairSide',(side*.24,.02,1.34),(.12,.24,.68),hair)
     else:
         for i in range(5): wedge(col,root,name+'_HairSpikes',(-.20+i*.10,.02,1.77),(.13,.28,.22),hair,rotation=(i-2)*.11)
-        for i in range(3): wedge(col,root,name+'_Fringe',(-.14+i*.14,.20,1.59),(.16,.045,.22),hair,rotation=(i-1)*.17)
+        for i in range(3): wedge(col,root,name+'_Fringe',(-.14+i*.14,.20,1.675),(.16,.045,.09),hair,rotation=(i-1)*.17)
     if style in ('redhorn','bluehorn'):
         color='red' if style=='redhorn' else 'blue'
         part(col,root,name+'_Mask',(0,.205,1.40),(.40,.05,.16),'black')
@@ -137,10 +137,10 @@ def create_character(col,spec):
         teddy(col,root,'C10_Teddy',(0,.40,1.12))
     return root
 
-def fill_light(col,name,loc,energy):
+def fill_light(col,name,loc,energy,aim):
     data=bpy.data.lights.new(name,'AREA');data.energy=energy;data.color=(.55,.68,1);data.shape='DISK';data.size=7
     o=bpy.data.objects.new(name,data);col.objects.link(o);o.location=loc
-    target=Vector((0,loc[1],1));o.rotation_euler=(target-o.location).to_track_quat('-Z','Y').to_euler()
+    target=Vector(aim);o.rotation_euler=(target-o.location).to_track_quat('-Z','Y').to_euler()
 
 def main():
     collisions=[n for n,*_ in CHARACTERS if bpy.data.objects.get(n)]
@@ -148,7 +148,9 @@ def main():
         raise RuntimeError('Objek karakter/prop sudah ada; tidak akan ditimpa: '+str(collisions))
     col=bpy.data.collections.new(COLLECTION);bpy.context.scene.collection.children.link(col)
     for spec in CHARACTERS:create_character(col,spec)
-    fill_light(col,'LIGHT_Halaman_Fill',(-4.7,-7,3.4),850)
-    fill_light(col,'LIGHT_Akhir_Fill',(4.7,24,3.4),600)
+    fill_light(col,'LIGHT_Halaman_Fill',(-4.7,-14,4.5),3600,(0,-8,1))
+    fill_light(col,'LIGHT_Lorong_Fill_A',(-4.7,3.0,3.3),1800,(0,8,1))
+    fill_light(col,'LIGHT_Lorong_Fill_B',(4.7,16,3.3),1600,(0,12,1))
+    fill_light(col,'LIGHT_Akhir_Fill',(4.7,24,3.4),1400,(0,20,1))
     print('Dibuat 10 avatar prosedural dan prop yang diperlukan; tidak ada keyframe baru.')
 if __name__=='__main__':main()
