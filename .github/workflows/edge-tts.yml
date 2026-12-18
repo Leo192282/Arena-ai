@@ -1,0 +1,88 @@
+name: Generate VO with Edge TTS (id-ID-ArdiNeural)
+
+# Dijalankan manual dari tab Actions (atau `gh workflow run`) — atau otomatis saat
+# scripts/generate_audio.py diubah. Runner GitHub punya internet normal, jadi bisa
+# memanggil Microsoft Edge TTS (speech.platform.bing.com) yang diblokir di sandbox.
+on:
+  workflow_dispatch:
+    inputs:
+      lock_timing:
+        description: "Pakai --lock-timing (frame adegan tetap, cocok dengan animasi 3D)"
+        default: "1"
+        required: false
+  push:
+    paths:
+      - "scripts/generate_audio.py"
+      - ".github/workflows/edge-tts.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  edge-tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install edge-tts piper-tts onnxruntime numpy
+          # ffmpeg + rubberband (untuk --lock-timing dan mastering)
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg librubberband-dev >/dev/null
+
+      - name: Check Edge TTS reachability
+        run: |
+          python - <<'PY'
+          import socket, ssl
+          ctx = ssl.create_default_context()
+          raw = socket.create_connection(("speech.platform.bing.com", 443), timeout=10)
+          ss = ctx.wrap_socket(raw, server_hostname="speech.platform.bing.com")
+          print("TLS OK:", ss.version())
+          ss.close()
+          PY
+
+      - name: Generate VO (Edge TTS id-ID-ArdiNeural)
+        run: |
+          ARGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.lock_timing }}" = "0" ]; then ARGS=""; else ARGS="--lock-timing"; fi
+          python scripts/generate_audio.py $ARGS 2>&1 | tee /tmp/gen_audio.log | tail -40
+          echo "---- voice summary ----"
+          python - <<'PY'
+          import json
+          t = json.load(open("build/timeline.json"))
+          print("voice:", t["audio"]["voice"])
+          print("frames:", t["totalFrames"], "seconds:", t["totalSeconds"])
+          PY
+          grep -q "edge:" build/timeline.json || (echo "ERROR: Edge TTS tidak terpakai (masih fallback)" && exit 1)
+
+      - name: Commit audio VO back to branch
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add build/audio build/master_audio.wav build/timeline.json build/subtitles.ass
+          git commit -m "chore(tts): regenerasi VO dengan Microsoft Edge TTS id-ID-ArdiNeural [skip ci]" || echo "tidak ada perubahan"
+          git push
+
+      - name: Upload audio artifacts (fallback unduhan)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-edge-tts
+          path: |
+            build/master_audio.wav
+            build/timeline.json
+            build/subtitles.ass
+            build/audio/vo_s*.wav
+          retention-days: 7
