@@ -692,8 +692,8 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Shorts,Impact,108, &H00FFFFFF, &H000000FF, &H00000000, &H96000000, -1, 0, 0, 0, 100, 100, 2, 0, 1, 6, 3, 2, 60, 60, 280, 1
-Style: ShortsPop,Impact,116, &H0000FFFF, &H000000FF, &H00000000, &H96000000, -1, 0, 0, 0, 100, 100, 2, 0, 1, 6, 3, 2, 60, 60, 280, 1
+Style: Shorts,Impact,68, &H00FFFFFF, &H000000FF, &H00000000, &H96000000, -1, 0, 0, 0, 100, 100, 1, 0, 1, 4, 2, 2, 70, 70, 280, 1
+Style: ShortsPop,Impact,72, &H0000FFFF, &H000000FF, &H00000000, &H96000000, -1, 0, 0, 0, 100, 100, 1, 0, 1, 4, 2, 2, 70, 70, 280, 1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -773,14 +773,14 @@ def build_ass(timeline):
             text = " ".join(styled).replace(" ...", "...")
 
             # animasi pop (skala 118 -> 100) + posisi bawah tengah
-            effect = "{\\an2\\pos(540,1600)\\fscx120\\fscy120\\t(0,110,\\fscx100\\fscy100)}" + text
+            effect = "{\\an2\\pos(540,1700)\\fscx114\\fscy114\\t(0,110,\\fscx100\\fscy100)}" + text
             # tiap 4 baris: warna utama selang-seling putih / kuning muda
             style = "Shorts" if (idx // 3) % 2 == 0 else "ShortsPop"
             if style == "ShortsPop":
                 # untuk style kuning, kata pop jadi putih
-                effect = "{\\an2\\pos(540,1600)\\fscx120\\fscy120\\t(0,110,\\fscx100\\fscy100)}" + \
+                effect = "{\\an2\\pos(540,1700)\\fscx114\\fscy114\\t(0,110,\\fscx100\\fscy100)}" + \
                          " ".join((w.upper() if i == pop_idx else w) for i, w in enumerate(words)).replace(" ...", "...")
-                effect = "{\\an2\\pos(540,1600)\\fscx120\\fscy120\\t(0,110,\\fscx100\\fscy100)}" + \
+                effect = "{\\an2\\pos(540,1700)\\fscx114\\fscy114\\t(0,110,\\fscx100\\fscy100)}" + \
                          " ".join(words).replace(" ...", "...")
             lines.append("Dialogue: 0,%s,%s,%s,,0,0,0,,%s" % (ass_time(start), ass_time(end), style, effect))
             idx += 1
