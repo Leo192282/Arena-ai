@@ -63,3 +63,97 @@ jobs:
             hantu-sekolah/build/voice_report.json
             hantu-sekolah/build/check_*.png
           retention-days: 5
+  render:
+    if: ${{ contains(github.event.head_commit.message, '[school render]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - name: Install Blender and FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender ffmpeg xvfb libgl1-mesa-dri
+      - uses: actions/download-artifact@v4
+        with:
+          name: school-scene-50303926206
+          run-id: 50303926206
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: school
+      - name: Render segment
+        env:
+          PART: ${{ matrix.part }}
+        working-directory: school
+        run: |
+          mkdir -p frames
+          cat > /tmp/school-render.py <<'PY'
+          import bpy,os
+          scene=bpy.context.scene;n=int(os.environ['PART']);size=225
+          scene.frame_start=n*size+1;scene.frame_end=(n+1)*size
+          scene.render.resolution_x=360;scene.render.resolution_y=640;scene.render.resolution_percentage=100
+          if hasattr(scene,'eevee'):scene.eevee.taa_render_samples=4
+          if hasattr(scene.render,'use_motion_blur'):scene.render.use_motion_blur=False
+          scene.render.threads_mode='FIXED';scene.render.threads=4
+          scene.render.image_settings.file_format='PNG';scene.render.filepath=os.path.abspath('frames/frame')
+          bpy.ops.render.render(animation=True)
+          PY
+          if ! xvfb-run -a blender --background hantu-sekolah.blend --python-exit-code 1 --python /tmp/school-render.py > /tmp/school-render.log 2>&1; then
+            tail -60 /tmp/school-render.log
+            python -c 'import pathlib; s=pathlib.Path("/tmp/school-render.log").read_text(errors="replace")[-2500:];print("::error title=School render failed::"+s.replace("%","%25").replace("\n","%0A").replace("\r","%0D"))'
+            exit 1
+          fi
+          ffmpeg -v error -y -framerate 30 -pattern_type glob -i 'frames/frame*.png' -c:v libx264 -preset ultrafast -crf 19 -pix_fmt yuv420p part-${PART}.mp4
+          count=$(find frames -name '*.png' | wc -l); test "$count" -eq 225
+      - uses: actions/upload-artifact@v4
+        with:
+          name: school-part-${{ matrix.part }}-${{ github.run_id }}
+          path: school/part-${{ matrix.part }}.mp4
+          retention-days: 3
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+      - uses: actions/download-artifact@v4
+        with:
+          name: school-scene-50303926206
+          run-id: 50303926206
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: school
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: school-part-*-${{ github.run_id }}
+          path: school/parts
+          merge-multiple: true
+      - name: Assemble and verify
+        working-directory: school
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for i in {0..11}; do test -s "parts/part-$i.mp4"; echo "file 'part-$i.mp4'" >> parts/list.txt; done
+          ffmpeg -v error -y -f concat -safe 0 -i parts/list.txt -c copy combined.mp4
+          ffmpeg -v error -y -i combined.mp4 -i master.wav -vf 'scale=1080:1920:flags=lanczos,ass=subtitles.ass' -c:v libx264 -preset ultrafast -crf 21 -pix_fmt yuv420p -c:a aac -shortest hantu-sekolah-jam-12.mp4
+          ffmpeg -v error -i hantu-sekolah-jam-12.mp4 -f null -
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate,nb_frames -of json hantu-sekolah-jam-12.mp4 > probe.json
+          python - <<'PY'
+          import base64,hashlib,json,os,pathlib,urllib.request
+          probe=json.loads(pathlib.Path('probe.json').read_text());v=next(s for s in probe['streams'] if s['codec_name']=='h264');assert v['width']==1080 and v['height']==1920 and v['r_frame_rate']=='30/1' and int(v['nb_frames'])==2700, probe
+          assert any(s['codec_name']=='aac' for s in probe['streams']),probe
+          data=pathlib.Path('hantu-sekolah-jam-12.mp4').read_bytes(); chunks=[]
+          for i in range(0,len(data),6*1024*1024):
+              b=data[i:i+6*1024*1024];body=json.dumps({'encoding':'base64','content':base64.b64encode(b).decode()}).encode()
+              req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs',data=body,method='POST',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=240) as response: sha=json.load(response)['sha']
+              chunks.append({'blob':sha,'sha256':hashlib.sha256(b).hexdigest(),'size':len(b)})
+          m={'sha256':hashlib.sha256(data).hexdigest(),'size':len(data),'chunks':chunks,'probe':probe}
+          print('::notice title=School video manifest::'+json.dumps(m,separators=(',',':')),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hantu-sekolah-video-${{ github.run_id }}
+          path: school/hantu-sekolah-jam-12.mp4
+          retention-days: 7
