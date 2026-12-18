@@ -255,3 +255,8 @@ if '--preview' in sys.argv:
     scene.render.image_settings.file_format='PNG'; Path('out').mkdir(exist_ok=True)
     for frame,path in [(at(0,.35),'out/c1.png'),(at(6,.45),'out/c2.png'),(at(1,.2),'out/jump1.png'),(at(1,.5),'out/jump2.png'),(at(1,.8),'out/jump3.png'),(at(2,.24),'out/hammer1.png'),(at(2,.55),'out/hammer2.png'),(at(3,.5),'out/bridge.png'),(at(4,.6),'out/chest.png'),(at(8,.7),'out/fall.png')]:
         scene.frame_set(frame); scene.render.filepath=str(ROOT/path); bpy.ops.render.render(write_still=True)
+    samples=[]
+    for i,t in ((1,.2),(1,.3),(1,.5),(1,.6),(1,.8),(2,.55),(3,.25),(3,.5),(3,.75)):
+        f=at(i,t); scene.frame_set(f)
+        samples.append({'scene':i+1,'fraction':t,'frame':f,'root':list(budi.root.location),'heading':list(budi.root.rotation_euler),'arms':[list(a.rotation_euler) for a in budi.arms],'legs':[list(a.rotation_euler) for a in budi.legs]})
+    Path('build/diagnostics.json').write_text(json.dumps(samples))
