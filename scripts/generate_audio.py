@@ -215,22 +215,28 @@ def wav_duration(path: Path) -> float:
 # TTS ENGINES
 # --------------------------------------------------------------------------------------
 def edge_tts_available() -> bool:
+    """Cek edge-tts: paket ada DAN endpoint Microsoft bisa di-TLS-handshake.
+    (TCP connect saja tidak cukup: di beberapa jaringan TCP nyambung tapi TLS di-reset.)"""
     try:
         import edge_tts  # noqa: F401
     except Exception:
         return False
-    # cek koneksi cepat (1.2s) supaya tidak menggantung lama saat offline
-    import socket
+    import socket, ssl
     try:
-        socket.setdefaulttimeout(2.0)
-        s = socket.create_connection(("speech.platform.bing.com", 443), timeout=2.0)
-        s.close()
+        ctx = ssl.create_default_context()
+        raw = socket.create_connection(("speech.platform.bing.com", 443), timeout=4.0)
+        raw.settimeout(4.0)
+        ss = ctx.wrap_socket(raw, server_hostname="speech.platform.bing.com")
+        ss.close()
         return True
-    except Exception:
+    except Exception as e:
+        print("  [edge] endpoint tidak bisa dihubungi (%s) -> fallback" % str(e)[:60])
         return False
 
 
 def synth_edge(text: str, style: dict, out_mp3: Path) -> None:
+    """Microsoft Edge TTS — suara laki-laki Indonesia `id-ID-ArdiNeural`.
+    rate/pitch diubah sedikit per adegan sesuai STYLES (mis. hook +14%/+6Hz, admin -4%/-8Hz)."""
     import edge_tts
 
     async def _go():
@@ -240,9 +246,32 @@ def synth_edge(text: str, style: dict, out_mp3: Path) -> None:
             pitch="%+dHz" % style["pitch"],
             volume="+0%",
         )
-        await asyncio.wait_for(com.save(str(out_mp3)), timeout=45)
+        await asyncio.wait_for(com.save(str(out_mp3)), timeout=30)
 
-    asyncio.run(_go())
+    last = None
+    for attempt in range(3):
+        try:
+            asyncio.run(_go())
+            if out_mp3.exists() and out_mp3.stat().st_size > 500:
+                return
+        except Exception as e:
+            last = e
+            import time
+            time.sleep(0.8 * (attempt + 1))
+    if last is not None:
+        raise last
+
+
+def polish_wav(src: Path, dst: Path, use_polish: bool = True):
+    """Trim hening + (opsional) rantai 'rasa iklan Shorts' -> WAV 48k mono.
+    Untuk Edge TTS (ArdiNeural sudah pria) kita hanya menambah kompresi/EQ ringan,
+    TIDAK menurunkan pitch seperti jalur Piper (yang sumbernya suara perempuan)."""
+    af = [TRIM_AF]
+    if use_polish:
+        af += MALE_POLISH_AF
+    af += ["aresample=%d" % SR, "aformat=sample_fmts=s16:channel_layouts=mono"]
+    run([FFMPEG, "-y", "-hide_banner", "-loglevel", "error", "-i", str(src),
+         "-af", ",".join(af), "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", str(dst)])
 
 
 PIPER_MODEL_CANDIDATES = [
@@ -415,18 +444,19 @@ def build_segment(idx: int, scene_id: int, seg_i: int, style_key: str, text: str
     wav_out = AUDIO / ("vo_s%02d_%d.wav" % (scene_id, seg_i))
     raw_mp3 = AUDIO / ("raw_s%02d_%d.mp3" % (scene_id, seg_i))
     raw_wav = AUDIO / ("raw_s%02d_%d.wav" % (scene_id, seg_i))
-    cached = CACHE / ("vo_s%02d_%d_%s.wav" % (scene_id, seg_i, VOICE_CACHE_KEY))
+    cache_key = "%s_%s" % (VOICE_CACHE_KEY, engine)
+    cached = CACHE / ("vo_s%02d_%d_%s.wav" % (scene_id, seg_i, cache_key))
     if wav_out.exists() and cached.exists() and wav_out.stat().st_size == cached.stat().st_size \
             and wav_out.read_bytes() == cached.read_bytes():
         return wav_out, "cache"
     style = STYLES[style_key]
 
-    # 1) edge-tts (kualitas terbaik, butuh internet)
+    # 1) edge-tts (utama): id-ID-ArdiNeural — pria Indonesia, rate/pitch per adegan
     if engine == "edge":
         try:
             synth_edge(text, style, raw_mp3)
             if raw_mp3.exists() and raw_mp3.stat().st_size > 500:
-                trim_to_wav(raw_mp3, wav_out)
+                polish_wav(raw_mp3, wav_out, use_polish=True)
                 raw_mp3.unlink(missing_ok=True)
                 if wav_duration(wav_out) > 0.3:
                     return wav_out, "edge"
@@ -458,12 +488,13 @@ def build_segment(idx: int, scene_id: int, seg_i: int, style_key: str, text: str
 
 def detect_engine() -> str:
     if "--no-edge" not in sys.argv and edge_tts_available():
-        print("[TTS] edge-tts tersedia -> pakai %s" % VOICE_EDGE)
+        print("[TTS] edge-tts tersedia -> pakai %s (pria ID, rate/pitch per adegan)" % VOICE_EDGE)
         return "edge"
-    if piper_model_path() is not None or True:
-        print("[TTS] edge-tts tidak tersedia (offline) -> coba piper (neural lokal)")
-        return "piper"
-    return "espeak"
+    if "--no-edge" in sys.argv:
+        print("[TTS] --no-edge -> pakai piper (neural lokal, pitch diturunkan jadi pria)")
+    else:
+        print("[TTS] edge-tts tidak terjangkau -> fallback piper (neural lokal, pitch diturunkan jadi pria)")
+    return "piper"
 
 
 # --------------------------------------------------------------------------------------
@@ -936,7 +967,7 @@ def main():
                 engines_used.add(used_engine)
             if wav is None or not wav.exists():
                 # coba cache
-                cw = CACHE / ("vo_s%02d_%d_%s.wav" % (sc["id"], i, VOICE_CACHE_KEY))
+                cw = CACHE / ("vo_s%02d_%d_%s_%s.wav" % (sc["id"], i, VOICE_CACHE_KEY, engine))
                 if cw.exists():
                     print("   -> pakai cache:", cw.name)
                     wav = cw
@@ -950,7 +981,7 @@ def main():
     # simpan cache supaya run berikutnya offline-safe (nama ber-key versi suara)
     for r in seg_records:
         try:
-            shutil.copyfile(r["wav"], CACHE / ("%s_%s" % (r["wav"].stem, VOICE_CACHE_KEY)) + r["wav"].suffix)
+            shutil.copyfile(r["wav"], CACHE / ("%s_%s_%s" % (r["wav"].stem, VOICE_CACHE_KEY, engine)) + r["wav"].suffix)
         except Exception:
             pass
 

@@ -67,8 +67,19 @@ python3 scripts/generate_audio.py
 ```
 
 Menghasilkan `build/master_audio.wav`, `build/audio/*`, `build/timeline.json`, `build/subtitles.ass`.
-- Bila internet tersedia, dubbing memakai **`edge-tts` voice `id-ID-ArdiNeural`** (pria, teks polos tanpa tag XML/SSML).
-- Bila offline (seperti sandbox ini), otomatis jatuh ke **Piper** (`id_ID-news_tts-medium`, suara sumber perempuan
+- **Utama: Microsoft Edge TTS `id-ID-ArdiNeural`** (suara laki-laki Indonesia) — kecepatan & nada diubah
+  sedikit per adegan lewat `STYLES` (`rate` %, `pitch` Hz): hook `+14%/+6Hz`, story `+10%/+2Hz`, action `+18%/+7Hz`,
+  suspense `+0%/-2Hz`, shout `+20%/+10Hz`, admin `-4%/-8Hz`. Tanpa tag XML/SSML dalam teks.
+  Dipakai otomatis bila `edge-tts` terpasang dan endpoint `speech.platform.bing.com` bisa di-TLS-handshake:
+  ```bash
+  pip install edge-tts
+  python3 scripts/generate_audio.py --lock-timing     # VO Edge TTS, animasi tidak bergeser
+  python3 scripts/render_final.py --skip-build --skip-audio --skip-render --only-encode --percent 40
+  ```
+  Cek kesehatan jaringan: `curl -sS -o /dev/null -w "%{http_code}\n" "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/voices/list?trustedclienttoken=6A5AA1D4EAFF4E9FB37E23D68491D6F4"`
+  (harus `200`; kalau `000`/SSL error berarti endpoint diblokir jaringan — mis. di sandbox build ini, TCP
+  tersambung tetapi TLS langsung di-reset).
+- **Fallback offline** (seperti sandbox build ini): otomatis jatuh ke **Piper** (`id_ID-news_tts-medium`, suara sumber perempuan
   F0 ≈ 260 Hz) lalu **eSpeak**. Karena model Piper lokal bersuara perempuan, `synth_piper()` menurunkan pitch
   ±1 oktaf dengan **rubberband `formant=preserved`** (F0 hasil ±130–140 Hz → narator pria natural), lalu
   menambah rantai "rasa iklan Shorts": kompresi ringan + bass 110 Hz + presence 3 kHz + treble 6,5 kHz.
