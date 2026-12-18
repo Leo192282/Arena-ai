@@ -1,6 +1,7 @@
 package com.ultrazoom.aicam.camera
 
 import android.content.Context
+import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CaptureRequest
 import android.util.Range
 import android.view.Surface
@@ -215,7 +216,7 @@ class CameraController(
         if (videoMode && videoStabilizationSupported) {
             runCatching { previewBuilder.setPreviewStabilizationEnabled(true) }
         }
-        if (useInteropQuality && !extensionEnabled) addCaptureQuality(previewBuilder)
+        if (useInteropQuality && !extensionEnabled) addCaptureQuality(previewBuilder, cameraInfo)
         if (videoMode && useInteropQuality) {
             supported60FpsRange(cameraInfo)?.let { addFpsRange(previewBuilder, it) }
         }
@@ -234,7 +235,7 @@ class CameraController(
             val captureBuilder = ImageCapture.Builder()
                 .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
                 .setJpegQuality(98)
-            if (useInteropQuality && !extensionEnabled) addCaptureQuality(captureBuilder)
+            if (useInteropQuality && !extensionEnabled) addCaptureQuality(captureBuilder, cameraInfo)
             captureBuilder.setTargetRotation(previewView.display?.rotation ?: Surface.ROTATION_0)
             val capture = captureBuilder.build()
             val result = cameraProvider.bindToLifecycle(owner, selector, preview, capture)
@@ -279,27 +280,37 @@ class CameraController(
         applyFlash()
     }
 
-    private fun addCaptureQuality(builder: Preview.Builder) {
+    private fun addCaptureQuality(builder: Preview.Builder, cameraInfo: androidx.camera.core.CameraInfo) {
         val extender = Camera2Interop.Extender(builder)
-        runCatching { extender.setCaptureRequestOption(CaptureRequest.EDGE_MODE, CaptureRequest.EDGE_MODE_HIGH_QUALITY) }
-        runCatching { extender.setCaptureRequestOption(CaptureRequest.NOISE_REDUCTION_MODE, CaptureRequest.NOISE_REDUCTION_MODE_HIGH_QUALITY) }
-        runCatching {
-            extender.setCaptureRequestOption(
-                CaptureRequest.COLOR_CORRECTION_ABERRATION_MODE,
-                CaptureRequest.COLOR_CORRECTION_ABERRATION_MODE_HIGH_QUALITY,
-            )
+        supportedCaptureQualityOptions(cameraInfo).forEach { (key, value) ->
+            runCatching { extender.setCaptureRequestOption(key, value) }
         }
     }
 
-    private fun addCaptureQuality(builder: ImageCapture.Builder) {
+    private fun addCaptureQuality(builder: ImageCapture.Builder, cameraInfo: androidx.camera.core.CameraInfo) {
         val extender = Camera2Interop.Extender(builder)
-        runCatching { extender.setCaptureRequestOption(CaptureRequest.EDGE_MODE, CaptureRequest.EDGE_MODE_HIGH_QUALITY) }
-        runCatching { extender.setCaptureRequestOption(CaptureRequest.NOISE_REDUCTION_MODE, CaptureRequest.NOISE_REDUCTION_MODE_HIGH_QUALITY) }
-        runCatching {
-            extender.setCaptureRequestOption(
-                CaptureRequest.COLOR_CORRECTION_ABERRATION_MODE,
-                CaptureRequest.COLOR_CORRECTION_ABERRATION_MODE_HIGH_QUALITY,
-            )
+        supportedCaptureQualityOptions(cameraInfo).forEach { (key, value) ->
+            runCatching { extender.setCaptureRequestOption(key, value) }
+        }
+    }
+
+    private fun supportedCaptureQualityOptions(
+        cameraInfo: androidx.camera.core.CameraInfo,
+    ): List<Pair<CaptureRequest.Key<Int>, Int>> = buildList {
+        val camera2Info = runCatching { Camera2CameraInfo.from(cameraInfo) }.getOrNull() ?: return@buildList
+
+        fun supports(key: CameraCharacteristics.Key<IntArray>, mode: Int): Boolean = runCatching {
+            camera2Info.getCameraCharacteristic(key)?.contains(mode) == true
+        }.getOrDefault(false)
+
+        if (supports(CameraCharacteristics.EDGE_AVAILABLE_EDGE_MODES, CaptureRequest.EDGE_MODE_HIGH_QUALITY)) {
+            add(CaptureRequest.EDGE_MODE to CaptureRequest.EDGE_MODE_HIGH_QUALITY)
+        }
+        if (supports(CameraCharacteristics.NOISE_REDUCTION_AVAILABLE_NOISE_REDUCTION_MODES, CaptureRequest.NOISE_REDUCTION_MODE_HIGH_QUALITY)) {
+            add(CaptureRequest.NOISE_REDUCTION_MODE to CaptureRequest.NOISE_REDUCTION_MODE_HIGH_QUALITY)
+        }
+        if (supports(CameraCharacteristics.COLOR_CORRECTION_AVAILABLE_ABERRATION_MODES, CaptureRequest.COLOR_CORRECTION_ABERRATION_MODE_HIGH_QUALITY)) {
+            add(CaptureRequest.COLOR_CORRECTION_ABERRATION_MODE to CaptureRequest.COLOR_CORRECTION_ABERRATION_MODE_HIGH_QUALITY)
         }
     }
 
