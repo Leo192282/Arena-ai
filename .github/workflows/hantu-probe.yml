@@ -2,6 +2,9 @@ name: Hantu Sekolah - probe waktu render
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/hantu-probe.yml"
 
 jobs:
   probe:
