@@ -54,8 +54,34 @@ def cube_mesh(name, dimensions):
         bm.to_mesh(mesh);bm.free();mesh.update()
     return mesh
 
+def head_mesh(name,dimensions):
+    # Roblox-style rounded cylindrical head rather than a voxel cube.
+    rx,ry,depth=dimensions[0]/2,dimensions[1]/2,dimensions[2]
+    segments=24;vertices=[]
+    for z in (-depth/2,depth/2):
+        for i in range(segments):
+            a=2*math.pi*i/segments;vertices.append((rx*math.cos(a),ry*math.sin(a),z))
+    faces=[tuple(reversed(range(segments))),tuple(range(segments,2*segments))]
+    faces.extend((i,(i+1)%segments,(i+1)%segments+segments,i+segments) for i in range(segments))
+    mesh=bpy.data.meshes.new(name+'Mesh');mesh.from_pydata(vertices,[],faces);mesh.update()
+    bm=bmesh.new();bm.from_mesh(mesh)
+    boundary=[e for e in bm.edges if abs(e.verts[0].co.z-e.verts[1].co.z)<.001]
+    bmesh.ops.bevel(bm,geom=boundary,offset=.028,segments=3,affect='EDGES')
+    bm.to_mesh(mesh);bm.free();mesh.update()
+    for poly in mesh.polygons: poly.use_smooth=abs(poly.normal.z)<.95
+    return mesh
+
+def star(col,parent,name,center,radius,mat):
+    verts=[]
+    for i in range(10):
+        r=radius if i%2==0 else radius*.42;a=math.pi/2+i*math.pi/5
+        verts.append((r*math.cos(a),0,r*math.sin(a)))
+    mesh=bpy.data.meshes.new(name+'Mesh');mesh.from_pydata(verts,[],[tuple(range(10))]);mesh.update()
+    obj=bpy.data.objects.new(name,mesh);col.objects.link(obj);obj.parent=parent;obj.location=center;mesh.materials.append(M[mat]);return obj
+
 def part(col,parent,name,loc,dim,mat,rotation=None):
-    o=bpy.data.objects.new(name,cube_mesh(name,dim));col.objects.link(o);o.parent=parent;o.location=loc;o.data.materials.append(M[mat])
+    mesh=head_mesh(name,dim) if name.endswith('_Head') else cube_mesh(name,dim)
+    o=bpy.data.objects.new(name,mesh);col.objects.link(o);o.parent=parent;o.location=loc;o.data.materials.append(M[mat])
     if rotation:o.rotation_euler=rotation
     return o
 
@@ -162,10 +188,12 @@ def create_character(col,spec):
         for side in (-1,1):part(col,root,name+'_HatEye',(side*.065,.236,1.79),(.022,.018,.022),'eye')
         part(col,root,name+'_HatNose',(0,.239,1.76),(.04,.02,.03),'eye')
     if style=='cross':
+        for side in (-1,1):part(col,root,name+'_Glasses',(side*.10,.22,1.52),(.17,.028,.09),'black')
+        part(col,root,name+'_GlassesBridge',(0,.22,1.52),(.08,.028,.025),'black')
         part(col,root,name+'_CrossV',(0,.198,1.06),(.035,.025,.23),'white')
         part(col,root,name+'_CrossH',(0,.201,1.10),(.13,.025,.035),'white')
     if style=='star':
-        for a in (0,.785,1.57,2.355):part(col,root,name+'_Star',(0,.195,1.03),(.17,.02,.035),'black',rotation=(0,a,0))
+        star(col,root,name+'_Star',(0,.197,1.03),.095,'black')
     if style=='shades':
         compound(col,root,'C05_Sunglasses',(0,.215,1.52),[((-.10,0,0),(.16,.04,.08),'black'),((.10,0,0),(.16,.04,.08),'black'),((0,0,0),(.08,.04,.025),'black')])
     if style=='guard':
