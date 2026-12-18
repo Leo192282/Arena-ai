@@ -5,7 +5,7 @@ import mapleUrl from './assets/wood-grain.jpg';
 import walnutUrl from './assets/walnut-grain.jpg';
 
 const THEMES={
- walnut:{light:0xfff5e2,dark:0xe8cfbe,trim:0xd6ad92,white:0xf5ead4,black:0x151719},
+ walnut:{light:0xfff5e2,dark:0xe8cfbe,trim:0xd6ad92,white:0xf5ead4,black:0x2a2928},
  ivory:{light:0xf2ead5,dark:0xa08b76,trim:0x6b5848,white:0xfff3d9,black:0x403933},
  forest:{light:0xe7e2c7,dark:0x627557,trim:0x354233,white:0xf7efda,black:0x303b2d},
  slate:{light:0xd2d3ce,dark:0x626a6c,trim:0x353e42,white:0xecebe5,black:0x2b3031},
@@ -15,13 +15,13 @@ const THEMES={
 };
 const points=p=>p.map(([r,y])=>new THREE.Vector2(r,y));
 const profiles={
- base:[[0,0],[.31,0],[.36,.02],[.38,.06],[.38,.10],[.36,.14],[.32,.16],[.31,.19],[.33,.21],[.33,.24],[.30,.27],[.26,.29]],
- p:[[.23,.26],[.23,.30],[.20,.33],[.17,.40],[.15,.52],[.13,.62],[.17,.65],[.19,.69],[.19,.72],[.15,.75]],
- r:[[.23,.26],[.23,.31],[.20,.35],[.18,.68],[.22,.70],[.25,.74],[.25,.79],[.23,.81]],
- n:[[.23,.26],[.23,.31],[.20,.36],[.18,.40],[.20,.44],[.21,.48]],
- b:[[.23,.26],[.23,.31],[.20,.35],[.15,.55],[.13,.69],[.18,.71],[.20,.74],[.20,.78],[.16,.81],[.15,.85],[.13,.94],[.09,1.02],[.04,1.07],[0,1.08]],
- q:[[.23,.26],[.23,.31],[.20,.35],[.15,.60],[.13,.76],[.18,.79],[.20,.82],[.20,.86],[.16,.89],[.19,.98],[.24,1.10],[.25,1.13],[.21,1.16]],
- k:[[.23,.26],[.23,.31],[.20,.35],[.15,.62],[.14,.79],[.19,.82],[.21,.85],[.20,.90],[.17,.93],[.19,1.03],[.18,1.10],[.12,1.13]]
+ base:[[0,0],[.31,0],[.36,.02],[.38,.06],[.38,.10],[.36,.14],[.32,.16],[.31,.19],[.33,.21],[.33,.24],[.30,.27],[.23,.29]],
+ p:[[.23,.29],[.23,.30],[.20,.33],[.17,.40],[.15,.52],[.13,.62],[.17,.65],[.19,.69],[.19,.72],[.15,.75]],
+ r:[[.23,.29],[.23,.31],[.20,.35],[.18,.68],[.22,.70],[.25,.74],[.25,.79],[.23,.81],[0,.81]],
+ n:[[.23,.29],[.23,.31],[.20,.36],[.18,.40],[.20,.44],[.21,.48]],
+ b:[[.23,.29],[.23,.31],[.20,.35],[.15,.55],[.13,.69],[.18,.71],[.20,.74],[.20,.78],[.16,.81],[.15,.85],[.13,.94],[.09,1.02],[.04,1.07],[0,1.08]],
+ q:[[.23,.29],[.23,.31],[.20,.35],[.15,.60],[.13,.76],[.18,.79],[.20,.82],[.20,.86],[.16,.89],[.19,.98],[.24,1.10],[.25,1.13],[.21,1.16],[0,1.16]],
+ k:[[.23,.29],[.23,.31],[.20,.35],[.15,.62],[.14,.79],[.19,.82],[.21,.85],[.20,.90],[.17,.93],[.19,1.03],[.18,1.10],[.12,1.13],[0,1.13]]
 };
 const geometries={}; for(const [type,profile] of Object.entries(profiles)) geometries[type]=new THREE.LatheGeometry(points(profile),40);
 const ball=new THREE.SphereGeometry(1,24,16);
@@ -39,13 +39,14 @@ function piece(type,color,materials){
  if(type==='b'){const b=mesh(ball,mat);b.scale.setScalar(.065);b.position.y=1.10;g.add(b);}
  if(type==='q'){for(let i=0;i<8;i++){let a=i*Math.PI/4;const b=mesh(ball,mat);b.scale.setScalar(.055);b.position.set(.21*Math.cos(a),1.14,.21*Math.sin(a));g.add(b);}const c=mesh(ball,mat);c.scale.setScalar(.09);c.position.y=1.14;g.add(c);}
  if(type==='k'){const a=mesh(squareBox,mat);a.scale.set(.065,.22,.06);a.position.y=1.2;g.add(a);const b=mesh(squareBox,mat);b.scale.set(.18,.06,.06);b.position.y=1.21;g.add(b);}
- return g;
+ // Pieces cast shadows onto the board; disabling self-shadow avoids mobile shadow-map acne.
+ g.traverse(o=>{if(o.isMesh)o.receiveShadow=false;});return g;
 }
 function pos(square){return {x:square.charCodeAt(0)-97-3.5,z:3.5-(Number(square[1])-1)};}
 export function createBoard(canvas,onSquare){
  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(33,1,.1,100);const ambient=new THREE.HemisphereLight(0xffefd5,0x4b4037,1.1);scene.add(ambient);
- const lamp=new THREE.DirectionalLight(0xffe4c4,2.7);lamp.position.set(-6,11,7);lamp.castShadow=true;lamp.shadow.mapSize.set(1536,1536);Object.assign(lamp.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:.1,far:40});lamp.shadow.bias=-.00025;lamp.shadow.normalBias=.025;lamp.shadow.radius=3;scene.add(lamp);
+ const lamp=new THREE.DirectionalLight(0xffeddb,2.7);lamp.position.set(-6,11,7);lamp.castShadow=true;lamp.shadow.mapSize.set(1536,1536);Object.assign(lamp.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:.1,far:40});lamp.shadow.bias=-.00025;lamp.shadow.normalBias=.025;lamp.shadow.radius=3;scene.add(lamp);
  const board=new THREE.Group();scene.add(board);const tileGroup=new THREE.Group();board.add(tileGroup);const pieceGroup=new THREE.Group();board.add(pieceGroup);const markGroup=new THREE.Group();board.add(markGroup);const threatGroup=new THREE.Group();board.add(threatGroup);const effectGroup=new THREE.Group();board.add(effectGroup);
  const tiles=[], surfaceGeo=new THREE.BoxGeometry(.998,.11,.998);let currentTheme='walnut',mode='3d',flipped=false,animations=[],particles=[],warningMeshes=[],flashUntil=0,effectsEnabled=true;
  const loader=new THREE.TextureLoader();const maple=loader.load(mapleUrl),walnut=loader.load(walnutUrl);for(const tex of [maple,walnut]){tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());}
