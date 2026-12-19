@@ -210,9 +210,11 @@ def build_lights(col, switch_f=1):
     # titik lampu plafon lembut tiap 6 m (fill lembut)
     for i, y in enumerate((3.0, 9.0, 21.0, 27.0)):
         K.add_light(col, "HallLamp_%02d" % i, "POINT", (0, y, 3.15), 160, color=(0.72, 0.82, 1.0), radius=0.5)
-    # lampu sorot gerbang (hangat)
+    # lampu sorot gerbang (hangat) + lampu isi halaman dari dalam gerbang
     for sgn, t in ((-1, "L"), (1, "R")):
-        K.add_light(col, "GateLampLight_" + t, "POINT", (sgn * 4.4, -3.15, 2.9), 55, color=(1.0, 0.78, 0.55), radius=0.3)
+        K.add_light(col, "GateLampLight_" + t, "POINT", (sgn * 4.4, -3.15, 2.9), 95, color=(1.0, 0.80, 0.58), radius=0.3)
+    K.add_light(col, "GateFill", "AREA", (0.0, 1.6, 3.0), 260, color=(0.86, 0.90, 1.0), size=6.0,
+                rot=(R(-105), 0, 0))
     return lights
 
 

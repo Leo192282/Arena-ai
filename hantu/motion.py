@@ -270,8 +270,8 @@ def talk(tl, windows=None):
                 w2 = 0.5 + 0.5 * math.sin(i * 0.63 + 1.1)
                 syl = 0.30 + 0.70 * (w1 * 0.7 + w2 * 0.3)
                 # jeda alami: tanda baca/spasi panjang -> lebih pelan
-                op = env * (0.15 + 0.95 * syl * ex)
-                op = max(0.02, min(1.35, op))
+                op = env * (0.12 + 0.85 * syl * ex)
+                op = max(0.08, min(0.98, op))
                 _set_key(mouth, "scale", f, Vector((1.0, 1.0, op)))
             _set_key(mouth, "scale", f1 + 1, Vector((1.0, 1.0, 0.02)))
         # gestur: kepala mengangguk & tangan kanan mengangkat memberi tanda
@@ -308,15 +308,16 @@ def blinks(tl):
     for ci, (k, objname) in enumerate(A.CH.items()):
         if k == "SHADOW":
             continue                       # mata Penjaga menyala (tidak berkedip)
-        eyeL = bpy.data.objects.get("%s_MataL" % objname)
-        eyeR = bpy.data.objects.get("%s_MataR" % objname)
-        if eyeL is None or eyeR is None:
+        eobjs = [bpy.data.objects.get("%s_%s" % (objname, t))
+                 for t in ("MataL", "MataR", "CahayaMataL", "CahayaMataR")]
+        eobjs = [o for o in eobjs if o is not None]
+        if len(eobjs) < 2:
             continue
         per = 84 + (ci % 4) * 11
         off = 17 + ci * 13
         f = off
         while f < A.END - 4:
-            for ob in (eyeL, eyeR):
+            for ob in eobjs:
                 _set_key(ob, "scale", f - 1, Vector((1.0, 1.0, 1.0)))
                 _set_key(ob, "scale", f, Vector((1.0, 1.0, 0.10)))
                 _set_key(ob, "scale", f + 1, Vector((1.0, 1.0, 0.10)))
