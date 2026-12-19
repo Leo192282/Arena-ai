@@ -1,0 +1,32 @@
+name: Lunyx Luau Studio Windows
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'luau-rojo-editor/**'
+      - '.github/workflows/lunyx-luau-windows.yml'
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    defaults:
+      run:
+        working-directory: luau-rojo-editor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.3'
+          cache: npm
+          cache-dependency-path: luau-rojo-editor/package-lock.json
+      - run: npm ci
+      - run: npm run prepare:tools
+      - run: npm test
+      - run: npm run test:integration
+      - run: npm run package:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lunyx-Luau-Studio-Windows-x64
+          path: luau-rojo-editor/release/Lunyx-Luau-Studio-*-win-x64.exe
+          if-no-files-found: error
