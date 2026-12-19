@@ -21,8 +21,10 @@ class InspectorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'bad.so'
             path.write_bytes(b'x' * 32)
-            with self.assertRaises(ValueError):
-                scan(path)
+            report = scan(path)
+            self.assertEqual(report['format'], 'tidak dikenal (bukan header ELF)')
+            self.assertEqual(report['header_awal_hex'], (b'x' * 20).hex())
+            self.assertIsNone(report['arsitektur'])
 
 
 if __name__ == '__main__':

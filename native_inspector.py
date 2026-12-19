@@ -19,8 +19,6 @@ MACHINES = {3: 'x86', 40: 'ARM', 62: 'x86-64', 183: 'AArch64'}
 
 def scan(path: Path, progress=lambda text: None) -> dict:
     size = path.stat().st_size
-    if size < 20:
-        raise ValueError('File terlalu kecil untuk header ELF.')
     digest = hashlib.sha256()
     matches = []
     run = bytearray()
@@ -30,12 +28,11 @@ def scan(path: Path, progress=lambda text: None) -> dict:
     offset = 0
     with path.open('rb') as f:
         header = f.read(20)
-        if header[:4] != b'\x7fELF':
-            raise ValueError('File bukan ELF yang valid (magic tidak cocok).')
-        elf_class, encoding = header[4], header[5]
-        if elf_class not in (1, 2) or encoding not in (1, 2):
-            raise ValueError('Kelas atau byte order ELF tidak dikenal.')
-        machine = struct.unpack(('<' if encoding == 1 else '>') + 'H', header[18:20])[0]
+        is_elf = header[:4] == b'\x7fELF'
+        elf_class = header[4] if len(header) > 4 else None
+        encoding = header[5] if len(header) > 5 else None
+        header_valid = is_elf and len(header) >= 20 and elf_class in (1, 2) and encoding in (1, 2)
+        machine = struct.unpack(('<' if encoding == 1 else '>') + 'H', header[18:20])[0] if header_valid else None
         f.seek(0)
 
         def finish():
@@ -75,15 +72,16 @@ def scan(path: Path, progress=lambda text: None) -> dict:
         'nama_file': path.name,
         'ukuran_byte': size,
         'sha256': digest.hexdigest(),
-        'format': 'ELF',
-        'kelas': '32-bit' if elf_class == 1 else '64-bit',
-        'byte_order': 'little-endian' if encoding == 1 else 'big-endian',
-        'arsitektur': MACHINES.get(machine, f'tidak dikenal (e_machine={machine})'),
+        'header_awal_hex': header.hex(),
+        'format': 'ELF (header awal saja)' if header_valid else ('ELF (header tidak lengkap atau tidak dikenal)' if is_elf else 'tidak dikenal (bukan header ELF)'),
+        'kelas': ('32-bit' if elf_class == 1 else '64-bit') if header_valid else None,
+        'byte_order': ('little-endian' if encoding == 1 else 'big-endian') if header_valid else None,
+        'arsitektur': MACHINES.get(machine, f'tidak dikenal (e_machine={machine})') if header_valid else None,
         'kata_kunci': list(KEYWORDS),
         'batas_hasil': MAX_MATCHES,
         'hasil_dipotong': overflow,
         'string_menurut_file_offset': matches,
-        'catatan': 'Offset adalah posisi byte dalam file, bukan RVA atau alamat runtime. String cocok tidak membuktikan fungsinya.',
+        'catatan': 'Offset adalah posisi byte dalam file, bukan RVA atau alamat runtime. String cocok tidak membuktikan fungsinya. Header tidak dikenal tidak membuktikan enkripsi atau penyebab lain.',
     }
 
 
