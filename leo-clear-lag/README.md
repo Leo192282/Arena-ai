@@ -36,3 +36,9 @@ mvn clean verify
 ```
 
 Hasil `target/LeoClearLag-1.0.0.jar`. Paper API diunduh dari repositori resmi Paper; dependency lain dari Maven Central. Workflow GitHub Actions membangun, menguji, dan mengunggah JAR. Tidak ada dependency runtime yang dibundel.
+
+## Hasil tes
+
+Build CI pada commit `15229fe` lulus kompilasi dan 3 unit test dengan Java 25. Smoke test menggunakan Paper 26.4 build 53 alpha dalam server sementara: plugin aktif, perintah `status` dan `reload` berhasil, lalu `clear` + `confirm` menghapus satu entitas cobblestone yang memenuhi syarat. Uji tersebut memakai interval/umur minimum khusus untuk tes; countdown otomatis, interaksi pemain, perlindungan metadata dalam game dan performa server ramai belum diuji end-to-end. Build 53 alpha bukan jaminan kompatibilitas semua build 26.4.
+
+JAR hasil tes tersedia di `download/LeoClearLag-1.0.0.jar` (SHA-256 `ca98563e8b56a09424d5724087f72324c40e97ac763b3d12dd3f590854256d83`).
