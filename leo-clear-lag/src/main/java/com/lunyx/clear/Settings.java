@@ -10,7 +10,8 @@ import org.bukkit.configuration.file.FileConfiguration;
 
 record Settings(boolean autoEnabled, int interval, int minAge, Set<Integer> warnings,
                 Set<String> worlds, Set<Material> materials, boolean protectMetadata) {
-    static Settings load(FileConfiguration config) {
+    static Settings load(FileConfiguration config) { return load(config, Material::isItem); }
+    static Settings load(FileConfiguration config, java.util.function.Predicate<Material> itemValidator) {
         int interval = config.getInt("interval-seconds", 600);
         int age = config.getInt("minimum-item-age-seconds", 120);
         if (interval < 30 || interval > 86400 || age < 1 || age > 86400) {
@@ -31,7 +32,7 @@ record Settings(boolean autoEnabled, int interval, int minAge, Set<Integer> warn
         if (names.isEmpty()) throw new IllegalArgumentException("allowed-materials harus berisi setidaknya satu material");
         for (String name : names) {
             Material m = Material.matchMaterial(name);
-            if (m == null || !m.isItem() || m.isAir()) throw new IllegalArgumentException("Material item tidak valid: " + name);
+            if (m == null || !itemValidator.test(m) || m.isAir()) throw new IllegalArgumentException("Material item tidak valid: " + name);
             materials.add(m);
         }
         return new Settings(config.getBoolean("auto-enabled", true), interval, age,
