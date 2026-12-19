@@ -254,11 +254,11 @@ class Avatar:
         self.parts["mouth"] = K.mesh_obj(self._n("Mulut"), v, f, M.lip, (0, fy + 0.010, 1.658),
                                          (0, 0, 0), (1, 1, 1), self.root, self.col, True, 0.0, 2)
         # mulut terbuka (elipsoid gelap) — ditutup (skala z kecil) lalu dibuka saat bicara oleh motion.py
-        mm = K.mat("M_%s_MulutBuka" % self.name, "#2B080C", 0.58, coat=0.12)
-        self.parts["mouth_open"] = K.sph(self._n("MulutBuka"), 0.058, (0, fy + 0.004, 1.652), mm,
-                                         scale=(1.05, 0.42, 0.80), parent=self.root, col=self.col,
+        mm = K.mat("M_%s_MulutBuka" % self.name, "#26070A", 0.55, coat=0.15)
+        self.parts["mouth_open"] = K.sph(self._n("MulutBuka"), 0.060, (0, fy + 0.012, 1.646), mm,
+                                         scale=(1.15, 0.30, 0.85), parent=self.root, col=self.col,
                                          rings=10, segs=14)
-        self.parts["mouth_open"].scale = (1.0, 1.0, 0.10)
+        self.parts["mouth_open"].scale = (1.0, 1.0, 0.03)
         if pal["acc"] and ("blue_eyes" in pal["acc"] or "knee_socks" in pal["acc"] or "bow_chest" in pal["acc"]):
             self.sp("PipiL", 0.035, (-0.155, fy - 0.03, 1.635), M.blush, scale=(1.2, 0.35, 0.7))
             self.sp("PipiR", 0.035, (0.155, fy - 0.03, 1.635), M.blush, scale=(1.2, 0.35, 0.7))

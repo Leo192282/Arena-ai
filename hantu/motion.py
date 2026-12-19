@@ -261,19 +261,19 @@ def talk(tl, windows=None):
         # mulut membuka-menutup mengikuti suku kata (objek MulutBuka di-scale pada sumbu Z)
         if mouth is not None:
             s0 = (float(txt[0].isupper() if txt else 0) or 21) % 7
-            _set_key(mouth, "scale", f0 - 1, Vector((1.0, 1.0, 0.02)))
+            _set_key(mouth, "scale", f0 - 1, Vector((1.0, 1.0, 0.03)))
             for f in range(f0, f1 + 1, 2):
                 i = (f - f0) / 2.0
                 env = _envelope(f, f0, f1, ramp=4)
                 # pola buka-tutup suku kata: cepat & bergelombang (deterministik dari teks)
                 w1 = 0.5 + 0.5 * math.sin(i * 1.85 + s0)
                 w2 = 0.5 + 0.5 * math.sin(i * 0.63 + 1.1)
-                syl = 0.30 + 0.70 * (w1 * 0.7 + w2 * 0.3)
-                # jeda alami: tanda baca/spasi panjang -> lebih pelan
-                op = env * (0.12 + 0.85 * syl * ex)
-                op = max(0.08, min(0.98, op))
+                # buka lebar saat suku kata, menutup (hampir rapat) di antaranya
+                syl = (w1 ** 1.6) * (0.60 + 0.40 * w2)
+                op = env * (0.04 + 0.94 * syl * ex)
+                op = max(0.03, min(0.95, op))
                 _set_key(mouth, "scale", f, Vector((1.0, 1.0, op)))
-            _set_key(mouth, "scale", f1 + 1, Vector((1.0, 1.0, 0.02)))
+            _set_key(mouth, "scale", f1 + 1, Vector((1.0, 1.0, 0.03)))
         # gestur: kepala mengangguk & tangan kanan mengangkat memberi tanda
         if p_head and p_armR and p_foreR:
             for f in range(f0 - 1, f1 + 2, 2):
