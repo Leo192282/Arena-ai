@@ -1,5 +1,7 @@
 {
  "audio": "audio/lonceng-badai.wav",
+ "width": 720,
+ "height": 960,
  "names": [
   "Bima",
   "Sari"
