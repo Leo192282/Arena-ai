@@ -46,7 +46,7 @@ jobs:
             echo "BUILD GAGAL"
             exit 1
           fi
-          grep -E "\[timeline\]|=== VALIDASI|\[check\]|\[build\]|\[characters\]|\[set\]|\[camera\]|\[OK\]|\[anim\]" /tmp/hantu-build.log || true
+          grep -E "\[timeline\]|=== VALIDASI|\[check\]|\[build\]|\[characters\]|\[set\]|\[camera\]|\[OK\]|\[anim\]|\[motion\]" /tmp/hantu-build.log || true
           ls -la build/hantu build/hantu/checks | head -30
       - name: Commit .blend + checks + log
         if: always()

@@ -117,8 +117,29 @@ def attach_props():
 
 
 # ------------------------------------------------------------------ idle (napas, toleh, ayun)
-def idle_all(tl, phase=0.0):
+def _busy_ranges(tl, windows):
+    """Rentang frame per karakter yang sedang dipakai animasi lain (jalan / bicara)."""
+    out = {k: [] for k in A.CH}
+    for k in A.CH:
+        for (a, b, _d) in tl.wlog.get(k, []):
+            out[k].append((int(a) - 3, int(b) + 3))
+    for (who, f0, f1, _t) in windows:
+        if who in out:
+            out[who].append((int(f0) - 3, int(f1) + 3))
+    return out
+
+
+def _is_busy(ranges, f):
+    for (a, b) in ranges:
+        if a <= f <= b:
+            return True
+    return False
+
+
+def idle_all(tl, phase=0.0, busy=None):
+    busy = busy or {}
     for ci, (k, objname) in enumerate(A.CH.items()):
+        br = busy.get(k, [])
         root = bpy.data.objects.get(objname)
         if root is None:
             continue
@@ -130,7 +151,9 @@ def idle_all(tl, phase=0.0):
         foreL, foreR = _piv(objname, "SikuL"), _piv(objname, "SikuR")
         if not (p_torso and p_head and armL and armR):
             continue
-        for f in range(1, A.END + 1, 5):
+        for f in range(1, A.END + 1, 6):
+            if _is_busy(br, f) or _is_busy(br, f - 3) or _is_busy(br, f + 3):
+                continue                      # biarkan walk cycle / gestur bicara yang mengisi
             t = f / 30.0
             breath = math.sin(2 * math.pi * t / 3.2 + ph)
             sway = math.sin(2 * math.pi * t / 5.6 + ph * 1.7)
@@ -218,6 +241,8 @@ def walk_cycles(tl):
 def talk(tl, windows=None):
     windows = windows if windows is not None else speech_windows()
     for (who, f0, f1, txt) in windows:
+        mid = (f0 + f1) // 2
+        walking = any(a - 2 <= mid <= b + 2 for (a, b, _d) in tl.wlog.get(who, []))
         objname = A.CH.get(who)
         if objname is None:
             continue
@@ -259,6 +284,8 @@ def talk(tl, windows=None):
                 _set_key(p_head, "rotation_euler", f,
                          Euler((R(-2.5) * ex * env + R(3.4) * ex * env * nod, 0.0,
                                 R(2.6) * env * tilt), "XYZ"))
+                if walking:
+                    continue                      # sedang berjalan -> tangan tetap mengayun (walk cycle)
                 # tangan kanan: terangkat + goyah mengikuti irama bicara
                 up = R(14.0) * ex * env
                 wave = math.sin(2 * math.pi * t * (2.2 if ex > 1 else 1.5))
@@ -301,9 +328,11 @@ def blinks(tl):
 def apply(tl):
     """Pasang semua animasi prosedural ke scene yang sudah dibangun."""
     attach_props()
-    idle_all(tl)
+    windows = speech_windows()
+    busy = _busy_ranges(tl, windows)
+    idle_all(tl, busy=busy)
     walk_cycles(tl)
-    talk(tl)
+    talk(tl, windows)
     blinks(tl)
     # linearisasi semua fcurve pivot/mata/mulut (aturan storyboard: interpolasi LINEAR)
     for objname in A.CH.values():

@@ -91,6 +91,11 @@ class Avatar:
               "sikuL": (-0.355, 0.0, 1.02), "sikuR": (0.355, 0.0, 1.02),
               "pinggulL": (-0.145, 0.0, 0.88), "pinggulR": (0.145, 0.0, 0.88),
               "lututL": (-0.145, 0.0, 0.45), "lututR": (0.145, 0.0, 0.45)}
+    ROOT_Z = {k: v for k, v in ROOT_Z.items()}
+    ROOT_Z.update({"BahuL": ROOT_Z["bahuL"], "BahuR": ROOT_Z["bahuR"], "SikuL": ROOT_Z["sikuL"],
+                   "SikuR": ROOT_Z["sikuR"], "PinggulL": ROOT_Z["pinggulL"], "PinggulR": ROOT_Z["pinggulR"],
+                   "LututL": ROOT_Z["lututL"], "LututR": ROOT_Z["lututR"], "Kepala": ROOT_Z["kepala"],
+                   "Torso": ROOT_Z["torso"], "Pelvis": ROOT_Z["pelvis"]})
 
     def _rig(self):
         """Kelompokkan part ke pivot sendi supaya bisa dianimasikan (jalan, bicara, idle).
@@ -102,24 +107,26 @@ class Avatar:
         def wp(key):                                  # posisi dunia pivot (relatif root)
             return W[key]
 
-        def mk(name, key, parent_key=None):
+        def mk(name, key, parent_name=None):
             w = wp(key)
-            pl = wp(parent_key) if parent_key else (0.0, 0.0, 0.0)
+            pl = wp(parent_key_map[parent_name]) if parent_name else (0.0, 0.0, 0.0)
             loc = (w[0] - pl[0], w[1] - pl[1], w[2] - pl[2])
-            e = K.empty("%s_J_%s" % (self.name, name), loc, parent=(self.piv[parent_key] if parent_key else self.root),
+            e = K.empty("%s_J_%s" % (self.name, name), loc, parent=(self.piv[parent_name] if parent_name else self.root),
                         col=self.col, size=0.07)
             self.piv[name] = e
             self.piv_world[name] = w
             return e
 
+        parent_key_map = {"Kepala": "kepala", "Torso": "torso", "Pelvis": "pelvis",
+                          "BahuL": "bahuL", "BahuR": "bahuR", "PinggulL": "pinggulL", "PinggulR": "pinggulR"}
         mk("Kepala", "kepala")
         mk("Torso", "torso")
         mk("Pelvis", "pelvis")
         for t in ("L", "R"):
             mk("Bahu" + t, "bahu" + t)
-            mk("Siku" + t, "siku" + t, "bahu" + t)
+            mk("Siku" + t, "siku" + t, "Bahu" + t)
             mk("Pinggul" + t, "pinggul" + t)
-            mk("Lutut" + t, "lutut" + t, "pinggul" + t)
+            mk("Lutut" + t, "lutut" + t, "Pinggul" + t)
         alias = {"armL": "BahuL", "armR": "BahuR", "foreL": "SikuL", "foreR": "SikuR",
                  "legL": "PinggulL", "legR": "PinggulR", "kneeL": "LututL", "kneeR": "LututR",
                  "Kepala": "Kepala", "Torso": "Torso", "pelvis": "Pelvis"}
