@@ -62,7 +62,15 @@ jobs:
           P="${{ github.event.inputs.project }}"
           [ -n "$P" ] || P=lonceng-badai
           mkdir -p out
-          npx remotion render Final "out/$P.mp4" --props="projects/$P/final.json"
+          set +e
+          npx remotion render Final "out/$P.mp4" --props="projects/$P/final.json" \
+            --concurrency=2 --timeout=120000 --log=verbose 2>&1 | tee "out/$P.render.log"
+          RC=${PIPESTATUS[0]}
+          if [ "$RC" -ne 0 ]; then
+            { echo "::error::render failed (rc=$RC):"; tail -40 "out/$P.render.log"; } >> "$GITHUB_STEP_SUMMARY"
+            tail -40 "out/$P.render.log" | sed 's/^/::error::/' 
+            exit "$RC"
+          fi
       - name: Commit MP4 to the branch
         run: |
           set -euo pipefail
