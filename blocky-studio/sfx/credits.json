@@ -44,15 +44,15 @@
   "check": "event stands 57 dB above the quiet parts, at 0.55 s"
  },
  "rain_light": {
-  "title": "Light rain falling at night in Hawaii",
-  "creator": "Sassaby",
+  "title": "Fresh and light snowfall",
+  "creator": "florianreichelt",
   "licence": "CC0 1.0 (public domain)",
-  "page": "https://freesound.org/people/Sassaby/sounds/400178",
+  "page": "https://freesound.org/people/florianreichelt/sounds/455929",
   "source": "freesound",
-  "query": "light rain",
+  "query": "light rain falling",
   "kind": "loop",
-  "seconds": 30.0,
-  "check": "loudness spread 1.2 dB"
+  "seconds": 10.05,
+  "check": "loudness spread 0.7 dB"
  },
  "rain_heavy": {
   "title": "Heavy rain_clear recording",
@@ -82,7 +82,7 @@
   "licence": "CC0 1.0 (public domain)",
   "page": "https://freesound.org/people/DigestContent/sounds/459101",
   "source": "freesound",
-  "query": "crowd panic screaming",
+  "query": "crowd screaming panic",
   "kind": "loop",
   "seconds": 11.73,
   "check": "loudness spread 1.1 dB"
@@ -93,7 +93,7 @@
   "licence": "CC0 1.0 (public domain)",
   "page": "https://freesound.org/people/qubodup/sounds/182572",
   "source": "freesound",
-  "query": "crowd cheering",
+  "query": "short crowd cheer",
   "kind": "loop",
   "seconds": 5.13,
   "check": "loudness spread 1.9 dB"
