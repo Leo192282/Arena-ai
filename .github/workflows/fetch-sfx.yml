@@ -29,4 +29,5 @@ jobs:
           git add blocky-studio/sfx
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "sfx: fetch CC0 sound effects for the studio"
-          git push origin HEAD:refs/heads/arena/5006642d-arena-ai
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:refs/heads/${{ github.ref_name }}"
