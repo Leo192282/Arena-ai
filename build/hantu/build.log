@@ -1,12 +1,14 @@
-00:24.446  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png'
-00:34.575  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png'
-00:43.250  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0760.png'
-00:52.098  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0820.png'
-01:02.808  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png'
-01:13.055  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1090.png'
-01:23.294  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1600.png'
-01:34.879  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png'
-01:42.562  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png'
+00:17.870  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png'
+00:24.276  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png'
+00:29.807  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0760.png'
+00:35.472  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0820.png'
+00:42.173  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png'
+00:48.540  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1090.png'
+00:55.164  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1094.png'
+01:01.851  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1098.png'
+01:08.235  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1600.png'
+01:15.384  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png'
+01:20.299  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png'
 [set] 3D set dibuat
 [characters] 10 avatar + Teddy_Prop + C10_Teddy + C05_Sunglasses dibuat (912 objek)
 [anim] keyframe karakter + lampu + EyeGlow + visibilitas + lompat bicara selesai
@@ -23,6 +25,8 @@ Info: Saved as "hantu-sekolah.blend"
 [check] frame 820 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0820.png (cam CAM_03)
 [check] frame 1035 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png (cam CAM_03)
 [check] frame 1090 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1090.png (cam CAM_CU_15)
+[check] frame 1094 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1094.png (cam CAM_CU_15)
+[check] frame 1098 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1098.png (cam CAM_CU_15)
 [check] frame 1600 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1600.png (cam CAM_CU_19)
 [check] frame 1845 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png (cam CAM_06)
 [check] frame 2620 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png (cam CAM_08)
