@@ -7,6 +7,20 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From lonceng-badai pass 1 (2026-12-19, measured 71.6, camera 46, arc 55):
+- **Every camera needs push-in AND orbit** (make_story.py `cam()`): pass 1 had push-only keys, frame-to-frame change
+  median 2.60 vs target 9.62 and 16 % nearly-still frames. Added `drift` degrees (close 4, med 8, wide 9) and raised
+  pushes (wide >= 0.19, med >= 0.22, close 0.08); the aerial shot needed real travel keys, not a static high angle.
+- **Rain vfx buries faces** (vfx rain: count 3200, opacity 0.55, centre z = camera z-7): frame at t=100 was a wall of
+  streaks over the narrator. Now count 2300, opacity 0.4, centre z = camera z-11.
+- **The look arc must end warm and low** (lookOverrides): a DAY_SUN coda gave brightness ratio 1.01 vs target 0.74 and
+  warmth 1.08 vs 1.69. Added GOLDEN override (exposure 0.85, warm grade gain, warm sky/fog) on coda scenes.
+- **Push-triggered workflows race each other** (.github/workflows/*.yml): fetch-sfx's commit step failed non-fast-forward
+  because align-voice pushed words.json first. Every workflow that commits on push does `git pull --rebase` before push.
+- **Gitignored dirs are absent on the runner** (blocky-studio/.gitignore): `public/audio/` and `out/` made mix/render
+  fail with missing directories. Workflows `mkdir -p` them before mix/render; render rebuilds final.json + mix from
+  committed sources instead of relying on ignored artifacts.
+
 From the user's sound pack (2026-11-21):
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
   whooshes on whips, risers ending on reveals (`lead` = the riser's length), `transition` on changes of place or time,
