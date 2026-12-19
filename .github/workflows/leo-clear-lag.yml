@@ -27,8 +27,23 @@ jobs:
             exit 1
           fi
           cat build.log
-      - name: Publish jar in annotation for verification
-        run: echo "::notice title=Jar base64::$(base64 -w0 leo-clear-lag/target/LeoClearLag-1.0.0.jar)"
+      - name: Test on Paper 26.4 build 53
+        working-directory: leo-clear-lag
+        run: |
+          if ! python3 scripts/smoke.py >smoke.log 2>&1; then
+            cat smoke.log
+            echo "::error title=Smoke log::$(tail -c 2400 smoke.log | base64 -w0)"
+            exit 1
+          fi
+          tail -n 30 smoke.log
+      - name: Publish jar parts for verification
+        run: |
+          i=0
+          while IFS= read -r part; do
+            i=$((i + 1))
+            echo "::notice title=Jar part $i::$part"
+          done < <(base64 -w0 leo-clear-lag/target/LeoClearLag-1.0.0.jar | fold -w 2500; echo)
+          echo "::notice title=Jar sha256::$(sha256sum leo-clear-lag/target/LeoClearLag-1.0.0.jar | cut -d' ' -f1)"
       - uses: actions/upload-artifact@v4
         with:
           name: LeoClearLag-1.0.0
