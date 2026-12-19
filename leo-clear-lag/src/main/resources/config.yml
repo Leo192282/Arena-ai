@@ -1,0 +1,18 @@
+# Otomatis aktif, tetapi hanya menghapus empat jenis blok di bawah ini.
+auto-enabled: true
+# Interval dan umur minimum dalam detik server (20 tick = 1 detik).
+interval-seconds: 600
+minimum-item-age-seconds: 120
+# Peringatan sebelum pembersihan otomatis. Angka harus lebih kecil dari interval.
+warning-seconds: [60, 30, 10, 5]
+# Hanya world yang sudah dimuat; daftar kosong berarti semua world.
+worlds: []
+# Hanya dropped items dalam daftar ini. Item dengan metadata dilindungi.
+allowed-materials:
+  - COBBLESTONE
+  - DIRT
+  - NETHERRACK
+  - COBBLED_DEEPSLATE
+# Jangan pernah menghapus item yang punya metadata (nama, enchant, data, dll).
+# Biarkan true untuk perlindungan terbaik.
+protect-metadata: true

@@ -1,0 +1,16 @@
+name: LeoClearLag
+version: '1.0.0'
+main: com.lunyx.clear.LeoClearLag
+api-version: '26.4'
+author: Lunyx
+description: Pembersihan item tertentu yang aman dan dapat dikonfigurasi.
+commands:
+  leoclearlag:
+    description: Kelola pembersihan item di dunia yang dimuat.
+    usage: /<command> [status|clear|confirm|cancel|reload]
+    aliases: [lcl, clearlag]
+    permission: leoclearlag.admin
+permissions:
+  leoclearlag.admin:
+    description: Mengelola LeoClearLag.
+    default: op
