@@ -1,0 +1,73 @@
+name: Render video
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "project folder under blocky-studio/projects"
+        required: true
+        default: "lonceng-badai"
+  push:
+    paths:
+      - "blocky-studio/projects/*/story.json"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: blocky-studio/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -q numpy imageio-ffmpeg
+      - name: Install studio deps
+        working-directory: blocky-studio
+        run: npm ci
+      - name: Build story -> final.json + sounds.json
+        working-directory: blocky-studio
+        run: |
+          set -euo pipefail
+          P="${{ github.event.inputs.project }}"
+          [ -n "$P" ] || P=lonceng-badai
+          npx tsx scripts/build-video.ts "projects/$P"
+      - name: Mix audio
+        working-directory: blocky-studio
+        run: |
+          set -euo pipefail
+          P="${{ github.event.inputs.project }}"
+          [ -n "$P" ] || P=lonceng-badai
+          python scripts/mix_audio.py "projects/$P/audio/narration.wav" "projects/$P/words.json" \
+            "public/audio/$P.wav" --sounds "projects/$P/sounds.json" --sfx-dir sfx
+      - name: Install headless-shell system libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libgbm1 libasound2t64 libxrandr2 libxkbcommon0 libxfixes3 \
+            libpango-1.0-0 libcairo2 libatspi2.0-0
+      - name: Ensure Remotion browser
+        working-directory: blocky-studio
+        run: npx remotion browser ensure
+      - name: Render MP4
+        working-directory: blocky-studio
+        run: |
+          set -euo pipefail
+          P="${{ github.event.inputs.project }}"
+          [ -n "$P" ] || P=lonceng-badai
+          npx remotion render Final "out/$P.mp4" --props="projects/$P/final.json"
+      - name: Commit MP4 to the branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          P="${{ github.event.inputs.project }}"
+          [ -n "$P" ] || P=lonceng-badai
+          git add -f "blocky-studio/out/$P.mp4"
+          git commit -m "render: $P.mp4 (Remotion on Actions)" -m "Co-Authored-By: GitHub <noreply@github.com>"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:refs/heads/${{ github.ref_name }}"
