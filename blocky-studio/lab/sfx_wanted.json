@@ -1,0 +1,8 @@
+[
+ { "name": "rain_light", "query": "light rain falling", "kind": "loop", "min": 8, "max": 120 },
+ { "name": "rain_heavy", "query": "heavy rain downpour", "kind": "loop", "min": 8, "max": 120 },
+ { "name": "fire", "query": "fire crackling", "kind": "loop", "min": 8, "max": 120 },
+ { "name": "crowd_cheer", "query": "short crowd cheer", "kind": "loop", "min": 3, "max": 60 },
+ { "name": "crowd_panic", "query": "crowd screaming panic", "kind": "loop", "min": 5, "max": 60 },
+ { "name": "thunder", "query": "thunder clap", "kind": "oneshot", "min": 2, "max": 12 }
+]

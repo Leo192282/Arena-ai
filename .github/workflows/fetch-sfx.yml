@@ -1,0 +1,32 @@
+name: Fetch sound effects
+permissions:
+  contents: write
+on:
+  push:
+    paths:
+      - ".github/workflows/fetch-sfx.yml"
+      - "blocky-studio/lab/sfx_wanted.json"
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install deps
+        run: pip install -q numpy imageio-ffmpeg
+      - name: Fetch CC0 sounds via Openverse
+        run: |
+          set -euo pipefail
+          python blocky-studio/scripts/sfx_fetch.py blocky-studio/lab/sfx_wanted.json blocky-studio/sfx
+          ls -la blocky-studio/sfx/*.wav | tail -10
+      - name: Commit sounds
+        run: |
+          set -euo pipefail
+          git config user.name "arena-sfx"
+          git config user.email "arena-sfx@localhost"
+          git add blocky-studio/sfx
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "sfx: fetch CC0 sound effects for the studio"
+          git push origin HEAD:refs/heads/arena/5006642d-arena-ai

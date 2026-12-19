@@ -1,14 +1,37 @@
 {
-  "pip":    { "skin": "#d9a27a", "hair": { "style": "bun", "color": "#2a6f6a" },
-              "outfit": { "torso": { "kind": "plain", "color": "#f2c230" },
-                          "sleeves": { "color": "#f2c230", "cuff": "#2b3a67" }, "legs": { "color": "#2b3a67", "shoes": "#141826" } } },
-  "nana":   { "skin": "#b98562", "hair": { "style": "tufts", "color": "#e6e2da" },
-              "outfit": { "torso": { "kind": "stripes", "color": "#7a4a9a", "color2": "#e8d8f0", "bands": 6 },
-                          "sleeves": { "color": "#7a4a9a" }, "legs": { "color": "#4a3a50", "shoes": "#f2f0ee" } } },
-  "baker":  { "skin": "#f0d0b0", "hair": { "style": "beanie", "color": "#f4f2ee" },
-              "outfit": { "torso": { "kind": "plain", "color": "#f4f2ee" },
-                          "sleeves": { "color": "#f4f2ee", "length": 0.4 }, "legs": { "color": "#6a5a4a" } } },
-  "guard":  { "skin": "#8a5a3a", "hair": { "style": "spikyTop", "color": "#1c1a1a" },
-              "outfit": { "torso": { "kind": "plaid", "color": "#2a6f6a", "color2": "#143a38" },
-                          "sleeves": { "color": "#2a6f6a" }, "legs": { "color": "#2b2726" } } }
+ "nar": {
+  "skin": "#e8b98a",
+  "hair": { "style": "sidePart", "color": "#3b2a20" },
+  "outfit": {
+   "torso": { "kind": "varsity", "color": "#1f7a8c", "strip": "#f5f0e6", "trim": "#e8e2d4" },
+   "sleeves": { "color": "#1f7a8c", "length": 1, "cuff": "#f5f0e6" },
+   "legs": { "color": "#2f3e46", "length": 1, "shoes": "#141826" }
+  }
+ },
+ "bima": {
+  "skin": "#d9a27a",
+  "hair": { "style": "spikyTop", "color": "#17161a" },
+  "outfit": {
+   "torso": { "kind": "varsity", "color": "#7a3030", "strip": "#2f2f36", "trim": "#c9a227" },
+   "sleeves": { "color": "#7a3030", "length": 1, "cuff": "#2f2f36" },
+   "legs": { "color": "#3a3f4b", "length": 1, "shoes": "#22242c" }
+  }
+ },
+ "sari": {
+  "skin": "#f0c9a0",
+  "hair": { "style": "ponytail", "color": "#2c231c" },
+  "outfit": {
+   "torso": { "kind": "plain", "color": "#7d5ba6" },
+   "sleeves": { "color": "#7d5ba6", "length": 0.4 },
+   "legs": { "color": "#43474f", "length": 1, "shoes": "#1c1e24" }
+  }
+ },
+ "nenek": {
+  "skin": "#dfae85",
+  "hair": { "style": "bun", "color": "#cfd0d2" },
+  "outfit": {
+   "torso": { "kind": "coat", "color": "#5c6b5a", "trim": "#8a7a6a" },
+   "legs": { "color": "#4a4a52", "length": 1, "shoes": "#31343a" }
+  }
+ }
 }
