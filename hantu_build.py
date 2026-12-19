@@ -21,7 +21,7 @@ import bpy  # noqa: E402
 
 OUT = os.path.join(ROOT, "build", "hantu")
 CHECKS = os.path.join(OUT, "checks")
-CHECK_FRAMES = [int(x) for x in os.environ.get("HANTU_CHECK_FRAMES", "30,300,760,820,1035,1090,1600,1845,2620").split(",") if x.strip()]
+CHECK_FRAMES = [int(x) for x in os.environ.get("HANTU_CHECK_FRAMES", "30,300,760,820,1035,1090,1094,1098,1600,1845,2620").split(",") if x.strip()]
 DO_CHECKS = os.environ.get("HANTU_CHECKS", "1") != "0"
 
 
