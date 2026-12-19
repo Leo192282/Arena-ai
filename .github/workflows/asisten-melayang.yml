@@ -1,0 +1,25 @@
+name: Build Asisten Melayang Android
+on:
+  workflow_dispatch:
+  push:
+    branches: ['arena/ad572fda-arena-ai']
+    paths: ['asisten-melayang/**', '.github/workflows/asisten-melayang.yml']
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Test and build debug APK
+        working-directory: asisten-melayang
+        run: gradle testDebugUnitTest assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AsistenMelayang-Android
+          path: asisten-melayang/app/build/outputs/apk/debug/app-debug.apk
