@@ -9,7 +9,7 @@ Root rotasi (0,0,0) -> model menghadap +Y. Tinggi ±1.86 m.
 """
 import math
 import bpy
-from mathutils import Vector, Euler
+from mathutils import Vector, Euler, Matrix
 
 from . import kit as K
 
@@ -83,6 +83,92 @@ class Avatar:
         self._hair()
         for a in pal["acc"]:
             self._accessory(a)
+        self._rig()
+
+    # ---------- rig: pivot sendi (kepala, bahu, siku, pinggul, lutut, torso, pelvis)
+    ROOT_Z = {"kepala": (0.0, 0.0, 1.49), "torso": (0.0, 0.0, 1.02), "pelvis": (0.0, 0.0, 0.88),
+              "bahuL": (-0.345, 0.0, 1.355), "bahuR": (0.345, 0.0, 1.355),
+              "sikuL": (-0.355, 0.0, 1.02), "sikuR": (0.355, 0.0, 1.02),
+              "pinggulL": (-0.145, 0.0, 0.88), "pinggulR": (0.145, 0.0, 0.88),
+              "lututL": (-0.145, 0.0, 0.45), "lututR": (0.145, 0.0, 0.45)}
+
+    def _rig(self):
+        """Kelompokkan part ke pivot sendi supaya bisa dianimasikan (jalan, bicara, idle).
+        Koordinat semua part standar di ruang root; pivot hanya hasil translasi -> lokal = dunia - pivot."""
+        W = self.ROOT_Z
+        self.piv = {}
+        self.piv_world = {}
+
+        def wp(key):                                  # posisi dunia pivot (relatif root)
+            return W[key]
+
+        def mk(name, key, parent_key=None):
+            w = wp(key)
+            pl = wp(parent_key) if parent_key else (0.0, 0.0, 0.0)
+            loc = (w[0] - pl[0], w[1] - pl[1], w[2] - pl[2])
+            e = K.empty("%s_J_%s" % (self.name, name), loc, parent=(self.piv[parent_key] if parent_key else self.root),
+                        col=self.col, size=0.07)
+            self.piv[name] = e
+            self.piv_world[name] = w
+            return e
+
+        mk("Kepala", "kepala")
+        mk("Torso", "torso")
+        mk("Pelvis", "pelvis")
+        for t in ("L", "R"):
+            mk("Bahu" + t, "bahu" + t)
+            mk("Siku" + t, "siku" + t, "bahu" + t)
+            mk("Pinggul" + t, "pinggul" + t)
+            mk("Lutut" + t, "lutut" + t, "pinggul" + t)
+        alias = {"armL": "BahuL", "armR": "BahuR", "foreL": "SikuL", "foreR": "SikuR",
+                 "legL": "PinggulL", "legR": "PinggulR", "kneeL": "LututL", "kneeR": "LututR",
+                 "Kepala": "Kepala", "Torso": "Torso", "pelvis": "Pelvis"}
+        self.piv.update({a: self.piv[b] for a, b in alias.items() if b in self.piv})
+        self.piv_world.update({a: self.piv_world[b] for a, b in alias.items() if b in self.piv_world})
+
+        for ob in list(self.root.children):
+            if ob.type != "MESH":
+                continue
+            tag = ob.name[len(self.name) + 1:] if ob.name.startswith(self.name + "_") else ob.name
+            pname = self._part_target(tag)
+            if pname is None:
+                continue
+            old = ob.location.copy()
+            w = self.piv_world[pname]
+            ob.parent = self.piv[pname]
+            ob.location = Vector((old.x - w[0], old.y - w[1], old.z - w[2]))
+            try:
+                ob.matrix_parent_inverse = Matrix.Identity(4)
+            except Exception:
+                pass
+
+    def _part_target(self, tag):
+        """Nama pivot untuk sebuah part (lihat ROOT_Z)."""
+        head_pref = ("Kepala", "Mata", "CahayaMata", "Alis", "Mulut", "Pipi", "Rambut", "Poni", "Jambul",
+                     "Masker", "WajahGelap", "Kacamata", "Topi", "Telinga", "Headband", "EarCup",
+                     "PitaRambut", "Tanduk")
+        if tag.startswith(head_pref):
+            return "Kepala"
+        if tag.startswith(("LenganAtas", "Bahu", "RetakanLenganA")):
+            return "Bahu" + ("L" if tag.endswith("L") else "R")
+        if tag.startswith(("LenganBawah", "Tangan", "RetakanLenganB")):
+            return "Siku" + ("L" if tag.endswith("L") else "R")
+        if tag.startswith(("KakiAtas", "RetakanKaki")):
+            return "Pinggul" + ("L" if tag.endswith("L") else "R")
+        if tag.startswith(("KakiBawah", "Sepatu", "KausKaki", "PitaKK")):
+            return "Lutut" + ("L" if tag.endswith("L") else "R")
+        if tag.startswith("KotakVert"):
+            side = "L" if "L" in tag[9:11] else "R"
+            return "Pinggul" + side
+        if tag.startswith(("Rok", "IkatPinggang", "KepalaSabuk", "RantaiP")):
+            return "Pelvis"
+        if tag.startswith("RantaiG"):
+            return "PinggulR"
+        if tag.startswith(("KantongCargo", "CargoTali")):
+            return "Pinggul" + ("L" if tag.endswith("L") else "R")
+        if tag.startswith("Boneka"):
+            return "BahuL"
+        return "Torso"
 
     # ---------- util penamaan + parenting
     def _n(self, tag):
@@ -158,6 +244,12 @@ class Avatar:
         v, f = K.ribbon_vf(0.078, 0.020, -150, -30, 0.020)
         self.parts["mouth"] = K.mesh_obj(self._n("Mulut"), v, f, M.lip, (0, fy + 0.010, 1.658),
                                          (0, 0, 0), (1, 1, 1), self.root, self.col, True, 0.0, 2)
+        # mulut terbuka (elipsoid gelap) — ditutup (skala z kecil) lalu dibuka saat bicara oleh motion.py
+        mm = K.mat("M_%s_MulutBuka" % self.name, "#2B080C", 0.62, coat=0.1)
+        self.parts["mouth_open"] = K.sph(self._n("MulutBuka"), 0.085, (0, fy + 0.004, 1.604), mm,
+                                         scale=(0.85, 0.30, 0.52), parent=self.root, col=self.col,
+                                         rings=10, segs=14)
+        self.parts["mouth_open"].scale = (1.0, 1.0, 0.10)
         if pal["acc"] and ("blue_eyes" in pal["acc"] or "knee_socks" in pal["acc"] or "bow_chest" in pal["acc"]):
             self.sp("PipiL", 0.035, (-0.155, fy - 0.03, 1.635), M.blush, scale=(1.2, 0.35, 0.7))
             self.sp("PipiR", 0.035, (0.155, fy - 0.03, 1.635), M.blush, scale=(1.2, 0.35, 0.7))

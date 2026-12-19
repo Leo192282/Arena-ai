@@ -14,6 +14,7 @@ from mathutils import Vector, Euler
 from . import kit as K
 from . import anim as A
 from . import characters as C
+from . import motion as MOT
 
 R = math.radians
 RES_X, RES_Y = 1080, 1920
@@ -465,6 +466,7 @@ def build(clean=True):
     build_set(C_SET)
     C.build_all(C_CHAR)
     A.apply(TL)
+    MOT.apply(TL)
     build_lights(C_LIGHT)
     build_cameras(sc, C_CAM)
     setup_render(sc)

@@ -69,6 +69,8 @@ CAM_SHOTS = [
 class Timeline:
     def __init__(self):
         self.kf = {k: {} for k in CH}      # kf[k][frame] = (x, y, z, rz)
+        self.wlog = {k: [] for k in CH}    # rentang jalan: (f0, f1, jarak meter)
+        self.slog = {k: [] for k in CH}    # rentang gemetar (shake)
         self.st = {}
         self.log = {}
         self._build()
@@ -103,8 +105,21 @@ class Timeline:
         return f0 + dur
 
     def walk(self, k, f0, x, y, speed=WALK):
-        s = self.st[k]
-        x0, y0, old = s["x"], s["y"], s["rz"]
+        f0 = int(f0)
+        x0, y0, _z0, old = self.pos_at(k, f0)      # mulai dari posisi NYATA di f0
+        # rencana lama setelah f0 dibatalkan (dijadwal ulang oleh walk ini)
+        for ff in [ff for ff in self.kf[k] if ff > f0]:
+            del self.kf[k][ff]
+        clipped = []
+        for (a, b, d) in self.wlog[k]:
+            if a >= f0:
+                continue
+            if b > f0:
+                d = d * (f0 - a) / max(1, b - a)
+                b = f0
+            clipped.append((a, b, d))
+        self.wlog[k] = clipped
+        self.st[k].update(x=x0, y=y0, rz=old)
         dx, dy = x - x0, y - y0
         dist = math.hypot(dx, dy)
         new = self._unwrap(k, self._heading(dx, dy))
@@ -116,21 +131,26 @@ class Timeline:
         f1 = t0 + max(1, round(dist / speed))
         slow = speed <= WALK * 1.01
         stp, amp = (14, 0.05) if slow else (8, 0.10)
+        # zigzag = langkah berjalan: posisi naik linear di SEPANJANG jalur (bukan diam di x0,y0!)
         for i, ff in enumerate(range(int(t0 + stp // 2), int(f1 - stp // 2), stp)):
-            self.kf[k][int(ff)] = (x0, y0, amp if i % 2 == 0 else 0.0, new)
+            t = (ff - t0) / max(1, f1 - t0)
+            self.kf[k][int(ff)] = (x0 + dx * t, y0 + dy * t, amp if i % 2 == 0 else 0.0, new)
         self._key(k, f1, x, y, new)
+        self.wlog[k].append((t0, f1, dist))
         return f1
 
     def step(self, k, f0, f1, dx, dy):
         s = self.st[k]
         self._key(k, f0, s["x"], s["y"], s["rz"])
         self._key(k, f1, s["x"] + dx, s["y"] + dy, s["rz"])
+        self.wlog[k].append((int(f0), int(f1), math.hypot(dx, dy)))
 
     def shake(self, k, f0, f1, amp=0.08):
         s = self.st[k]
         for i, ff in enumerate(range(f0, f1, 3)):
             self._key(k, ff, s["x"], s["y"], s["rz"] + (amp if i % 2 else -amp))
         self._key(k, f1, s["x"], s["y"], s["rz"])
+        self.slog[k].append((int(f0), int(f1)))
 
     # ------------------------------------------------------------------ koreografi
     def _build(self):
@@ -232,8 +252,8 @@ def apply(tl, col=None):
         ob = bpy.data.objects.get(CH[who])
         if ob is None:
             continue
-        K.kick(ob, a + 4, amount=0.055 if "!" in txt else 0.04, dur=7, interp="BACK")
+        K.kick(ob, a + 4, amount=0.022 if "!" in txt else 0.014, dur=7, interp="BACK")
         if "!" in txt and (b - a) > 50:
-            K.kick(ob, max(a + 34, (a + b) // 2), amount=0.03, dur=6, interp="BOUNCE")
+            K.kick(ob, max(a + 34, (a + b) // 2), amount=0.012, dur=6, interp="BOUNCE")
     print("[anim] keyframe karakter + lampu + EyeGlow + visibilitas + lompat bicara selesai")
     return tl
