@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           SCRIPT="$(git diff --name-only HEAD^ HEAD -- 'blocky-studio/projects/*/script.txt' | head -1 || true)"
-          if [ -z "$SCRIPT" ]; then SCRIPT="$(ls blocky-studio/projects/*/script.txt | head -1)"; fi
+          if [ -z "$SCRIPT" ]; then SCRIPT="$(ls -t blocky-studio/projects/*/script.txt | head -1)"; fi
           PROJ="$(echo "$SCRIPT" | cut -d/ -f3)"
           echo "PROJ=$PROJ" >> "$GITHUB_ENV"
           echo "SCRIPT=$SCRIPT" >> "$GITHUB_ENV"
