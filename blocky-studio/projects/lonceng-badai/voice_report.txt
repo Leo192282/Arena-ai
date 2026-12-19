@@ -1,0 +1,11 @@
+voice-over: 270 words, speech 0.00 to 146.00 s (146.0 s)
+  ok   pace                       111 words/min (target 130)
+  note  language: Indonesian (Bahasa Indonesia). The pace target (130 words/min, accepted 100 to 165) is an estimate, not measured on a sample. If the narrator sounds right but the pace is flagged, set wpm and wpm_ok for this language in scripts/langs.py to what you measured here.
+  WARN pauses (median)            0.88 s over 68 pauses (target 0.36)
+  ok   long gaps (> 0.9 s)        32: [(0.94, 'laut.', 'Begini,'), (1.08, 'sekali.', 'Kalau'), (0.98, 'aturan.', 'Jangan'), (1.08, 'sendiri.', 'Halamannya')]
+  ok   silence before first word  0.00 s
+  ok   speech level               -16.5 dBFS median
+  ok   peak / clipping            peak -2.7 dBFS, 0.000 % clipped samples
+  ok   background noise           -120.0 dBFS (speech is 104 dB above it)
+long gaps are fine where a sound word (shown, not spoken) is planned; otherwise they slow the video down.
+RESULT: check: pauses (median)
