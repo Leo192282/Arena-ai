@@ -32,7 +32,7 @@ record Settings(boolean autoEnabled, int interval, int minAge, Set<Integer> warn
         if (names.isEmpty()) throw new IllegalArgumentException("allowed-materials harus berisi setidaknya satu material");
         for (String name : names) {
             Material m = Material.matchMaterial(name);
-            if (m == null || !itemValidator.test(m) || m.isAir()) throw new IllegalArgumentException("Material item tidak valid: " + name);
+            if (m == null || !itemValidator.test(m) || m == Material.AIR || m == Material.CAVE_AIR || m == Material.VOID_AIR) throw new IllegalArgumentException("Material item tidak valid: " + name);
             materials.add(m);
         }
         return new Settings(config.getBoolean("auto-enabled", true), interval, age,
