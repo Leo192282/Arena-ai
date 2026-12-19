@@ -1,0 +1,53 @@
+name: Voice pipeline (TTS + align)
+permissions:
+  contents: write
+on:
+  push:
+    paths:
+      - ".github/workflows/voice-pipeline.yml"
+      - "blocky-studio/projects/*/script.txt"
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Find the project
+        run: |
+          set -euo pipefail
+          SCRIPT="$(git diff --name-only HEAD^ HEAD -- 'blocky-studio/projects/*/script.txt' | head -1 || true)"
+          if [ -z "$SCRIPT" ]; then SCRIPT="$(ls blocky-studio/projects/*/script.txt | head -1)"; fi
+          PROJ="$(echo "$SCRIPT" | cut -d/ -f3)"
+          echo "PROJ=$PROJ" >> "$GITHUB_ENV"
+          echo "SCRIPT=$SCRIPT" >> "$GITHUB_ENV"
+          echo "project=$PROJ script=$SCRIPT"
+      - name: Install deps
+        run: pip install -q edge-tts faster-whisper numpy imageio-ffmpeg
+      - name: Generate TTS narration (id-ID-ArdiNeural)
+        run: |
+          set -euo pipefail
+          mkdir -p "blocky-studio/projects/$PROJ/audio"
+          edge-tts --voice id-ID-ArdiNeural --rate=+0% --file "$SCRIPT" --write-media /tmp/narration.mp3
+          ffmpeg -y -v error -i /tmp/narration.mp3 -ac 1 -ar 48000 -c:a pcm_s16le "blocky-studio/projects/$PROJ/audio/narration.wav"
+          ls -la "blocky-studio/projects/$PROJ/audio/narration.wav"
+      - name: Align (word timestamps via Whisper)
+        run: |
+          set -euo pipefail
+          python blocky-studio/scripts/align.py "blocky-studio/projects/$PROJ/audio/narration.wav" "$SCRIPT" "blocky-studio/projects/$PROJ/words.json"
+      - name: Voice check
+        run: |
+          set -euo pipefail
+          python blocky-studio/scripts/voice_check.py "blocky-studio/projects/$PROJ/audio/narration.wav" "blocky-studio/projects/$PROJ/words.json" | tee "blocky-studio/projects/$PROJ/voice_report.txt"
+      - name: Commit narration, words.json and report
+        run: |
+          set -euo pipefail
+          git config user.name "arena-voice"
+          git config user.email "arena-voice@localhost"
+          git add "blocky-studio/projects/$PROJ/audio/narration.wav" "blocky-studio/projects/$PROJ/words.json" "blocky-studio/projects/$PROJ/voice_report.txt"
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "voice: TTS narration + alignment for $PROJ"
+          git push origin HEAD:refs/heads/arena/5006642d-arena-ai
