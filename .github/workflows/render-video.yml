@@ -11,6 +11,7 @@ on:
   push:
     paths:
       - "blocky-studio/projects/*/story.json"
+      - ".github/workflows/render-video.yml"
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -42,6 +43,7 @@ jobs:
           set -euo pipefail
           P="${{ github.event.inputs.project }}"
           [ -n "$P" ] || P=lonceng-badai
+          mkdir -p public/audio out
           python scripts/mix_audio.py "projects/$P/audio/narration.wav" "projects/$P/words.json" \
             "public/audio/$P.wav" --sounds "projects/$P/sounds.json" --sfx-dir sfx
       - name: Install headless-shell system libs
@@ -59,6 +61,7 @@ jobs:
           set -euo pipefail
           P="${{ github.event.inputs.project }}"
           [ -n "$P" ] || P=lonceng-badai
+          mkdir -p out
           npx remotion render Final "out/$P.mp4" --props="projects/$P/final.json"
       - name: Commit MP4 to the branch
         run: |
