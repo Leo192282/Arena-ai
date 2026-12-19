@@ -23,7 +23,18 @@ jobs:
       - run: npm ci
       - run: npm run prepare:tools
       - run: npm test
-      - run: npm run test:integration
+      - name: Integration tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Continue"
+          npm run test:integration *> integration.log
+          $code = $LASTEXITCODE
+          Get-Content integration.log
+          if ($code -ne 0) {
+            $report = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes((Get-Content integration.log -Raw)))
+            Write-Output "::error title=Integration test log::$report"
+            exit $code
+          }
       - run: npm run package:win
       - uses: actions/upload-artifact@v4
         with:
