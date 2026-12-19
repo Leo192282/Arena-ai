@@ -1,0 +1,48 @@
+name: Align voice-over
+permissions:
+  contents: write
+on:
+  push:
+    paths:
+      - "blocky-studio/projects/*/audio/*.wav"
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Find the narration file
+        run: |
+          set -euo pipefail
+          WAV="$(git diff --name-only HEAD^ HEAD -- 'blocky-studio/projects/*/audio/*.wav' | head -1 || true)"
+          if [ -z "$WAV" ]; then echo "::error::no wav changed in this push"; exit 1; fi
+          PROJ="$(echo "$WAV" | cut -d/ -f3)"
+          SCRIPT="blocky-studio/projects/$PROJ/script.txt"
+          if [ ! -f "$SCRIPT" ]; then echo "::error::missing $SCRIPT"; exit 1; fi
+          echo "WAV=$WAV" >> "$GITHUB_ENV"
+          echo "PROJ=$PROJ" >> "$GITHUB_ENV"
+          echo "SCRIPT=$SCRIPT" >> "$GITHUB_ENV"
+          echo "wav=$WAV project=$PROJ"
+      - name: Install alignment deps
+        run: pip install -q faster-whisper numpy imageio-ffmpeg
+      - name: Align (word timestamps via Whisper)
+        run: |
+          set -euo pipefail
+          python blocky-studio/scripts/align.py "$WAV" "$SCRIPT" "blocky-studio/projects/$PROJ/words.json"
+      - name: Voice check
+        run: |
+          set -euo pipefail
+          python blocky-studio/scripts/voice_check.py "$WAV" "blocky-studio/projects/$PROJ/words.json" | tee "blocky-studio/projects/$PROJ/voice_report.txt"
+      - name: Commit words.json and report
+        run: |
+          set -euo pipefail
+          git config user.name "arena-align"
+          git config user.email "arena-align@localhost"
+          git add "blocky-studio/projects/$PROJ/words.json" "blocky-studio/projects/$PROJ/voice_report.txt"
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "voice: word alignment + voice check for $PROJ"
+          git push origin HEAD:refs/heads/arena/5006642d-arena-ai
