@@ -5,7 +5,7 @@ Semua murni kosmetik & deterministik (tanpa random):
   - IDLE       : napas pelan, kepala menoleh halus, tangan bergoyang santai
   - BICARA     : mulut (MulutBuka) membuka-menutup sinkron dubbing (voices.json),
                  kepala mengangguk, tangan memberi gestur
-  - KEDIP      : mata berkedip berkala
+  - KEDIP      : mata berkedip berkala (termasuk catchlight)
 Semua keyframe memakai interpolasi LINEAR (sesuai aturan storyboard) dan tidak mengubah
 posisi/rotasi root karakter (itu urusan hantu/anim.py).
 """
