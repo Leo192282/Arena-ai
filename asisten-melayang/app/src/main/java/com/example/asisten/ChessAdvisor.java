@@ -11,6 +11,7 @@ import java.util.List;
 public final class ChessAdvisor {
     private ChessAdvisor() { }
     private static int value(Piece p) {
+        if (p == Piece.NONE) return 0;
         switch (p.getPieceType()) {
             case PAWN: return 100; case KNIGHT: return 320; case BISHOP: return 330;
             case ROOK: return 500; case QUEEN: return 900; default: return 0;
