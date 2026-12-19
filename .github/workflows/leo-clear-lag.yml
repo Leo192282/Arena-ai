@@ -23,7 +23,7 @@ jobs:
         run: |
           if ! mvn -B clean verify >build.log 2>&1; then
             cat build.log
-            echo "::error title=Build log::$(base64 -w0 build.log | tail -c 50000)"
+            echo "::error title=Build log::$(tail -c 2400 build.log | base64 -w0)"
             exit 1
           fi
           cat build.log
