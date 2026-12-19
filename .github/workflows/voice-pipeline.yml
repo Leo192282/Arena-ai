@@ -31,8 +31,19 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "blocky-studio/projects/$PROJ/audio"
-          edge-tts --voice id-ID-ArdiNeural --rate=+0% --file "$SCRIPT" --write-media /tmp/narration.mp3
-          ffmpeg -y -v error -i /tmp/narration.mp3 -ac 1 -ar 48000 -c:a pcm_s16le "blocky-studio/projects/$PROJ/audio/narration.wav"
+          if command -v edge-tts >/dev/null 2>&1; then TTS="edge-tts"; else TTS="python -m edge_tts"; fi
+          echo "using: $TTS"
+          $TTS --voice id-ID-ArdiNeural --rate=+0% --text "$(cat "$SCRIPT")" --write-media /tmp/narration.mp3
+          ls -la /tmp/narration.mp3
+          python - "$PROJ" <<'PY'
+          import imageio_ffmpeg, subprocess, sys
+          proj = sys.argv[1]
+          ff = imageio_ffmpeg.get_ffmpeg_exe()
+          subprocess.run([ff, "-y", "-v", "error", "-i", "/tmp/narration.mp3",
+                          "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le",
+                          f"blocky-studio/projects/{proj}/audio/narration.wav"], check=True)
+          print("wav written")
+          PY
           ls -la "blocky-studio/projects/$PROJ/audio/narration.wav"
       - name: Align (word timestamps via Whisper)
         run: |
