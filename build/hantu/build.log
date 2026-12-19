@@ -1,25 +1,23 @@
-00:18.344  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png'
-00:25.166  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png'
-00:33.039  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png'
-00:41.127  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1545.png'
-00:49.387  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png'
-00:55.118  render           | Saved: '/home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png'
-[set] 3D set dibuat
-[characters] 10 avatar + Teddy_Prop + C10_Teddy + C05_Sunglasses dibuat (792 objek)
-[anim] keyframe karakter + lampu + EyeGlow + visibilitas + lompat bicara selesai
-[camera] 28 kamera, 28 marker
-[build] scene selesai: 831 objek, 191 material
-Info: Saved as "hantu-sekolah.blend"
-[OK] .blend tersimpan: /home/runner/work/Arena-ai/Arena-ai/build/hantu/hantu-sekolah.blend
-[timeline] march=1035 shadow_walk=1545 bibi_run=829 shadow_leave=2579
-=== VALIDASI: AMAN
-[check] frame 30 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0030.png (cam CAM_00)
-[check] frame 300 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_0300.png (cam CAM_CU_9)
-[check] frame 1035 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1035.png (cam CAM_03)
-[check] frame 1545 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1545.png (cam CAM_05)
-[check] frame 1845 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_1845.png (cam CAM_06)
-[check] frame 2620 -> /home/runner/work/Arena-ai/Arena-ai/build/hantu/checks/check_2620.png (cam CAM_08)
-[SELESAI] hantu_build
+Traceback (most recent call last):
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu_build.py", line 84, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu_build.py", line 31, in main
+    tl = build_hantu.build(clean=True)
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu/build_hantu.py", line 467, in build
+    C.build_all(C_CHAR)
+    ~~~~~~~~~~~^^^^^^^^
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu/characters.py", line 604, in build_all
+    av = Avatar(nm, PAL[nm], col)
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu/characters.py", line 86, in __init__
+    self._rig()
+    ~~~~~~~~~^^
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu/characters.py", line 120, in _rig
+    mk("Siku" + t, "siku" + t, "bahu" + t)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Arena-ai/Arena-ai/hantu/characters.py", line 109, in mk
+    e = K.empty("%s_J_%s" % (self.name, name), loc, parent=(self.piv[parent_key] if parent_key else self.root),
+                                                            ~~~~~~~~^^^^^^^^^^^^
+KeyError: 'bahuL'
 Blender 5.0.1
-
-Blender quit
+[set] 3D set dibuat
