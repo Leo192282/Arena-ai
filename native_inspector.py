@@ -7,6 +7,8 @@ from pathlib import Path
 import struct
 import threading
 import queue
+import tempfile
+import zipfile
 
 CHUNK = 1024 * 1024
 MAX_MATCHES = 1000
@@ -85,32 +87,113 @@ def scan(path: Path, progress=lambda text: None) -> dict:
     }
 
 
+MAX_LIBRARY_BYTES = 1024 ** 3
+MAX_APK_ENTRIES = 100_000
+
+
+def list_libraries(apk: Path) -> list[str]:
+    with zipfile.ZipFile(apk) as archive:
+        entries = archive.infolist()
+        if len(entries) > MAX_APK_ENTRIES:
+            raise ValueError('Terlalu banyak entri dalam APK.')
+        names = [entry.filename for entry in entries if not entry.is_dir() and entry.filename.lower().endswith('.so')]
+        if len(names) != len(set(names)):
+            raise ValueError('APK berisi nama pustaka duplikat.')
+        return names
+
+
+def scan_apk_library(apk: Path, library: str, progress=lambda text: None) -> dict:
+    with zipfile.ZipFile(apk) as archive:
+        matches = [entry for entry in archive.infolist() if entry.filename == library and not entry.is_dir()]
+        if len(matches) != 1 or not library.lower().endswith('.so'):
+            raise ValueError('Pustaka tidak ditemukan atau namanya duplikat di APK.')
+        entry = matches[0]
+        if entry.file_size > MAX_LIBRARY_BYTES:
+            raise ValueError('Pustaka melebihi batas 1 GiB.')
+        if entry.flag_bits & 1:
+            raise ValueError('Pustaka dalam APK dienkripsi dan tidak dapat dibaca.')
+        # Never use the archive name as a filesystem path.
+        with tempfile.TemporaryDirectory(prefix='pemeriksa_game_') as temp:
+            path = Path(temp) / 'library.so'
+            total = 0
+            with archive.open(entry) as source, path.open('wb') as output:
+                while True:
+                    data = source.read(CHUNK)
+                    if not data:
+                        break
+                    total += len(data)
+                    if total > entry.file_size or total > MAX_LIBRARY_BYTES:
+                        raise ValueError('Ukuran pustaka tidak sesuai.')
+                    output.write(data)
+                    progress(f'Membaca pustaka dari APK: {total:,} / {entry.file_size:,} byte...')
+            if total != entry.file_size:
+                raise ValueError('Pustaka tidak terbaca seluruhnya.')
+            report = scan(path, progress)
+            report['nama_file'] = library.rsplit('/', 1)[-1]
+            report['sumber_apk'] = apk.name
+            report['path_di_apk'] = library
+            return report
+
+
 def main():
     import tkinter as tk
     from tkinter import filedialog, messagebox, ttk
 
     root = tk.Tk()
     root.title('Pemeriksa File Game')
-    root.geometry('700x270')
-    root.minsize(560, 260)
+    root.geometry('740x350')
+    root.minsize(560, 320)
     outer = ttk.Frame(root, padding=18)
     outer.pack(fill='both', expand=True)
-    ttk.Label(outer, text='Pemeriksa File Game (.so)', font=('Segoe UI', 16, 'bold')).pack(anchor='w')
+    ttk.Label(outer, text='Pemeriksa File Game (APK / .so)', font=('Segoe UI', 16, 'bold')).pack(anchor='w')
     ttk.Label(outer, text='File diperiksa secara lokal dan tidak dijalankan.').pack(anchor='w', pady=(4, 14))
     row = ttk.Frame(outer)
     row.pack(fill='x')
     selected = tk.StringVar()
-    ttk.Entry(row, textvariable=selected).pack(side='left', fill='x', expand=True)
-    ttk.Button(row, text='Pilih file .so', command=lambda: selected.set(
-        filedialog.askopenfilename(filetypes=[('Pustaka Android', '*.so'), ('Semua file', '*.*')]) or selected.get())).pack(side='left', padx=(8, 0))
-    status = tk.StringVar(value='Pilih file .so untuk mulai.')
+    library = tk.StringVar()
+    status = tk.StringVar(value='Pilih APK atau file .so untuk mulai.')
+    ttk.Entry(row, textvariable=selected, state='readonly').pack(side='left', fill='x', expand=True)
+    ttk.Label(outer, text='Pustaka .so di dalam APK:').pack(anchor='w', pady=(12, 2))
+    libraries = ttk.Combobox(outer, textvariable=library, state='disabled')
+    libraries.pack(fill='x')
+
+    def choose():
+        filename = filedialog.askopenfilename(filetypes=[('APK dan pustaka Android', '*.apk *.so'), ('Semua file', '*.*')])
+        if not filename:
+            return
+        selected.set(filename)
+        library.set('')
+        libraries['values'] = ()
+        libraries.config(state='disabled')
+        if Path(filename).suffix.lower() == '.apk':
+            try:
+                names = list_libraries(Path(filename))
+                if not names:
+                    status.set('APK tidak berisi file .so.')
+                    return
+                libraries['values'] = names
+                libraries.config(state='readonly')
+                preferred = next((name for name in names if name.lower().startswith('lib/arm64-v8a/libgame') and name.lower().endswith('.so')), names[0])
+                library.set(preferred)
+                status.set(f'Ditemukan {len(names)} file .so. Periksa pilihan sebelum melanjutkan.')
+            except (OSError, ValueError, zipfile.BadZipFile) as exc:
+                status.set('Gagal membaca APK: ' + str(exc))
+                messagebox.showerror('Gagal membaca APK', str(exc))
+        else:
+            status.set('File .so dipilih.')
+
+    ttk.Button(row, text='Pilih APK / .so', command=choose).pack(side='left', padx=(8, 0))
     events = queue.Queue()
 
     def start():
         if not selected.get().strip():
-            messagebox.showerror('File belum dipilih', 'Pilih file .so terlebih dahulu.')
+            messagebox.showerror('File belum dipilih', 'Pilih APK atau file .so terlebih dahulu.')
             return
         path = Path(selected.get())
+        library_name = library.get()
+        if path.suffix.lower() == '.apk' and not library_name:
+            messagebox.showerror('Pustaka belum dipilih', 'Pilih file .so di dalam APK.')
+            return
         destination = filedialog.asksaveasfilename(title='Simpan laporan', defaultextension='.json',
                        initialfile='laporan_native.json', filetypes=[('JSON', '*.json')])
         if not destination:
@@ -121,7 +204,8 @@ def main():
         button.config(state='disabled')
         def worker():
             try:
-                result = scan(path, lambda msg: events.put(('status', msg)))
+                progress = lambda msg: events.put(('status', msg))
+                result = scan_apk_library(path, library_name, progress) if path.suffix.lower() == '.apk' else scan(path, progress)
                 Path(destination).write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding='utf-8')
                 events.put(('done', destination))
             except Exception as exc:
