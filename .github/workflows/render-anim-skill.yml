@@ -58,6 +58,22 @@ jobs:
           echo "F=$F" >> "$GITHUB_ENV"
           echo "rendering $S/$F"
           python3 ".agents/skills/$S/build.py" ".agents/skills/$S/$F"
+      - name: Mix narration (if the skill ships a wav)
+        run: |
+          set -euo pipefail
+          [ -n "${F:-}" ] || exit 0
+          B="${F%.json}"
+          N=".agents/skills/${S}/$B.narration.wav"
+          if [ -f "$N" ]; then
+            ffmpeg -y -i ".agents/skills/$S/$B.mp4" -i "$N" \
+              -filter_complex "[1:a]apad[aud]" -map 0:v -map "[aud]" \
+              -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart \
+              ".agents/skills/$S/$B.mux.mp4"
+            mv ".agents/skills/$S/$B.mux.mp4" ".agents/skills/$S/$B.mp4"
+            echo "mixed narration into $B.mp4"
+          else
+            echo "no narration wav for $B, video stays silent"
+          fi
       - name: Commit mp4 + contact sheet
         run: |
           set -euo pipefail

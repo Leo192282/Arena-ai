@@ -1,0 +1,11 @@
+{
+  "template": ".agents/skills/minecraft/kawan.html",
+  "duration": 61.5,
+  "hold": 57.5,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "background": "#5f8f52",
+  "muted": true,
+  "capture": "document.getElementById('hfRoot')"
+}
