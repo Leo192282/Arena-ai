@@ -12,5 +12,5 @@
   "background": "#5f8f52",
   "muted": true,
   "capture": "document.getElementById('hfRoot')",
-  "note": "cues derived from narration word anchors; robust compress"
+  "note": "annotated compress diagnostics"
 }

@@ -80,25 +80,22 @@ jobs:
           [ -n "${F:-}" ] || exit 0
           B="${F%.json}"
           V=".agents/skills/${S}/$B.mp4"
-          [ -f "$V" ] || exit 0
+          if [ ! -f "$V" ]; then echo "::notice::compress: no $V, nothing to do"; exit 0; fi
+          rm -rf .agents/kit/render /tmp/kit-setup.log || true
           SZ=$(stat -c%s "$V")
-          if [ "$SZ" -le 90000000 ]; then
-            echo "mp4 is $SZ bytes, fine as is"
-            exit 0
-          fi
-          echo "mp4 is $SZ bytes, re-encoding to CRF 24"
+          echo "::notice::compress: $V is $SZ bytes; disk: $(df -h / | tail -1 | awk '{print $4}') free"
+          if [ "$SZ" -le 90000000 ]; then echo "::notice::compress: under the limit, keeping as is"; exit 0; fi
           set +e
-          ffmpeg -y -i "$V" -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p \
-            -movflags +faststart "$V.small" > /tmp/compress.log 2>&1
-          rc=$?
+          ffmpeg -y -i "$V" -c:v libx264 -crf 26 -preset ultrafast -pix_fmt yuv420p \
+            -movflags +faststart "$V.small" 2>&1 | tail -25 | sed 's/^/::error::ffmpeg: /'
+          rc=${PIPESTATUS[0]}
           set -e
           if [ -s "$V.small" ]; then
             mv "$V.small" "$V"
-            echo "compressed to $(stat -c%s "$V") bytes (ffmpeg rc=$rc)"
+            echo "::notice::compress: ok, now $(stat -c%s "$V") bytes (ffmpeg rc=$rc)"
             exit 0
           fi
-          { echo "### Compress failed (ffmpeg rc=$rc)"; echo '```'; tail -40 /tmp/compress.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          tail -40 /tmp/compress.log >&2
+          echo "::error::compress failed: ffmpeg rc=$rc, no output file"
           exit 1
       - name: Mix narration (if the skill ships a wav)
         run: |
