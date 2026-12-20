@@ -4,9 +4,10 @@ node_modules/
 __pycache__/
 *.pyc
 
-# Hasil build & render
+# Hasil build & render (frame PNG bisa ratusan MB)
 dist/
 .claude/skills/*/projects/*/
-!projects/README.md
-*.mp4
+stickman_projects/*/render/
 *.wav.tmp
+
+# MP4 hasil akhir di stickman_projects/*/exports/ TETAP di-commit (deliverable)
