@@ -1,0 +1,37 @@
+{
+  "name": "robmotion-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proyek RobMotion by Ridwan Tamami: film 3D gaya avatar balok (Remotion + React Three Fiber).",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "check-env": "node scripts/check-env.mjs",
+    "smoke": "node scripts/stills.mjs DemoPreview 0.5,1.6,3,4.5,5 out/smoke",
+    "stills": "node scripts/stills.mjs",
+    "render:final": "node scripts/render-final.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.539",
+    "@remotion/three": "4.0.539",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.539",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.539",
+    "@remotion/renderer": "4.0.539",
+    "@types/react": "19.2.7",
+    "@types/three": "0.186.0",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "zod": "4.6.7"
+  }
+}

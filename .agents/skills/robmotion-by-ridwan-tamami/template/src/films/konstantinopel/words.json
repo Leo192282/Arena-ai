@@ -1,0 +1,916 @@
+{
+ "duration": 92.48,
+ "text": "Usianya baru 21 tahun, namun ia berhasil menaklukan kota yang bertahan lebih dari 1000 tahun. Inilah kisah Muhammad al-Fatih, sang penakluk Konstantinopel. Muhammad lahir tahun 1432 di Edirne, wilayah Kesultanan Uthmaniyah. Sejak kecil, ia dididik para ulama dan ahli strategi. Ia tumbuh dengan satu cita-cita besar, menjadi penakluk Konstantinopel, kota yang telah lama dikabarkan dalam hadis Nabi. Pada tahun 1451, di usia 19 tahun, ia kembali naik tahta sebagai sultan. Konstantinopel bukan kota biasa. Tiga lapis tembok raksasa melindunginya di darat, dan rantai besar menutup pelabuhan tandu kemas. Al-Fatih menyiapkan segalanya. Pasukan puluhan ribu orang, armada laut, dan meriam raksasa yang mampu meruntukan dinding. Pengepungan dimulai pada April 1453. Namun serangan demi serangan belum cukup. Lalu Al-Fatih mengambil keputusan yang dianggap mustahil. Puluhan kapal diseret melewati bukit, lewat daratan, lalu diluncurkan ke tanduk emas. Pertahanan musuh pun terpecah. Setelah 53 hari, pada 29 Mei 1453, Konstantinopel jatuh. Kota itu kemudian dikenal sebagai Istanbul. Al-Fatih wafat pada tahun 1481. Kisahnya mengajarkan bahwa kemenangan besar lahir dari ilmu, persiapan matang, dan keberanian mengambil langkah yang tak terpikirkan orang lain.",
+ "words": [
+  {
+   "w": "Usianya",
+   "s": 0.0,
+   "e": 0.88
+  },
+  {
+   "w": "baru",
+   "s": 0.88,
+   "e": 1.1
+  },
+  {
+   "w": "21",
+   "s": 1.1,
+   "e": 1.66
+  },
+  {
+   "w": "tahun,",
+   "s": 1.66,
+   "e": 2.26
+  },
+  {
+   "w": "namun",
+   "s": 2.66,
+   "e": 2.9
+  },
+  {
+   "w": "ia",
+   "s": 2.9,
+   "e": 3.1
+  },
+  {
+   "w": "berhasil",
+   "s": 3.1,
+   "e": 3.6
+  },
+  {
+   "w": "menaklukan",
+   "s": 3.6,
+   "e": 4.08
+  },
+  {
+   "w": "kota",
+   "s": 4.08,
+   "e": 4.48
+  },
+  {
+   "w": "yang",
+   "s": 4.48,
+   "e": 4.68
+  },
+  {
+   "w": "bertahan",
+   "s": 4.68,
+   "e": 5.08
+  },
+  {
+   "w": "lebih",
+   "s": 5.08,
+   "e": 5.36
+  },
+  {
+   "w": "dari",
+   "s": 5.36,
+   "e": 5.66
+  },
+  {
+   "w": "1000",
+   "s": 5.66,
+   "e": 5.9
+  },
+  {
+   "w": "tahun.",
+   "s": 5.9,
+   "e": 6.5
+  },
+  {
+   "w": "Inilah",
+   "s": 7.18,
+   "e": 7.36
+  },
+  {
+   "w": "kisah",
+   "s": 7.36,
+   "e": 7.68
+  },
+  {
+   "w": "Muhammad",
+   "s": 7.68,
+   "e": 8.08
+  },
+  {
+   "w": "al",
+   "s": 8.08,
+   "e": 8.4
+  },
+  {
+   "w": "-Fatih,",
+   "s": 8.4,
+   "e": 8.96
+  },
+  {
+   "w": "sang",
+   "s": 9.22,
+   "e": 9.3
+  },
+  {
+   "w": "penakluk",
+   "s": 9.3,
+   "e": 9.8
+  },
+  {
+   "w": "Konstantinopel.",
+   "s": 9.8,
+   "e": 11.5
+  },
+  {
+   "w": "Muhammad",
+   "s": 11.84,
+   "e": 12.08
+  },
+  {
+   "w": "lahir",
+   "s": 12.08,
+   "e": 12.44
+  },
+  {
+   "w": "tahun",
+   "s": 12.44,
+   "e": 12.86
+  },
+  {
+   "w": "1432",
+   "s": 12.86,
+   "e": 14.16
+  },
+  {
+   "w": "di",
+   "s": 14.16,
+   "e": 14.5
+  },
+  {
+   "w": "Edirne,",
+   "s": 14.5,
+   "e": 15.02
+  },
+  {
+   "w": "wilayah",
+   "s": 15.38,
+   "e": 15.72
+  },
+  {
+   "w": "Kesultanan",
+   "s": 15.72,
+   "e": 16.26
+  },
+  {
+   "w": "Uthmaniyah.",
+   "s": 16.26,
+   "e": 17.26
+  },
+  {
+   "w": "Sejak",
+   "s": 17.5,
+   "e": 17.7
+  },
+  {
+   "w": "kecil,",
+   "s": 17.7,
+   "e": 18.08
+  },
+  {
+   "w": "ia",
+   "s": 18.22,
+   "e": 18.34
+  },
+  {
+   "w": "dididik",
+   "s": 18.34,
+   "e": 18.72
+  },
+  {
+   "w": "para",
+   "s": 18.72,
+   "e": 18.98
+  },
+  {
+   "w": "ulama",
+   "s": 18.98,
+   "e": 19.42
+  },
+  {
+   "w": "dan",
+   "s": 19.42,
+   "e": 19.66
+  },
+  {
+   "w": "ahli",
+   "s": 19.66,
+   "e": 19.92
+  },
+  {
+   "w": "strategi.",
+   "s": 19.92,
+   "e": 20.5
+  },
+  {
+   "w": "Ia",
+   "s": 21.02,
+   "e": 21.22
+  },
+  {
+   "w": "tumbuh",
+   "s": 21.22,
+   "e": 21.5
+  },
+  {
+   "w": "dengan",
+   "s": 21.5,
+   "e": 21.78
+  },
+  {
+   "w": "satu",
+   "s": 21.78,
+   "e": 22.1
+  },
+  {
+   "w": "cita",
+   "s": 22.1,
+   "e": 22.38
+  },
+  {
+   "w": "-cita",
+   "s": 22.38,
+   "e": 22.6
+  },
+  {
+   "w": "besar,",
+   "s": 22.6,
+   "e": 23.02
+  },
+  {
+   "w": "menjadi",
+   "s": 23.48,
+   "e": 23.74
+  },
+  {
+   "w": "penakluk",
+   "s": 23.74,
+   "e": 24.26
+  },
+  {
+   "w": "Konstantinopel,",
+   "s": 24.26,
+   "e": 25.38
+  },
+  {
+   "w": "kota",
+   "s": 25.58,
+   "e": 25.88
+  },
+  {
+   "w": "yang",
+   "s": 25.88,
+   "e": 26.06
+  },
+  {
+   "w": "telah",
+   "s": 26.06,
+   "e": 26.34
+  },
+  {
+   "w": "lama",
+   "s": 26.34,
+   "e": 26.5
+  },
+  {
+   "w": "dikabarkan",
+   "s": 26.5,
+   "e": 27.06
+  },
+  {
+   "w": "dalam",
+   "s": 27.06,
+   "e": 27.36
+  },
+  {
+   "w": "hadis",
+   "s": 27.36,
+   "e": 27.68
+  },
+  {
+   "w": "Nabi.",
+   "s": 27.68,
+   "e": 28.02
+  },
+  {
+   "w": "Pada",
+   "s": 28.92,
+   "e": 29.26
+  },
+  {
+   "w": "tahun",
+   "s": 29.26,
+   "e": 29.54
+  },
+  {
+   "w": "1451,",
+   "s": 29.54,
+   "e": 30.98
+  },
+  {
+   "w": "di",
+   "s": 31.38,
+   "e": 31.48
+  },
+  {
+   "w": "usia",
+   "s": 31.48,
+   "e": 31.8
+  },
+  {
+   "w": "19",
+   "s": 31.8,
+   "e": 32.32
+  },
+  {
+   "w": "tahun,",
+   "s": 32.32,
+   "e": 32.82
+  },
+  {
+   "w": "ia",
+   "s": 33.08,
+   "e": 33.28
+  },
+  {
+   "w": "kembali",
+   "s": 33.28,
+   "e": 33.62
+  },
+  {
+   "w": "naik",
+   "s": 33.62,
+   "e": 33.9
+  },
+  {
+   "w": "tahta",
+   "s": 33.9,
+   "e": 34.24
+  },
+  {
+   "w": "sebagai",
+   "s": 34.24,
+   "e": 34.56
+  },
+  {
+   "w": "sultan.",
+   "s": 34.56,
+   "e": 35.54
+  },
+  {
+   "w": "Konstantinopel",
+   "s": 36.02,
+   "e": 36.68
+  },
+  {
+   "w": "bukan",
+   "s": 36.68,
+   "e": 36.94
+  },
+  {
+   "w": "kota",
+   "s": 36.94,
+   "e": 37.2
+  },
+  {
+   "w": "biasa.",
+   "s": 37.2,
+   "e": 37.98
+  },
+  {
+   "w": "Tiga",
+   "s": 38.28,
+   "e": 38.5
+  },
+  {
+   "w": "lapis",
+   "s": 38.5,
+   "e": 38.84
+  },
+  {
+   "w": "tembok",
+   "s": 38.84,
+   "e": 39.14
+  },
+  {
+   "w": "raksasa",
+   "s": 39.14,
+   "e": 39.64
+  },
+  {
+   "w": "melindunginya",
+   "s": 39.64,
+   "e": 40.22
+  },
+  {
+   "w": "di",
+   "s": 40.22,
+   "e": 40.42
+  },
+  {
+   "w": "darat,",
+   "s": 40.42,
+   "e": 40.84
+  },
+  {
+   "w": "dan",
+   "s": 41.18,
+   "e": 41.3
+  },
+  {
+   "w": "rantai",
+   "s": 41.3,
+   "e": 41.64
+  },
+  {
+   "w": "besar",
+   "s": 41.64,
+   "e": 41.98
+  },
+  {
+   "w": "menutup",
+   "s": 41.98,
+   "e": 42.4
+  },
+  {
+   "w": "pelabuhan",
+   "s": 42.4,
+   "e": 42.92
+  },
+  {
+   "w": "tandu",
+   "s": 42.92,
+   "e": 43.24
+  },
+  {
+   "w": "kemas.",
+   "s": 43.24,
+   "e": 43.62
+  },
+  {
+   "w": "Al",
+   "s": 44.42,
+   "e": 44.64
+  },
+  {
+   "w": "-Fatih",
+   "s": 44.64,
+   "e": 44.8
+  },
+  {
+   "w": "menyiapkan",
+   "s": 44.8,
+   "e": 45.3
+  },
+  {
+   "w": "segalanya.",
+   "s": 45.3,
+   "e": 45.96
+  },
+  {
+   "w": "Pasukan",
+   "s": 46.3,
+   "e": 46.66
+  },
+  {
+   "w": "puluhan",
+   "s": 46.66,
+   "e": 47.02
+  },
+  {
+   "w": "ribu",
+   "s": 47.02,
+   "e": 47.32
+  },
+  {
+   "w": "orang,",
+   "s": 47.32,
+   "e": 47.68
+  },
+  {
+   "w": "armada",
+   "s": 48.0,
+   "e": 48.3
+  },
+  {
+   "w": "laut,",
+   "s": 48.3,
+   "e": 48.58
+  },
+  {
+   "w": "dan",
+   "s": 48.98,
+   "e": 49.1
+  },
+  {
+   "w": "meriam",
+   "s": 49.1,
+   "e": 49.36
+  },
+  {
+   "w": "raksasa",
+   "s": 49.36,
+   "e": 50.0
+  },
+  {
+   "w": "yang",
+   "s": 50.0,
+   "e": 50.26
+  },
+  {
+   "w": "mampu",
+   "s": 50.26,
+   "e": 50.56
+  },
+  {
+   "w": "meruntukan",
+   "s": 50.56,
+   "e": 51.0
+  },
+  {
+   "w": "dinding.",
+   "s": 51.0,
+   "e": 51.5
+  },
+  {
+   "w": "Pengepungan",
+   "s": 52.14,
+   "e": 52.62
+  },
+  {
+   "w": "dimulai",
+   "s": 52.62,
+   "e": 53.02
+  },
+  {
+   "w": "pada",
+   "s": 53.02,
+   "e": 53.34
+  },
+  {
+   "w": "April",
+   "s": 53.34,
+   "e": 53.72
+  },
+  {
+   "w": "1453.",
+   "s": 53.72,
+   "e": 55.3
+  },
+  {
+   "w": "Namun",
+   "s": 56.14,
+   "e": 56.6
+  },
+  {
+   "w": "serangan",
+   "s": 56.6,
+   "e": 56.94
+  },
+  {
+   "w": "demi",
+   "s": 56.94,
+   "e": 57.12
+  },
+  {
+   "w": "serangan",
+   "s": 57.12,
+   "e": 57.46
+  },
+  {
+   "w": "belum",
+   "s": 57.46,
+   "e": 57.64
+  },
+  {
+   "w": "cukup.",
+   "s": 57.64,
+   "e": 58.44
+  },
+  {
+   "w": "Lalu",
+   "s": 58.62,
+   "e": 58.86
+  },
+  {
+   "w": "Al",
+   "s": 58.86,
+   "e": 59.12
+  },
+  {
+   "w": "-Fatih",
+   "s": 59.12,
+   "e": 59.28
+  },
+  {
+   "w": "mengambil",
+   "s": 59.28,
+   "e": 59.72
+  },
+  {
+   "w": "keputusan",
+   "s": 59.72,
+   "e": 60.24
+  },
+  {
+   "w": "yang",
+   "s": 60.24,
+   "e": 60.48
+  },
+  {
+   "w": "dianggap",
+   "s": 60.48,
+   "e": 60.84
+  },
+  {
+   "w": "mustahil.",
+   "s": 60.84,
+   "e": 61.94
+  },
+  {
+   "w": "Puluhan",
+   "s": 62.06,
+   "e": 62.48
+  },
+  {
+   "w": "kapal",
+   "s": 62.48,
+   "e": 62.92
+  },
+  {
+   "w": "diseret",
+   "s": 62.92,
+   "e": 63.36
+  },
+  {
+   "w": "melewati",
+   "s": 63.36,
+   "e": 63.82
+  },
+  {
+   "w": "bukit,",
+   "s": 63.82,
+   "e": 64.26
+  },
+  {
+   "w": "lewat",
+   "s": 64.54,
+   "e": 64.74
+  },
+  {
+   "w": "daratan,",
+   "s": 64.74,
+   "e": 65.48
+  },
+  {
+   "w": "lalu",
+   "s": 65.72,
+   "e": 65.86
+  },
+  {
+   "w": "diluncurkan",
+   "s": 65.86,
+   "e": 66.5
+  },
+  {
+   "w": "ke",
+   "s": 66.5,
+   "e": 66.68
+  },
+  {
+   "w": "tanduk",
+   "s": 66.68,
+   "e": 67.02
+  },
+  {
+   "w": "emas.",
+   "s": 67.02,
+   "e": 67.72
+  },
+  {
+   "w": "Pertahanan",
+   "s": 68.02,
+   "e": 68.48
+  },
+  {
+   "w": "musuh",
+   "s": 68.48,
+   "e": 68.7
+  },
+  {
+   "w": "pun",
+   "s": 68.7,
+   "e": 69.1
+  },
+  {
+   "w": "terpecah.",
+   "s": 69.1,
+   "e": 70.4
+  },
+  {
+   "w": "Setelah",
+   "s": 70.48,
+   "e": 70.8
+  },
+  {
+   "w": "53",
+   "s": 70.8,
+   "e": 71.24
+  },
+  {
+   "w": "hari,",
+   "s": 71.24,
+   "e": 71.76
+  },
+  {
+   "w": "pada",
+   "s": 71.86,
+   "e": 72.1
+  },
+  {
+   "w": "29",
+   "s": 72.1,
+   "e": 72.6
+  },
+  {
+   "w": "Mei",
+   "s": 72.6,
+   "e": 72.96
+  },
+  {
+   "w": "1453,",
+   "s": 72.96,
+   "e": 74.44
+  },
+  {
+   "w": "Konstantinopel",
+   "s": 75.3,
+   "e": 75.94
+  },
+  {
+   "w": "jatuh.",
+   "s": 75.94,
+   "e": 76.7
+  },
+  {
+   "w": "Kota",
+   "s": 77.18,
+   "e": 77.44
+  },
+  {
+   "w": "itu",
+   "s": 77.44,
+   "e": 77.64
+  },
+  {
+   "w": "kemudian",
+   "s": 77.64,
+   "e": 77.94
+  },
+  {
+   "w": "dikenal",
+   "s": 77.94,
+   "e": 78.3
+  },
+  {
+   "w": "sebagai",
+   "s": 78.3,
+   "e": 78.72
+  },
+  {
+   "w": "Istanbul.",
+   "s": 78.72,
+   "e": 79.5
+  },
+  {
+   "w": "Al",
+   "s": 80.4,
+   "e": 80.64
+  },
+  {
+   "w": "-Fatih",
+   "s": 80.64,
+   "e": 80.8
+  },
+  {
+   "w": "wafat",
+   "s": 80.8,
+   "e": 81.18
+  },
+  {
+   "w": "pada",
+   "s": 81.18,
+   "e": 81.42
+  },
+  {
+   "w": "tahun",
+   "s": 81.42,
+   "e": 81.8
+  },
+  {
+   "w": "1481.",
+   "s": 81.8,
+   "e": 83.2
+  },
+  {
+   "w": "Kisahnya",
+   "s": 83.2,
+   "e": 84.3
+  },
+  {
+   "w": "mengajarkan",
+   "s": 84.3,
+   "e": 84.74
+  },
+  {
+   "w": "bahwa",
+   "s": 84.74,
+   "e": 85.04
+  },
+  {
+   "w": "kemenangan",
+   "s": 85.04,
+   "e": 85.5
+  },
+  {
+   "w": "besar",
+   "s": 85.5,
+   "e": 85.98
+  },
+  {
+   "w": "lahir",
+   "s": 85.98,
+   "e": 86.36
+  },
+  {
+   "w": "dari",
+   "s": 86.36,
+   "e": 86.64
+  },
+  {
+   "w": "ilmu,",
+   "s": 86.64,
+   "e": 87.3
+  },
+  {
+   "w": "persiapan",
+   "s": 87.58,
+   "e": 87.94
+  },
+  {
+   "w": "matang,",
+   "s": 87.94,
+   "e": 88.44
+  },
+  {
+   "w": "dan",
+   "s": 88.66,
+   "e": 88.78
+  },
+  {
+   "w": "keberanian",
+   "s": 88.78,
+   "e": 89.42
+  },
+  {
+   "w": "mengambil",
+   "s": 89.42,
+   "e": 89.88
+  },
+  {
+   "w": "langkah",
+   "s": 89.88,
+   "e": 90.34
+  },
+  {
+   "w": "yang",
+   "s": 90.34,
+   "e": 90.74
+  },
+  {
+   "w": "tak",
+   "s": 90.74,
+   "e": 90.94
+  },
+  {
+   "w": "terpikirkan",
+   "s": 90.94,
+   "e": 91.76
+  },
+  {
+   "w": "orang",
+   "s": 91.76,
+   "e": 91.96
+  },
+  {
+   "w": "lain.",
+   "s": 91.96,
+   "e": 92.16
+  }
+ ]
+}
