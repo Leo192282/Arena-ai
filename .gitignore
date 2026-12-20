@@ -1,0 +1,12 @@
+# Dependensi skill (dibuat ulang saat instal)
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# Hasil build & render
+dist/
+.claude/skills/*/projects/*/
+!projects/README.md
+*.mp4
+*.wav.tmp
