@@ -1,87 +1,72 @@
-// S04 — Siang membara: kereta barang melaju; di jalur sebelah rel melengkung seperti ular, gerbong terakhir keluar jalur.
+// S04 — Malam: mandor membongkar celah. Paginya si pekerja membuatnya lagi tanpa bicara.
 export const meta = {
   mode: '3d',
   world: {
-    sky: { top: '#f7d79a', bottom: '#ffeccd' },
-    ambient: 0.92,
-    sunDir: [0.2, 0.95, 0.2],
-    lightColor: '#ffd79a',
-    shadow: 0.26,
-    fog: { color: '#f0d8ae', near: 24, far: 70, max: 0.35 },
+    sky: { top: '#050b22', bottom: '#16244a' },
+    ambient: 0.4,
+    lightColor: '#9fb2ff',
+    sunDir: [0.3, 0.8, 0.4],
+    shadow: 0.3,
+    fog: { color: '#101a38', near: 14, far: 42, max: 0.5 },
   },
-  grade: { tint: '#ffb457', amount: 0.12, vignette: 0.3, light: { at: [0.5, 0.06], color: 'rgba(255,214,140,0.35)' } },
+  grade: { tint: '#22305c', amount: 0.16, vignette: 0.44 },
 };
 
 export default function (S) {
   const { W, cam, props, at, duration } = S;
 
-  const ZL = -2.2;   // jalur kiri (yang bengkok)
-  const ZR = 1.6;    // jalur kanan (tempat kereta melaju)
+  const Z = 0;
+  props.ground(W, { color: '#46543f', hillColor: '#384734' });
+  W.plane({ pos: [0, 0.01, Z], size: [40, 4.2], color: '#57554f', seg: 2, outline: false });
+  for (let i = -12; i <= 12; i++) W.box({ pos: [i * 1.15, 0.02, Z], size: [0.28, 0.16, 2.5], color: '#3a2c1e' });
+  for (const dz of [-0.75, 0.75]) W.box({ pos: [0, 0.19, Z + dz], size: [34, 0.09, 0.12], color: '#8e959d', mat: 'steel' });
 
-  props.ground(W, { color: '#d8c191', hillColor: '#c2a877' });
-  for (const Z of [ZL, ZR]) {
-    W.plane({ pos: [0, 0.01, Z], size: [44, 3.0], color: '#a89d88', seg: 2, outline: false });
-    for (let i = -14; i <= 14; i++) W.box({ pos: [i * 1.15, 0.02, Z], size: [0.28, 0.16, 2.3], color: '#6b5138' });
-    for (const dz of [-0.72, 0.72]) W.box({ pos: [0, 0.19, Z + dz], size: [38, 0.09, 0.12], color: '#b9bec6', mat: 'steel' });
-  }
-
-  // rel jalur kiri melengkung karena panas (dua segmen berputar)
-  const bend = (dz, sign, delay) => {
-    const seg = W.box({ pos: [2.2, 0.19, ZL + dz], size: [7.2, 0.09, 0.12], color: '#b9bec6', mat: 'steel' });
-    seg.update = (t, o) => {
-      const k = S.tween(t, delay, delay + 1.6, 0, 1, 'inOutSine');
-      o.rot = [0, sign * 7 * k, 0];
-      o.pos = [2.2, 0.19 - 0.02 * k, ZL + dz + sign * 0.16 * k];
-    };
-    W.updaters.push(seg);
-  };
-  bend(-0.72, 1, at('melengkung') - 0.6);
-  bend(0.72, 1, at('melengkung') - 0.6);
-
-  // kereta barang di jalur kanan
-  const train = W.group({ id: 'train', pos: [-34, 0, ZR] });
-  const loco = W.group({ parent: train });
-  W.box({ parent: loco, pos: [0, 0.34, 0], size: [3.4, 0.5, 1.5], color: '#3d4a5c' });
-  W.box({ parent: loco, pos: [1.5, 0.84, 0], size: [1.2, 0.9, 1.4], color: '#2f3a4a' });
-  W.box({ parent: loco, pos: [1.55, 1.28, 0.55], size: [0.9, 0.28, 0.1], color: '#ffe9a8', emissive: '#ffe9a8' });
-  W.cylinder({ parent: loco, pos: [-0.6, 0.36, 0], r: 0.26, h: 1.4, rot: [0, 0, 90], color: '#c8503a', sides: 12 });
-  for (const x of [-1.1, 0.2, 1.4]) for (const z of [-0.62, 0.62]) {
-    W.cylinder({ parent: loco, pos: [x, 0.26, z], r: 0.26, h: 0.14, rot: [90, 0, 0], color: '#22262e', sides: 12 });
-  }
-  // 3 gerbong
-  for (let i = 0; i < 3; i++) {
-    const wg = W.group({ parent: train, pos: [-4.2 - i * 3.6, 0, 0], id: i === 2 ? 'gerbong' : undefined });
-    W.box({ parent: wg, pos: [0, 0.42, 0], size: [3.2, 0.7, 1.45], color: i === 2 ? '#7a5a3a' : '#8a6a44' });
-    W.box({ parent: wg, pos: [0, 0.78, 0], size: [3.3, 0.1, 1.5], color: '#5c4429' });
-    for (const x of [-1.1, 1.1]) for (const z of [-0.6, 0.6]) {
-      W.cylinder({ parent: wg, pos: [x, 0.24, z], r: 0.24, h: 0.12, rot: [90, 0, 0], color: '#22262e', sides: 10 });
-    }
-    if (i === 2) {
-      // gerbong terakhir keluar jalur: miring + turun
-      wg.update = (t, o) => {
-        const k = S.tween(t, at('keluar') - 0.2, at('keluar') + 0.9, 0, 1, 'inOutQuad');
-        o.rot = [0, 0, -9 * k];
-        o.pos = [-4.2 - i * 3.6, -0.18 * k, -0.9 * k];
-      };
-      W.updaters.push(wg);
+  // titik-titik celah yang dia buat (berkilau di malam)
+  for (const x of [-2.4, -0.6, 1.2, 3.0]) {
+    for (const dz of [-0.75, 0.75]) {
+      W.box({ pos: [x, 0.2, Z + dz], size: [0.05, 0.1, 0.13], color: '#ffe27a', emissive: '#ffe27a' });
     }
   }
-  train.update = (t, o) => { o.pos = [-10 + S.tween(t, 0, duration, 0, 26, 'linear'), 0, ZR]; };
-  W.updaters.push(train);
 
-  // Kepulan debu saat keluar jalur
-  W.particles({
-    origin: [-16, 0.3, ZR - 0.8], spread: [2.2, 0.6, 0.8], count: 40, velocity: [0.4, 1.1, 0.2],
-    gravity: -1.4, life: 1.8, size: 0.22, color: 'rgba(196,178,142,0.55)', kind: 'dot',
-    start: at('keluar'), loop: false,
+  const hero = W.character({
+    id: 'hero', pos: [-0.6, 0, Z - 1.0], yaw: 20, height: 1.7,
+    style: { shirt: '#f2a33c', hat: 'helmet', hatColor: '#f2c230', hair: 'short', skin: '#e8b98f', beard: 'stubble' },
   });
+  hero.act([
+    { t: 0, pose: 'crouch', blend: 0 },
+    { t: at('pagi') - 1.4, pose: 'reach', blend: 0.3 },
+    { t: at('membuatnya') - 0.2, pose: 'stand', blend: 0.35 },
+  ]);
+  hero.face([
+    { t: 0, eyes: 'normal', mouth: 'smile', look: [0, -0.3] },
+    { t: at('pagi') - 1.0, eyes: 'normal', mouth: 'flat' },
+  ]);
 
-  // Kamera (posisi eksplisit — tidak mengorbit menembus geometri)
-  cam.at(0, { pos: [0.0, 3.6, 10.6], target: [0.5, 0.8, 1.0], fov: 45 });
-  cam.at(at('kereta') + 0.2, { pos: [1.0, 3.0, 9.4], target: [1.5, 0.9, 1.0], fov: 44, ease: 'inOutSine' });
-  cam.at(at('melengkung'), { pos: [3.0, 1.5, 3.0], target: [3.2, 0.28, -2.2], fov: 42, ease: 'inOutCubic' });
-  cam.hold(at('melengkung') + 0.05, 0.2);
-  cam.at(at('keluar') - 0.3, { pos: [3.6, 2.2, 6.6], target: [3.0, 0.8, 1.0], fov: 44, ease: 'inOutCubic' });
-  cam.shake(at('keluar'), 1.1, 0.045);
-  cam.at(duration, { pos: [4.4, 1.9, 5.6], target: [3.4, 0.6, 1.0], fov: 43 });
+  // lentera di tanah
+  W.light({ pos: [0.1, 0.6, Z - 1.1], color: '#ffcf7a', radius: 2.4, intensity: 0.95 });
+  W.cylinder({ pos: [-0.05, 0.22, Z - 1.25], r: 0.12, h: 0.24, color: '#ffd98a', emissive: '#ffd98a', sides: 10 });
+
+  // mandor membongkar di kejauhan
+  const boss = W.character({
+    id: 'boss', pos: [4.6, 0, Z + 1.2], yaw: 250, height: 1.78,
+    style: { shirt: '#3c4a5c', hat: 'cap', hatColor: '#243040', hair: 'short', skin: '#c79670', beard: 'full' },
+  });
+  boss.act([{ t: 0, pose: 'crouch', blend: 0 }, { t: at('mengunci') + 0.2, pose: 'work', speed: 1.2, blend: 0.3 }]);
+  boss.face([{ t: 0, eyes: 'angry', mouth: 'flat', brows: 'angry' }]);
+  W.light({ pos: [4.6, 0.9, Z + 1.4], color: '#ffd08a', radius: 1.8, intensity: 0.7 });
+  W.light({ pos: [-4, 3.2, -2], color: '#a8c0ff', radius: 6, intensity: 0.35 });
+
+  // fajar menjelang akhir: cahaya hangat menerpa rel
+  const dawn = W.light({ pos: [-6, 1.4, 2.0], color: '#ffb977', radius: 9, intensity: 0 });
+  dawn.update = (t, o) => { o.intensity = S.tween(t, at('pagi') - 1.2, at('pagi') + 1.2, 0, 0.75, 'inOutSine'); };
+  W.updaters.push(dawn);
+
+  // Kamera: susuri rel (malam) → tangan mandor → rel kosong tanpa celah → pekerja datang saat fajar
+  cam.at(0, { pos: [-1.6, 1.1, 3.6], target: [-0.9, 0.4, 0.0], fov: 42 });
+  cam.at(at('malam') + 1.6, { pos: [1.4, 0.9, 3.0], target: [1.2, 0.35, 0.0], fov: 43, ease: 'inOutSine' });
+  cam.at(at('membongkar') + 0.4, { pos: [3.9, 1.5, 3.4], target: [4.6, 0.5, 1.2], fov: 40, ease: 'inOutCubic' });
+  cam.hold(at('membongkar') + 0.45, 0.2);
+  cam.at(at('pagi') - 1.0, { pos: [1.3, 1.35, 3.5], target: [-0.3, 0.75, -1.0], fov: 43, ease: 'inOutCubic' });
+  cam.at(at('membuatnya'), { pos: [1.5, 1.7, 4.3], target: { obj: 'hero', offset: [0, 1.1, 0] }, fov: 43, ease: 'inOutCubic' });
+  cam.at(duration, { pos: [2.6, 2.0, 4.6], target: [0.4, 0.8, -0.4], fov: 45 });
 }

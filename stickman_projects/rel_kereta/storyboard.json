@@ -1,21 +1,32 @@
 {
-  "title": "rel_kereta",
+  "title": "celah_dua_milimeter",
   "fps": 30,
   "aspect": "9:16",
   "resolution": "720p",
   "audio": "audio/narration.mp3",
-  "timingSource": "estimated",
   "backend3d": "three",
   "mode": "3d",
-  "defaultTransition": { "type": "whip", "dur": 0.28, "dir": "left" },
-  "captionStyle": { "y": 0.74 },
-  "grade": { "vignette": 0.3 },
+  "defaultTransition": { "type": "whip", "dur": 0.3, "dir": "left" },
+  "captionStyle": {
+    "y": 0.795,
+    "sizeRel": 0.068,
+    "weight": 800,
+    "uppercase": false,
+    "strokeRel": 0.22,
+    "shadow": "rgba(0,0,0,0.5)",
+    "pop": 0.1,
+    "highlight": "#ffd23f"
+  },
+  "grade": { "vignette": 0.26 },
   "scenes": [
-    { "id": "s01", "startWord": 0, "notes": "HOOK — celah dua milimeter, mandor marah" },
-    { "id": "s02", "startWord": 19, "transition": { "type": "whip", "dur": 0.26, "dir": "right" }, "notes": "pekerja menertawakan" },
-    { "id": "s03", "startWord": 32, "transition": { "type": "crossfade", "dur": 0.4 }, "notes": "malam: dibongkar mandor, pagi: dibuat lagi" },
-    { "id": "s04", "startWord": 45, "transition": { "type": "flash", "dur": 0.3 }, "notes": "siang membara, rel melengkung, gerbong keluar jalur" },
-    { "id": "s05", "startWord": 72, "transition": { "type": "dip", "dur": 0.4 }, "notes": "penjelasan: baja memuai, dua milimeter = ruang" },
-    { "id": "s06", "startWord": 105, "transition": { "type": "whip", "dur": 0.3, "dir": "up" }, "notes": "kantor: bukan dipecat; penutup celah kecil" }
+    { "id": "s00", "start": 0, "notes": "HOOK: celah 2 mm + judul di layar", "transition": { "type": "cut" } },
+    { "id": "s01", "startAt": "Setahun lalu", "notes": "Setahun lalu: suasana kerja, angkat rel, palu", "transition": { "type": "zoom", "dur": 0.35 } },
+    { "id": "s02", "startAt": "Mandornya keras", "notes": "Mandor keras, melihat celah, marah", "transition": { "type": "whip", "dur": 0.26, "dir": "right" } },
+    { "id": "s03", "startAt": "Pekerja lain menertawakan", "notes": "Diejek, tetap bekerja sepanjang jalur", "transition": { "type": "crossfade", "dur": 0.35 } },
+    { "id": "s04", "startAt": "Setiap malam mandor", "notes": "Malam dibongkar, pagi dibuat lagi", "transition": { "type": "dip", "dur": 0.4 } },
+    { "id": "s05", "startAt": "Sampai suatu siang", "notes": "Kereta melaju, rel melengkung, gerbong keluar jalur", "transition": { "type": "flash", "dur": 0.3 } },
+    { "id": "s06", "startAt": "Baja memuai", "notes": "Penjelasan pemuaian: 2 mm itu ruang", "transition": { "type": "crossfade", "dur": 0.4 } },
+    { "id": "s07", "startAt": "Hari itu mandor", "notes": "Kantor: bukan dipecat", "transition": { "type": "whip", "dur": 0.3, "dir": "left" } },
+    { "id": "s08", "startAt": "Rel yang lurus", "notes": "ENDING: kereta melintas mulus + kesimpulan + CTA", "transition": { "type": "dip", "dur": 0.5 } }
   ]
 }

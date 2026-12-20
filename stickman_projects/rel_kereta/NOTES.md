@@ -1,31 +1,38 @@
-# rel_kereta — "Celah Dua Milimeter di Rel Kereta"
+# rel_kereta — "2 Milimeter di Rel Kereta" (revisi besar)
 
-Ide #2 dari `stickman_projects/IDE_CERITA.md`, versi panjang (~66 dtk).
+Ide #2 dari `stickman_projects/IDE_CERITA.md`, versi panjang. Revisi mengikuti 5 catatan penonton:
+opening lebih kuat, variasi adegan, efek suara + musik, subtitle lebih tegas, ending yang menutup.
 
-## Konsep
-Hook: seorang pekerja rel menyisakan celah 2 mm di setiap sambungan, mandornya marah besar.
-Eskalasi: semua menertawakan; mandor membongkar celah itu tiap malam, dia membuatnya lagi tiap pagi.
-Insiden: siang membara, rel di jalur sebelah melengkung dan gerbong terakhir keluar jalur.
-Twist: baja memuai saat panas — 2 mm itu ruang agar rel tetap lurus. Dia dipanggil ke kantor, bukan untuk dipecat.
-
-## Data produksi
-- Narasi 66,2 dtk, 129 kata, suara laki-laki (voice-01)
-- 6 adegan, 720x1280 @30fps, backend three
-- 15 kalimat → timing estimasi dari jeda audio (`sa.py align`), akurasi ±0.25 dtk
-- Caption 2 kata; transisi whip/crossfade/flash/dip
-
-## Pembagian adegan
+## Struktur (9 adegan, 91,7 dtk)
 | Adegan | Isi | Durasi |
 |---|---|---|
-| s01 | Celah dipasang, mandor marah | 0.0–10.1s |
-| s02 | Pekerja lain menertawakan | 10.1–19.2s |
-| s03 | Malam: mandor membongkar, dia membuat lagi | 19.2–25.4s |
-| s04 | Siang membara: kereta melaju, rel melengkung, gerbong keluar jalur | 25.4–39.6s |
-| s05 | Penjelasan: baja memuai, dua milimeter = ruang | 39.6–55.7s |
-| s06 | Kantor: bukan dipecat; penutup | 55.7–66.2s |
+| s00 | HOOK: celah 2 mm + judul layar "2 MILIMETER" | 0,0–6,2 |
+| s01 | Setahun lalu: lokasi kerja, palu & percikan, rekan kerja | 6,2–13,4 |
+| s02 | Mandor keras: aturan "tanpa celah", lalu meledak | 13,4–23,2 |
+| s03 | Diejek "tukang bikin masalah", tetap bekerja sepanjang jalur | 23,2–32,7 |
+| s04 | Malam: mandor membongkar celah; pagi: dia membuatnya lagi | 32,7–42,0 |
+| s05 | Siang membara: kereta melaju, rel melengkung, gerbong keluar jalur | 42,0–60,3 |
+| s06 | Penjelasan: baja memuai, 2 mm = ruang yang disengaja | 60,3–74,2 |
+| s07 | Kantor: dipanggil, bukan untuk dipecat | 74,2–82,1 |
+| s08 | ENDING: kereta melintas mulus di rel selesai + CTA komentar | 82,1–91,7 |
 
-## Catatan revisi
-- v1–v3: perbaikan kamera (beberapa shot menembus geometri / kereta tidak ter-frame)
-- v4 (final): kamera s06 dilebarkan agar dua tokoh utuh, jabat tangan terlihat
-- Sisa kekurangan yang diketahui: jendela kantor tidak transparan sehingga kereta yang lewat
-  di luar tidak terlihat dari dalam; beberapa wide shot rel terasa polos
+## Yang berubah dari versi sebelumnya (v4, 66 dtk)
+1. **Opening**: narasi dibuka hook "Cuma dua milimeter…" + judul besar di layar 3 detik pertama (overlay Canvas di adegan s00).
+2. **Variasi**: 9 adegan (dari 6), shot lebih banyak per adegan, tambah proses kerja (palu, percikan, gerobak alat, tiang sinyal),
+   malam→fajar, siang membara, kantor, dan golden hour. Kamera memakai posisi eksplisit (`cam.at`) supaya tak menembus geometri.
+3. **Audio**: `tools/audio_bed.py` menyintesis musik latar (pad+arpeggio+kick, 74 BPM) dan SFX
+   (palu, kerikil, jangkrik, besi dibongkar, rumble kereta + klakson, decit rem, benturan, whoosh transisi),
+   lalu dicampur ke narasi → `audio/mix.wav`.
+4. **Subtitle**: ukuran 6,8% lebar, weight 800, posisi y 0,795, outline lebih tebal; kata kunci
+   (milimeter, anjlok, ular, bukan, ruang, komentar) diberi warna kuning `#ffd23f` lewat flag `hl`.
+5. **Ending**: adegan s08 — kereta melintas mulus di rel yang sudah selesai, dua tokoh menonton,
+   teks kesimpulan + "KOMENTAR DI BAWAH 👇".
+
+## Produksi
+- Narasi 205 kata / 91,66 dtk, suara laki-laki (voice-02), timing estimasi dari jeda audio (±0,25 dtk).
+- 720×1280 @30fps, backend three, 121 chunk caption.
+- Audio akhir: `audio/mix.wav` (narasi + musik + SFX), di-mux ke video tanpa render ulang.
+
+## Catatan
+- Jendela kantor (s07) masih dekorasi datar; kereta di luar hanya bayangan yang lewat di luar dinding.
+- Beberapa wide shot rel masih terasa polos (bukaan langit besar) — bisa ditambah bukit/pohon bila diminta.

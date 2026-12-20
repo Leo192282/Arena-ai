@@ -29,16 +29,21 @@ PY
     && npm i -s @ffprobe-installer/ffprobe @sparticuz/chromium >/dev/null )
   cp "$TMP/node_modules/@ffprobe-installer/linux-x64/ffprobe" "$BIN/ffprobe"
   chmod 755 "$BIN/ffprobe"
-  cp "$TMP/node_modules/@sparticuz/chromium/bin/"*.tar.br "$TMP/"
+  cp "$TMP/node_modules/@sparticuz/chromium/bin/"*.br "$TMP/"
   node - "$TMP" <<'JS'
 const { brotliDecompressSync } = require('zlib'); const fs = require('fs'); const path = require('path');
 const tmp = process.argv[2];
-for (const f of fs.readdirSync(tmp).filter(f => f.endsWith('.tar.br'))) {
+for (const f of fs.readdirSync(tmp).filter(f => f.endsWith('.br'))) {
   fs.writeFileSync(path.join(tmp, f.replace('.br', '')), brotliDecompressSync(fs.readFileSync(path.join(tmp, f))));
 }
 JS
-  tar -xf "$TMP/chromium.tar" -C "$DEST"        # → $DEST/chromium (binary headless shell)
-  mv "$DEST/chromium" "$DEST/chrome" 2>/dev/null || true
+  # versi paket baru mengirim binary mentah (chromium), versi lama mengirim chromium.tar
+  if [[ -f "$TMP/chromium.tar" ]]; then
+    tar -xf "$TMP/chromium.tar" -C "$DEST"      # → $DEST/chromium
+    mv "$DEST/chromium" "$DEST/chrome" 2>/dev/null || true
+  else
+    cp "$TMP/chromium" "$DEST/chrome"
+  fi
   tar -xf "$TMP/swiftshader.tar" -C "$DEST"     # libEGL/libGLESv2/libvk_swiftshader
   tar -xf "$TMP/fonts.tar" -C "$DEST" 2>/dev/null || true
   mkdir -p "$TMP/al" && tar -xf "$TMP/al2023.tar" -C "$TMP/al"

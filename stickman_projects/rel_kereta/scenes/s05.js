@@ -1,79 +1,115 @@
-// S05 — Penjelasan: baja memuai saat panas. Dua milimeter itu ruang agar rel tetap lurus.
+// S05 — Siang membara: kereta melaju, rel jalur sebelah melengkung, gerbong terakhir keluar jalur.
 export const meta = {
   mode: '3d',
   world: {
-    sky: { top: '#f3d3a0', bottom: '#fbeacc' },
-    ambient: 0.88,
-    sunDir: [0.25, 0.9, 0.3],
-    lightColor: '#ffd9a8',
-    shadow: 0.22,
+    sky: { top: '#f7d79a', bottom: '#ffeccd' },
+    ambient: 0.92,
+    sunDir: [0.2, 0.95, 0.2],
+    lightColor: '#ffd79a',
+    shadow: 0.26,
+    fog: { color: '#f0d8ae', near: 24, far: 70, max: 0.35 },
   },
-  grade: { tint: '#ffb867', amount: 0.14, vignette: 0.3 },
+  grade: { tint: '#ffb457', amount: 0.13, vignette: 0.32, light: { at: [0.5, 0.06], color: 'rgba(255,214,140,0.35)' } },
 };
 
 export default function (S) {
   const { W, cam, props, at, duration } = S;
 
-  const Z = 0;
-  props.ground(W, { color: '#d8c191', hillColor: '#c2a877' });
-  W.plane({ pos: [0, 0.01, Z], size: [34, 3.4], color: '#a89d88', seg: 2, outline: false });
-  for (let i = -10; i <= 10; i++) W.box({ pos: [i * 1.15, 0.02, Z], size: [0.28, 0.16, 2.3], color: '#6b5138' });
-  for (const dz of [-0.72, 0.72]) W.box({ pos: [0, 0.19, Z + dz], size: [30, 0.09, 0.12], color: '#b9bec6', mat: 'steel' });
+  const ZL = -2.2;   // jalur kiri (yang bengkok)
+  const ZR = 1.6;    // jalur kanan (tempat kereta melaju)
 
-  // sambungan: dua ujung rel dengan celah kecil yang bisa menyempit (animasi pemuaian)
-  const gap0 = 0.06;
-  const mkEnd = (dir, x0) => {
-    const seg = W.box({ pos: [x0, 0.2, Z + 0.72], size: [2.4, 0.09, 0.12], color: '#cfd4dc', mat: 'steel' });
+  props.ground(W, { color: '#d8c191', hillColor: '#c2a877' });
+  for (const Z of [ZL, ZR]) {
+    W.plane({ pos: [0, 0.01, Z], size: [44, 3.0], color: '#a89d88', seg: 2, outline: false });
+    for (let i = -14; i <= 14; i++) W.box({ pos: [i * 1.15, 0.02, Z], size: [0.28, 0.16, 2.3], color: '#6b5138' });
+  }
+  // jalur kanan: rel utuh (kereta melaju di sini)
+  for (const dz of [-0.72, 0.72]) W.box({ pos: [0, 0.19, ZR + dz], size: [38, 0.09, 0.12], color: '#b9bec6', mat: 'steel' });
+  // jalur kiri: rel bersegmen — dua potong tengah yang melengkung karena panas
+  const railSeg = (x, len, dz) => W.box({ pos: [x, 0.19, ZL + dz], size: [len, 0.09, 0.12], color: '#b9bec6', mat: 'steel' });
+  for (const dz of [-0.72, 0.72]) {
+    railSeg(-12.0, 15.0, dz);
+    railSeg(12.0, 15.0, dz);
+  }
+
+  // dua potong rel tengah melengkung (makin parah saat panas)
+  const bend = (x, dz, dir, delay) => {
+    const seg = W.box({ pos: [x, 0.19, ZL + dz], size: [9.4, 0.09, 0.12], color: '#b9bec6', mat: 'steel' });
     seg.update = (t, o) => {
-      // kehangatan: rel memuai → ujung bergerak menutup celah
-      const k = S.tween(t, at('memuai') - 0.4, at('memuai') + 1.4, 0, 1, 'inOutSine');
-      const shift = (gap0 / 2) * k * dir;
-      o.pos = [x0 + shift, 0.2, Z + 0.72];
-      o.color = k > 0.55 ? '#e8b27a' : '#cfd4dc';
+      const k = S.tween(t, delay, delay + 2.4, 0, 1, 'inOutSine');
+      o.rot = [0, dir * 13 * k, 0];
+      o.pos = [x, 0.19 - 0.03 * k, ZL + dz + dir * 0.55 * k];
     };
     W.updaters.push(seg);
-    return seg;
   };
-  mkEnd(-1, -1.2 - gap0 / 2 - 1.2);
-  mkEnd(1, 1.2 + gap0 / 2 + 1.2);
+  const tBend = at('melengkung') - 0.7;
+  bend(-4.4, -0.72, 1, tBend);
+  bend(-4.4, 0.72, 1, tBend);
+  bend(4.4, -0.72, -1, tBend + 0.3);
+  bend(4.4, 0.72, -1, tBend + 0.3);
 
-  // dua orang mengamati
-  const hero = W.character({
-    id: 'hero', pos: [-0.9, 0, Z - 1.5], yaw: 22, height: 1.7,
-    style: { shirt: '#f2a33c', hat: 'helmet', hatColor: '#f2c230', hair: 'short', skin: '#e8b98f', beard: 'stubble' },
+  // kereta barang
+  const train = W.group({ id: 'train', pos: [-8, 0, ZR] });
+  const loco = W.group({ parent: train });
+  W.box({ parent: loco, pos: [0, 0.34, 0], size: [3.4, 0.5, 1.5], color: '#3d4a5c' });
+  W.box({ parent: loco, pos: [1.5, 0.84, 0], size: [1.2, 0.9, 1.4], color: '#2f3a4a' });
+  W.box({ parent: loco, pos: [1.55, 1.28, 0.55], size: [0.9, 0.28, 0.1], color: '#ffe9a8', emissive: '#ffe9a8' });
+  W.cylinder({ parent: loco, pos: [-0.6, 0.36, 0], r: 0.26, h: 1.4, rot: [0, 0, 90], color: '#c8503a', sides: 12 });
+  for (const x of [-1.1, 0.2, 1.4]) for (const z of [-0.62, 0.62]) {
+    W.cylinder({ parent: loco, pos: [x, 0.26, z], r: 0.26, h: 0.14, rot: [90, 0, 0], color: '#22262e', sides: 12 });
+  }
+  for (let i = 0; i < 3; i++) {
+    const wg = W.group({ parent: train, pos: [-4.2 - i * 3.6, 0, 0], id: i === 2 ? 'gerbong' : undefined });
+    W.box({ parent: wg, pos: [0, 0.42, 0], size: [3.2, 0.7, 1.45], color: i === 2 ? '#7a5a3a' : '#8a6a44' });
+    W.box({ parent: wg, pos: [0, 0.78, 0], size: [3.3, 0.1, 1.5], color: '#5c4429' });
+    for (const x of [-1.1, 1.1]) for (const z of [-0.6, 0.6]) {
+      W.cylinder({ parent: wg, pos: [x, 0.24, z], r: 0.24, h: 0.12, rot: [90, 0, 0], color: '#22262e', sides: 10 });
+    }
+    if (i === 2) {
+      wg.update = (t, o) => {
+        const k = S.tween(t, at('terangkat') - 0.2, at('keluar') + 1.2, 0, 1, 'inOutQuad');
+        o.rot = [0, 0, -10 * k];
+        o.pos = [-4.2 - i * 3.6, -0.2 * k, -1.0 * k];
+      };
+      W.updaters.push(wg);
+    }
+  }
+  train.update = (t, o) => { const k = Math.min(1, Math.max(0, t / 11.5)); o.pos = [-8 + 19.4 * k, 0, ZR]; };
+  W.updaters.push(train);
+
+  // debu saat gerbong keluar jalur
+  W.particles({
+    origin: [0.4, 0.3, ZR - 0.9], spread: [2.4, 0.6, 0.8], count: 46, velocity: [0.4, 1.2, 0.2],
+    gravity: -1.4, life: 1.9, size: 0.24, color: 'rgba(196,178,142,0.55)', kind: 'dot',
+    start: at('keluar') - 0.2, loop: false,
   });
-  const boss = W.character({
-    id: 'boss', pos: [1.3, 0, Z - 1.6], yaw: -16, height: 1.78,
-    style: { shirt: '#3c4a5c', hat: 'cap', hatColor: '#243040', hair: 'short', skin: '#c79670', beard: 'full' },
-  });
-  hero.act([{ t: 0, pose: 'stand', blend: 0 }, { t: at('ruang') - 0.4, pose: 'point', blend: 0.3 }, { t: at('bengkok') - 0.6, pose: 'handsHips', blend: 0.3 }]);
-  hero.face([
-    { t: 0, eyes: 'normal', mouth: 'flat', look: [0, -0.4] },
-    { t: at('ruang') - 0.4, eyes: 'normal', mouth: 'smile', look: [0, -0.3] },
-    { t: at('bengkok') - 0.6, eyes: 'half', mouth: 'flat', brows: 'flat' },
-  ]);
-  boss.act([{ t: 0, pose: 'handsHips', blend: 0 }, { t: at('memuai'), pose: 'think', blend: 0.35 }, { t: at('bengkok') - 0.6, pose: 'idle', blend: 0.35 }]);
-  boss.face([
-    { t: 0, eyes: 'angry', mouth: 'flat', brows: 'angry' },
-    { t: at('memuai') + 0.4, eyes: 'wide', mouth: 'o', brows: 'raised' },
-    { t: at('bengkok') - 0.6, eyes: 'sad', mouth: 'flat', brows: 'sad' },
-  ]);
 
-  // gerbong yang keluar jalur (sisa insiden)
-  const wreck = W.group({ id: 'wreck', pos: [4.2, 0, Z - 1.6], rot: [0, -22, -7] });
-  W.box({ parent: wreck, pos: [0, 0.42, 0], size: [3.2, 0.7, 1.45], color: '#7a5a3a' });
-  W.box({ parent: wreck, pos: [0, 0.78, 0], size: [3.3, 0.1, 1.5], color: '#5c4429' });
+  // dua pekerja berlari ke arah gerbong setelah kejadian
+  for (const [i, x0] of [[0, -6.5], [1, -8.0]].entries()) {
+    const w = W.character({
+      id: `w${i}`, pos: [x0[1], 0, ZR - 2.2], yaw: 90, height: 1.7,
+      style: i === 0
+        ? { shirt: '#7f9ab5', hat: 'helmet', hatColor: '#e8e8ee', hair: 'buzz', skin: '#d9a976' }
+        : { shirt: '#5f7f6a', hair: 'curly', hairColor: '#241a12', skin: '#eabf95', beard: 'stubble' },
+    });
+    w.act([{ t: 0, pose: 'idle' }, { t: at('korban') - 0.6, pose: 'run' }]);
+    w.move([
+      { t: at('korban') - 0.6, v: [x0[1], 0, ZR - 2.2] },
+      { t: duration, v: [x0[1] + 6.0, 0, ZR - 2.2], ease: 'linear' },
+    ]);
+    w.face([{ t: 0, eyes: 'normal', mouth: 'flat' }, { t: at('korban') - 0.4, eyes: 'wide', mouth: 'o', brows: 'worried' }]);
+  }
 
-  // sisa rel bengkok di latar
-  const bent = W.box({ pos: [4.6, 0.2, Z + 0.72], size: [3.0, 0.09, 0.12], color: '#b9bec6', mat: 'steel' });
-  bent.update = (t, o) => { o.rot = [0, 16 * S.tween(t, 0, duration, 0, 1, 'inOutSine'), 0]; };
-  W.updaters.push(bent);
-
-  // Kamera (posisi eksplisit)
-  cam.at(0, { pos: [0.0, 3.2, 8.6], target: [1.6, 0.6, 0.0], fov: 46 });
-  cam.at(at('baja') + 0.2, { pos: [1.35, 1.15, 2.9], target: [0.4, 0.28, 0.7], fov: 42, ease: 'inOutCubic' });
-  cam.hold(at('baja') + 0.25, 0.2);
-  cam.at(at('dua'), { pos: [1.15, 1.05, 2.35], target: [0.4, 0.28, 0.7], fov: 40, ease: 'inOutCubic' });
-  cam.at(at('tanpa'), { pos: [-0.6, 2.0, 3.6], target: [0.2, 1.0, -0.6], fov: 44, ease: 'inOutCubic' });
-  cam.at(duration, { pos: [1.6, 2.5, 6.2], target: [2.4, 0.6, 0.0], fov: 44 });
+  // Kamera: kereta datang → rel melengkung → gerbong terangkat & keluar → suasana setelahnya
+  cam.at(0, { pos: [0.0, 3.6, 10.6], target: [0.5, 0.8, 1.0], fov: 45 });
+  cam.at(at('melaju') - 0.2, { pos: [1.2, 3.0, 9.2], target: [2.2, 0.9, 1.0], fov: 44, ease: 'inOutSine' });
+  cam.at(at('sebelah') + 0.2, { pos: [2.2, 0.85, 1.2], target: [2.6, 0.22, ZL + 0.4], fov: 44, ease: 'inOutCubic' });
+  cam.hold(at('sebelah') + 0.25, 0.2);
+  cam.at(at('ular') + 0.2, { pos: [4.4, 0.8, 0.2], target: [3.4, 0.22, ZL + 0.3], fov: 42, ease: 'inOutCubic' });
+  cam.at(at('terangkat') + 0.1, { pos: [3.8, 2.1, 6.6], target: [2.4, 0.9, 1.0], fov: 44, ease: 'inOutCubic' });
+  cam.shake(at('keluar'), 1.2, 0.05);
+  cam.at(at('keluar') + 0.4, { pos: [5.2, 2.2, 7.4], target: [0.6, 0.9, 0.8], fov: 44, ease: 'inOutCubic' });
+  cam.at(at('korban') + 0.2, { pos: [3.4, 1.9, 6.0], target: [-0.2, 1.0, 0.9], fov: 43, ease: 'inOutCubic' });
+  cam.at(at('ditutup') - 0.4, { pos: [-1.0, 3.2, 9.6], target: [0.6, 0.8, 0.8], fov: 46, ease: 'inOutSine' });
+  cam.at(duration, { pos: [0.4, 2.8, 8.4], target: [0.9, 0.7, 0.8], fov: 45 });
 }

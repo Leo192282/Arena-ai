@@ -1,108 +1,157 @@
 {
-  "title": "rel_kereta",
+  "title": "celah_dua_milimeter",
   "fps": 30,
   "aspect": "9:16",
   "resolution": "720p",
   "width": 720,
   "height": 1280,
-  "duration": 66.2,
-  "totalFrames": 1986,
+  "duration": 91.66666666666667,
+  "totalFrames": 2750,
   "audio": "audio/narration.mp3",
   "words": "words.json",
   "captions": "captions.json",
   "captionStyle": {
-    "y": 0.74
+    "y": 0.795,
+    "sizeRel": 0.068,
+    "weight": 800,
+    "uppercase": false,
+    "strokeRel": 0.22,
+    "shadow": "rgba(0,0,0,0.5)",
+    "pop": 0.1,
+    "highlight": "#ffd23f"
   },
   "grade": {
-    "vignette": 0.3
+    "vignette": 0.26
   },
   "backend3d": "three",
-  "timingSource": "estimated",
+  "timingSource": "transcript",
   "scenes": [
     {
-      "id": "s01",
-      "file": "scenes/s01.js",
+      "id": "s00",
+      "file": "scenes/s00.js",
       "start": 0.0,
       "mode": "3d",
       "transition": {
         "type": "cut"
       },
-      "notes": "HOOK — celah dua milimeter, mandor marah",
-      "end": 10.1,
+      "notes": "HOOK: celah 2 mm + judul di layar",
+      "end": 6.166666666666667,
       "startFrame": 0,
-      "endFrame": 303
+      "endFrame": 185
+    },
+    {
+      "id": "s01",
+      "file": "scenes/s01.js",
+      "start": 6.166666666666667,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.35
+      },
+      "notes": "Setahun lalu: suasana kerja, angkat rel, palu",
+      "end": 13.366666666666667,
+      "startFrame": 185,
+      "endFrame": 401
     },
     {
       "id": "s02",
       "file": "scenes/s02.js",
-      "start": 10.1,
+      "start": 13.366666666666667,
       "mode": "3d",
       "transition": {
         "type": "whip",
         "dur": 0.26,
         "dir": "right"
       },
-      "notes": "pekerja menertawakan",
-      "end": 19.233333333333334,
-      "startFrame": 303,
-      "endFrame": 577
+      "notes": "Mandor keras, melihat celah, marah",
+      "end": 23.233333333333334,
+      "startFrame": 401,
+      "endFrame": 697
     },
     {
       "id": "s03",
       "file": "scenes/s03.js",
-      "start": 19.233333333333334,
+      "start": 23.233333333333334,
       "mode": "3d",
       "transition": {
         "type": "crossfade",
-        "dur": 0.4
+        "dur": 0.35
       },
-      "notes": "malam: dibongkar mandor, pagi: dibuat lagi",
-      "end": 25.4,
-      "startFrame": 577,
-      "endFrame": 762
+      "notes": "Diejek, tetap bekerja sepanjang jalur",
+      "end": 32.666666666666664,
+      "startFrame": 697,
+      "endFrame": 980
     },
     {
       "id": "s04",
       "file": "scenes/s04.js",
-      "start": 25.4,
-      "mode": "3d",
-      "transition": {
-        "type": "flash",
-        "dur": 0.3
-      },
-      "notes": "siang membara, rel melengkung, gerbong keluar jalur",
-      "end": 39.56666666666667,
-      "startFrame": 762,
-      "endFrame": 1187
-    },
-    {
-      "id": "s05",
-      "file": "scenes/s05.js",
-      "start": 39.56666666666667,
+      "start": 32.666666666666664,
       "mode": "3d",
       "transition": {
         "type": "dip",
         "dur": 0.4
       },
-      "notes": "penjelasan: baja memuai, dua milimeter = ruang",
-      "end": 55.733333333333334,
-      "startFrame": 1187,
-      "endFrame": 1672
+      "notes": "Malam dibongkar, pagi dibuat lagi",
+      "end": 42.03333333333333,
+      "startFrame": 980,
+      "endFrame": 1261
+    },
+    {
+      "id": "s05",
+      "file": "scenes/s05.js",
+      "start": 42.03333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "flash",
+        "dur": 0.3
+      },
+      "notes": "Kereta melaju, rel melengkung, gerbong keluar jalur",
+      "end": 60.3,
+      "startFrame": 1261,
+      "endFrame": 1809
     },
     {
       "id": "s06",
       "file": "scenes/s06.js",
-      "start": 55.733333333333334,
+      "start": 60.3,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.4
+      },
+      "notes": "Penjelasan pemuaian: 2 mm itu ruang",
+      "end": 74.23333333333333,
+      "startFrame": 1809,
+      "endFrame": 2227
+    },
+    {
+      "id": "s07",
+      "file": "scenes/s07.js",
+      "start": 74.23333333333333,
       "mode": "3d",
       "transition": {
         "type": "whip",
         "dur": 0.3,
-        "dir": "up"
+        "dir": "left"
       },
-      "notes": "kantor: bukan dipecat; penutup celah kecil",
-      "end": 66.2,
-      "startFrame": 1672,
-      "endFrame": 1986
+      "notes": "Kantor: bukan dipecat",
+      "end": 82.1,
+      "startFrame": 2227,
+      "endFrame": 2463
+    },
+    {
+      "id": "s08",
+      "file": "scenes/s08.js",
+      "start": 82.1,
+      "mode": "3d",
+      "transition": {
+        "type": "dip",
+        "dur": 0.5
+      },
+      "notes": "ENDING: kereta melintas mulus + kesimpulan + CTA",
+      "end": 91.66666666666667,
+      "startFrame": 2463,
+      "endFrame": 2750
     }
   ]
 }
