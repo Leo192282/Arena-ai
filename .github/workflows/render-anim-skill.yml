@@ -92,26 +92,27 @@ jobs:
           SZ=$(stat -c%s "$V")
           echo "::notice::compress: input $SZ bytes; disk $(df -h / | tail -1 | awk '{print $4}') free"
           if [ "$SZ" -le 90000000 ]; then echo "::notice::compress: under limit, keeping"; exit 0; fi
-          rm -f "$V.small"
+          SMALL="${V%.mp4}.small.mp4"
+          rm -f "$SMALL"
           attempt() {  # attempt <label> <ffmpeg args...>
             local label="$1"; shift
             set +e
-            ffmpeg -nostdin -y -i "$V" "$@" > "/tmp/enc-$label.log" 2>&1
+            ffmpeg -nostdin -y -i "$V" -f mp4 "$@" "$SMALL" > "/tmp/enc-$label.log" 2>&1
             local rc=$?
             set -e
-            if [ -s "$V.small" ]; then
-              echo "::notice::compress[$label]: ok rc=$rc -> $(stat -c%s "$V.small") bytes"
+            if [ -s "$SMALL" ]; then
+              echo "::notice::compress[$label]: ok rc=$rc -> $(stat -c%s "$SMALL") bytes"
               return 0
             fi
             echo "::error::compress[$label]: failed rc=$rc"
             tail -8 "/tmp/enc-$label.log" | sed "s/^/::error::[$label] /"
             return 1
           }
-          if attempt x264 -c:v libx264 -crf 26 -preset ultrafast -threads 2 -pix_fmt yuv420p -movflags +faststart "$V.small"; then
-            mv "$V.small" "$V"; exit 0
+          if attempt x264 -c:v libx264 -crf 26 -preset ultrafast -threads 2 -pix_fmt yuv420p -movflags +faststart; then
+            mv "$SMALL" "$V"; exit 0
           fi
-          if attempt mpeg4 -c:v mpeg4 -qscale 3 -pix_fmt yuv420p "$V.small"; then
-            mv "$V.small" "$V"; exit 0
+          if attempt mpeg4 -c:v mpeg4 -qscale 3 -pix_fmt yuv420p; then
+            mv "$SMALL" "$V"; exit 0
           fi
           echo "::error::compress: all attempts failed, mp4 stays $SZ bytes"
           exit 1
