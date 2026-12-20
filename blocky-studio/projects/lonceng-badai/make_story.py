@@ -28,18 +28,18 @@ def cam(sx, sz, ang=0.0, dist=12.0, ty=4.0, push=0.23, h=4.3, fov=47, ease="line
         {"u": 1, "pos": _pos(sx, sz, ang + drift, dist * (1 - push), h), "target": t, "ease": ease}]}
 
 def med(sx, sz, ang=0.0, push=0.22, **kw):
-    d = {"dist": 12.0, "ty": 4.0, "h": 4.3, "drift": 8.0}
+    d = {"dist": 12.0, "ty": 4.0, "h": 4.3, "drift": 11.0}
     d.update(kw)
     return cam(sx, sz, ang, push=push, **d)
 
 def close(sx, sz, ang=0.0, push=0.08, **kw):
     # close-up: target y 4.6-4.8, distance 7.5-8.5, small push so the head stays whole
-    d = {"dist": 8.0, "ty": 4.7, "h": 4.6, "drift": 4.0}
+    d = {"dist": 8.0, "ty": 4.7, "h": 4.6, "drift": 6.0}
     d.update(kw)
     return cam(sx, sz, ang, push=push, **d)
 
 def wide(sx, sz, ang=0.0, push=0.2, h=8.0, dist=27.0, ty=3.4, **kw):
-    d = {"dist": dist, "ty": ty, "h": h, "drift": 9.0}
+    d = {"dist": dist, "ty": ty, "h": h, "drift": 12.0}
     d.update(kw)
     return cam(sx, sz, ang, push=push, **d)
 
@@ -49,7 +49,7 @@ def whip(sx, sz, ang=0.0, dist=12.0, ty=4.0, h=4.3, side=7.0, fov=47):
     return {"fov": fov, "keys": [
         {"f": -1, "pos": _pos(sx + side, sz, ang, dist, h), "target": [sx + side + 6, ty, sz]},
         {"f": 4, "pos": _pos(sx, sz, ang, dist, h), "target": subj, "ease": "easeOutCubic"},
-        {"u": 1, "pos": _pos(sx, sz, ang + 6, dist * 0.84, h), "target": subj, "ease": "linear"}]}
+        {"u": 1, "pos": _pos(sx, sz, ang + 9, dist * 0.84, h), "target": subj, "ease": "linear"}]}
 
 def track(sx, sz, dx, dz, ang=0.0, dist=12.0, ty=4.0, h=4.3, push=0.12, fov=47):
     """camera travels with a walker: both keys move by the same delta"""
@@ -62,7 +62,11 @@ def track(sx, sz, dx, dz, ang=0.0, dist=12.0, ty=4.0, h=4.3, push=0.12, fov=47):
 # ---------------------------------------------------------------- scenes
 KITCHEN_LIGHTS = {"lights": {"hemi": {"sky": "#e6ddd2", "ground": "#8a7a6a", "intensity": 1.9},
                              "key": {"color": "#fff0dc", "intensity": 1.8, "from": [0.5, 0.8, 0.7], "shadow": True}}}
-DAY_HAZE = {"fog": {"color": "#c4d2ec", "density": 0.0028}}
+DAY_HAZE = {"fog": {"color": "#c4d2ec", "density": 0.0028},
+            "post": {"toneMapping": "none", "exposure": 1.1,
+                     "bloom": {"strength": 0.18, "radius": 0.6, "threshold": 0.95},
+                     "grade": {"saturation": 1.04, "contrast": 1.0, "lift": [0, 0, 0],
+                               "gain": [1.05, 1.0, 0.95], "gamma": 1, "vignette": 0}}}
 STORM_SKY = {"sky": {"top": "#141018", "horizon": "#2a2030", "gradientHeight": 0.5, "haze": "#2a2030",
                      "hazeHeight": 0.04, "cloudLight": "#4a4452", "cloudDark": "#16121c",
                      "cloudCover": 0.95, "cloudScale": 1.4, "cloudSeed": 5}}
@@ -93,11 +97,11 @@ GOLDEN = {
     "fog": {"color": "#e8c4a0", "density": 0.0045},
     "lights": {"hemi": {"sky": "#ffe4d0", "ground": "#7a6252", "intensity": 0.85},
                "key": {"color": "#ffcf9e", "intensity": 2.4, "from": [-0.8, 0.4, 0.45], "shadow": True}},
-    "post": {"toneMapping": "none", "exposure": 0.85,
+    "post": {"toneMapping": "none", "exposure": 0.92,
              "bloom": {"strength": 0.3, "radius": 0.6, "threshold": 0.92},
              "ao": {"radius": 1.2, "intensity": 1},
              "grade": {"saturation": 1.05, "contrast": 1.0, "lift": [0, 0, 0],
-                       "gain": [1.07, 0.99, 0.9], "gamma": 1, "vignette": 0.08}}}
+                       "gain": [1.13, 0.99, 0.85], "gamma": 1, "vignette": 0.08}}}
 
 BELL = {"type": "props", "items": [
     {"shape": "box", "pos": [4.5, 2.7, -12], "size": [0.7, 5.4, 0.7], "color": "#4a3526"},
@@ -114,8 +118,8 @@ FALLEN = {"type": "props", "items": [
 
 def rain_vfx(cam0):
     # thinner and pushed away from the lens so faces stay readable behind it
-    return {"type": "rain", "count": 2300, "box": [46, 26, 36],
-            "centre": [round(cam0[0], 1), 9, round(cam0[2] - 11, 1)], "length": 13, "opacity": 0.4}
+    return {"type": "rain", "count": 1500, "box": [46, 26, 36],
+            "centre": [round(cam0[0], 1), 9, round(cam0[2] - 11, 1)], "length": 11, "opacity": 0.3}
 
 EMBERS = {"type": "embers", "count": 220, "box": [46, 16, 40], "centre": [0, 9, -6], "size": 0.16, "gain": 1.2}
 
