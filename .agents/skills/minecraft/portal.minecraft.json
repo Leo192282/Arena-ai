@@ -1,1 +1,5 @@
-{"lines": ["ke mana pun", "pulang."], "hold": 1.0, "template": "portal.html"}
+{
+  "lines": ["ke mana pun", "pulang."],
+  "hold": 1.0,
+  "template": "portal.html"
+}
