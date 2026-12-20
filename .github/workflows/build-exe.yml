@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - "dumper.py"
+      - "keyword_finder.py"
       - ".github/workflows/build-exe.yml"
 
 jobs:
@@ -27,8 +28,17 @@ jobs:
       - name: Build dumper.exe
         run: python -m PyInstaller --onefile --windowed --name dumper dumper.py
 
+      - name: Build keyword_finder.exe
+        run: python -m PyInstaller --onefile --windowed --name keyword_finder keyword_finder.py
+
       - name: Upload dumper.exe artifact
         uses: actions/upload-artifact@v4
         with:
           name: dumper-windows-exe
           path: dist/dumper.exe
+
+      - name: Upload keyword_finder.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyword-finder-windows-exe
+          path: dist/keyword_finder.exe
