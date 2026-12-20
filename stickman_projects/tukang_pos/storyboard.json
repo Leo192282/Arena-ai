@@ -1,0 +1,67 @@
+{
+  "title": "tukang_pos",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "audio": "audio/narration.mp3",
+  "timingSource": "estimated",
+  "backend3d": "three",
+  "mode": "3d",
+  "defaultTransition": {
+    "type": "whip",
+    "dur": 0.26,
+    "dir": "left"
+  },
+  "captionStyle": {
+    "y": 0.74
+  },
+  "grade": {
+    "vignette": 0.3
+  },
+  "scenes": [
+    {
+      "id": "s01",
+      "startWord": 0,
+      "notes": "HOOK — ketukan sekali, sangat pelan, lalu pergi"
+    },
+    {
+      "id": "s02",
+      "startWord": 17,
+      "transition": {
+        "type": "zoom",
+        "dur": 0.3
+      },
+      "notes": "tetangga menertawakan + pasang kamera"
+    },
+    {
+      "id": "s03",
+      "startWord": 31,
+      "transition": {
+        "type": "whip",
+        "dur": 0.24,
+        "dir": "up"
+      },
+      "notes": "rekaman: berdiri diam, telinga ke pintu",
+      "mode": "2d"
+    },
+    {
+      "id": "s04",
+      "startWord": 47,
+      "transition": {
+        "type": "zoom",
+        "dur": 0.3
+      },
+      "notes": "tidak ada jawaban → tunggu → ambulans"
+    },
+    {
+      "id": "s05",
+      "startWord": 59,
+      "transition": {
+        "type": "whip",
+        "dur": 0.28,
+        "dir": "left"
+      },
+      "notes": "TWIST — nenek di balik pintu"
+    }
+  ]
+}
