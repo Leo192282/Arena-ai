@@ -163,6 +163,78 @@ def dump_apk(apk_path: Path, output_dir: Path, extract_files: bool = True, dump_
 
 
 # ---------------------------------------------------------------------------
+# XAPK Dumper
+# ---------------------------------------------------------------------------
+
+def dump_xapk(xapk_path: Path, output_dir: Path, extract_files: bool = True, dump_strings: bool = True) -> dict[str, Any]:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report: dict[str, Any] = {
+        "type": "XAPK",
+        "file": str(xapk_path),
+        "size_bytes": xapk_path.stat().st_size,
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "total_entries": 0,
+        "manifest": None,
+        "apk_files": [],
+        "obb_files": [],
+        "has_icon": False,
+        "entries_preview": [],
+    }
+
+    with zipfile.ZipFile(xapk_path, "r") as zf:
+        infos = zf.infolist()
+        report["total_entries"] = len(infos)
+        for info in infos:
+            name = info.filename
+            low = name.lower()
+            if low == "manifest.json":
+                try:
+                    report["manifest"] = json.loads(zf.read(info).decode("utf-8", errors="replace"))
+                except Exception:
+                    report["manifest"] = {"error": "Gagal parse manifest.json"}
+            elif low.endswith(".apk"):
+                report["apk_files"].append({"name": name, "size": info.file_size, "crc": f"0x{info.CRC:08x}"})
+            elif low.endswith(".obb"):
+                report["obb_files"].append({"name": name, "size": info.file_size})
+            elif low.endswith("icon.png"):
+                report["has_icon"] = True
+
+            if len(report["entries_preview"]) < 100:
+                report["entries_preview"].append({
+                    "name": name,
+                    "size": info.file_size,
+                    "compressed_size": info.compress_size,
+                    "crc": f"0x{info.CRC:08x}",
+                })
+
+        if extract_files:
+            extract_dir = output_dir / "extracted"
+            extracted = safe_extract_zip(zf, extract_dir)
+            report["extracted_count"] = len(extracted)
+            report["extracted_dir"] = str(extract_dir)
+
+            # Otomatis dump isi tiap APK yang ada di dalam XAPK
+            if dump_strings and report["apk_files"]:
+                apks_report = []
+                for apk_entry in report["apk_files"]:
+                    apk_extracted_path = extract_dir / apk_entry["name"]
+                    if apk_extracted_path.is_file():
+                        sub_out = output_dir / "apks_dumped" / apk_extracted_path.stem
+                        sub_report = dump_apk(apk_extracted_path, sub_out, extract_files=True, dump_strings=True)
+                        apks_report.append({
+                            "apk": apk_entry["name"],
+                            "dex_files": len(sub_report["dex_files"]),
+                            "native_libs": len(sub_report["native_libs"]),
+                            "output_dir": str(sub_out),
+                        })
+                report["apks_dumped"] = apks_report
+
+    report_path = output_dir / "report.json"
+    report_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    return report
+
+
+# ---------------------------------------------------------------------------
 # EXE / PE Dumper
 # ---------------------------------------------------------------------------
 
@@ -275,6 +347,8 @@ def run_dump(input_path: Path, output_dir: Path, no_extract: bool = False, no_st
         raise FileNotFoundError(f"File tidak ditemukan: {input_path}")
 
     ext = input_path.suffix.lower()
+    if ext == ".xapk":
+        return dump_xapk(input_path, output_dir, extract_files=not no_extract, dump_strings=not no_strings)
     if ext == ".apk":
         return dump_apk(input_path, output_dir, extract_files=not no_extract, dump_strings=not no_strings)
     if ext in (".exe", ".dll", ".sys"):
@@ -288,7 +362,7 @@ def run_dump(input_path: Path, output_dir: Path, no_extract: bool = False, no_st
     if magic.startswith(b"MZ"):
         return dump_pe(input_path, output_dir, dump_sections=not no_extract, dump_strings=not no_strings)
 
-    raise ValueError(f"Format file tidak didukung: {input_path.name} (dukung: .apk, .exe, .dll)")
+    raise ValueError(f"Format file tidak didukung: {input_path.name} (dukung: .apk, .xapk, .exe, .dll)")
 
 
 def format_summary(report: dict[str, Any]) -> str:
@@ -297,7 +371,23 @@ def format_summary(report: dict[str, Any]) -> str:
         f"File       : {report['file']}",
         f"Ukuran     : {report['size_bytes']:,} bytes",
     ]
-    if report["type"] == "APK":
+    if report["type"] == "XAPK":
+        manifest = report.get("manifest") or {}
+        if isinstance(manifest, dict) and manifest.get("package_name"):
+            lines.append(f"Package    : {manifest.get('package_name')} (v{manifest.get('version_name', '?')})")
+        lines += [
+            f"Total Entry: {report['total_entries']}",
+            f"APK Files  : {len(report['apk_files'])}",
+            f"OBB Files  : {len(report['obb_files'])}",
+            f"Icon       : {'Ada' if report['has_icon'] else 'Tidak ada'}",
+        ]
+        if "extracted_dir" in report:
+            lines.append(f"Extracted  : {report['extracted_count']} file -> {report['extracted_dir']}")
+        if report.get("apks_dumped"):
+            lines.append("Sub-APK    :")
+            for item in report["apks_dumped"]:
+                lines.append(f"  - {item['apk']} (dex={item['dex_files']}, so={item['native_libs']})")
+    elif report["type"] == "APK":
         lines += [
             f"Total Entry: {report['total_entries']}",
             f"Manifest   : {'Ada' if report['has_manifest'] else 'Tidak ada'}",
@@ -334,7 +424,7 @@ def launch_gui() -> None:
     from tkinter import filedialog, messagebox, scrolledtext
 
     root = tk.Tk()
-    root.title("APK & EXE Dumper")
+    root.title("APK, XAPK & EXE Dumper")
     root.geometry("720x520")
 
     file_var = tk.StringVar()
@@ -342,8 +432,8 @@ def launch_gui() -> None:
 
     def browse_file() -> None:
         path = filedialog.askopenfilename(
-            title="Pilih file APK atau EXE",
-            filetypes=[("APK / EXE / DLL", "*.apk *.exe *.dll *.sys"), ("All files", "*.*")],
+            title="Pilih file APK, XAPK, atau EXE",
+            filetypes=[("APK / XAPK / EXE / DLL", "*.apk *.xapk *.exe *.dll *.sys"), ("All files", "*.*")],
         )
         if path:
             file_var.set(path)
