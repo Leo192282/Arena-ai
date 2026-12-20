@@ -74,6 +74,22 @@ jobs:
             exit 1
           fi
           tail -3 /tmp/build.log
+      - name: Compress under the GitHub file limit
+        run: |
+          set -euo pipefail
+          [ -n "${F:-}" ] || exit 0
+          B="${F%.json}"
+          V=".agents/skills/${S}/$B.mp4"
+          [ -f "$V" ] || exit 0
+          SZ=$(stat -c%s "$V")
+          if [ "$SZ" -gt 90000000 ]; then
+            echo "mp4 is $SZ bytes, re-encoding to CRF 24"
+            ffmpeg -y -v error -i "$V" -c:v libx264 -crf 24 -preset medium -pix_fmt yuv420p \
+              -movflags +faststart "$V.small"
+            mv "$V.small" "$V"
+          else
+            echo "mp4 is $SZ bytes, fine as is"
+          fi
       - name: Mix narration (if the skill ships a wav)
         run: |
           set -euo pipefail

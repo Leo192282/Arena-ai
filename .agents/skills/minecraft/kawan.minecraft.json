@@ -11,5 +11,6 @@
   "height": 1920,
   "background": "#5f8f52",
   "muted": true,
-  "capture": "document.getElementById('hfRoot')"
+  "capture": "document.getElementById('hfRoot')",
+  "note": "cues derived from narration word anchors"
 }
