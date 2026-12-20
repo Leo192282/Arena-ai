@@ -18,6 +18,19 @@
 3. readability: rain count 3200 -> 2300, opacity 0.55 -> 0.4, box pushed 4 studs away from the lens.
 4. detail: crowd bands added behind the plaza/storm close-ups (shots 7, 8, 13, 17, 42, 43, 49).
 
-## Pass 2
+## Pass 2 (2026-12-20)
 
-(to be filled after the second render: measured, visual, final, remaining weakest categories)
+- Measured: **79.4 / 100** (camera 46->67, arc 55->77, pacing 82->91, colour 79, detail 65, captions 88, sound 98).
+  Frame-change median 2.60 -> 3.85, near-still frames 16% -> 5%; brightness ratio 1.01 -> 0.83, warmth 1.08 -> 1.21.
+- Visual: **74** (golden coda and motion clearly better; storm close-ups still veiled by rain at t=100).
+- **Final: 77.8** (logged as lonceng-badai-p2). 7.2 below goal -> loop stays on.
+
+### Fixes applied for pass 3
+1. rain: count 2300 -> 1500, opacity 0.4 -> 0.3, streak length 13 -> 11.
+2. camera: drift +3 deg on every shot size (close 6, med 11, wide 12, whip 9).
+3. colour/arc: day look exposure 1.0 -> 1.1 with warm gain [1.05, 1.0, 0.95]; GOLDEN exposure 0.85 -> 0.92,
+   gain [1.13, 0.99, 0.85].
+
+## Pass 3
+
+(to be filled after the third render)
