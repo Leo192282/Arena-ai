@@ -12,5 +12,5 @@
   "background": "#5f8f52",
   "muted": true,
   "capture": "document.getElementById('hfRoot')",
-  "note": "annotated compress diagnostics"
+  "note": "x264 smoke + multi-attempt compress"
 }

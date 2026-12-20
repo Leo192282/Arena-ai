@@ -45,6 +45,13 @@ jobs:
             exit 1
           fi
           tail -5 /tmp/kit-setup.log
+          set +e
+          ffmpeg -nostdin -y -f lavfi -i testsrc=duration=1:size=320x240:rate=10 \
+            -c:v libx264 -preset ultrafast -pix_fmt yuv420p /tmp/x264test.mp4 > /tmp/x264test.log 2>&1
+          rc=$?
+          set -e
+          echo "::notice::x264 smoke test rc=$rc size=$(stat -c%s /tmp/x264test.mp4 2>/dev/null || echo missing)"
+          if [ "$rc" -ne 0 ]; then tail -10 /tmp/x264test.log | sed 's/^/::error::x264test: /'; fi
       - name: Render spec
         run: |
           set -euo pipefail
@@ -80,22 +87,33 @@ jobs:
           [ -n "${F:-}" ] || exit 0
           B="${F%.json}"
           V=".agents/skills/${S}/$B.mp4"
-          if [ ! -f "$V" ]; then echo "::notice::compress: no $V, nothing to do"; exit 0; fi
-          rm -rf .agents/kit/render /tmp/kit-setup.log || true
+          if [ ! -f "$V" ]; then echo "::notice::compress: no $V"; exit 0; fi
+          rm -rf .agents/kit/render || true
           SZ=$(stat -c%s "$V")
-          echo "::notice::compress: $V is $SZ bytes; disk: $(df -h / | tail -1 | awk '{print $4}') free"
-          if [ "$SZ" -le 90000000 ]; then echo "::notice::compress: under the limit, keeping as is"; exit 0; fi
-          set +e
-          ffmpeg -y -i "$V" -c:v libx264 -crf 26 -preset ultrafast -pix_fmt yuv420p \
-            -movflags +faststart "$V.small" 2>&1 | tail -25 | sed 's/^/::error::ffmpeg: /'
-          rc=${PIPESTATUS[0]}
-          set -e
-          if [ -s "$V.small" ]; then
-            mv "$V.small" "$V"
-            echo "::notice::compress: ok, now $(stat -c%s "$V") bytes (ffmpeg rc=$rc)"
-            exit 0
+          echo "::notice::compress: input $SZ bytes; disk $(df -h / | tail -1 | awk '{print $4}') free"
+          if [ "$SZ" -le 90000000 ]; then echo "::notice::compress: under limit, keeping"; exit 0; fi
+          rm -f "$V.small"
+          attempt() {  # attempt <label> <ffmpeg args...>
+            local label="$1"; shift
+            set +e
+            ffmpeg -nostdin -y -i "$V" "$@" > "/tmp/enc-$label.log" 2>&1
+            local rc=$?
+            set -e
+            if [ -s "$V.small" ]; then
+              echo "::notice::compress[$label]: ok rc=$rc -> $(stat -c%s "$V.small") bytes"
+              return 0
+            fi
+            echo "::error::compress[$label]: failed rc=$rc"
+            tail -8 "/tmp/enc-$label.log" | sed "s/^/::error::[$label] /"
+            return 1
+          }
+          if attempt x264 -c:v libx264 -crf 26 -preset ultrafast -threads 2 -pix_fmt yuv420p -movflags +faststart "$V.small"; then
+            mv "$V.small" "$V"; exit 0
           fi
-          echo "::error::compress failed: ffmpeg rc=$rc, no output file"
+          if attempt mpeg4 -c:v mpeg4 -qscale 3 -pix_fmt yuv420p "$V.small"; then
+            mv "$V.small" "$V"; exit 0
+          fi
+          echo "::error::compress: all attempts failed, mp4 stays $SZ bytes"
           exit 1
       - name: Mix narration (if the skill ships a wav)
         run: |
