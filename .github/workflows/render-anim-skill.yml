@@ -25,7 +25,18 @@ jobs:
         with:
           node-version: "22"
       - name: Kit setup (three.js, Playwright Chromium, GSAP, HyperFrames)
-        run: bash .agents/kit/setup.sh
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          bash .agents/kit/setup.sh 2>&1 | tee /tmp/kit-setup.log
+          RC=${PIPESTATUS[0]}
+          if [ "$RC" -ne 0 ]; then
+            tail -40 /tmp/kit-setup.log | sed 's/^/::error::setup: /'
+            exit "$RC"
+          fi
       - name: Render spec
         run: |
           set -euo pipefail
