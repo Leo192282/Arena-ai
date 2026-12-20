@@ -1,0 +1,39 @@
+name: Narasi Ardi Budi Obby
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ardi-audio/generate.py', '.github/workflows/ardi-audio.yml']
+permissions:
+  contents: write
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install edge-tts==7.4.2
+      - run: python ardi-audio/generate.py
+      - name: Save audio as Git blobs for retrieval
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python - <<'PY'
+          import base64,hashlib,json,os,pathlib,urllib.request
+          files=['budi-obby-ardi-lengkap.mp3','budi-obby-ardi-per-adegan.zip']; result=[]
+          for name in files:
+              data=(pathlib.Path('ardi-audio/out')/name).read_bytes()
+              body=json.dumps({'encoding':'base64','content':base64.b64encode(data).decode()}).encode()
+              req=urllib.request.Request('https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/git/blobs',data=body,method='POST',headers={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=120) as response: blob=json.load(response)['sha']
+              result.append({'name':name,'blob':blob,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()})
+          print('::notice title=Audio manifest::'+json.dumps(result,separators=(',',':')))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: narasi-ardi-budi-obby
+          path: |
+            ardi-audio/out/*.mp3
+            ardi-audio/out/*.zip
+            ardi-audio/out/DAFTAR-ADEGAN.txt
