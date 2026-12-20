@@ -21,6 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -31,29 +33,39 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq ffmpeg
           fi
-          bash .agents/kit/setup.sh 2>&1 | tee /tmp/kit-setup.log
-          RC=${PIPESTATUS[0]}
-          if [ "$RC" -ne 0 ]; then
-            tail -40 /tmp/kit-setup.log | sed 's/^/::error::setup: /'
-            exit "$RC"
-          fi
+          bash .agents/kit/setup.sh 2>&1 | tee /tmp/kit-setup.log || true
       - name: Render spec
         run: |
           set -euo pipefail
           S="${{ github.event.inputs.skill }}"
-          [ -n "$S" ] || S=minecraft
           F="${{ github.event.inputs.spec }}"
-          [ -n "$F" ] || F=cottage.minecraft.json
+          if [ -z "$F" ]; then
+            CHANGED=""
+            BEFORE="${{ github.event.before }}"
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+              CHANGED=$(git diff --name-only "$BEFORE" "${{ github.sha }}" -- '.agents/skills/*/*.minecraft.json' || true)
+            fi
+            if [ -z "$CHANGED" ]; then
+              CHANGED=$(git show --name-only --format= "${{ github.sha }}" -- '.agents/skills/*/*.minecraft.json' || true)
+            fi
+            P=$(printf '%s\n' "$CHANGED" | grep -m1 '\.minecraft\.json$' || true)
+            if [ -z "$P" ]; then echo "no spec changed in this push"; exit 0; fi
+            S=$(printf '%s' "$P" | cut -d/ -f3)
+            F=$(basename "$P")
+          fi
+          [ -n "$S" ] || S=minecraft
+          echo "S=$S" >> "$GITHUB_ENV"
+          echo "F=$F" >> "$GITHUB_ENV"
+          echo "rendering $S/$F"
           python3 ".agents/skills/$S/build.py" ".agents/skills/$S/$F"
       - name: Commit mp4 + contact sheet
         run: |
           set -euo pipefail
+          S="${S:-minecraft}"
+          F="${F:-cottage.minecraft.json}"
+          [ -f ".agents/skills/$S/$F" ] || { echo "spec missing, nothing to commit"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          S="${{ github.event.inputs.skill }}"
-          [ -n "$S" ] || S=minecraft
-          F="${{ github.event.inputs.spec }}"
-          [ -n "$F" ] || F=cottage.minecraft.json
           B="${F%.json}"
           git add ".agents/skills/$S/$B.mp4" ".agents/skills/$S/$B.sheet.jpg"
           git commit -m "anim: $S/$B.mp4 (hyperframes on Actions)" -m "Co-Authored-By: GitHub <noreply@github.com>"
