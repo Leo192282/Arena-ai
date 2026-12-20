@@ -1,0 +1,967 @@
+[
+  {
+    "text": "Di jendela",
+    "start": 0.15,
+    "words": [
+      0,
+      1
+    ],
+    "end": 0.73
+  },
+  {
+    "text": "pesawat,",
+    "start": 0.73,
+    "words": [
+      2
+    ],
+    "end": 1.83
+  },
+  {
+    "text": "ada lubang",
+    "start": 1.83,
+    "words": [
+      3,
+      4
+    ],
+    "end": 2.41
+  },
+  {
+    "text": "kecil sebesar",
+    "start": 2.41,
+    "words": [
+      5,
+      6
+    ],
+    "end": 3.14
+  },
+  {
+    "text": "ujung pena.",
+    "start": 3.14,
+    "words": [
+      7,
+      8
+    ],
+    "end": 4.31
+  },
+  {
+    "text": "Penumpang",
+    "start": 4.31,
+    "words": [
+      9
+    ],
+    "end": 4.75
+  },
+  {
+    "text": "di kursi",
+    "start": 4.75,
+    "words": [
+      10,
+      11
+    ],
+    "end": 5.2
+  },
+  {
+    "text": "itu",
+    "start": 5.2,
+    "words": [
+      12
+    ],
+    "end": 5.5
+  },
+  {
+    "text": "menemukannya,",
+    "start": 5.5,
+    "words": [
+      13
+    ],
+    "end": 6.83
+  },
+  {
+    "text": "dan langsung",
+    "start": 6.83,
+    "words": [
+      14,
+      15
+    ],
+    "end": 7.28
+  },
+  {
+    "text": "panik.",
+    "start": 7.28,
+    "words": [
+      16
+    ],
+    "end": 8.19
+  },
+  {
+    "text": "Dia mengira",
+    "start": 8.19,
+    "words": [
+      17,
+      18
+    ],
+    "end": 8.83
+  },
+  {
+    "text": "kacanya retak,",
+    "start": 8.83,
+    "words": [
+      19,
+      20
+    ],
+    "end": 10.1
+  },
+  {
+    "text": "dan udara",
+    "start": 10.1,
+    "words": [
+      21,
+      22
+    ],
+    "end": 10.75
+  },
+  {
+    "text": "akan tersedot",
+    "start": 10.75,
+    "words": [
+      23,
+      24
+    ],
+    "end": 11.65
+  },
+  {
+    "text": "keluar.",
+    "start": 11.65,
+    "words": [
+      25
+    ],
+    "end": 12.58
+  },
+  {
+    "text": "Dia menekan",
+    "start": 12.58,
+    "words": [
+      26,
+      27
+    ],
+    "end": 13.17
+  },
+  {
+    "text": "tombol,",
+    "start": 13.17,
+    "words": [
+      28
+    ],
+    "end": 13.61
+  },
+  {
+    "text": "memanggil",
+    "start": 13.61,
+    "words": [
+      29
+    ],
+    "end": 14.26
+  },
+  {
+    "text": "pramugari,",
+    "start": 14.26,
+    "words": [
+      30
+    ],
+    "end": 15.0
+  },
+  {
+    "text": "dan menunjuk",
+    "start": 15.0,
+    "words": [
+      31,
+      32
+    ],
+    "end": 15.86
+  },
+  {
+    "text": "jendela.",
+    "start": 15.86,
+    "words": [
+      33
+    ],
+    "end": 17.07
+  },
+  {
+    "text": "Tapi jendela",
+    "start": 17.07,
+    "words": [
+      34,
+      35
+    ],
+    "end": 17.71
+  },
+  {
+    "text": "pesawat bukan",
+    "start": 17.71,
+    "words": [
+      36,
+      37
+    ],
+    "end": 18.52
+  },
+  {
+    "text": "satu lapis",
+    "start": 18.52,
+    "words": [
+      38,
+      39
+    ],
+    "end": 19.03
+  },
+  {
+    "text": "kaca.",
+    "start": 19.03,
+    "words": [
+      40
+    ],
+    "end": 19.88
+  },
+  {
+    "text": "Ada tiga",
+    "start": 19.88,
+    "words": [
+      41,
+      42
+    ],
+    "end": 20.69
+  },
+  {
+    "text": "panel akrilik,",
+    "start": 20.69,
+    "words": [
+      43,
+      44
+    ],
+    "end": 22.22
+  },
+  {
+    "text": "dengan rongga",
+    "start": 22.22,
+    "words": [
+      45,
+      46
+    ],
+    "end": 23.03
+  },
+  {
+    "text": "tipis di",
+    "start": 23.03,
+    "words": [
+      47,
+      48
+    ],
+    "end": 23.64
+  },
+  {
+    "text": "antaranya.",
+    "start": 23.64,
+    "words": [
+      49
+    ],
+    "end": 25.62
+  },
+  {
+    "text": "Panel terluar,",
+    "start": 25.62,
+    "words": [
+      50,
+      51
+    ],
+    "end": 26.33
+  },
+  {
+    "text": "panel tengah,",
+    "start": 26.33,
+    "words": [
+      52,
+      53
+    ],
+    "end": 27.54
+  },
+  {
+    "text": "dan panel",
+    "start": 27.54,
+    "words": [
+      54,
+      55
+    ],
+    "end": 27.96
+  },
+  {
+    "text": "tipis yang",
+    "start": 27.96,
+    "words": [
+      56,
+      57
+    ],
+    "end": 28.39
+  },
+  {
+    "text": "kamu sentuh.",
+    "start": 28.39,
+    "words": [
+      58,
+      59
+    ],
+    "end": 29.6
+  },
+  {
+    "text": "Saat pesawat",
+    "start": 29.6,
+    "words": [
+      60,
+      61
+    ],
+    "end": 30.18
+  },
+  {
+    "text": "naik ke",
+    "start": 30.18,
+    "words": [
+      62,
+      63
+    ],
+    "end": 30.47
+  },
+  {
+    "text": "sebelas",
+    "start": 30.47,
+    "words": [
+      64
+    ],
+    "end": 30.91
+  },
+  {
+    "text": "kilometer,",
+    "start": 30.91,
+    "words": [
+      65
+    ],
+    "end": 32.05
+  },
+  {
+    "text": "udara di",
+    "start": 32.05,
+    "words": [
+      66,
+      67
+    ],
+    "end": 32.63
+  },
+  {
+    "text": "luar jadi",
+    "start": 32.63,
+    "words": [
+      68,
+      69
+    ],
+    "end": 33.07
+  },
+  {
+    "text": "sangat tipis.",
+    "start": 33.07,
+    "words": [
+      70,
+      71
+    ],
+    "end": 34.32
+  },
+  {
+    "text": "Suhunya bisa",
+    "start": 34.32,
+    "words": [
+      72,
+      73
+    ],
+    "end": 35.14
+  },
+  {
+    "text": "sampai minus",
+    "start": 35.14,
+    "words": [
+      74,
+      75
+    ],
+    "end": 35.79
+  },
+  {
+    "text": "lima puluh",
+    "start": 35.79,
+    "words": [
+      76,
+      77
+    ],
+    "end": 36.45
+  },
+  {
+    "text": "derajat.",
+    "start": 36.45,
+    "words": [
+      78
+    ],
+    "end": 37.59
+  },
+  {
+    "text": "Tekanan di",
+    "start": 37.59,
+    "words": [
+      79,
+      80
+    ],
+    "end": 38.21
+  },
+  {
+    "text": "dalam kabin",
+    "start": 38.21,
+    "words": [
+      81,
+      82
+    ],
+    "end": 38.83
+  },
+  {
+    "text": "dan di",
+    "start": 38.83,
+    "words": [
+      83,
+      84
+    ],
+    "end": 39.14
+  },
+  {
+    "text": "luar berbeda",
+    "start": 39.14,
+    "words": [
+      85,
+      86
+    ],
+    "end": 39.76
+  },
+  {
+    "text": "hampir delapan",
+    "start": 39.76,
+    "words": [
+      87,
+      88
+    ],
+    "end": 40.54
+  },
+  {
+    "text": "pon per",
+    "start": 40.54,
+    "words": [
+      89,
+      90
+    ],
+    "end": 40.85
+  },
+  {
+    "text": "inci.",
+    "start": 40.85,
+    "words": [
+      91
+    ],
+    "end": 41.81
+  },
+  {
+    "text": "Lubang kecil",
+    "start": 41.81,
+    "words": [
+      92,
+      93
+    ],
+    "end": 42.43
+  },
+  {
+    "text": "itu",
+    "start": 42.43,
+    "words": [
+      94
+    ],
+    "end": 42.83
+  },
+  {
+    "text": "menghubungkan",
+    "start": 42.83,
+    "words": [
+      95
+    ],
+    "end": 43.46
+  },
+  {
+    "text": "kabin dengan",
+    "start": 43.46,
+    "words": [
+      96,
+      97
+    ],
+    "end": 44.09
+  },
+  {
+    "text": "rongga",
+    "start": 44.09,
+    "words": [
+      98
+    ],
+    "end": 44.4
+  },
+  {
+    "text": "antarpanel.",
+    "start": 44.4,
+    "words": [
+      99
+    ],
+    "end": 45.61
+  },
+  {
+    "text": "Tekanan penuh",
+    "start": 45.61,
+    "words": [
+      100,
+      101
+    ],
+    "end": 46.48
+  },
+  {
+    "text": "pun jatuh",
+    "start": 46.48,
+    "words": [
+      102,
+      103
+    ],
+    "end": 47.01
+  },
+  {
+    "text": "ke panel",
+    "start": 47.01,
+    "words": [
+      104,
+      105
+    ],
+    "end": 47.53
+  },
+  {
+    "text": "paling luar,",
+    "start": 47.53,
+    "words": [
+      106,
+      107
+    ],
+    "end": 48.61
+  },
+  {
+    "text": "dan panel",
+    "start": 48.61,
+    "words": [
+      108,
+      109
+    ],
+    "end": 49.13
+  },
+  {
+    "text": "tengah menunggu",
+    "start": 49.13,
+    "words": [
+      110,
+      111
+    ],
+    "end": 50.45
+  },
+  {
+    "text": "jadi cadangan.",
+    "start": 50.45,
+    "words": [
+      112,
+      113
+    ],
+    "end": 51.84
+  },
+  {
+    "text": "Kalau panel",
+    "start": 51.84,
+    "words": [
+      114,
+      115
+    ],
+    "end": 52.21
+  },
+  {
+    "text": "luar gagal,",
+    "start": 52.21,
+    "words": [
+      116,
+      117
+    ],
+    "end": 52.59
+  },
+  {
+    "text": "panel tengah",
+    "start": 52.59,
+    "words": [
+      118,
+      119
+    ],
+    "end": 52.97
+  },
+  {
+    "text": "siap menahan",
+    "start": 52.97,
+    "words": [
+      120,
+      121
+    ],
+    "end": 53.35
+  },
+  {
+    "text": "kabin.",
+    "start": 53.35,
+    "words": [
+      122
+    ],
+    "end": 54.04
+  },
+  {
+    "text": "Lubang itu",
+    "start": 54.04,
+    "words": [
+      123,
+      124
+    ],
+    "end": 54.7
+  },
+  {
+    "text": "juga membuang",
+    "start": 54.7,
+    "words": [
+      125,
+      126
+    ],
+    "end": 55.37
+  },
+  {
+    "text": "uap air",
+    "start": 55.37,
+    "words": [
+      127,
+      128
+    ],
+    "end": 55.71
+  },
+  {
+    "text": "keluar dari",
+    "start": 55.71,
+    "words": [
+      129,
+      130
+    ],
+    "end": 56.37
+  },
+  {
+    "text": "rongga.",
+    "start": 56.37,
+    "words": [
+      131
+    ],
+    "end": 57.31
+  },
+  {
+    "text": "Tanpa jalur",
+    "start": 57.31,
+    "words": [
+      132,
+      133
+    ],
+    "end": 57.83
+  },
+  {
+    "text": "itu,",
+    "start": 57.83,
+    "words": [
+      134
+    ],
+    "end": 58.22
+  },
+  {
+    "text": "rongga jendela",
+    "start": 58.22,
+    "words": [
+      135,
+      136
+    ],
+    "end": 59.05
+  },
+  {
+    "text": "berembun,",
+    "start": 59.05,
+    "words": [
+      137
+    ],
+    "end": 59.57
+  },
+  {
+    "text": "lalu membeku",
+    "start": 59.57,
+    "words": [
+      138,
+      139
+    ],
+    "end": 60.71
+  },
+  {
+    "text": "menjadi es.",
+    "start": 60.71,
+    "words": [
+      140,
+      141
+    ],
+    "end": 61.88
+  },
+  {
+    "text": "Embun di",
+    "start": 61.88,
+    "words": [
+      142,
+      143
+    ],
+    "end": 62.32
+  },
+  {
+    "text": "dalam jendela",
+    "start": 62.32,
+    "words": [
+      144,
+      145
+    ],
+    "end": 63.06
+  },
+  {
+    "text": "bukan cuma",
+    "start": 63.06,
+    "words": [
+      146,
+      147
+    ],
+    "end": 63.65
+  },
+  {
+    "text": "mengganggu,",
+    "start": 63.65,
+    "words": [
+      148
+    ],
+    "end": 64.24
+  },
+  {
+    "text": "tapi menutup",
+    "start": 64.24,
+    "words": [
+      149,
+      150
+    ],
+    "end": 65.44
+  },
+  {
+    "text": "pandangan.",
+    "start": 65.44,
+    "words": [
+      151
+    ],
+    "end": 66.43
+  },
+  {
+    "text": "Smithsonian",
+    "start": 66.43,
+    "words": [
+      152
+    ],
+    "end": 67.18
+  },
+  {
+    "text": "dan Airbus",
+    "start": 67.18,
+    "words": [
+      153,
+      154
+    ],
+    "end": 67.93
+  },
+  {
+    "text": "menjelaskan",
+    "start": 67.93,
+    "words": [
+      155
+    ],
+    "end": 68.93
+  },
+  {
+    "text": "hal yang",
+    "start": 68.93,
+    "words": [
+      156,
+      157
+    ],
+    "end": 69.77
+  },
+  {
+    "text": "sama.",
+    "start": 69.77,
+    "words": [
+      158
+    ],
+    "end": 70.83
+  },
+  {
+    "text": "Lubang itu",
+    "start": 70.83,
+    "words": [
+      159,
+      160
+    ],
+    "end": 71.25
+  },
+  {
+    "text": "bernama bleed",
+    "start": 71.25,
+    "words": [
+      161,
+      162
+    ],
+    "end": 72.05
+  },
+  {
+    "text": "hole,",
+    "start": 72.05,
+    "words": [
+      163
+    ],
+    "end": 72.38
+  },
+  {
+    "text": "dan memang",
+    "start": 72.38,
+    "words": [
+      164,
+      165
+    ],
+    "end": 72.7
+  },
+  {
+    "text": "sengaja dibuat.",
+    "start": 72.7,
+    "words": [
+      166,
+      167
+    ],
+    "end": 73.75
+  },
+  {
+    "text": "Jadi kalau",
+    "start": 73.75,
+    "words": [
+      168,
+      169
+    ],
+    "end": 74.6
+  },
+  {
+    "text": "kamu melihatnya",
+    "start": 74.6,
+    "words": [
+      170,
+      171
+    ],
+    "end": 75.88
+  },
+  {
+    "text": "lagi,",
+    "start": 75.88,
+    "words": [
+      172
+    ],
+    "end": 77.04
+  },
+  {
+    "text": "jangan takut.",
+    "start": 77.04,
+    "words": [
+      173,
+      174
+    ],
+    "end": 78.59
+  },
+  {
+    "text": "Itu bukan",
+    "start": 78.59,
+    "words": [
+      175,
+      176
+    ],
+    "end": 78.96
+  },
+  {
+    "text": "kerusakan.",
+    "start": 78.96,
+    "words": [
+      177
+    ],
+    "end": 79.51
+  },
+  {
+    "text": "Itu bagian",
+    "start": 79.51,
+    "words": [
+      178,
+      179
+    ],
+    "end": 80.13
+  },
+  {
+    "text": "kecil yang",
+    "start": 80.13,
+    "words": [
+      180,
+      181
+    ],
+    "end": 80.59
+  },
+  {
+    "text": "menjaga",
+    "start": 80.59,
+    "words": [
+      182
+    ],
+    "end": 81.06
+  },
+  {
+    "text": "pandanganmu",
+    "start": 81.06,
+    "words": [
+      183
+    ],
+    "end": 81.68
+  },
+  {
+    "text": "tetap jernih",
+    "start": 81.68,
+    "words": [
+      184,
+      185
+    ],
+    "end": 82.3
+  },
+  {
+    "text": "di ketinggian.",
+    "start": 82.3,
+    "words": [
+      186,
+      187
+    ],
+    "end": 83.33
+  }
+]

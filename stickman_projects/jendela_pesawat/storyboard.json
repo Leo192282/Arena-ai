@@ -1,0 +1,116 @@
+{
+  "title": "lubang_jendela_pesawat",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "audio": "audio/narration.mp3",
+  "backend3d": "three",
+  "mode": "3d",
+  "defaultTransition": {
+    "type": "crossfade",
+    "dur": 0.32
+  },
+  "captionStyle": {
+    "y": 0.8,
+    "sizeRel": 0.066,
+    "weight": 800,
+    "strokeRel": 0.21,
+    "shadow": "rgba(0,0,0,0.5)",
+    "pop": 0.1,
+    "highlight": "#ffd23f"
+  },
+  "grade": {
+    "vignette": 0.3
+  },
+  "scenes": [
+    {
+      "id": "s00",
+      "start": 0,
+      "notes": "HOOK close-up lubang + judul",
+      "transition": {
+        "type": "cut"
+      }
+    },
+    {
+      "id": "s01",
+      "startAt": "Penumpang di kursi",
+      "notes": "Penumpang melihat lubang, panik",
+      "transition": {
+        "type": "dip",
+        "dur": 0.3
+      }
+    },
+    {
+      "id": "s02",
+      "startAt": "Dia menekan tombol",
+      "notes": "Panggil pramugari, tunjuk jendela",
+      "transition": {
+        "type": "dip",
+        "dur": 0.3
+      }
+    },
+    {
+      "id": "s03",
+      "startAt": "Tapi jendela pesawat",
+      "notes": "Tiga panel akrilik (exploded view)",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.35
+      }
+    },
+    {
+      "id": "s04",
+      "startAt": "Saat pesawat naik",
+      "notes": "Ketinggian: udara tipis & -50 °C",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.35
+      }
+    },
+    {
+      "id": "s05",
+      "startAt": "Tekanan di dalam kabin",
+      "notes": "Beda tekanan kabin vs luar",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.32
+      }
+    },
+    {
+      "id": "s06",
+      "startAt": "Lubang kecil itu menghubungkan",
+      "notes": "Lubang menyalurkan tekanan; panel luar memikul",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.32
+      }
+    },
+    {
+      "id": "s07",
+      "startAt": "Lubang itu juga membuang",
+      "notes": "Uap air dibuang; tanpa itu embun & es",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.3
+      }
+    },
+    {
+      "id": "s08",
+      "startAt": "Smithsonian dan Airbus",
+      "notes": "Ternyata bleed hole, sengaja dibuat",
+      "transition": {
+        "type": "dip",
+        "dur": 0.3
+      }
+    },
+    {
+      "id": "s09",
+      "startAt": "Jadi kalau kamu",
+      "notes": "Penutup + sumber + CTA komentar",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.4
+      }
+    }
+  ]
+}
