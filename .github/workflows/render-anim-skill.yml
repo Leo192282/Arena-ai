@@ -54,7 +54,7 @@ jobs:
           [ -n "$S" ] || S=minecraft
           F="${{ github.event.inputs.spec }}"
           [ -n "$F" ] || F=cottage.minecraft.json
-          B="${F%.minecraft.json}"
+          B="${F%.json}"
           git add ".agents/skills/$S/$B.mp4" ".agents/skills/$S/$B.sheet.jpg"
           git commit -m "anim: $S/$B.mp4 (hyperframes on Actions)" -m "Co-Authored-By: GitHub <noreply@github.com>"
           git pull --rebase origin "${{ github.ref_name }}"
