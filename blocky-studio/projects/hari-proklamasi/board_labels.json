@@ -1,0 +1,502 @@
+[
+ {
+  "n": 1,
+  "id": "01_000_wake",
+  "t": 0,
+  "dur": 1.67,
+  "line": "Aku terbangun di Jakarta,",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 2,
+  "id": "02_004_lookUp",
+  "t": 1.67,
+  "dur": 2.3,
+  "line": "tujuh belas Agustus seribu",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 3,
+  "id": "03_008_pointUp",
+  "t": 3.97,
+  "dur": 1.27,
+  "line": "sembilan ratus empat",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 4,
+  "id": "04_011_shrug",
+  "t": 5.23,
+  "dur": 1.4,
+  "line": "puluh lima.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 5,
+  "id": "05_013_study",
+  "t": 6.63,
+  "dur": 2,
+  "line": "Semalam aku belajar sejarah.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 6,
+  "id": "06_017_phone",
+  "t": 8.63,
+  "dur": 1.87,
+  "line": "Ponselku tinggal satu persen,",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 7,
+  "id": "07_021_phoneDown",
+  "t": 10.5,
+  "dur": 2.2,
+  "line": "lalu sinyalnya hilang total.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 8,
+  "id": "08_025_lookAround",
+  "t": 12.7,
+  "dur": 1.13,
+  "line": "Di jalan, semua orang",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 9,
+  "id": "09_029_wave",
+  "t": 13.83,
+  "dur": 1.9,
+  "line": "membawa kain merah putih.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 10,
+  "id": "10_033_pointUp",
+  "t": 15.73,
+  "dur": 1.4,
+  "line": "Aku langsung tahu:",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, whip-in, push-in 36 %"
+ },
+ {
+  "n": 11,
+  "id": "11_036_handUp",
+  "t": 17.13,
+  "dur": 2.03,
+  "line": "hari ini Proklamasi.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 12,
+  "id": "12_039_guide",
+  "t": 19.17,
+  "dur": 1.63,
+  "line": "Aku hafal tanggal, lokasi,",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 13,
+  "id": "13_043_pointUp",
+  "t": 20.8,
+  "dur": 0.7,
+  "line": "dan urutan",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 14,
+  "id": "14_045_shrug",
+  "t": 21.5,
+  "dur": 1.47,
+  "line": "acara itu.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 15,
+  "id": "15_047_guide",
+  "t": 22.97,
+  "dur": 1.3,
+  "line": "Tentu saja, aku langsung",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 16,
+  "id": "16_051_handUp",
+  "t": 24.27,
+  "dur": 1.77,
+  "line": "sok jadi pemandu dadakan.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 17,
+  "id": "17_055_listen",
+  "t": 26.03,
+  "dur": 1.1,
+  "line": "Seorang bapak bertanya,",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 18,
+  "id": "18_058_listen",
+  "t": 27.13,
+  "dur": 1.47,
+  "line": "“Pegangsaan Timur",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 19,
+  "id": "19_060_listen",
+  "t": 28.6,
+  "dur": 1.43,
+  "line": "lewat mana, Nak?”",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 20,
+  "id": "20_063_pointUp",
+  "t": 30.03,
+  "dur": 1.7,
+  "line": "“Tenang, aku tahu,” jawabku.",
+  "look": "DAY_COOL",
+  "set": "tabletPlaza",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 21,
+  "id": "21_067_guideWalk",
+  "t": 31.73,
+  "dur": 1.47,
+  "line": "Aku tidak",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium"
+ },
+ {
+  "n": 22,
+  "id": "22_069_stumble",
+  "t": 33.2,
+  "dur": 0.87,
+  "line": "sengaja mengantar",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 23,
+  "id": "23_071_arrive",
+  "t": 34.07,
+  "dur": 1.87,
+  "line": "rombongan ke dapur utama.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 24,
+  "id": "24_075_shrug",
+  "t": 35.93,
+  "dur": 2.63,
+  "line": "Sejarah bukan petunjuk arah.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 25,
+  "id": "25_079_lookAround",
+  "t": 38.57,
+  "dur": 1.53,
+  "line": "Di halaman kecil, orang-orang",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "wide, push-in 16 %"
+ },
+ {
+  "n": 26,
+  "id": "26_083_pointUp",
+  "t": 40.1,
+  "dur": 2.03,
+  "line": "menyiapkan bendera dan catatan.",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 27,
+  "id": "27_087_phoneUp",
+  "t": 42.13,
+  "dur": 0.73,
+  "line": "Ponselku kuangkat,",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 28,
+  "id": "28_089_handUp",
+  "t": 42.87,
+  "dur": 1.13,
+  "line": "pura-pura jadi",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 29,
+  "id": "29_091_phoneUp",
+  "t": 44,
+  "dur": 1.43,
+  "line": "mikrofon sungguhan.",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 30,
+  "id": "30_093_phoneDead",
+  "t": 45.43,
+  "dur": 1.9,
+  "line": "Layarnya mati total, tapi aku",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 31,
+  "id": "31_098_keepTalking",
+  "t": 47.33,
+  "dur": 1.83,
+  "line": "tetap sok siaran langsung.",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 32,
+  "id": "32_102_radioLook",
+  "t": 49.17,
+  "dur": 1.2,
+  "line": "Bapak itu malah mengira",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 33,
+  "id": "33_106_pointUp",
+  "t": 50.37,
+  "dur": 1.77,
+  "line": "aku wartawan radio sungguhan.",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 34,
+  "id": "34_110_gust",
+  "t": 52.13,
+  "dur": 1.9,
+  "line": "Tiba-tiba angin menyambar catatanku,",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "medium, whip-in, push-in 36 %, shake"
+ },
+ {
+  "n": 35,
+  "id": "35_114_lookUp",
+  "t": 54.03,
+  "dur": 1.43,
+  "line": "bendera ikut bergoyang, dan",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 36,
+  "id": "36_118_runA",
+  "t": 55.47,
+  "dur": 1.87,
+  "line": "aku malah mengejar lembaran paling",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "medium"
+ },
+ {
+  "n": 37,
+  "id": "37_123_runB",
+  "t": 57.33,
+  "dur": 1.67,
+  "line": "kecil sampai ujung halaman.",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "medium"
+ },
+ {
+  "n": 38,
+  "id": "38_127_runC",
+  "t": 59,
+  "dur": 1.53,
+  "line": "Semua orang berlari.",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "wide, whip-in, push-in 27 %, shake"
+ },
+ {
+  "n": 39,
+  "id": "39_130_catch",
+  "t": 60.53,
+  "dur": 1.47,
+  "line": "Entah bagaimana, aku menangkap",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 40,
+  "id": "40_134_holdPaper",
+  "t": 62,
+  "dur": 1.83,
+  "line": "ujung catatanku sebelum jatuh.",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 41,
+  "id": "41_138_paperDuo",
+  "t": 63.83,
+  "dur": 1.7,
+  "line": "Dito memegang sisi satunya.",
+  "look": "PEACH_HIGHKEY",
+  "set": "waterCourtyard",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 42,
+  "id": "42_142_runToStage",
+  "t": 65.53,
+  "dur": 1.6,
+  "line": "Kami lanjut ke halaman utama.",
+  "look": "FIRE_WARM",
+  "set": "fireCourtyard",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 43,
+  "id": "43_147_ceremony",
+  "t": 67.13,
+  "dur": 1.9,
+  "line": "Naskah dibacakan, Merah",
+  "look": "FIRE_WARM",
+  "set": "fireCourtyard",
+  "camera": "wide, whip-in, push-in 27 %"
+ },
+ {
+  "n": 44,
+  "id": "44_150_lookUp",
+  "t": 69.03,
+  "dur": 0.93,
+  "line": "Putih naik, semua",
+  "look": "FIRE_WARM",
+  "set": "fireCourtyard",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 45,
+  "id": "45_153_cheer",
+  "t": 69.97,
+  "dur": 1.47,
+  "line": "berseru, “Merdeka!”",
+  "look": "FIRE_WARM",
+  "set": "fireCourtyard",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 46,
+  "id": "46_155_cheer",
+  "t": 71.43,
+  "dur": 1.57,
+  "line": "Aku ikut berseru.",
+  "look": "FIRE_WARM",
+  "set": "fireCourtyard",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 47,
+  "id": "47_158_alarm",
+  "t": 73,
+  "dur": 1.77,
+  "line": "Alarmku berbunyi, “Kuis",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 14 %"
+ },
+ {
+  "n": 48,
+  "id": "48_161_wakeAgain",
+  "t": 74.77,
+  "dur": 2.1,
+  "line": "sejarah, jam tujuh.”",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 49,
+  "id": "49_164_darkAgain",
+  "t": 76.87,
+  "dur": 2.3,
+  "line": "Lalu semuanya gelap lagi,",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 50,
+  "id": "50_168_cliffhanger",
+  "t": 79.17,
+  "dur": 1.77,
+  "line": "dan aku...",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ }
+]
