@@ -36,3 +36,20 @@ opening lebih kuat, variasi adegan, efek suara + musik, subtitle lebih tegas, en
 ## Catatan
 - Jendela kantor (s07) masih dekorasi datar; kereta di luar hanya bayangan yang lewat di luar dinding.
 - Beberapa wide shot rel masih terasa polos (bukaan langit besar) — bisa ditambah bukit/pohon bila diminta.
+
+## Cara reproduksi audio akhir
+```bash
+source ~/.local/share/sa-sandbox/env.sh
+python3 stickman_projects/rel_kereta/tools/audio_bed.py stickman_projects/rel_kereta   # → audio/mix.wav
+ffmpeg -i exports/<render>.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -t 91.667 out.mp4
+```
+`audio/mix.wav` tidak di-commit (turunan, 8,8 MB) — dibuat ulang oleh skrip di atas (butuh numpy).
+
+## Hasil akhir
+`exports/celah_dua_milimeter_720p_v6.mp4` — 91,6 dtk, 720×1280, 27 MB, AAC 48 kHz.
+QC: hanya WARN `pix_fmt yuvj420p` (sama seperti ekspor sebelumnya).
+
+## Kekurangan yang masih ada
+- Shot detail sambungan rel di s05/s06 masih dominan rel lurus; lengkungan 13° terbaca tipis dari kamera rendah.
+- Wide shot langit masih polos (bukit saja).
+- Emoji tidak dipakai di teks layar (font headless tidak punya glyph) — CTA memakai "KOMENTAR DI BAWAH!".
