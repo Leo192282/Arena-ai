@@ -1,0 +1,35 @@
+{
+  "name": "Contoh Game Android (APK)",
+  "target": "apk",
+  "instructions": "Salin file ini, isi 'file' dengan path asli di dalam APK (lihat hasil 'unpack'), ganti find/replace dengan pola asli, lalu: python3 gdx.py apply game.apk --profile game.cheats.json. Setelah pack, APK wajib di-sign ulang (apksigner). Untuk game offline/single-player saja.",
+  "patches": [
+    {
+      "id": "always_return_one",
+      "type": "pattern",
+      "enabled": false,
+      "description": "Contoh ARM32: 'mov r0,#0; bx lr' (return 0 = gagal/kurang) diubah jadi 'mov r0,#1' (return 1 = sukses/tambah). Ganti dengan pola fungsi asli game-mu — periksa juga arsitektur (arm64 pakai pola AArch64).",
+      "file": "lib/armeabi-v7a/libnative.so",
+      "find": "00 A0 E3 1E FF 2F E1",
+      "replace": "01 A0 E3 1E FF 2F E1",
+      "occurrence": 0
+    },
+    {
+      "id": "open_cheat_string",
+      "type": "string",
+      "enabled": false,
+      "description": "Contoh: buka kunci flag cheat di classes.dex ('cheats_locked' -> 'cheats_open__', panjang sama).",
+      "file": "classes.dex",
+      "find": "cheats_locked",
+      "replace": "cheats_open__",
+      "encoding": "ascii"
+    },
+    {
+      "id": "drop_cheat_payload",
+      "type": "entry",
+      "enabled": false,
+      "description": "Contoh: sisipkan/mengganti file di dalam APK dari payload di samping file profil ini.",
+      "file": "assets/cheats.txt",
+      "source": "payloads/cheats.txt"
+    }
+  ]
+}

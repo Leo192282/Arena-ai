@@ -1,0 +1,35 @@
+{
+  "name": "Contoh Game PC (EXE)",
+  "target": "exe",
+  "instructions": "Salin file ini (mis. mygame.cheats.json), ganti find/replace dengan pola asli game-mu, lalu: python3 gdx.py apply mygame.exe --profile mygame.cheats.json. Pakai 'strings' atau 'inspect' untuk memahami file, dan Cheat Engine untuk mencari nilai/offset. Untuk game offline/single-player saja.",
+  "patches": [
+    {
+      "id": "unlimited_ammo",
+      "type": "pattern",
+      "enabled": false,
+      "description": "Contoh: instruksi 'kurangi amunisi 1' diubah jadi 'tambah amunisi 99' (sub -> add). Ganti dengan pola instruksi asli dari game-mu.",
+      "find": "8B 45 08 83 E8 01 89 45 08",
+      "replace": "8B 45 08 83 C0 63 89 45 08",
+      "occurrence": 0
+    },
+    {
+      "id": "unlock_godmode_flag",
+      "type": "string",
+      "enabled": false,
+      "description": "Contoh: status string 'GODMODE_OFF' menjadi 'GODMODE_ON_' (panjang identik, aman in-place).",
+      "find": "GODMODE_OFF",
+      "replace": "GODMODE_ON_",
+      "encoding": "ascii"
+    },
+    {
+      "id": "max_coins_value",
+      "type": "value",
+      "enabled": false,
+      "description": "Contoh: timpa uint32 di section .data+0x10 menjadi 999999. Offset asli dicari lewat Cheat Engine (Value type: 4 Bytes).",
+      "offset": ".data+0x10",
+      "width": 4,
+      "value": "0x000F423F",
+      "endian": "little"
+    }
+  ]
+}
