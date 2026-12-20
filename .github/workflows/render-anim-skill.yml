@@ -93,28 +93,42 @@ jobs:
           echo "::notice::compress: input $SZ bytes; disk $(df -h / | tail -1 | awk '{print $4}') free"
           if [ "$SZ" -le 90000000 ]; then echo "::notice::compress: under limit, keeping"; exit 0; fi
           SMALL="${V%.mp4}.small.mp4"
+          LIMIT=95000000
+          rm -f "$SMALL" ffmpeg2pass-0.log*
+          # attempt 1: two-pass 11 Mbps (size guaranteed ~= 85 MB for 61.5 s)
+          set +e
+          ffmpeg -nostdin -y -i "$V" -c:v libx264 -b:v 11M -preset medium -threads 2 \
+            -pix_fmt yuv420p -pass 1 -an -f null /dev/null > /tmp/p1.log 2>&1
+          r1=$?
+          ffmpeg -nostdin -y -i "$V" -c:v libx264 -b:v 11M -preset medium -threads 2 \
+            -pix_fmt yuv420p -pass 2 -movflags +faststart "$SMALL" > /tmp/p2.log 2>&1
+          r2=$?
+          set -e
+          SZ2=$(stat -c%s "$SMALL" 2>/dev/null || echo 0)
+          if [ "$SZ2" -gt 0 ] && [ "$SZ2" -le "$LIMIT" ]; then
+            mv "$SMALL" "$V"
+            echo "::notice::compress[2pass11M]: ok ($r1/$r2) -> $SZ2 bytes"
+            rm -f ffmpeg2pass-0.log*
+            exit 0
+          fi
+          echo "::error::compress[2pass11M]: r1=$r1 r2=$r2 out=$SZ2"
+          tail -6 /tmp/p2.log | sed 's/^/::error::[2pass] /'
+          rm -f "$SMALL" ffmpeg2pass-0.log*
+          # attempt 2: crf 30 medium, accept only under the limit
+          set +e
+          ffmpeg -nostdin -y -i "$V" -c:v libx264 -crf 30 -preset medium -threads 2 \
+            -pix_fmt yuv420p -movflags +faststart "$SMALL" > /tmp/c30.log 2>&1
+          rc=$?
+          set -e
+          SZ2=$(stat -c%s "$SMALL" 2>/dev/null || echo 0)
+          if [ "$SZ2" -gt 0 ] && [ "$SZ2" -le "$LIMIT" ]; then
+            mv "$SMALL" "$V"
+            echo "::notice::compress[crf30]: ok rc=$rc -> $SZ2 bytes"
+            exit 0
+          fi
+          echo "::error::compress[crf30]: rc=$rc out=$SZ2 (limit $LIMIT)"
+          tail -6 /tmp/c30.log | sed 's/^/::error::[crf30] /'
           rm -f "$SMALL"
-          attempt() {  # attempt <label> <ffmpeg args...>
-            local label="$1"; shift
-            set +e
-            ffmpeg -nostdin -y -i "$V" -f mp4 "$@" "$SMALL" > "/tmp/enc-$label.log" 2>&1
-            local rc=$?
-            set -e
-            if [ -s "$SMALL" ]; then
-              echo "::notice::compress[$label]: ok rc=$rc -> $(stat -c%s "$SMALL") bytes"
-              return 0
-            fi
-            echo "::error::compress[$label]: failed rc=$rc"
-            tail -8 "/tmp/enc-$label.log" | sed "s/^/::error::[$label] /"
-            return 1
-          }
-          if attempt x264 -c:v libx264 -crf 26 -preset ultrafast -threads 2 -pix_fmt yuv420p -movflags +faststart; then
-            mv "$SMALL" "$V"; exit 0
-          fi
-          if attempt mpeg4 -c:v mpeg4 -qscale 3 -pix_fmt yuv420p; then
-            mv "$SMALL" "$V"; exit 0
-          fi
-          echo "::error::compress: all attempts failed, mp4 stays $SZ bytes"
           exit 1
       - name: Mix narration (if the skill ships a wav)
         run: |

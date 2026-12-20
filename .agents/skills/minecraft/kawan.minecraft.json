@@ -12,5 +12,5 @@
   "background": "#5f8f52",
   "muted": true,
   "capture": "document.getElementById('hfRoot')",
-  "note": "compress output uses standard .mp4 extension"
+  "note": "two-pass 11Mbps compress with size gate"
 }
