@@ -39,17 +39,35 @@ file asli selalu di-backup.
 - Opsional untuk build EXE: `pyinstaller` (otomatis di-install oleh script build)
 - Opsional untuk signing APK: Android SDK build-tools (`zipalign`, `apksigner`)
 
-### Build EXE (Windows)
+### EXE Windows (native, tanpa Python)
+
+**`dist/GDX-Toolbox.exe`** — build native C (383 KB, satu file, x64).
+Cukup unduh dan jalankan; tidak butuh Python terpasang.
+
+```bat
+GDX-Toolbox.exe unpack game.apk
+GDX-Toolbox.exe apply game.exe --profile game.cheats.json
+```
+
+Build ulang dari source (opsional, butuh [Zig](https://ziglang.org) atau MinGW):
+
+```bash
+cd gdx-toolbox/native
+make windows        # -> ../dist/GDX-Toolbox.exe   (cross-compile via zig)
+make                # -> gdx (biner Linux, untuk test)
+make test           # -> suite test native
+```
+
+Sumber native: `native/` (C11 + miniz + cJSON, sudah termasuk di `native/deps/`).
+
+### Build EXE via PyInstaller (alternatif, butuh Python)
 
 ```bat
 cd gdx-toolbox
-build_exe.bat
+build_exe.bat       # -> dist\GDX-Toolbox.exe (one-file, bundel Python)
 ```
 
-Hasilnya: **`dist\GDX-Toolbox.exe`** (one-file, bisa dijalankan tanpa Python).
-Semua perintah di bawah berlaku sama, cukup ganti `python3 gdx.py` dengan `GDX-Toolbox.exe`.
-
-### Build biner (Linux/macOS)
+### Build biner PyInstaller (Linux/macOS)
 
 ```bash
 cd gdx-toolbox

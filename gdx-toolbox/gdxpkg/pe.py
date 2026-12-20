@@ -209,7 +209,7 @@ def _parse_exports(data, dirs, sections):
     if off is None or off + 40 > len(data):
         return {"name": None, "count": 0, "funcs": []}
     (_chr, _ts, _maj, _min, name_rva, _base, nfunc, nnames,
-     _addr_rva, names_rva, ords_rva) = struct.unpack_from("<IHHIIIIIII", data, off)
+     _addr_rva, names_rva, ords_rva) = struct.unpack_from("<IIHHIIIIIII", data, off)
     dll_off = rva_to_offset(sections, name_rva)
     dll_name = _cstr(data, dll_off)
     funcs = []
