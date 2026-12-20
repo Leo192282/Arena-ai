@@ -1,0 +1,50 @@
+name: Render animation skill
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: "skill folder under .agents/skills"
+        required: true
+        default: "minecraft"
+      spec:
+        description: "spec file inside the skill folder"
+        required: true
+        default: "cottage.minecraft.json"
+  push:
+    paths:
+      - ".agents/skills/*/*.minecraft.json"
+      - ".github/workflows/render-anim-skill.yml"
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Kit setup (three.js, Playwright Chromium, GSAP, HyperFrames)
+        run: bash .agents/kit/setup.sh
+      - name: Render spec
+        run: |
+          set -euo pipefail
+          S="${{ github.event.inputs.skill }}"
+          [ -n "$S" ] || S=minecraft
+          F="${{ github.event.inputs.spec }}"
+          [ -n "$F" ] || F=cottage.minecraft.json
+          python3 ".agents/skills/$S/build.py" ".agents/skills/$S/$F"
+      - name: Commit mp4 + contact sheet
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          S="${{ github.event.inputs.skill }}"
+          [ -n "$S" ] || S=minecraft
+          F="${{ github.event.inputs.spec }}"
+          [ -n "$F" ] || F=cottage.minecraft.json
+          B="${F%.minecraft.json}"
+          git add ".agents/skills/$S/$B.mp4" ".agents/skills/$S/$B.sheet.jpg"
+          git commit -m "anim: $S/$B.mp4 (hyperframes on Actions)" -m "Co-Authored-By: GitHub <noreply@github.com>"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:refs/heads/${{ github.ref_name }}"
