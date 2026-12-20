@@ -1,3 +1,4 @@
+import { BEATS as b, local } from './lib/beats.js';
 // S04 — Di ketinggian 11 km: udara luar sangat tipis dan dingin (−50 °C).
 // Adegan ilustrasi penuh di kanvas (silhouette pesawat + HUD ketinggian).
 export const meta = {
@@ -5,6 +6,8 @@ export const meta = {
   world: { sky: { top: '#050f1c', bottom: '#0a1b2b' }, ambient: 0.5, sunDir: [0.4, 0.6, 0.4], lightColor: '#9fc4e4', shadow: 0 },
   grade: { vignette: 0.34, tint: '#7fb0d8', amount: 0.06 },
 };
+
+const START = 29.47;
 
 export default function (S) {
   const { cam, at, duration } = S;
@@ -160,7 +163,7 @@ export default function (S) {
       txt(Wd * 0.5, ly + H * 0.026, 'udara di luar sangat tipis', '#cfe9ff', 0.023, 'center', 600);
 
       // badge suhu
-      const tp = S.prog(t, at('minus') - 0.5, at('minus') + 0.7);
+      const tp = S.prog(t, local(b.minus, START) - 0.5, local(b.minus, START) + 0.7);
       if (tp > 0) {
         ctx.save();
         ctx.globalAlpha = tp;

@@ -5,7 +5,7 @@
 **Sumber fakta** Smithsonian (howthingsfly.si.edu) & Airbus — bleed hole di panel tengah, tiga panel akrilik, ±8 psi, −50 °C, fungsi buang uap air.
 
 ## Hasil
-- `exports/lubang_jendela_pesawat_720p_final.mp4` — versi final (video + audio bed lengkap).
+- `exports/lubang_jendela_pesawat_720p_v4final.mp4` — versi final (video + audio bed lengkap).
 
 ## Struktur 10 adegan
 | # | Waktu | Isi |
@@ -43,3 +43,28 @@ ffmpeg -y -i exports/lubang_jendela_pesawat_720p_final.mp4 -i audio/mix.wav \
 3. Latar kabin abu-abu polos, tanpa detail kursi penumpang lain, bagasi, atau cahaya jendela yang jatuh ke wajah.
 4. Inset "BLEED HOLE" hanya muncul di s08; hook s00 tidak punya penanda lubang serupa.
 5. Belum ada gerakan tangan benar-benar menyentuh kaca (hanya `reach` mendekat).
+
+
+## Revisi v2 (menanggapi catatan penilai 7,5/10)
+1. **Hook 3 detik**: band kuning "PERNAH LIHAT LUBANG KECIL INI?" di 0–1,8 dtk, lalu
+   "JANGAN SALAH KIRA / LUBANG INI MENYELAMATKAN JENDELA", kamera snap-zoom lalu menutup
+   ke lubang dengan cincin kuning berdenyut.
+2. **Gerak karakter**: pose berganti tiap 1–1,5 dtk di s01/s02/s08/s09
+   (think → pointUp → scared → surprised → handsHips → shrug → cheer → wave) + `turn` + `face`.
+3. **Diagram tidak monoton**: adegan diagram kini punya zoom/fokus bertahap
+   (`zoom`, `focus` di `drawSection`) dan chevron aliran udara bergerak.
+4. **Zoom + aliran udara**: s03 ditutup dengan zoom ke panel tengah + aliran masuk;
+   s06/s07 dorong pelan; panah tekanan tetap ada di s05.
+5. **CTA komentar diperbesar**: kotak kuning "BARU TAHU FUNGSINYA? / TULIS DI KOMENTAR"
+   di 8 detik terakhir (bukan teks kecil lagi).
+6. **Klarifikasi fakta** (sesuai catatan): lubang hanya **menyamakan tekanan kabin dengan
+   rongga antarpanel**, bukan membuang udara kabin ke luar — ditulis eksplisit di catatan
+   diagram s06/s07.
+
+### Perbaikan teknis pendukung
+- `scenes/lib/beats.js`: waktu absolut titik narasi (hasil snap jeda napas). Semua cue
+  (`at(...)`) diganti `local(b.<titik>, START)` supaya tidak telat ~2 dtk seperti timing
+  kata "estimated".
+- `drawSection` sekarang punya `zoom`, `focus`, `note`, `badge`, tinggi panel diklem
+  (0,235–0,70 H) agar tidak menabrak area subtitle.
+- Font overlay wajib menyertakan `Poppins` (lihat catatan di atas).

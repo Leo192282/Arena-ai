@@ -134,11 +134,13 @@ def main() -> None:
     dur = len(narration) / SR
 
     def w(text: str, nth: int = 1) -> float:
-        c = 0
-        for x in words:
-            if x["text"].lower().strip(".,!?") == text and (c := c + 1) == nth:
-                return float(x["start"])
-        return 0.0
+        """Waktu absolut titik narasi (diselaraskan manual, lebih akurat daripada 'estimated')."""
+        beats = {
+            "panel": 20.30, "tekanan": 37.90, "delapan": 39.30, "menghubungkan": 43.30,
+            "membuang": 54.70, "membeku": 60.70, "embun": 62.20, "bleed": 71.70,
+            "sengaja": 73.20, "kerusakan": 78.90, "jernih": 80.40,
+        }
+        return beats.get(text, 0.0)
 
     total = int((dur + 1.6) * SR)
     mix = np.zeros(total, dtype=np.float32)
@@ -163,12 +165,12 @@ def main() -> None:
     for t in (4.31, 12.58, 16.93, 29.47, 37.47, 41.70, 53.93, 66.30, 73.63):
         add(mix, whoosh(0.55, 0.30), max(0.0, t - 0.28), 0.9)
 
-    add(mix, ding((1046, 1568), 1.2, 0.34), w("panel", 1) - 0.1, 1.0)      # tiga panel muncul
-    add(mix, boom(1.8, 0.42), w("tekanan", 1) - 0.15, 1.0)                 # beda tekanan
-    add(mix, airflow(2.6, 0.34), w("menghubungkan") - 0.1, 1.0)            # udara lewat lubang
-    add(mix, shimmer(2.4, 0.16), w("membeku") - 0.3, 1.0)                  # embun membeku
-    add(mix, ding((1318, 1975), 1.4, 0.30), w("bleed") - 0.05, 1.0)        # terungkap: bleed hole
-    add(mix, ding((880, 1318), 1.6, 0.22), w("kerusakan") + 0.1, 1.0)      # penutup
+    add(mix, ding((1046, 1568), 1.2, 0.32), 19.95, 1.0)      # tiga panel muncul
+    add(mix, boom(1.8, 0.40), 37.75, 1.0)                 # beda tekanan
+    add(mix, airflow(2.6, 0.32), 43.20, 1.0)            # udara lewat lubang
+    add(mix, shimmer(2.4, 0.16), 60.40, 1.0)                  # embun membeku
+    add(mix, ding((1318, 1975), 1.4, 0.30), 71.60, 1.0)        # terungkap: bleed hole
+    add(mix, ding((880, 1318), 1.6, 0.22), 79.00, 1.0)      # penutup
 
     # normalisasi + batas
     peak = float(np.max(np.abs(mix))) or 1.0
