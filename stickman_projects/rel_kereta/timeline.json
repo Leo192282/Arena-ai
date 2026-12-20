@@ -1,0 +1,108 @@
+{
+  "title": "rel_kereta",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "width": 720,
+  "height": 1280,
+  "duration": 66.2,
+  "totalFrames": 1986,
+  "audio": "audio/narration.mp3",
+  "words": "words.json",
+  "captions": "captions.json",
+  "captionStyle": {
+    "y": 0.74
+  },
+  "grade": {
+    "vignette": 0.3
+  },
+  "backend3d": "three",
+  "timingSource": "estimated",
+  "scenes": [
+    {
+      "id": "s01",
+      "file": "scenes/s01.js",
+      "start": 0.0,
+      "mode": "3d",
+      "transition": {
+        "type": "cut"
+      },
+      "notes": "HOOK — celah dua milimeter, mandor marah",
+      "end": 10.1,
+      "startFrame": 0,
+      "endFrame": 303
+    },
+    {
+      "id": "s02",
+      "file": "scenes/s02.js",
+      "start": 10.1,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.26,
+        "dir": "right"
+      },
+      "notes": "pekerja menertawakan",
+      "end": 19.233333333333334,
+      "startFrame": 303,
+      "endFrame": 577
+    },
+    {
+      "id": "s03",
+      "file": "scenes/s03.js",
+      "start": 19.233333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.4
+      },
+      "notes": "malam: dibongkar mandor, pagi: dibuat lagi",
+      "end": 25.4,
+      "startFrame": 577,
+      "endFrame": 762
+    },
+    {
+      "id": "s04",
+      "file": "scenes/s04.js",
+      "start": 25.4,
+      "mode": "3d",
+      "transition": {
+        "type": "flash",
+        "dur": 0.3
+      },
+      "notes": "siang membara, rel melengkung, gerbong keluar jalur",
+      "end": 39.56666666666667,
+      "startFrame": 762,
+      "endFrame": 1187
+    },
+    {
+      "id": "s05",
+      "file": "scenes/s05.js",
+      "start": 39.56666666666667,
+      "mode": "3d",
+      "transition": {
+        "type": "dip",
+        "dur": 0.4
+      },
+      "notes": "penjelasan: baja memuai, dua milimeter = ruang",
+      "end": 55.733333333333334,
+      "startFrame": 1187,
+      "endFrame": 1672
+    },
+    {
+      "id": "s06",
+      "file": "scenes/s06.js",
+      "start": 55.733333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.3,
+        "dir": "up"
+      },
+      "notes": "kantor: bukan dipecat; penutup celah kecil",
+      "end": 66.2,
+      "startFrame": 1672,
+      "endFrame": 1986
+    }
+  ]
+}
