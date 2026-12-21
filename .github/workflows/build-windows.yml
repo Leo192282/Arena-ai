@@ -1,0 +1,59 @@
+name: Build Windows executable
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Package APK Dumper for Windows
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install build tools
+        run: python -m pip install --upgrade pip pyinstaller==6.16.0
+
+      - name: Run tests
+        shell: pwsh
+        run: python -m unittest discover -s tests -v
+
+      - name: Build GUI executable
+        run: >-
+          pyinstaller --noconfirm --clean --onefile --noconsole
+          --name APK-Dumper src/apk_dumper.py
+
+      - name: Build CLI executable
+        run: >-
+          pyinstaller --noconfirm --clean --onefile --console
+          --name APK-Dumper-CLI src/apk_dumper.py
+
+      - name: Add usage notes
+        shell: pwsh
+        run: Copy-Item README.md dist/README.md
+
+      - name: Create ZIP package
+        shell: pwsh
+        run: Compress-Archive -Path dist/APK-Dumper.exe, dist/APK-Dumper-CLI.exe, dist/README.md -DestinationPath dist/APK-Dumper-Windows.zip
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: APK-Dumper-Windows
+          path: |
+            dist/APK-Dumper.exe
+            dist/APK-Dumper-CLI.exe
+            dist/APK-Dumper-Windows.zip
+          if-no-files-found: error
+          retention-days: 30
