@@ -9,7 +9,7 @@ on:
       - "v*"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -59,3 +59,28 @@ jobs:
             dist/APK-Dumper-Windows.zip
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish direct download release
+        if: github.ref == 'refs/heads/arena/c92e5c7a-arena-ai'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $release = gh release view v1.0.0 --repo $env:GITHUB_REPOSITORY 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create v1.0.0 `
+              dist/APK-Dumper.exe `
+              dist/APK-Dumper-CLI.exe `
+              dist/APK-Dumper-Windows.zip `
+              --repo $env:GITHUB_REPOSITORY `
+              --target $env:GITHUB_SHA `
+              --title "APK Dumper v1.0.0" `
+              --notes-file README.md
+          } else {
+            gh release upload v1.0.0 `
+              dist/APK-Dumper.exe `
+              dist/APK-Dumper-CLI.exe `
+              dist/APK-Dumper-Windows.zip `
+              --repo $env:GITHUB_REPOSITORY `
+              --clobber
+          }
