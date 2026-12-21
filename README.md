@@ -17,6 +17,9 @@ Paket ZIP dan versi command-line juga tersedia di halaman [Releases](https://git
 3. Pilih folder output, atau gunakan folder yang disarankan otomatis.
 4. Klik **Mulai bongkar**.
 5. Untuk XAPK/APKS/APKM, APK yang ada di dalam container akan dibongkar ke subfolder `_apk_contents`.
+6. Panel **Analisis & laporan** otomatis membuat `coin-diamond-report.json`.
+
+Menu **Analisis** juga menyediakan tombol untuk membuat ulang laporan atau membuka folder hasil. Laporan berisi kandidat lokasi berdasarkan nama file dan string yang terlihat, misalnya `assets/coin_icon.png`, `config/economy.json`, atau referensi di `classes.dex`. Ini bukan pembacaan saldo runtime: nilai yang disimpan di server atau muncul hanya saat aplikasi berjalan tidak dapat dipastikan dari APK.
 
 Folder output mempertahankan struktur file dari arsip. Path ZIP yang mencoba keluar dari folder output dan symlink berbahaya akan dilewati.
 
@@ -25,9 +28,9 @@ Folder output mempertahankan struktur file dari arsip. Path ZIP yang mencoba kel
 Versi CLI disertakan di paket ZIP:
 
 ```text
-APK-Dumper-CLI.exe game.xapk -o game_dumped
+APK-Dumper-CLI.exe game.xapk -o game_dumped --report
 APK-Dumper-CLI.exe game.apk --no-nested
-APK-Dumper-CLI.exe game.xapk -o game_dumped --overwrite
+APK-Dumper-CLI.exe game.xapk -o game_dumped --overwrite --report
 ```
 
 ## Build dari source

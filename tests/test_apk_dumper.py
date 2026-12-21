@@ -1,11 +1,17 @@
 import io
+import json
 import tempfile
 import threading
 import unittest
 import zipfile
 from pathlib import Path
 
-from src.apk_dumper import ArchiveError, ExtractionCancelled, extract_archive
+from src.apk_dumper import (
+    ArchiveError,
+    ExtractionCancelled,
+    extract_archive,
+    write_asset_report,
+)
 
 
 class ArchiveExtractionTests(unittest.TestCase):
@@ -68,6 +74,32 @@ class ArchiveExtractionTests(unittest.TestCase):
                 extract_archive(source, destination, extract_nested=False)
             extract_archive(source, destination, extract_nested=False, overwrite=True)
             self.assertEqual((destination / "file.txt").read_text(), "new")
+
+    def test_asset_report_finds_filename_text_and_binary_references(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            output = root / "output"
+            (output / "assets").mkdir(parents=True)
+            (output / "config").mkdir()
+            (output / "lib").mkdir()
+            (output / "assets" / "coin_icon.png").write_bytes(b"PNG data")
+            (output / "config" / "economy.json").write_text(
+                '{"coin_reward": 10, "diamond_cost": 5}\n', encoding="utf-8"
+            )
+            (output / "lib" / "classes.dex").write_bytes(b"binary prefix Reward: diamond suffix")
+
+            report_path = write_asset_report(output, source=root / "demo.apk", archive_kind="APK")
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+
+            self.assertEqual(report["report_file"], "coin-diamond-report.json")
+            self.assertEqual(report["archive_kind"], "APK")
+            self.assertGreaterEqual(report["summary"]["matches_by_keyword"]["coin"], 2)
+            self.assertGreaterEqual(report["summary"]["matches_by_keyword"]["diamond"], 2)
+            categories = {finding["category"] for finding in report["findings"]}
+            self.assertIn("filename", categories)
+            self.assertIn("text_reference", categories)
+            self.assertIn("binary_string", categories)
+            self.assertNotIn("coin-diamond-report.json", {finding["path"] for finding in report["findings"]})
 
     def test_invalid_archive_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
