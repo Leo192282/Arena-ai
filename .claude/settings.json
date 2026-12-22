@@ -1,0 +1,7 @@
+{
+  "$comment": "Alat render untuk skill creative-aldi-stickman-animation (scope project). Semua dibungkus di tools/bin supaya tidak perlu export manual: ffmpeg (statis, PyPI imageio-ffmpeg), ffprobe (build dari source resmi FFmpeg), chromium (pembungkus yang menyetel LD_LIBRARY_PATH sendiri).",
+  "env": {
+    "PATH": "/home/user/Arena-ai/tools/bin:/usr/local/bin:/usr/bin:/bin",
+    "CHROME_PATH": "/home/user/Arena-ai/tools/bin/chromium"
+  }
+}

@@ -1,0 +1,24 @@
+# --- Skill: Creative Aldi Stickman Animation (instalasi scope project) ---
+# Dependensi besar milik skill jangan ikut ke Git
+.claude/skills/**/.venv/
+.claude/skills/**/node_modules/
+.claude/skills/**/__pycache__/
+.claude/skills/**/stickman_projects/
+.claude/skills/**/selftest-output/
+.claude/skills/**/.blender_probe.json
+.claude/skills/**/visual-references/frames/
+.claude/skills/**/visual-references/**/*.mp4
+.claude/skills/**/visual-references/**/*.jpg
+.claude/skills/**/visual-references/**/*.png
+
+# Biner alat lokal (ffmpeg PyPI, ffprobe hasil build, Chromium) — jangan ikut ke Git
+/tools/
+/build-ffprobe/
+/build-chromium/
+
+# Output self-test / render lokal
+/selftest/
+/selftest-output/
+
+# Folder clone repo installer (punya .git sendiri)
+/creative-aldi-stickman-animation/
