@@ -1,0 +1,380 @@
+1
+00:00:00,531 --> 00:00:01,080
+Gue Leo.
+
+2
+00:00:01,566 --> 00:00:03,080
+Di meja gue ada dua benda:
+
+3
+00:00:03,558 --> 00:00:04,531
+PC dan laptop.
+
+4
+00:00:05,018 --> 00:00:06,053
+Keliatannya beda banget.
+
+5
+00:00:06,451 --> 00:00:07,664
+Yang satu gede dan berat,
+
+6
+00:00:08,027 --> 00:00:08,947
+yang satu bisa dilipat
+
+7
+00:00:08,947 --> 00:00:09,982
+dan dibawa ke mana-mana.
+
+8
+00:00:10,469 --> 00:00:12,460
+Tapi sebenernya mereka saudaraan.
+
+9
+00:00:12,938 --> 00:00:14,912
+Dan ceritanya dimulai dari mesin
+
+10
+00:00:14,912 --> 00:00:16,354
+yang lebih besar dari kamar lo.
+
+11
+00:00:17,726 --> 00:00:20,558
+Tahun 1945, John Mauchly
+
+12
+00:00:20,558 --> 00:00:22,805
+dan J. Presper Eckert bikin ENIAC,
+
+13
+00:00:23,053 --> 00:00:24,460
+komputer elektronik pertama
+
+14
+00:00:24,460 --> 00:00:25,283
+yang bisa diprogram.
+
+15
+00:00:25,504 --> 00:00:27,009
+Ukurannya sebesar ruangan.
+
+16
+00:00:27,717 --> 00:00:29,416
+Nggak ada layar, nggak ada mouse.
+
+17
+00:00:29,761 --> 00:00:31,956
+Buat nyuruh dia kerja, enam perempuan
+
+18
+00:00:31,956 --> 00:00:33,593
+matematikawan ngatur ulang kabel
+
+19
+00:00:33,593 --> 00:00:34,265
+dan sakelarnya.
+
+20
+00:00:35,150 --> 00:00:37,133
+Gimana benda segede itu jadi kecil?
+
+21
+00:00:37,619 --> 00:00:40,496
+Jawabannya tahun 1971:
+
+22
+00:00:41,115 --> 00:00:43,080
+Intel bikin chip 4004,
+
+23
+00:00:43,478 --> 00:00:44,637
+mikroprosesor pertama.
+
+24
+00:00:45,124 --> 00:00:47,292
+Isinya cuma 2.300 transistor.
+
+25
+00:00:47,619 --> 00:00:48,487
+Yang ngembangin:
+
+26
+00:00:48,681 --> 00:00:49,531
+Federico Faggin,
+
+27
+00:00:49,867 --> 00:00:51,389
+Ted Hoff, Stanley Mazor,
+
+28
+00:00:51,593 --> 00:00:52,496
+dan Masatoshi Shima.
+
+29
+00:00:52,982 --> 00:00:54,442
+Awalnya buat kalkulator Jepang,
+
+30
+00:00:54,779 --> 00:00:55,407
+tapi akhirnya
+
+31
+00:00:55,407 --> 00:00:56,938
+jadi otak di banyak komputer.
+
+32
+00:00:57,735 --> 00:01:02,788
+Tahun 1981, IBM ngeluarin PC model 5150.
+
+33
+00:01:03,283 --> 00:01:04,602
+Timnya dipimpin Bill Lowe
+
+34
+00:01:04,602 --> 00:01:05,522
+dan Don Estridge.
+
+35
+00:01:05,947 --> 00:01:08,841
+Prosesornya Intel 8088, sistem
+
+36
+00:01:08,841 --> 00:01:10,186
+operasinya dari Microsoft.
+
+37
+00:01:10,442 --> 00:01:11,602
+Yang bikin ini penting:
+
+38
+00:01:11,814 --> 00:01:13,027
+arsitekturnya terbuka.
+
+39
+00:01:13,735 --> 00:01:15,363
+Siapa pun boleh bikin PC kompatibel.
+
+40
+00:01:15,858 --> 00:01:17,982
+Dari situ lah istilah PC jadi nama umum,
+
+41
+00:01:18,221 --> 00:01:19,522
+dan lahir komputer rakitan.
+
+42
+00:01:20,319 --> 00:01:21,920
+Kalau laptop, idenya lebih tua.
+
+43
+00:01:22,381 --> 00:01:24,381
+Alan Kay udah bayangin komputer tipis
+
+44
+00:01:24,381 --> 00:01:26,407
+yang bisa dibawa-bawa sejak 70-an,
+
+45
+00:01:26,407 --> 00:01:27,212
+namanya Dynabook.
+
+46
+00:01:27,655 --> 00:01:30,681
+Tahun 1981, Osborne 1 muncul:
+
+47
+00:01:30,876 --> 00:01:32,522
+bisa dibawa tapi sebelas kilo
+
+48
+00:01:32,522 --> 00:01:33,540
+dan nggak bisa dilipat.
+
+49
+00:01:33,965 --> 00:01:36,947
+Tahun 1982, Bill Moggridge
+
+50
+00:01:36,947 --> 00:01:37,903
+desain GRiD Compass:
+
+51
+00:01:38,088 --> 00:01:39,938
+layar lipat, bodi magnesium,
+
+52
+00:01:40,044 --> 00:01:40,956
+layar dari Sharp.
+
+53
+00:01:41,274 --> 00:01:42,531
+Itu nenek moyang laptop lo.
+
+54
+00:01:43,372 --> 00:01:44,779
+Sejak itu semua komponen
+
+55
+00:01:44,779 --> 00:01:45,504
+berkembang bareng:
+
+56
+00:01:45,788 --> 00:01:47,885
+prosesor, RAM, penyimpanan,
+
+57
+00:01:47,885 --> 00:01:49,212
+layar, baterai.
+
+58
+00:01:49,699 --> 00:01:51,310
+Dulu layar tebel pake tabung,
+
+59
+00:01:51,469 --> 00:01:52,257
+sekarang tipis.
+
+60
+00:01:52,699 --> 00:01:54,708
+Dulu hard disk muter, sekarang SSD.
+
+61
+00:01:55,195 --> 00:01:56,735
+Dulu nggak ada baterai, sekarang
+
+62
+00:01:56,735 --> 00:01:57,982
+bisa dibawa tanpa colokan.
+
+63
+00:01:58,469 --> 00:01:59,779
+Dan satu hal jujur:
+
+64
+00:02:00,186 --> 00:02:01,796
+nggak semua komponen punya satu penemu.
+
+65
+00:02:02,283 --> 00:02:04,150
+RAM, SSD, GPU—
+
+66
+00:02:04,522 --> 00:02:05,814
+itu hasil kerja banyak orang
+
+67
+00:02:05,814 --> 00:02:07,398
+dan banyak perusahaan.
+
+68
+00:02:08,195 --> 00:02:10,088
+Terus apa bedanya PC sama laptop?
+
+69
+00:02:10,575 --> 00:02:12,018
+Komponennya sama:
+
+70
+00:02:12,018 --> 00:02:14,212
+prosesor, RAM, storage, GPU.
+
+71
+00:02:14,434 --> 00:02:15,434
+Bedanya semua
+
+72
+00:02:15,434 --> 00:02:17,080
+itu dijejelin dalam satu badan.
+
+73
+00:02:17,451 --> 00:02:19,310
+Ruangnya sempit, jadi laptop harus
+
+74
+00:02:19,310 --> 00:02:20,770
+hemat daya dan gampang panas.
+
+75
+00:02:21,106 --> 00:02:22,761
+PC punya ruang lebih luas:
+
+76
+00:02:23,018 --> 00:02:24,000
+pendingin lebih gede,
+
+77
+00:02:24,150 --> 00:02:25,310
+performa lebih stabil lama.
+
+78
+00:02:25,681 --> 00:02:27,000
+Jadi, PC:
+
+79
+00:02:27,372 --> 00:02:28,814
+lebih murah buat performa yang sama,
+
+80
+00:02:29,088 --> 00:02:30,956
+gampang di-upgrade, layar bisa gede.
+
+81
+00:02:31,619 --> 00:02:32,265
+Kekurangannya:
+
+82
+00:02:32,451 --> 00:02:33,991
+nggak bisa dibawa dan butuh colokan.
+
+83
+00:02:34,478 --> 00:02:34,867
+Laptop:
+
+84
+00:02:35,168 --> 00:02:36,929
+bisa dibawa ke mana-mana dan ada baterai.
+
+85
+00:02:37,593 --> 00:02:38,204
+Kekurangannya:
+
+86
+00:02:38,434 --> 00:02:39,699
+lebih mahal buat spek setara,
+
+87
+00:02:40,080 --> 00:02:41,575
+upgrade terbatas, baterai
+
+88
+00:02:41,575 --> 00:02:42,407
+lama-lama melemah.
+
+89
+00:02:43,602 --> 00:02:45,619
+Jadi PC dan laptop bukan saingan.
+
+90
+00:02:45,619 --> 00:02:47,938
+Mereka dua saudara dari satu ide:
+
+91
+00:02:48,257 --> 00:02:49,673
+komputer buat semua orang.
+
+92
+00:02:50,150 --> 00:02:51,062
+Yang satu pengen kuat,
+
+93
+00:02:51,283 --> 00:02:52,558
+yang satu pengen bebas.
+
+94
+00:02:52,956 --> 00:02:54,434
+Pilih yang mana?
+
+95
+00:02:54,434 --> 00:02:56,416
+Tergantung lo mau bawa dia ke mana.
+
