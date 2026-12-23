@@ -1,5 +1,6 @@
 // S02 — Dartmouth 1956: proposal 31 Agustus 1955, empat ilmuwan, AI punya nama, Logic Theorist.
 import {makeNex, board, textCanvas, blit, crowd, txt, pill, projector, label3d, cuts} from './lib/common.js';
+import { drawRobotMini, drawSparkles } from './lib/gags.js';
 
 export const meta = {
   mode: '3d',
@@ -123,8 +124,8 @@ export default function (S) {
   cuts(cam, [
     { t: 0, target: [0, 1.9, -3.4], yaw: 0, pitch: 6, dist: 8.4, fov: 58 },
     { t: at('John') - 0.6, cut: true, target: [0, 1.35, -2.55], yaw: -4, pitch: 3, dist: 4.8, fov: 56 },
-    { t: at('artificial') - 0.4, cut: true, target: [0, 2.3, -4.9], yaw: 0, pitch: 4, dist: 7.4, fov: 58 },
-    { t: at('Musim') + 0.4, cut: true, target: [0, 1.45, -2.6], yaw: 6, pitch: 4, dist: 7.0, fov: 58 },
+    { t: at('artificial') - 0.4, cut: true, target: [0, 2.05, -4.55], yaw: 0, pitch: 4, dist: 8.7, fov: 60 },
+    { t: at('Musim') + 0.4, cut: true, target: [0, 1.72, -3.5], yaw: 3, pitch: 4, dist: 8.8, fov: 60 },
     { t: at('Newell') - 0.2, cut: true, target: [2.5, 1.35, -2.3], yaw: -12, pitch: 4, dist: 5.4, fov: 56 },
     { t: duration + 0.4, target: [2.6, 1.4, -2.4], yaw: -20, pitch: 4, dist: 5.6, fov: 56 },
   ]);
@@ -154,6 +155,16 @@ export default function (S) {
       return;
     },
     overlay(ctx, t, Wd, Hd) {
+      // gag "bukan nama robot, ya" + "kayak sulap"
+      const tRobot = at('robot');
+      const gR = S.envelope(t, tRobot - 0.25, tRobot + 2.0, 0.3, 0.45);
+      if (gR > 0.02) {
+        const shrink = 1 - 0.45 * S.prog(t, tRobot + 0.6, tRobot + 2.0, 'inOutSine');
+        drawRobotMini(ctx, Wd * 0.775, Hd * 0.415, Hd * 0.155 * shrink, gR);
+      }
+      const tSulap = at('sulap');
+      const gS = S.envelope(t, tSulap - 0.15, tSulap + 2.2, 0.25, 0.4);
+      if (gS > 0.02) drawSparkles(ctx, Wd * 0.70, Hd * 0.40, Hd * 0.095, gS, t);
       const pr = projector(S);
       const sz = Hd * 0.0165;
       sci.forEach((g, i) => {

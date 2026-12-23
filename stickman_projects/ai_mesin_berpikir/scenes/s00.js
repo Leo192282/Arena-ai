@@ -76,10 +76,10 @@ export default function (S) {
   cutsAt(cam, [
     { t: 0, pos: [0.35, 1.62, 4.3], target: [-0.3, 0.95, 0.35], fov: 46 },
     { t: 6.0, pos: [0.6, 1.64, 3.7], target: [0.0, 1.10, 0.5], fov: 44 },
-    { t: tNex + 0.4, cut: true, pos: [1.15, 1.6, 2.6], target: [0.4, 1.3, 0.8], fov: 42 },
+    { t: tNex + 0.4, cut: true, pos: [1.55, 1.68, 3.55], target: [0.15, 1.28, 0.62], fov: 44 },
     { t: 13.5, cut: true, pos: [0.15, 1.62, 3.5], target: [-0.3, 1.05, 0.45], fov: 44 },
-    { t: tBuka + 0.5, cut: true, pos: [1.2, 1.5, 1.05], target: [0.55, 1.16, -1.3], fov: 44 },
-    { t: duration + 0.3, pos: [0.9, 1.44, 0.35], target: [0.6, 1.22, -1.35], fov: 42 },
+    { t: tBuka + 0.5, cut: true, pos: [1.34, 1.72, 3.60], target: [0.45, 1.10, -1.20], fov: 48 },
+    { t: duration + 0.3, pos: [1.05, 1.60, 2.70], target: [0.5, 1.16, -1.25], fov: 46 },
   ]);
 
   const tAkhir = duration - 0.55;
@@ -97,6 +97,11 @@ export default function (S) {
       nex.st.blink = Math.max(0, Math.sin(t * 0.9) > 0.96 ? 1 : 0);
       nex.st.mood = t > 7.4 ? 'smile' : 'flat';
       nex.obj.visible = t > tNex - 0.2;
+
+      // gag: NEX sempat membesar saat "ngambil alih dunia", lalu mengecil lagi
+      const tDun = at('dunia');
+      const gs = 1 + 0.95 * S.envelope(t, tDun - 0.25, tDun + 1.6, 0.35, 0.55);
+      nex.obj.scale = [gs, gs, gs];
 
       // ikon kemampuan muncul saat "bantu nulis, bikin gambar, sampai video"
       const t3 = at('nulis', 1, 'start');

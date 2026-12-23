@@ -10,8 +10,8 @@ from pathlib import Path
 P = Path(__file__).resolve().parent.parent
 MAX_WORDS = 3
 MAX_CHARS = 22
-MIN_DUR = 0.62      # detik tampil minimum
-HOLD = 0.30         # tambahan diam setelah kata terakhir (bila ada ruang)
+MIN_DUR = 0.55      # detik tampil minimum
+HOLD = 0.38         # tambahan diam setelah kata terakhir (bila ada ruang)
 END_P = re.compile(r"[.!?…][\"')]*$")
 SOFT_P = re.compile(r"[,;:][\"')]*$")
 
@@ -53,7 +53,7 @@ def main() -> int:
                 if 0 <= j < len(chunks):
                     cand = chunks[j]
                     text = (c["text"] + " " + cand["text"]) if j > i else (cand["text"] + " " + c["text"])
-                    if len(text) <= MAX_CHARS + 8 and len(text.split()) <= 5:
+                    if len(text) <= MAX_CHARS + 8 and len(text.split()) <= MAX_WORDS:
                         new = {"text": text, "start": min(c["start"], cand["start"]),
                                "lastEnd": max(c["lastEnd"], cand["lastEnd"]),
                                "words": sorted(set(c["words"] + cand["words"]))}
@@ -72,6 +72,18 @@ def main() -> int:
         c["end"] = round(max(c["lastEnd"], end), 3)
         c["start"] = round(c["start"], 3)
         del c["lastEnd"]
+
+    # caption yang masih terlalu pendek: pinjam waktu dari ekor caption sebelumnya
+    for i, c in enumerate(chunks):
+        d = c["end"] - c["start"]
+        if d >= MIN_DUR or i == 0:
+            continue
+        prev = chunks[i - 1]
+        room = (prev["end"] - prev["start"]) - MIN_DUR
+        take = min(MIN_DUR - d, max(0.0, room), 0.40)
+        if take > 0.02:
+            c["start"] = round(c["start"] - take, 3)
+            prev["end"] = c["start"]
 
     (P / "captions.json").write_text(json.dumps(chunks, ensure_ascii=False, indent=1))
     ds = [c["end"] - c["start"] for c in chunks]

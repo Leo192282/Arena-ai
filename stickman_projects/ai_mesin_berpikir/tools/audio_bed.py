@@ -304,6 +304,22 @@ def main():
     add(sfx_bell(293.66, 3.0), (wt('tujuh', 1, sc['s08'][0]) if wt('tujuh', 1, sc['s08'][0]) > 0 else sc["s08"][0] + 5), 0.22)
     add(sfx_bell(440.0, 3.2), wt("kendali") if wt("kendali") > 0 else sc["s08"][1] - 3, 0.24)
 
+    # ---- gag & beat baru naskah revisi 2
+    add(sfx_beep(980, 0.12), (wt('robot', 1, sc['s02'][0]) if wt('robot', 1, sc['s02'][0]) > 0 else sc["s02"][0] + 12), 0.14)
+    add(sfx_bell(1046.5, 1.2), (wt('sulap', 1, sc['s02'][0]) if wt('sulap', 1, sc['s02'][0]) > 0 else sc["s02"][1] - 2), 0.16)
+    add(sfx_click(700, 0.07), (wt('hemat', 1, sc['s03'][0]) if wt('hemat', 1, sc['s03'][0]) > 0 else sc["s03"][1] - 6), 0.18)
+    for k in range(4):
+        add(sfx_click(1500 + k * 130, 0.05, 1.0, 200 + k),
+            (wt('kalkulator', 1, sc['s04'][0]) if wt('kalkulator', 1, sc['s04'][0]) > 0 else sc["s04"][1] - 5) + k * 0.22, 0.16)
+    add(sfx_bell(830.6, 1.2), (wt('liat', 1, sc['s05'][0]) if wt('liat', 1, sc['s05'][0]) > 0 else sc["s05"][0] + 10), 0.16)
+    add(sfx_whoosh(0.5, 1.0, 210), (wt('truk', 1, sc['s06'][0]) if wt('truk', 1, sc['s06'][0]) > 0 else sc["s06"][0] + 12) - 0.35, 0.20)
+    add(sfx_buzz(0.40), (wt('truk', 1, sc['s06'][0]) if wt('truk', 1, sc['s06'][0]) > 0 else sc["s06"][0] + 12) + 0.15, 0.18)
+    add(sfx_bell(1174.7, 1.0), (wt('Serius', 1, sc['s06'][0]) if wt('Serius', 1, sc['s06'][0]) > 0 else sc["s06"][1] - 2), 0.16)
+    for k in range(5):
+        add(sfx_click(1900, 0.04, 1.0, 220 + k),
+            (wt('Versi', 1, sc['s07'][0]) if wt('Versi', 1, sc['s07'][0]) > 0 else sc["s07"][0] + 15) + k * 0.55, 0.11)
+    add(sfx_buzz(0.55), (wt('ngeyel', 1, sc['s07'][0]) if wt('ngeyel', 1, sc['s07'][0]) > 0 else sc["s07"][1] - 6), 0.20)
+
     n = int(dur * SR)
     bed = music_bed(dur) * 0.082
     mix = np.zeros(n, dtype=np.float32)

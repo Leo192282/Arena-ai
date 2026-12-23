@@ -1,5 +1,6 @@
 // S05 — Mesin belajar: AlexNet 2012 (Toronto) lalu AlphaGo 2016 (Seoul). NEX menyala penuh.
 import {makeNex, crowd, txt, pill, projector, label3d, cuts} from './lib/common.js';
+import { drawEye } from './lib/gags.js';
 
 export const meta = {
   mode: '3d',
@@ -67,7 +68,7 @@ export default function (S) {
   /* kamera */
   cuts(cam, [
     { t: 0, target: [L, 1.2, -1.5], yaw: 0, pitch: 3, dist: 6.4, fov: 58 },
-    { t: at('2012') - 0.2, cut: true, target: [L, 1.15, -2.2], yaw: -4, pitch: 3, dist: 6.0, fov: 58 },
+    { t: at('2012') - 0.2, cut: true, target: [L + 0.35, 1.2, -2.5], yaw: -2, pitch: 3, dist: 6.6, fov: 58 },
     { t: at('Hinton') + 0.3, cut: true, target: [L + 0.1, 1.25, -2.1], yaw: 6, pitch: 3, dist: 4.6, fov: 54 },
     { t: at('2016') - 0.2, cut: true, target: [R, 1.0, -1.8], yaw: 0, pitch: 7, dist: 6.8, fov: 58 },
     { t: at('Lee') + 0.2, cut: true, target: [R + 0.9, 1.15, -1.2], yaw: -14, pitch: 3, dist: 4.8, fov: 54 },
@@ -99,6 +100,10 @@ export default function (S) {
       nex.shadow.visible = near > 0.02;
     },
     overlay(ctx, t, Wd, Hd) {
+      // gag "mesin akhirnya bisa liat"
+      const tLiat = at('liat');
+      const gE = S.envelope(t, tLiat - 0.1, tLiat + 1.5, 0.25, 0.4);
+      if (gE > 0.02) drawEye(ctx, Wd * 0.5, Hd * 0.265, Hd * 0.09, gE);
       const pr = projector(S);
       const y = Hd * 0.115;
       const y2016 = t >= at('2016') - 0.15;

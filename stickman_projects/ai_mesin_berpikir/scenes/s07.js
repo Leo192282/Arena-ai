@@ -1,5 +1,6 @@
 // S07 — Zaman sekarang: kamar Leo modern, ikon kemampuan, AI agent, dan "AI bisa salah".
 import {makeNex, iconSprite, txt, pill, projector, label3d, cuts} from './lib/common.js';
+import { drawVersionStack, drawStubborn } from './lib/gags.js';
 import { LEO_STYLE, leoRoom } from './lib/leo.js';
 
 export const meta = {
@@ -104,6 +105,16 @@ export default function (S) {
       nex.shadow.pos = [nex.obj.pos[0], 0.012, nex.obj.pos[2]];
     },
     overlay(ctx, t, Wd, Hd) {
+      // gag "versi baru keluar tiap beberapa bulan" + "kayak orang ngeyel"
+      const tVer = at('Versi');
+      const gV = S.envelope(t, tVer - 0.15, tVer + 3.6, 0.3, 0.5);
+      if (gV > 0.02) {
+        const grow = S.prog(t, tVer, tVer + 3.2, 'outCubic');
+        drawVersionStack(ctx, Wd * 0.795, Hd * 0.50, Hd * 0.13, gV, 2 + Math.floor(grow * 6));
+      }
+      const tNg = at('ngeyel');
+      const gN = S.envelope(t, tNg - 0.25, tNg + 2.3, 0.3, 0.45);
+      if (gN > 0.02) drawStubborn(ctx, Wd * 0.245, Hd * 0.405, Hd * 0.125, gN);
       // chip nama model
       const names = ['GPT', 'Gemini', 'Claude'];
       const ts = [at('GPT'), at('Gemini'), at('Claude')];

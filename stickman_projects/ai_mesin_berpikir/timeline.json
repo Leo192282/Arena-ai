@@ -5,8 +5,8 @@
   "resolution": "1080p",
   "width": 1080,
   "height": 1920,
-  "duration": 219.16666666666666,
-  "totalFrames": 6575,
+  "duration": 274.23333333333335,
+  "totalFrames": 8227,
   "audio": "audio/narration.mp3",
   "words": "words.json",
   "captions": "captions.json",
@@ -34,121 +34,121 @@
         "type": "cut"
       },
       "notes": "Kamar Leo malam: ngobrol sama HP, NEX keluar dari layar, Buku Waktu dibuka",
-      "end": 22.433333333333334,
+      "end": 26.366666666666667,
       "startFrame": 0,
-      "endFrame": 673
+      "endFrame": 791
     },
     {
       "id": "s01",
       "file": "scenes/s01.js",
-      "start": 22.433333333333334,
+      "start": 26.366666666666667,
       "mode": "3d",
       "transition": {
         "type": "crossfade",
         "dur": 0.4
       },
       "notes": "Turing 1950: mesin ketik, paper MIND 1950, tes lima menit, 1954",
-      "end": 49.93333333333333,
-      "startFrame": 673,
-      "endFrame": 1498
+      "end": 54.766666666666666,
+      "startFrame": 791,
+      "endFrame": 1643
     },
     {
       "id": "s02",
       "file": "scenes/s02.js",
-      "start": 49.93333333333333,
+      "start": 54.766666666666666,
       "mode": "3d",
       "transition": {
         "type": "crossfade",
         "dur": 0.4
       },
       "notes": "Dartmouth 1956: proposal 4 ilmuwan, papan ARTIFICIAL INTELLIGENCE, Logic Theorist",
-      "end": 76.9,
-      "startFrame": 1498,
-      "endFrame": 2307
+      "end": 92.7,
+      "startFrame": 1643,
+      "endFrame": 2781
     },
     {
       "id": "s03",
       "file": "scenes/s03.js",
-      "start": 76.9,
+      "start": 92.7,
       "mode": "3d",
       "transition": {
         "type": "dip",
         "dur": 0.45
       },
       "notes": "ELIZA 1966 lalu musim dingin AI: terminal hijau, antrean, salju, NEX redup",
-      "end": 99.13333333333334,
-      "startFrame": 2307,
-      "endFrame": 2974
+      "end": 122.0,
+      "startFrame": 2781,
+      "endFrame": 3660
     },
     {
       "id": "s04",
       "file": "scenes/s04.js",
-      "start": 99.13333333333334,
+      "start": 122.0,
       "mode": "3d",
       "transition": {
         "type": "zoom",
         "dur": 0.42
       },
       "notes": "Deep Blue 1997: panggung catur, skor 3,5-2,5, ratusan juta posisi",
-      "end": 123.2,
-      "startFrame": 2974,
-      "endFrame": 3696
+      "end": 153.53333333333333,
+      "startFrame": 3660,
+      "endFrame": 4606
     },
     {
       "id": "s05",
       "file": "scenes/s05.js",
-      "start": 123.2,
+      "start": 153.53333333333333,
       "mode": "3d",
       "transition": {
         "type": "crossfade",
         "dur": 0.38
       },
       "notes": "AlexNet 2012 + AlphaGo 2016: mesin belajar, NEX menyala penuh",
-      "end": 148.73333333333332,
-      "startFrame": 3696,
-      "endFrame": 4462
+      "end": 184.53333333333333,
+      "startFrame": 4606,
+      "endFrame": 5536
     },
     {
       "id": "s06",
       "file": "scenes/s06.js",
-      "start": 148.73333333333332,
+      "start": 184.53333333333333,
       "mode": "3d",
       "transition": {
         "type": "crossfade",
         "dur": 0.38
       },
       "notes": "Transformer 2017 + ChatGPT 2022: dokumen melayang, jendela chat, angka pengguna",
-      "end": 172.16666666666666,
-      "startFrame": 4462,
-      "endFrame": 5165
+      "end": 222.23333333333332,
+      "startFrame": 5536,
+      "endFrame": 6667
     },
     {
       "id": "s07",
       "file": "scenes/s07.js",
-      "start": 172.16666666666666,
+      "start": 222.23333333333332,
       "mode": "3d",
       "transition": {
         "type": "dip",
         "dur": 0.4
       },
       "notes": "Sekarang: kamar modern, ikon kemampuan, AI agent, bisa salah",
-      "end": 198.23333333333332,
-      "startFrame": 5165,
-      "endFrame": 5947
+      "end": 253.43333333333334,
+      "startFrame": 6667,
+      "endFrame": 7603
     },
     {
       "id": "s08",
       "file": "scenes/s08.js",
-      "start": 198.23333333333332,
+      "start": 253.43333333333334,
       "mode": "3d",
       "transition": {
         "type": "crossfade",
         "dur": 0.45
       },
       "notes": "Penutup: Buku Waktu ditutup, kamera mundur, title card",
-      "end": 219.16666666666666,
-      "startFrame": 5947,
-      "endFrame": 6575
+      "end": 274.23333333333335,
+      "startFrame": 7603,
+      "endFrame": 8227
     }
   ]
 }

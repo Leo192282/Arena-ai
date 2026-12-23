@@ -1,5 +1,6 @@
 // S06 — Transformer 2017 (8 peneliti, Attention Is All You Need) dan ChatGPT 2022 (1 juta → 100 juta).
 import {makeNex, textCanvas, blit, crowd, txt, pill, projector, label3d, cuts} from './lib/common.js';
+import { drawTruck } from './lib/gags.js';
 
 export const meta = {
   mode: '3d',
@@ -94,6 +95,10 @@ export default function (S) {
       nex.shadow.pos = [nex.obj.pos[0], 0.012, nex.obj.pos[2]];
     },
     overlay(ctx, t, Wd, Hd) {
+      // gag "bukan robot Transformer yang bisa jadi truk"
+      const tTruk = at('truk');
+      const gT = S.envelope(t, tTruk - 0.5, tTruk + 1.7, 0.3, 0.4);
+      if (gT > 0.02) drawTruck(ctx, Wd * 0.5, Hd * 0.335, Hd * 0.20, gT);
       const pr = projector(S);
       const y = Hd * 0.115;
       const b2022 = t >= at('30') - 0.2;
@@ -134,7 +139,7 @@ export default function (S) {
         }
         const fq = S.envelope(t, at('lima') - 0.2, at('lima'), 0.4, 2.6);
         if (fq > 0.02) txt(ctx, '5 hari', Wd * 0.5, Hd * 0.315, Wd * 0.042, { color: '#cdf2ff', alpha: fq });
-        const nq = S.envelope(t, at('dua', 3) - 0.2, at('dua', 3), 0.4, 2.4);
+        const nq = S.envelope(t, at('dua') - 0.2, at('dua'), 0.4, 2.4);
         if (nq > 0.02) txt(ctx, '2 bulan', Wd * 0.5, Hd * 0.315, Wd * 0.042, { color: '#ffe57a', alpha: nq });
         label3d(ctx, pr(t, [teamB[1].x, 1.96, -1.5]), 'TIM OPENAI', { size: Hd * 0.014, W: Wd, H: Hd, alpha: 1, bg: '#e8f6ff', border: '#2f6b8f' });
       }

@@ -1,87 +1,93 @@
 [
  {
-  "text": "Gue Leo. Tadi",
-  "start": 0.03,
+  "text": "Gue Leo.",
+  "start": 0.26,
   "words": [
    0,
-   1,
-   2
+   1
   ],
-  "end": 1.53
+  "end": 1.028
  },
  {
-  "text": "malam gue ngobrol",
-  "start": 1.62,
+  "text": "Tadi malam gue",
+  "start": 1.028,
   "words": [
+   2,
    3,
-   4,
-   5
+   4
   ],
-  "end": 2.44
+  "end": 2.24
  },
  {
-  "text": "sama layar HP.",
-  "start": 2.44,
+  "text": "ngobrol sama layar",
+  "start": 2.24,
   "words": [
+   5,
    6,
-   7,
+   7
+  ],
+  "end": 3.441
+ },
+ {
+  "text": "HP.",
+  "start": 3.441,
+  "words": [
    8
   ],
-  "end": 3.66
+  "end": 3.991
  },
  {
   "text": "Yang jawab bukan",
-  "start": 3.66,
+  "start": 3.991,
   "words": [
    9,
    10,
    11
   ],
-  "end": 4.61
+  "end": 5.085
  },
  {
   "text": "manusia,",
-  "start": 4.61,
+  "start": 5.085,
   "words": [
    12
   ],
-  "end": 5.3
+  "end": 5.86
  },
  {
   "text": "tapi AI.",
-  "start": 5.3,
+  "start": 5.86,
   "words": [
    13,
    14
   ],
-  "end": 6.47
+  "end": 7.08
  },
  {
   "text": "Namanya NEX.",
-  "start": 6.47,
+  "start": 7.08,
   "words": [
    15,
    16
   ],
-  "end": 7.8
+  "end": 8.07
  },
  {
-  "text": "Dia bisa bantu",
-  "start": 7.8,
+  "text": "Bisa bantu nulis,",
+  "start": 8.07,
   "words": [
    17,
    18,
    19
   ],
-  "end": 8.9
+  "end": 9.18
  },
  {
-  "text": "nulis, bikin gambar,",
-  "start": 8.9,
+  "text": "bikin gambar,",
+  "start": 9.18,
   "words": [
    20,
-   21,
-   22
+   21
   ],
   "end": 9.92
  },
@@ -89,1631 +95,2197 @@
   "text": "sampai video.",
   "start": 9.92,
   "words": [
-   23,
-   24
+   22,
+   23
   ],
-  "end": 10.84
+  "end": 10.95
  },
  {
-  "text": "Tapi lo tau nggak sih,",
-  "start": 10.84,
+  "text": "Santai,",
+  "start": 10.95,
+  "words": [
+   24
+  ],
+  "end": 11.605
+ },
+ {
+  "text": "dia belum bakal",
+  "start": 11.605,
   "words": [
    25,
    26,
-   27,
-   28,
-   29
+   27
   ],
-  "end": 11.91
+  "end": 12.845
  },
  {
-  "text": "pertanyaan bisa nggak",
-  "start": 11.91,
+  "text": "ngambil alih dunia...",
+  "start": 12.845,
   "words": [
-   30,
+   28,
+   29,
+   30
+  ],
+  "end": 14.358
+ },
+ {
+  "text": "kayaknya. Nah,",
+  "start": 14.358,
+  "words": [
    31,
    32
   ],
-  "end": 13.53
+  "end": 15.627
  },
  {
-  "text": "mesin berpikir itu",
-  "start": 13.53,
+  "text": "pertanyaan bisa nggak",
+  "start": 15.627,
   "words": [
    33,
    34,
    35
   ],
-  "end": 15.08
+  "end": 17.07
  },
  {
-  "text": "udah ditanyain manusia",
-  "start": 15.08,
+  "text": "sih mesin berpikir",
+  "start": 17.07,
   "words": [
    36,
    37,
    38
   ],
-  "end": 16.39
+  "end": 18.237
  },
  {
-  "text": "lebih dari tujuh",
-  "start": 16.39,
+  "text": "itu udah ditanyain",
+  "start": 18.237,
   "words": [
    39,
    40,
    41
   ],
-  "end": 17.25
+  "end": 19.576
  },
  {
-  "text": "puluh tahun lalu?",
-  "start": 17.25,
+  "text": "manusia lebih dari",
+  "start": 19.576,
   "words": [
    42,
    43,
    44
   ],
-  "end": 18.49
+  "end": 20.915
  },
  {
-  "text": "Yuk, gue buka Buku",
-  "start": 18.49,
+  "text": "tujuh puluh tahun",
+  "start": 20.915,
   "words": [
    45,
    46,
-   47,
-   48
+   47
   ],
-  "end": 19.64
+  "end": 22.063
  },
  {
-  "text": "Waktu,",
-  "start": 19.64,
+  "text": "lalu. Yuk,",
+  "start": 22.063,
   "words": [
+   48,
    49
   ],
-  "end": 20.97
+  "end": 23.0
  },
  {
-  "text": "dan NEX ikut.",
-  "start": 20.97,
+  "text": "gue buka Buku",
+  "start": 23.0,
   "words": [
    50,
    51,
    52
   ],
-  "end": 22.54
+  "end": 24.37
  },
  {
-  "text": "Tahun 1950, matematikawan",
-  "start": 22.54,
+  "text": "Waktu,",
+  "start": 24.37,
   "words": [
-   53,
+   53
+  ],
+  "end": 24.92
+ },
+ {
+  "text": "NEX ikut.",
+  "start": 24.92,
+  "words": [
    54,
    55
   ],
-  "end": 24.83
+  "end": 26.05
+ },
+ {
+  "text": "Tahun 1950,",
+  "start": 26.49,
+  "words": [
+   56,
+   57
+  ],
+  "end": 27.375
+ },
+ {
+  "text": "matematikawan",
+  "start": 27.375,
+  "words": [
+   58
+  ],
+  "end": 28.34
  },
  {
   "text": "Inggris Alan Turing",
-  "start": 24.83,
-  "words": [
-   56,
-   57,
-   58
-  ],
-  "end": 25.78
- },
- {
-  "text": "nulis paper dengan",
-  "start": 25.78,
+  "start": 28.34,
   "words": [
    59,
    60,
    61
   ],
-  "end": 26.73
+  "end": 29.315
  },
  {
-  "text": "satu pertanyaan besar:",
-  "start": 26.73,
+  "text": "nulis paper dengan",
+  "start": 29.315,
   "words": [
    62,
    63,
    64
   ],
-  "end": 28.08
+  "end": 30.291
  },
  {
-  "text": "bisa nggak mesin",
-  "start": 28.08,
+  "text": "satu pertanyaan gede:",
+  "start": 30.291,
   "words": [
    65,
    66,
    67
   ],
-  "end": 29.34
+  "end": 31.51
  },
  {
-  "text": "berpikir?",
-  "start": 29.34,
+  "text": "bisa nggak sih",
+  "start": 31.51,
   "words": [
-   68
-  ],
-  "end": 30.48
- },
- {
-  "text": "Dia juga ngusulin",
-  "start": 30.64,
-  "words": [
+   68,
    69,
-   70,
-   71
+   70
   ],
-  "end": 31.68
+  "end": 32.337
  },
  {
-  "text": "tes: ngobrol sama mesin",
-  "start": 31.68,
+  "text": "mesin berpikir?",
+  "start": 32.337,
   "words": [
-   72,
+   71,
+   72
+  ],
+  "end": 33.66
+ },
+ {
+  "text": "Terus dia bikin",
+  "start": 33.66,
+  "words": [
    73,
    74,
    75
   ],
-  "end": 33.58
+  "end": 34.639
+ },
+ {
+  "text": "tes:",
+  "start": 34.639,
+  "words": [
+   76
+  ],
+  "end": 35.189
+ },
+ {
+  "text": "ngobrol sama mesin",
+  "start": 35.189,
+  "words": [
+   77,
+   78,
+   79
+  ],
+  "end": 36.6
  },
  {
   "text": "lewat teks.",
-  "start": 33.58,
+  "start": 36.6,
   "words": [
-   76,
-   77
+   80,
+   81
   ],
-  "end": 34.53
+  "end": 37.531
  },
  {
   "text": "Kalau dalam lima",
-  "start": 34.53,
+  "start": 37.531,
   "words": [
-   78,
-   79,
-   80
+   82,
+   83,
+   84
   ],
-  "end": 35.91
+  "end": 38.8
  },
  {
   "text": "menit kita nggak",
-  "start": 35.91,
+  "start": 38.8,
   "words": [
-   81,
-   82,
-   83
-  ],
-  "end": 36.96
- },
- {
-  "text": "bisa bedain itu",
-  "start": 36.96,
-  "words": [
-   84,
    85,
-   86
+   86,
+   87
   ],
-  "end": 37.94
+  "end": 39.6
  },
  {
-  "text": "mesin atau manusia,",
-  "start": 37.94,
+  "text": "bisa bedain mana",
+  "start": 39.6,
   "words": [
-   87,
    88,
-   89
+   89,
+   90
   ],
-  "end": 39.21
+  "end": 40.673
  },
  {
-  "text": "ya anggap dia berpikir.",
-  "start": 39.21,
+  "text": "mesin mana manusia,",
+  "start": 40.673,
   "words": [
-   90,
    91,
    92,
    93
   ],
-  "end": 41.27
+  "end": 42.085
  },
  {
-  "text": "Tes itu sekarang",
-  "start": 41.53,
+  "text": "ya anggap aja",
+  "start": 42.085,
   "words": [
    94,
    95,
    96
   ],
-  "end": 42.6
+  "end": 43.186
+ },
+ {
+  "text": "dia bisa mikir.",
+  "start": 43.186,
+  "words": [
+   97,
+   98,
+   99
+  ],
+  "end": 44.9
+ },
+ {
+  "text": "Simpel,",
+  "start": 44.9,
+  "words": [
+   100
+  ],
+  "end": 45.57
+ },
+ {
+  "text": "kan? Nggak juga.",
+  "start": 45.57,
+  "words": [
+   101,
+   102,
+   103
+  ],
+  "end": 46.54
+ },
+ {
+  "text": "Tes itu sekarang",
+  "start": 46.54,
+  "words": [
+   104,
+   105,
+   106
+  ],
+  "end": 47.653
  },
  {
   "text": "terkenal sebagai",
-  "start": 42.6,
+  "start": 47.653,
   "words": [
-   97,
-   98
+   107,
+   108
   ],
-  "end": 43.87
+  "end": 48.56
  },
  {
   "text": "Turing Test.",
-  "start": 43.87,
+  "start": 48.56,
   "words": [
-   99,
-   100
+   109,
+   110
   ],
-  "end": 45.58
+  "end": 49.84
  },
  {
   "text": "Sayangnya,",
-  "start": 45.58,
+  "start": 49.84,
   "words": [
-   101
+   111
   ],
-  "end": 46.28
+  "end": 50.66
  },
  {
   "text": "Turing wafat tahun",
-  "start": 46.28,
+  "start": 50.66,
   "words": [
-   102,
-   103,
-   104
+   112,
+   113,
+   114
   ],
-  "end": 47.26
+  "end": 51.739
  },
  {
-  "text": "1954, sebelum jawabannya",
-  "start": 47.26,
+  "text": "1954,",
+  "start": 51.739,
   "words": [
-   105,
-   106,
-   107
+   115
   ],
-  "end": 49.2
+  "end": 52.332
  },
  {
-  "text": "ketemu.",
-  "start": 49.26,
+  "text": "sebelum jawabannya",
+  "start": 52.332,
   "words": [
-   108
+   116,
+   117
   ],
-  "end": 50.04
+  "end": 53.571
  },
  {
-  "text": "Lalu, 31 Agustus 1955,",
-  "start": 50.04,
+  "text": "ketemu. Terus,",
+  "start": 53.571,
   "words": [
-   109,
-   110,
-   111,
-   112
+   118,
+   119
   ],
-  "end": 51.44
+  "end": 55.339
+ },
+ {
+  "text": "31 Agustus 1955,",
+  "start": 55.339,
+  "words": [
+   120,
+   121,
+   122
+  ],
+  "end": 56.927
  },
  {
   "text": "empat ilmuwan ngirim",
-  "start": 51.44,
+  "start": 56.927,
   "words": [
-   113,
-   114,
-   115
+   123,
+   124,
+   125
   ],
-  "end": 52.75
+  "end": 58.26
  },
  {
   "text": "proposal buat seminar",
-  "start": 52.75,
+  "start": 58.26,
   "words": [
-   116,
-   117,
-   118
+   126,
+   127,
+   128
   ],
-  "end": 53.89
+  "end": 59.608
  },
  {
   "text": "musim panas:",
-  "start": 53.89,
+  "start": 59.608,
   "words": [
-   119,
-   120
+   129,
+   130
   ],
-  "end": 54.66
+  "end": 60.406
  },
  {
-  "text": "John McCarthy, Marvin",
-  "start": 54.66,
+  "text": "John McCarthy,",
+  "start": 60.406,
   "words": [
-   121,
-   122,
-   123
-  ],
-  "end": 55.73
- },
- {
-  "text": "Minsky, Nathaniel Rochester,",
-  "start": 55.8,
-  "words": [
-   124,
-   125,
-   126
-  ],
-  "end": 57.48
- },
- {
-  "text": "dan Claude Shannon.",
-  "start": 57.48,
-  "words": [
-   127,
-   128,
-   129
-  ],
-  "end": 58.6
- },
- {
-  "text": "Nama barunya digarap",
-  "start": 58.6,
-  "words": [
-   130,
    131,
    132
   ],
-  "end": 60.27
+  "end": 60.956
  },
  {
-  "text": "McCarthy: artificial",
-  "start": 60.27,
+  "text": "Marvin Minsky,",
+  "start": 60.956,
   "words": [
    133,
    134
   ],
-  "end": 61.0
+  "end": 61.63
  },
  {
-  "text": "intelligence.",
-  "start": 61.0,
+  "text": "Nathaniel Rochester,",
+  "start": 61.63,
   "words": [
-   135
+   135,
+   136
   ],
-  "end": 62.5
+  "end": 62.98
  },
  {
-  "text": "Musim panas 1956,",
-  "start": 62.5,
+  "text": "dan Claude Shannon.",
+  "start": 62.98,
   "words": [
-   136,
    137,
-   138
+   138,
+   139
   ],
-  "end": 63.34
+  "end": 63.937
  },
  {
-  "text": "di Dartmouth College,",
-  "start": 63.34,
+  "text": "Nah,",
+  "start": 63.937,
   "words": [
-   139,
-   140,
-   141
+   140
   ],
-  "end": 64.95
+  "end": 64.487
  },
  {
-  "text": "sekitar dua puluh",
-  "start": 64.95,
+  "text": "yang nyiptain nama",
+  "start": 64.487,
   "words": [
+   141,
    142,
-   143,
+   143
+  ],
+  "end": 65.546
+ },
+ {
+  "text": "artificial",
+  "start": 65.546,
+  "words": [
    144
   ],
-  "end": 66.02
+  "end": 66.392
  },
  {
-  "text": "ilmuwan ngumpul hampir",
-  "start": 66.02,
+  "text": "intelligence",
+  "start": 66.392,
   "words": [
-   145,
+   145
+  ],
+  "end": 67.451
+ },
+ {
+  "text": "itu McCarthy.",
+  "start": 67.451,
+  "words": [
    146,
    147
   ],
-  "end": 67.26
+  "end": 68.382
  },
  {
-  "text": "dua bulan.",
-  "start": 67.26,
+  "text": "Jadi AI itu",
+  "start": 68.382,
   "words": [
    148,
-   149
+   149,
+   150
   ],
-  "end": 68.07
+  "end": 69.44
  },
  {
-  "text": "Dari situ,",
-  "start": 68.07,
+  "text": "nama bidang,",
+  "start": 69.44,
   "words": [
-   150,
-   151
+   151,
+   152
   ],
-  "end": 68.87
+  "end": 70.07
  },
  {
-  "text": "AI resmi punya",
-  "start": 68.87,
+  "text": "bukan nama robot,",
+  "start": 70.07,
   "words": [
-   152,
    153,
-   154
-  ],
-  "end": 69.82
- },
- {
-  "text": "nama.",
-  "start": 69.82,
-  "words": [
+   154,
    155
   ],
-  "end": 70.99
+  "end": 71.36
  },
  {
-  "text": "Newell dan Simon",
-  "start": 70.99,
+  "text": "ya.",
+  "start": 71.36,
   "words": [
-   156,
+   156
+  ],
+  "end": 71.89
+ },
+ {
+  "text": "Musim panas 1956,",
+  "start": 71.89,
+  "words": [
    157,
-   158
+   158,
+   159
   ],
-  "end": 71.98
+  "end": 73.616
  },
  {
-  "text": "juga nunjukin Logic",
-  "start": 71.98,
+  "text": "di Dartmouth College,",
+  "start": 73.616,
   "words": [
-   159,
    160,
-   161
+   161,
+   162
   ],
-  "end": 73.39
+  "end": 74.964
  },
  {
-  "text": "Theorist, program yang bisa",
-  "start": 73.39,
+  "text": "sekitar dua puluh",
+  "start": 74.964,
   "words": [
-   162,
    163,
    164,
    165
   ],
-  "end": 74.61
+  "end": 76.222
  },
  {
-  "text": "membuktikan",
-  "start": 74.61,
+  "text": "ilmuwan ngumpul hampir",
+  "start": 76.222,
   "words": [
-   166
-  ],
-  "end": 75.24
- },
- {
-  "text": "teorema matematika.",
-  "start": 75.24,
-  "words": [
+   166,
    167,
    168
   ],
-  "end": 77.03
+  "end": 77.69
  },
  {
-  "text": "Awalnya semua seru.",
-  "start": 77.03,
+  "text": "dua bulan.",
+  "start": 77.69,
   "words": [
    169,
-   170,
-   171
+   170
   ],
-  "end": 78.42
+  "end": 78.627
  },
  {
-  "text": "Tahun 1966,",
-  "start": 78.42,
+  "text": "Dari situ,",
+  "start": 78.627,
   "words": [
-   172,
-   173
+   171,
+   172
   ],
-  "end": 79.37
+  "end": 79.585
  },
  {
-  "text": "Joseph Weizenbaum di",
-  "start": 79.37,
+  "text": "AI resmi punya",
+  "start": 79.585,
   "words": [
+   173,
    174,
-   175,
+   175
+  ],
+  "end": 80.65
+ },
+ {
+  "text": "nama.",
+  "start": 80.65,
+  "words": [
    176
   ],
-  "end": 80.32
+  "end": 81.35
  },
  {
-  "text": "MIT bikin ELIZA,",
-  "start": 80.32,
+  "text": "Newell dan Simon",
+  "start": 81.35,
   "words": [
    177,
    178,
    179
   ],
-  "end": 81.79
+  "end": 82.279
  },
  {
-  "text": "program ngobrol pertama.",
-  "start": 81.79,
+  "text": "juga nunjukin Logic",
+  "start": 82.279,
   "words": [
    180,
    181,
    182
   ],
-  "end": 83.12
+  "end": 83.62
  },
  {
-  "text": "Modalnya cuma nyocokin",
-  "start": 83.12,
+  "text": "Theorist,",
+  "start": 83.62,
   "words": [
-   183,
-   184,
-   185
+   183
   ],
-  "end": 84.33
+  "end": 84.19
  },
  {
-  "text": "kata, tapi banyak orang",
-  "start": 84.33,
+  "text": "program yang bisa",
+  "start": 84.19,
   "words": [
-   186,
-   187,
+   184,
+   185,
+   186
+  ],
+  "end": 85.329
+ },
+ {
+  "text": "membuktikan",
+  "start": 85.329,
+  "words": [
+   187
+  ],
+  "end": 86.24
+ },
+ {
+  "text": "teorema matematika.",
+  "start": 86.24,
+  "words": [
    188,
    189
   ],
-  "end": 86.23
+  "end": 88.598
  },
  {
-  "text": "ngerasa didengerin.",
-  "start": 86.26,
+  "text": "Buat tahun segitu,",
+  "start": 88.598,
   "words": [
    190,
-   191
+   191,
+   192
   ],
-  "end": 87.79
+  "end": 90.005
  },
  {
-  "text": "Weizenbaum sendiri",
-  "start": 87.91,
+  "text": "itu udah kayak",
+  "start": 90.005,
   "words": [
-   192,
-   193
-  ],
-  "end": 88.86
- },
- {
-  "text": "sampai kaget.",
-  "start": 88.86,
-  "words": [
+   193,
    194,
    195
   ],
-  "end": 90.05
+  "end": 91.43
  },
  {
-  "text": "Tapi janji-janji",
-  "start": 90.05,
+  "text": "sulap.",
+  "start": 91.43,
   "words": [
-   196,
-   197
+   196
   ],
-  "end": 91.0
+  "end": 92.29
  },
  {
-  "text": "besarnya nggak terwujud,",
-  "start": 91.0,
+  "text": "Awalnya semua seru.",
+  "start": 92.81,
   "words": [
+   197,
    198,
-   199,
-   200
+   199
   ],
-  "end": 92.66
+  "end": 94.5
  },
  {
-  "text": "dana penelitian",
-  "start": 92.66,
+  "text": "Tahun 1966,",
+  "start": 94.5,
   "words": [
-   201,
-   202
+   200,
+   201
   ],
-  "end": 94.72
+  "end": 95.465
  },
  {
-  "text": "dipotong, dan AI masuk",
-  "start": 94.72,
+  "text": "Joseph Weizenbaum di",
+  "start": 95.465,
   "words": [
+   202,
    203,
-   204,
+   204
+  ],
+  "end": 96.57
+ },
+ {
+  "text": "MIT bikin ELIZA,",
+  "start": 96.57,
+  "words": [
    205,
-   206
+   206,
+   207
   ],
-  "end": 95.75
+  "end": 97.759
  },
  {
-  "text": "musim dingin.",
-  "start": 95.75,
+  "text": "program ngobrol",
+  "start": 97.759,
   "words": [
-   207,
-   208
+   208,
+   209
   ],
-  "end": 97.01
+  "end": 98.49
  },
  {
-  "text": "Banyak orang bilang,",
-  "start": 97.03,
+  "text": "pertama.",
+  "start": 98.49,
   "words": [
-   209,
-   210,
-   211
+   210
   ],
-  "end": 98.21
+  "end": 99.501
  },
  {
-  "text": "mimpi kosong.",
-  "start": 98.21,
+  "text": "Modalnya cuma nyocokin",
+  "start": 99.501,
   "words": [
+   211,
    212,
    213
   ],
-  "end": 99.24
+  "end": 101.283
  },
  {
-  "text": "Musim dinginnya",
-  "start": 99.24,
+  "text": "kata,",
+  "start": 101.283,
   "words": [
-   214,
-   215
+   214
   ],
-  "end": 100.03
+  "end": 101.83
  },
  {
-  "text": "mencair tahun 1997.",
-  "start": 100.03,
+  "text": "kayak temen yang",
+  "start": 101.83,
   "words": [
+   215,
    216,
-   217,
-   218
+   217
   ],
-  "end": 101.89
+  "end": 102.63
  },
  {
-  "text": "Komputer IBM,",
-  "start": 101.89,
+  "text": "jawabnya iya doang,",
+  "start": 102.63,
   "words": [
+   218,
    219,
    220
   ],
-  "end": 102.98
+  "end": 103.93
  },
  {
-  "text": "Deep Blue, hadapi juara dunia",
-  "start": 103.24,
+  "text": "tapi banyak orang",
+  "start": 103.93,
   "words": [
    221,
    222,
-   223,
+   223
+  ],
+  "end": 104.959
+ },
+ {
+  "text": "ngerasa didengerin.",
+  "start": 104.959,
+  "words": [
    224,
    225
   ],
-  "end": 104.84
+  "end": 106.4
  },
  {
-  "text": "catur Garry Kasparov.",
-  "start": 104.84,
+  "text": "Weizenbaum sendiri",
+  "start": 106.4,
   "words": [
    226,
-   227,
-   228
+   227
   ],
-  "end": 106.07
+  "end": 107.773
  },
  {
-  "text": "Skornya tiga",
-  "start": 106.07,
+  "text": "sampai kaget.",
+  "start": 107.773,
   "words": [
-   229,
-   230
+   228,
+   229
   ],
-  "end": 107.0
+  "end": 109.009
  },
  {
-  "text": "setengah lawan dua",
-  "start": 107.23,
+  "text": "Tapi janji-janji",
+  "start": 109.009,
   "words": [
-   231,
+   230,
+   231
+  ],
+  "end": 110.383
+ },
+ {
+  "text": "besarnya nggak",
+  "start": 110.383,
+  "words": [
    232,
    233
   ],
-  "end": 108.15
+  "end": 111.271
  },
  {
-  "text": "setengah, menang buat mesin.",
-  "start": 108.15,
+  "text": "terwujud,",
+  "start": 111.271,
   "words": [
-   234,
+   234
+  ],
+  "end": 111.976
+ },
+ {
+  "text": "dana penelitian",
+  "start": 111.976,
+  "words": [
    235,
-   236,
+   236
+  ],
+  "end": 113.183
+ },
+ {
+  "text": "dipotong,",
+  "start": 113.183,
+  "words": [
    237
   ],
-  "end": 109.84
+  "end": 113.888
  },
  {
-  "text": "Ini pertama kalinya",
-  "start": 109.84,
+  "text": "dan AI masuk",
+  "start": 113.888,
   "words": [
    238,
    239,
    240
   ],
-  "end": 111.07
+  "end": 114.79
  },
  {
-  "text": "komputer ngalahin",
-  "start": 111.07,
+  "text": "musim dingin.",
+  "start": 114.79,
   "words": [
    241,
    242
   ],
-  "end": 112.56
+  "end": 116.009
  },
  {
-  "text": "juara dunia catur",
-  "start": 112.56,
+  "text": "Mirip HP lo",
+  "start": 116.009,
   "words": [
    243,
    244,
    245
   ],
-  "end": 113.7
+  "end": 116.88
  },
  {
-  "text": "di pertandingan",
-  "start": 113.7,
+  "text": "pas kena mode",
+  "start": 116.88,
   "words": [
    246,
-   247
-  ],
-  "end": 114.87
- },
- {
-  "text": "resmi.",
-  "start": 114.87,
-  "words": [
+   247,
    248
   ],
-  "end": 115.87
+  "end": 117.933
  },
  {
-  "text": "Tapi jujur aja,",
-  "start": 115.87,
+  "text": "hemat baterai.",
+  "start": 117.933,
   "words": [
    249,
-   250,
-   251
+   250
   ],
-  "end": 116.92
+  "end": 119.28
  },
  {
-  "text": "Deep Blue belum",
-  "start": 116.92,
+  "text": "Banyak orang bilang,",
+  "start": 119.28,
   "words": [
+   251,
    252,
-   253,
-   254
+   253
   ],
-  "end": 117.54
+  "end": 120.47
  },
  {
-  "text": "belajar apa-apa.",
-  "start": 117.54,
+  "text": "mimpi kosong.",
+  "start": 120.47,
   "words": [
-   255,
-   256
+   254,
+   255
   ],
-  "end": 118.75
+  "end": 121.7
  },
  {
-  "text": "Dia cuma memeriksa",
-  "start": 118.75,
+  "text": "Musim dinginnya",
+  "start": 122.12,
   "words": [
-   257,
+   256,
+   257
+  ],
+  "end": 123.071
+ },
+ {
+  "text": "mencair tahun 1997.",
+  "start": 123.071,
+  "words": [
    258,
-   259
+   259,
+   260
   ],
-  "end": 120.55
+  "end": 124.669
  },
  {
-  "text": "ratusan juta posisi",
-  "start": 120.55,
+  "text": "Komputer IBM,",
+  "start": 124.669,
   "words": [
-   260,
    261,
    262
   ],
-  "end": 121.81
+  "end": 125.593
  },
  {
-  "text": "catur tiap detik.",
-  "start": 121.81,
+  "text": "Deep Blue,",
+  "start": 125.593,
   "words": [
    263,
-   264,
-   265
+   264
   ],
-  "end": 123.31
+  "end": 126.143
  },
  {
-  "text": "Lompatan beneran",
-  "start": 123.31,
+  "text": "hadapi juara dunia",
+  "start": 126.143,
   "words": [
+   265,
    266,
    267
   ],
-  "end": 124.34
+  "end": 127.56
  },
  {
-  "text": "terjadi pas mesin",
-  "start": 124.34,
+  "text": "catur Garry Kasparov.",
+  "start": 127.56,
   "words": [
    268,
    269,
    270
   ],
-  "end": 125.44
+  "end": 129.085
  },
  {
-  "text": "belajar dari data. Tahun 2012,",
-  "start": 125.44,
+  "text": "Skornya tiga setengah",
+  "start": 129.085,
   "words": [
    271,
    272,
-   273,
+   273
+  ],
+  "end": 130.97
+ },
+ {
+  "text": "lawan dua setengah,",
+  "start": 130.97,
+  "words": [
    274,
-   275
+   275,
+   276
   ],
-  "end": 128.31
+  "end": 132.349
  },
  {
-  "text": "tim Geoffrey Hinton",
-  "start": 128.31,
+  "text": "menang buat mesin.",
+  "start": 132.349,
   "words": [
-   276,
    277,
-   278
+   278,
+   279
   ],
-  "end": 129.11
+  "end": 133.73
  },
  {
-  "text": "di Toronto bikin",
-  "start": 129.11,
+  "text": "Ini pertama kalinya",
+  "start": 133.73,
   "words": [
-   279,
    280,
-   281
+   281,
+   282
   ],
-  "end": 130.82
+  "end": 135.383
  },
  {
-  "text": "AlexNet, menang telak di",
-  "start": 130.82,
+  "text": "komputer ngalahin",
+  "start": 135.383,
   "words": [
-   282,
    283,
-   284,
-   285
+   284
   ],
-  "end": 132.22
+  "end": 136.63
  },
  {
-  "text": "lomba pengenalan",
-  "start": 132.22,
+  "text": "juara dunia catur",
+  "start": 136.63,
   "words": [
+   285,
    286,
    287
   ],
-  "end": 133.19
+  "end": 137.765
  },
  {
-  "text": "gambar ImageNet.",
-  "start": 133.19,
+  "text": "di pertandingan",
+  "start": 137.765,
   "words": [
    288,
    289
   ],
-  "end": 134.83
+  "end": 138.71
  },
  {
-  "text": "Tahun 2016, AlphaGo buatan",
-  "start": 134.83,
+  "text": "resmi.",
+  "start": 138.71,
   "words": [
-   290,
+   290
+  ],
+  "end": 139.353
+ },
+ {
+  "text": "Tapi jujur aja,",
+  "start": 139.353,
+  "words": [
    291,
    292,
    293
   ],
-  "end": 136.23
+  "end": 140.848
  },
  {
-  "text": "DeepMind, lab yang",
-  "start": 136.23,
+  "text": "Deep Blue belum",
+  "start": 140.848,
   "words": [
    294,
    295,
    296
   ],
-  "end": 137.29
+  "end": 142.04
  },
  {
-  "text": "didirikan Demis",
-  "start": 137.67,
+  "text": "belajar apa-apa.",
+  "start": 142.04,
   "words": [
    297,
    298
   ],
-  "end": 138.54
+  "end": 143.524
  },
  {
-  "text": "Hassabis, ngalahin juara dunia",
-  "start": 138.54,
+  "text": "Dia cuma ngitung",
+  "start": 143.524,
   "words": [
    299,
    300,
-   301,
-   302
+   301
   ],
-  "end": 140.34
+  "end": 144.566
  },
  {
-  "text": "Go Lee Sedol",
-  "start": 140.34,
+  "text": "ratusan juta posisi",
+  "start": 144.566,
   "words": [
+   302,
    303,
-   304,
-   305
+   304
   ],
-  "end": 141.22
+  "end": 146.208
  },
  {
-  "text": "empat lawan satu.",
-  "start": 141.22,
+  "text": "catur tiap detik.",
+  "start": 146.208,
   "words": [
+   305,
    306,
-   307,
-   308
+   307
   ],
-  "end": 142.54
+  "end": 147.601
  },
  {
-  "text": "Dua ratus juta",
-  "start": 142.54,
+  "text": "Jadi ya kayak",
+  "start": 147.601,
   "words": [
+   308,
    309,
-   310,
-   311
+   310
   ],
-  "end": 143.29
+  "end": 148.79
  },
  {
-  "text": "orang nonton.",
-  "start": 143.29,
+  "text": "kalkulator raksasa",
+  "start": 148.79,
   "words": [
-   312,
-   313
+   311,
+   312
   ],
-  "end": 144.15
+  "end": 150.088
  },
  {
-  "text": "Mesin udah nggak",
-  "start": 144.15,
+  "text": "yang jago catur,",
+  "start": 150.088,
   "words": [
+   313,
    314,
-   315,
-   316
+   315
   ],
-  "end": 144.9
+  "end": 151.116
  },
  {
-  "text": "cuma diatur.",
-  "start": 144.9,
+  "text": "bukan yang beneran",
+  "start": 151.116,
   "words": [
+   316,
    317,
    318
   ],
-  "end": 146.37
+  "end": 152.31
  },
  {
-  "text": "Dia bisa belajar",
-  "start": 146.37,
+  "text": "mikir. Lompatan beneran",
+  "start": 152.31,
   "words": [
    319,
    320,
    321
   ],
-  "end": 147.39
+  "end": 154.682
  },
  {
-  "text": "sendiri.",
-  "start": 147.39,
+  "text": "terjadi pas mesin",
+  "start": 154.682,
   "words": [
-   322
-  ],
-  "end": 148.87
- },
- {
-  "text": "Tahun 2017,",
-  "start": 148.87,
-  "words": [
+   322,
    323,
    324
   ],
-  "end": 149.8
+  "end": 155.774
  },
  {
-  "text": "delapan peneliti di",
-  "start": 149.8,
+  "text": "belajar dari data.",
+  "start": 155.774,
   "words": [
    325,
    326,
    327
   ],
-  "end": 151.47
+  "end": 157.48
  },
  {
-  "text": "Google nerbitin paper",
-  "start": 151.5,
+  "text": "Tahun 2012,",
+  "start": 157.48,
   "words": [
    328,
-   329,
-   330
+   329
   ],
-  "end": 152.49
+  "end": 158.621
  },
  {
-  "text": "berjudul Attention Is",
-  "start": 152.49,
+  "text": "tim Geoffrey Hinton",
+  "start": 158.621,
   "words": [
+   330,
    331,
-   332,
-   333
+   332
   ],
-  "end": 153.76
+  "end": 159.545
  },
  {
-  "text": "All You Need.",
-  "start": 153.76,
+  "text": "di Toronto bikin",
+  "start": 159.545,
   "words": [
+   333,
    334,
-   335,
+   335
+  ],
+  "end": 160.617
+ },
+ {
+  "text": "AlexNet,",
+  "start": 160.617,
+  "words": [
    336
   ],
-  "end": 154.56
+  "end": 161.243
  },
  {
-  "text": "Arsitekturnya",
-  "start": 154.56,
+  "text": "menang telak di",
+  "start": 161.243,
   "words": [
-   337
-  ],
-  "end": 155.39
- },
- {
-  "text": "disebut Transformer,",
-  "start": 155.39,
-  "words": [
+   337,
    338,
    339
   ],
-  "end": 156.81
+  "end": 162.148
  },
  {
-  "text": "dan jadi fondasi",
-  "start": 156.81,
+  "text": "lomba pengenalan",
+  "start": 162.148,
   "words": [
    340,
-   341,
-   342
+   341
   ],
-  "end": 158.22
+  "end": 163.245
  },
  {
-  "text": "hampir semua AI",
-  "start": 158.22,
+  "text": "gambar ImageNet.",
+  "start": 163.245,
   "words": [
-   343,
+   342,
+   343
+  ],
+  "end": 164.85
+ },
+ {
+  "text": "Mesin akhirnya bisa",
+  "start": 164.85,
+  "words": [
    344,
-   345
-  ],
-  "end": 158.96
- },
- {
-  "text": "sekarang.",
-  "start": 158.96,
-  "words": [
+   345,
    346
   ],
-  "end": 159.66
+  "end": 166.457
  },
  {
-  "text": "Terus, tanggal 30 November",
-  "start": 159.66,
+  "text": "liat.",
+  "start": 166.457,
   "words": [
-   347,
+   347
+  ],
+  "end": 167.008
+ },
+ {
+  "text": "Terus tahun 2016,",
+  "start": 167.008,
+  "words": [
    348,
    349,
    350
   ],
-  "end": 161.18
+  "end": 168.73
  },
  {
-  "text": "2022, OpenAI luncurin",
-  "start": 161.18,
+  "text": "AlphaGo buatan",
+  "start": 168.73,
   "words": [
    351,
-   352,
-   353
+   352
   ],
-  "end": 162.38
+  "end": 169.46
  },
  {
-  "text": "ChatGPT. Satu juta pemakai",
-  "start": 162.38,
+  "text": "DeepMind,",
+  "start": 169.46,
+  "words": [
+   353
+  ],
+  "end": 170.049
+ },
+ {
+  "text": "lab yang didirikan",
+  "start": 170.049,
   "words": [
    354,
    355,
-   356,
-   357
+   356
   ],
-  "end": 164.65
+  "end": 171.32
  },
  {
-  "text": "dalam lima hari.",
-  "start": 164.65,
+  "text": "Demis Hassabis,",
+  "start": 171.32,
   "words": [
-   358,
+   357,
+   358
+  ],
+  "end": 172.42
+ },
+ {
+  "text": "ngalahin juara dunia",
+  "start": 172.42,
+  "words": [
    359,
-   360
+   360,
+   361
   ],
-  "end": 166.33
+  "end": 173.605
  },
  {
-  "text": "Seratus juta orang",
-  "start": 166.33,
+  "text": "Go Lee Sedol",
+  "start": 173.605,
   "words": [
-   361,
    362,
-   363
+   363,
+   364
   ],
-  "end": 167.57
+  "end": 174.282
  },
  {
-  "text": "dalam dua bulan.",
-  "start": 167.57,
+  "text": "empat lawan satu.",
+  "start": 174.282,
   "words": [
-   364,
    365,
-   366
+   366,
+   367
   ],
-  "end": 169.03
+  "end": 175.507
  },
  {
-  "text": "Jadi aplikasi yang",
-  "start": 169.03,
+  "text": "Dua ratus juta",
+  "start": 175.507,
   "words": [
-   367,
    368,
-   369
+   369,
+   370
   ],
-  "end": 170.11
+  "end": 176.503
  },
  {
-  "text": "paling cepat diambil",
-  "start": 170.11,
+  "text": "orang nonton.",
+  "start": 176.503,
   "words": [
-   370,
    371,
    372
   ],
-  "end": 171.15
+  "end": 177.579
  },
  {
-  "text": "orang di dunia.",
-  "start": 171.15,
+  "text": "Buat pertandingan",
+  "start": 177.579,
   "words": [
    373,
-   374,
-   375
+   374
   ],
-  "end": 172.28
+  "end": 178.575
  },
  {
-  "text": "Dan sekarang?",
-  "start": 172.28,
+  "text": "papan Go,",
+  "start": 178.575,
   "words": [
-   376,
-   377
+   375,
+   376
   ],
-  "end": 173.48
+  "end": 179.272
  },
  {
-  "text": "AI ada di",
-  "start": 173.48,
+  "text": "itu gila.",
+  "start": 179.272,
   "words": [
-   378,
+   377,
+   378
+  ],
+  "end": 180.564
+ },
+ {
+  "text": "Mesin udah nggak",
+  "start": 180.564,
+  "words": [
    379,
-   380
-  ],
-  "end": 174.26
- },
- {
-  "text": "mana-mana.",
-  "start": 174.26,
-  "words": [
+   380,
    381
   ],
-  "end": 175.3
+  "end": 181.522
  },
  {
-  "text": "GPT dari OpenAI,",
-  "start": 175.3,
+  "text": "cuma diatur.",
+  "start": 181.522,
   "words": [
    382,
-   383,
-   384
+   383
   ],
-  "end": 176.69
+  "end": 182.3
  },
  {
-  "text": "Gemini dari Google,",
-  "start": 176.9,
+  "text": "Dia bisa belajar",
+  "start": 182.3,
   "words": [
+   384,
    385,
-   386,
-   387
+   386
   ],
-  "end": 178.66
+  "end": 183.578
  },
  {
-  "text": "Claude dari Anthropic:",
-  "start": 178.66,
+  "text": "sendiri. Tahun 2017,",
+  "start": 183.578,
   "words": [
+   387,
    388,
-   389,
-   390
+   389
   ],
-  "end": 179.82
+  "end": 185.47
  },
  {
-  "text": "semuanya bisa baca",
-  "start": 179.82,
+  "text": "delapan peneliti di",
+  "start": 185.47,
   "words": [
+   390,
    391,
-   392,
-   393
+   392
   ],
-  "end": 180.84
+  "end": 186.731
  },
  {
-  "text": "gambar, dengar suara,",
-  "start": 180.84,
+  "text": "Google nerbitin paper",
+  "start": 186.731,
   "words": [
+   393,
    394,
-   395,
-   396
+   395
   ],
-  "end": 182.06
+  "end": 188.14
  },
  {
-  "text": "ngomong, dan nulis kode.",
-  "start": 182.06,
+  "text": "berjudul Attention Is",
+  "start": 188.14,
   "words": [
+   396,
    397,
-   398,
+   398
+  ],
+  "end": 189.531
+ },
+ {
+  "text": "All You Need.",
+  "start": 189.531,
+  "words": [
    399,
-   400
+   400,
+   401
   ],
-  "end": 183.76
+  "end": 190.454
  },
  {
-  "text": "Ada AI agent",
-  "start": 183.76,
+  "text": "Arsitekturnya",
+  "start": 190.454,
   "words": [
-   401,
-   402,
-   403
+   402
   ],
-  "end": 184.37
+  "end": 191.565
  },
  {
-  "text": "yang bisa nyuruh",
-  "start": 184.37,
+  "text": "disebut Transformer,",
+  "start": 191.565,
   "words": [
-   404,
+   403,
+   404
+  ],
+  "end": 193.01
+ },
+ {
+  "text": "dan jadi fondasi",
+  "start": 193.01,
+  "words": [
    405,
-   406
+   406,
+   407
   ],
-  "end": 185.1
+  "end": 193.97
  },
  {
-  "text": "komputer sendiri,",
-  "start": 185.1,
+  "text": "hampir semua AI",
+  "start": 193.97,
   "words": [
-   407,
-   408
-  ],
-  "end": 186.15
- },
- {
-  "text": "ada yang bikin",
-  "start": 186.15,
-  "words": [
+   408,
    409,
-   410,
+   410
+  ],
+  "end": 194.776
+ },
+ {
+  "text": "sekarang.",
+  "start": 194.776,
+  "words": [
    411
   ],
-  "end": 187.3
+  "end": 195.485
  },
  {
-  "text": "gambar dan video.",
-  "start": 187.3,
+  "text": "Tapi bukan robot",
+  "start": 195.485,
   "words": [
    412,
    413,
    414
   ],
-  "end": 188.81
+  "end": 196.79
  },
  {
-  "text": "Versi baru keluar",
-  "start": 188.81,
+  "text": "Transformer",
+  "start": 196.79,
   "words": [
-   415,
-   416,
-   417
+   415
   ],
-  "end": 189.82
+  "end": 197.322
  },
  {
-  "text": "tiap beberapa bulan.",
-  "start": 189.82,
+  "text": "yang di film",
+  "start": 197.322,
   "words": [
-   418,
+   416,
+   417,
+   418
+  ],
+  "end": 197.855
+ },
+ {
+  "text": "itu ya,",
+  "start": 197.855,
+  "words": [
    419,
    420
   ],
-  "end": 191.42
+  "end": 198.475
  },
  {
-  "text": "Tapi inget:",
-  "start": 191.42,
+  "text": "yang bisa berubah",
+  "start": 198.475,
   "words": [
    421,
-   422
+   422,
+   423
   ],
-  "end": 192.34
+  "end": 199.54
  },
  {
-  "text": "AI tetep bisa",
-  "start": 192.34,
+  "text": "jadi truk.",
+  "start": 199.54,
   "words": [
-   423,
    424,
    425
   ],
-  "end": 193.49
+  "end": 200.214
  },
  {
-  "text": "salah dengan percaya",
-  "start": 193.49,
+  "text": "Ini Transformer",
+  "start": 200.214,
   "words": [
    426,
-   427,
-   428
+   427
   ],
-  "end": 194.63
+  "end": 201.074
  },
  {
-  "text": "diri.",
-  "start": 194.63,
+  "text": "versi ngitung,",
+  "start": 201.074,
   "words": [
+   428,
    429
   ],
-  "end": 195.26
+  "end": 201.906
  },
  {
-  "text": "Nggak semua",
-  "start": 195.26,
+  "text": "isinya tumpukan angka",
+  "start": 201.906,
   "words": [
    430,
-   431
+   431,
+   432
   ],
-  "end": 196.77
+  "end": 203.686
  },
  {
-  "text": "jawabannya bener.",
-  "start": 197.02,
+  "text": "dan panah,",
+  "start": 203.686,
   "words": [
-   432,
-   433
+   433,
+   434
   ],
-  "end": 198.35
+  "end": 204.544
  },
  {
-  "text": "Jadi AI bukan",
-  "start": 198.35,
+  "text": "nggak bisa berubah",
+  "start": 204.544,
   "words": [
-   434,
    435,
-   436
+   436,
+   437
   ],
-  "end": 199.49
+  "end": 205.906
  },
  {
-  "text": "sihir yang muncul",
-  "start": 199.49,
+  "text": "jadi apa-apa. Terus,",
+  "start": 205.906,
   "words": [
-   437,
    438,
-   439
-  ],
-  "end": 200.23
- },
- {
-  "text": "dadakan.",
-  "start": 200.23,
-  "words": [
+   439,
    440
   ],
-  "end": 201.26
+  "end": 207.75
  },
  {
-  "text": "Dia hasil lebih",
-  "start": 201.33,
+  "text": "tanggal 30 November",
+  "start": 207.75,
   "words": [
    441,
    442,
    443
   ],
-  "end": 202.63
+  "end": 209.134
  },
  {
-  "text": "dari tujuh puluh",
-  "start": 202.63,
+  "text": "2022,",
+  "start": 209.134,
   "words": [
-   444,
+   444
+  ],
+  "end": 209.827
+ },
+ {
+  "text": "OpenAI luncurin ChatGPT.",
+  "start": 209.827,
+  "words": [
    445,
-   446
+   446,
+   447
   ],
-  "end": 203.58
+  "end": 211.42
  },
  {
-  "text": "tahun kerja banyak",
-  "start": 203.58,
+  "text": "Satu juta pemakai",
+  "start": 211.42,
   "words": [
-   447,
    448,
-   449
+   449,
+   450
   ],
-  "end": 204.68
+  "end": 213.07
  },
  {
-  "text": "orang: dari pertanyaan",
-  "start": 204.68,
+  "text": "dalam lima hari.",
+  "start": 213.07,
   "words": [
-   450,
    451,
-   452
+   452,
+   453
   ],
-  "end": 205.89
+  "end": 214.55
  },
  {
-  "text": "Turing, nama di Dartmouth,",
-  "start": 205.89,
+  "text": "Seratus juta orang",
+  "start": 214.55,
   "words": [
-   453,
    454,
    455,
    456
   ],
-  "end": 207.36
+  "end": 215.955
  },
  {
-  "text": "sampai layar di",
-  "start": 207.36,
+  "text": "dalam dua bulan.",
+  "start": 215.955,
   "words": [
    457,
    458,
    459
   ],
-  "end": 208.41
+  "end": 217.252
+ },
+ {
+  "text": "Jadi aplikasi yang",
+  "start": 217.252,
+  "words": [
+   460,
+   461,
+   462
+  ],
+  "end": 218.67
+ },
+ {
+  "text": "paling cepet diambil",
+  "start": 218.67,
+  "words": [
+   463,
+   464,
+   465
+  ],
+  "end": 219.61
+ },
+ {
+  "text": "orang di dunia.",
+  "start": 219.61,
+  "words": [
+   466,
+   467,
+   468
+  ],
+  "end": 221.02
+ },
+ {
+  "text": "Serius. Dan sekarang?",
+  "start": 221.02,
+  "words": [
+   469,
+   470,
+   471
+  ],
+  "end": 223.62
+ },
+ {
+  "text": "AI ada di",
+  "start": 223.62,
+  "words": [
+   472,
+   473,
+   474
+  ],
+  "end": 224.454
+ },
+ {
+  "text": "mana-mana.",
+  "start": 224.454,
+  "words": [
+   475
+  ],
+  "end": 225.54
+ },
+ {
+  "text": "GPT dari OpenAI,",
+  "start": 225.54,
+  "words": [
+   476,
+   477,
+   478
+  ],
+  "end": 226.597
+ },
+ {
+  "text": "Gemini dari Google,",
+  "start": 226.597,
+  "words": [
+   479,
+   480,
+   481
+  ],
+  "end": 227.873
+ },
+ {
+  "text": "Claude dari Anthropic:",
+  "start": 227.873,
+  "words": [
+   482,
+   483,
+   484
+  ],
+  "end": 229.263
+ },
+ {
+  "text": "semuanya bisa baca",
+  "start": 229.263,
+  "words": [
+   485,
+   486,
+   487
+  ],
+  "end": 230.508
+ },
+ {
+  "text": "gambar, dengar suara,",
+  "start": 230.508,
+  "words": [
+   488,
+   489,
+   490
+  ],
+  "end": 231.47
+ },
+ {
+  "text": "ngomong,",
+  "start": 231.47,
+  "words": [
+   491
+  ],
+  "end": 232.02
+ },
+ {
+  "text": "dan nulis kode.",
+  "start": 232.02,
+  "words": [
+   492,
+   493,
+   494
+  ],
+  "end": 233.09
+ },
+ {
+  "text": "Ada AI agent",
+  "start": 233.09,
+  "words": [
+   495,
+   496,
+   497
+  ],
+  "end": 234.15
+ },
+ {
+  "text": "yang bisa nyuruh",
+  "start": 234.15,
+  "words": [
+   498,
+   499,
+   500
+  ],
+  "end": 235.196
+ },
+ {
+  "text": "komputer sendiri,",
+  "start": 235.196,
+  "words": [
+   501,
+   502
+  ],
+  "end": 236.256
+ },
+ {
+  "text": "ada yang bikin",
+  "start": 236.256,
+  "words": [
+   503,
+   504,
+   505
+  ],
+  "end": 237.071
+ },
+ {
+  "text": "gambar dan video.",
+  "start": 237.071,
+  "words": [
+   506,
+   507,
+   508
+  ],
+  "end": 238.098
+ },
+ {
+  "text": "Versi baru keluar",
+  "start": 238.098,
+  "words": [
+   509,
+   510,
+   511
+  ],
+  "end": 239.048
+ },
+ {
+  "text": "tiap beberapa bulan,",
+  "start": 239.048,
+  "words": [
+   512,
+   513,
+   514
+  ],
+  "end": 240.24
+ },
+ {
+  "text": "kadang lo belum",
+  "start": 240.24,
+  "words": [
+   515,
+   516,
+   517
+  ],
+  "end": 241.04
+ },
+ {
+  "text": "sempet update,",
+  "start": 241.04,
+  "words": [
+   518,
+   519
+  ],
+  "end": 241.92
+ },
+ {
+  "text": "udah ada yang",
+  "start": 241.92,
+  "words": [
+   520,
+   521,
+   522
+  ],
+  "end": 242.622
+ },
+ {
+  "text": "lebih baru.",
+  "start": 242.622,
+  "words": [
+   523,
+   524
+  ],
+  "end": 243.49
+ },
+ {
+  "text": "Tapi inget:",
+  "start": 243.49,
+  "words": [
+   525,
+   526
+  ],
+  "end": 244.669
+ },
+ {
+  "text": "AI tetep bisa",
+  "start": 244.669,
+  "words": [
+   527,
+   528,
+   529
+  ],
+  "end": 245.98
+ },
+ {
+  "text": "salah dengan percaya",
+  "start": 245.98,
+  "words": [
+   530,
+   531,
+   532
+  ],
+  "end": 247.214
+ },
+ {
+  "text": "diri.",
+  "start": 247.214,
+  "words": [
+   533
+  ],
+  "end": 247.911
+ },
+ {
+  "text": "Kayak orang ngeyel,",
+  "start": 247.911,
+  "words": [
+   534,
+   535,
+   536
+  ],
+  "end": 249.153
+ },
+ {
+  "text": "padahal jawabannya",
+  "start": 249.153,
+  "words": [
+   537,
+   538
+  ],
+  "end": 250.508
+ },
+ {
+  "text": "ngawur.",
+  "start": 250.508,
+  "words": [
+   539
+  ],
+  "end": 251.228
+ },
+ {
+  "text": "Nggak semua jawabannya",
+  "start": 251.228,
+  "words": [
+   540,
+   541,
+   542
+  ],
+  "end": 252.46
+ },
+ {
+  "text": "bener.",
+  "start": 252.46,
+  "words": [
+   543
+  ],
+  "end": 253.18
+ },
+ {
+  "text": "Jadi AI bukan",
+  "start": 253.55,
+  "words": [
+   544,
+   545,
+   546
+  ],
+  "end": 254.845
+ },
+ {
+  "text": "sihir yang muncul",
+  "start": 254.845,
+  "words": [
+   547,
+   548,
+   549
+  ],
+  "end": 255.656
+ },
+ {
+  "text": "dadakan.",
+  "start": 255.656,
+  "words": [
+   550
+  ],
+  "end": 256.37
+ },
+ {
+  "text": "Dia hasil lebih",
+  "start": 256.37,
+  "words": [
+   551,
+   552,
+   553
+  ],
+  "end": 257.515
+ },
+ {
+  "text": "dari tujuh puluh",
+  "start": 257.515,
+  "words": [
+   554,
+   555,
+   556
+  ],
+  "end": 258.623
+ },
+ {
+  "text": "tahun kerja banyak",
+  "start": 258.623,
+  "words": [
+   557,
+   558,
+   559
+  ],
+  "end": 259.78
+ },
+ {
+  "text": "orang: dari pertanyaan",
+  "start": 259.78,
+  "words": [
+   560,
+   561,
+   562
+  ],
+  "end": 261.22
+ },
+ {
+  "text": "Turing,",
+  "start": 261.22,
+  "words": [
+   563
+  ],
+  "end": 261.77
+ },
+ {
+  "text": "nama di Dartmouth,",
+  "start": 261.77,
+  "words": [
+   564,
+   565,
+   566
+  ],
+  "end": 262.86
+ },
+ {
+  "text": "sampai layar di",
+  "start": 262.86,
+  "words": [
+   567,
+   568,
+   569
+  ],
+  "end": 263.938
  },
  {
   "text": "tangan lo.",
-  "start": 208.41,
+  "start": 263.938,
   "words": [
-   460,
-   461
+   570,
+   571
   ],
-  "end": 209.52
+  "end": 264.965
  },
  {
   "text": "Lo boleh kagum,",
-  "start": 209.52,
+  "start": 264.965,
   "words": [
-   462,
-   463,
-   464
+   572,
+   573,
+   574
   ],
-  "end": 211.02
+  "end": 266.281
  },
  {
   "text": "boleh pake.",
-  "start": 211.02,
+  "start": 266.281,
   "words": [
-   465,
-   466
+   575,
+   576
   ],
-  "end": 212.19
+  "end": 267.427
  },
  {
   "text": "Tapi jangan percaya",
-  "start": 212.21,
+  "start": 267.427,
   "words": [
-   467,
-   468,
-   469
+   577,
+   578,
+   579
   ],
-  "end": 213.63
+  "end": 269.17
  },
  {
   "text": "mentah-mentah.",
-  "start": 213.63,
+  "start": 269.17,
   "words": [
-   470
+   580
   ],
-  "end": 215.31
+  "end": 270.371
  },
  {
   "text": "Karena yang megang",
-  "start": 215.31,
+  "start": 270.371,
   "words": [
-   471,
-   472,
-   473
+   581,
+   582,
+   583
   ],
-  "end": 216.72
+  "end": 271.649
  },
  {
   "text": "kendali,",
-  "start": 216.72,
+  "start": 271.649,
   "words": [
-   474
+   584
   ],
-  "end": 217.35
+  "end": 272.331
  },
  {
-  "text": "harus tetap manusia.",
-  "start": 217.35,
+  "text": "tetep harus manusia.",
+  "start": 272.331,
   "words": [
-   475,
-   476,
-   477
+   585,
+   586,
+   587
   ],
-  "end": 219.4
+  "end": 274.25
  }
 ]

@@ -1,5 +1,6 @@
 // S04 — Deep Blue 1997: panggung catur, Kasparov vs kotak hitam, skor 3,5-2,5, lalu "belum belajar apa-apa".
 import { makeNex, txt, pill, projector, label3d, cuts, textCanvas, blit } from './lib/common.js';
+import { drawCalculator } from './lib/gags.js';
 
 export const meta = {
   mode: '3d',
@@ -62,7 +63,7 @@ export default function (S) {
 
   /* kamera */
   cuts(cam, [
-    { t: 0, target: [0, 1.4, -1.0], yaw: 0, pitch: 8, dist: 6.8, fov: 58 },
+    { t: 0, target: [0.1, 1.3, -1.1], yaw: -3, pitch: 6, dist: 5.2, fov: 56 },
     { t: at('Komputer') + 0.2, cut: true, target: [0.3, 1.25, -1.0], yaw: -6, pitch: 4, dist: 5.4, fov: 58 },
     { t: at('Skornya') + 0.3, cut: true, target: [0, 1.75, -1.6], yaw: 0, pitch: 4, dist: 5.6, fov: 58 },
     { t: at('pertama') + 0.3, cut: true, target: [-0.9, 1.3, -0.7], yaw: 14, pitch: 4, dist: 4.2, fov: 54 },
@@ -86,6 +87,10 @@ export default function (S) {
       nex.shadow.pos = [-2.55, 0.012, -0.1];
     },
     overlay(ctx, t, Wd, Hd) {
+      // gag "kayak kalkulator raksasa yang jago catur"
+      const tKal = at('kalkulator');
+      const gK = S.envelope(t, tKal - 0.2, tKal + 2.2, 0.3, 0.45);
+      if (gK > 0.02) drawCalculator(ctx, Wd * 0.785, Hd * 0.425, Hd * 0.17, gK);
       const pr = projector(S);
       // papan skor besar
       const sq = S.prog(t, at('Skornya') + 0.15, at('Skornya') + 0.7, 'outBack');

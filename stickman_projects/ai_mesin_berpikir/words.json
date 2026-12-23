@@ -2,3347 +2,4117 @@
  {
   "i": 0,
   "text": "Gue",
-  "start": 0.03,
-  "end": 0.19,
-  "estimated": true
+  "scene": "s00",
+  "start": 0.26,
+  "end": 0.486
  },
  {
   "i": 1,
   "text": "Leo.",
-  "start": 0.19,
-  "end": 0.62,
-  "estimated": true
+  "scene": "s00",
+  "start": 0.486,
+  "end": 1.028
  },
  {
   "i": 2,
   "text": "Tadi",
-  "start": 0.79,
-  "end": 1.23,
-  "estimated": true
+  "scene": "s00",
+  "start": 1.028,
+  "end": 1.48
  },
  {
   "i": 3,
   "text": "malam",
-  "start": 1.62,
-  "end": 1.71,
-  "estimated": true
+  "scene": "s00",
+  "start": 1.48,
+  "end": 1.987
  },
  {
   "i": 4,
   "text": "gue",
-  "start": 1.72,
-  "end": 1.93,
-  "estimated": true
+  "scene": "s00",
+  "start": 1.987,
+  "end": 2.24
  },
  {
   "i": 5,
   "text": "ngobrol",
-  "start": 1.93,
-  "end": 2.34,
-  "estimated": true
+  "scene": "s00",
+  "start": 2.24,
+  "end": 2.657
  },
  {
   "i": 6,
   "text": "sama",
-  "start": 2.44,
-  "end": 2.78,
-  "estimated": true
+  "scene": "s00",
+  "start": 2.657,
+  "end": 3.074
  },
  {
   "i": 7,
   "text": "layar",
-  "start": 2.78,
-  "end": 3.12,
-  "estimated": true
+  "scene": "s00",
+  "start": 3.074,
+  "end": 3.491
  },
  {
   "i": 8,
   "text": "HP.",
-  "start": 3.12,
-  "end": 3.59,
-  "estimated": true
+  "scene": "s00",
+  "start": 3.491,
+  "end": 3.991
  },
  {
   "i": 9,
   "text": "Yang",
-  "start": 3.66,
-  "end": 3.78,
-  "estimated": true
+  "scene": "s00",
+  "start": 3.991,
+  "end": 4.2
  },
  {
   "i": 10,
   "text": "jawab",
-  "start": 4.06,
-  "end": 4.15,
-  "estimated": true
+  "scene": "s00",
+  "start": 4.2,
+  "end": 4.643
  },
  {
   "i": 11,
   "text": "bukan",
-  "start": 4.23,
-  "end": 4.61,
-  "estimated": true
+  "scene": "s00",
+  "start": 4.643,
+  "end": 5.085
  },
  {
   "i": 12,
   "text": "manusia,",
-  "start": 4.61,
-  "end": 5.3,
-  "estimated": true
+  "scene": "s00",
+  "start": 5.085,
+  "end": 5.86
  },
  {
   "i": 13,
   "text": "tapi",
-  "start": 5.3,
-  "end": 5.68,
-  "estimated": true
+  "scene": "s00",
+  "start": 5.86,
+  "end": 6.415
  },
  {
   "i": 14,
   "text": "AI.",
-  "start": 5.8,
-  "end": 6.3,
-  "estimated": true
+  "scene": "s00",
+  "start": 6.415,
+  "end": 7.08
  },
  {
   "i": 15,
   "text": "Namanya",
-  "start": 6.47,
-  "end": 7.1,
-  "estimated": true
+  "scene": "s00",
+  "start": 7.08,
+  "end": 7.78
  },
  {
   "i": 16,
   "text": "NEX.",
-  "start": 7.39,
-  "end": 7.8,
-  "estimated": true
+  "scene": "s00",
+  "start": 7.78,
+  "end": 8.07
  },
  {
   "i": 17,
-  "text": "Dia",
-  "start": 7.8,
-  "end": 7.94,
-  "estimated": true
+  "text": "Bisa",
+  "scene": "s00",
+  "start": 8.07,
+  "end": 8.45
  },
  {
   "i": 18,
-  "text": "bisa",
-  "start": 8.17,
-  "end": 8.39,
-  "estimated": true
+  "text": "bantu",
+  "scene": "s00",
+  "start": 8.45,
+  "end": 8.769
  },
  {
   "i": 19,
-  "text": "bantu",
-  "start": 8.47,
-  "end": 8.72,
-  "estimated": true
+  "text": "nulis,",
+  "scene": "s00",
+  "start": 8.769,
+  "end": 9.18
  },
  {
   "i": 20,
-  "text": "nulis,",
-  "start": 8.9,
-  "end": 9.04,
-  "estimated": true
+  "text": "bikin",
+  "scene": "s00",
+  "start": 9.18,
+  "end": 9.509
  },
  {
   "i": 21,
-  "text": "bikin",
-  "start": 9.17,
-  "end": 9.49,
-  "estimated": true
+  "text": "gambar,",
+  "scene": "s00",
+  "start": 9.509,
+  "end": 9.92
  },
  {
   "i": 22,
-  "text": "gambar,",
-  "start": 9.49,
-  "end": 9.92,
-  "estimated": true
+  "text": "sampai",
+  "scene": "s00",
+  "start": 9.92,
+  "end": 10.301
  },
  {
   "i": 23,
-  "text": "sampai",
-  "start": 9.92,
-  "end": 10.24,
-  "estimated": true
+  "text": "video.",
+  "scene": "s00",
+  "start": 10.301,
+  "end": 10.95
  },
  {
   "i": 24,
-  "text": "video.",
-  "start": 10.24,
-  "end": 10.84,
-  "estimated": true
+  "text": "Santai,",
+  "scene": "s00",
+  "start": 10.95,
+  "end": 11.605
  },
  {
   "i": 25,
-  "text": "Tapi",
-  "start": 10.84,
-  "end": 11.16,
-  "estimated": true
+  "text": "dia",
+  "scene": "s00",
+  "start": 11.605,
+  "end": 11.866
  },
  {
   "i": 26,
-  "text": "lo",
-  "start": 11.16,
-  "end": 11.32,
-  "estimated": true
+  "text": "belum",
+  "scene": "s00",
+  "start": 11.866,
+  "end": 12.39
  },
  {
   "i": 27,
-  "text": "tau",
-  "start": 11.32,
-  "end": 11.48,
-  "estimated": true
+  "text": "bakal",
+  "scene": "s00",
+  "start": 12.39,
+  "end": 12.845
  },
  {
   "i": 28,
-  "text": "nggak",
-  "start": 11.48,
-  "end": 11.64,
-  "estimated": true
+  "text": "ngambil",
+  "scene": "s00",
+  "start": 12.845,
+  "end": 13.3
  },
  {
   "i": 29,
-  "text": "sih,",
-  "start": 11.64,
-  "end": 11.91,
-  "estimated": true
+  "text": "alih",
+  "scene": "s00",
+  "start": 13.3,
+  "end": 13.692
  },
  {
   "i": 30,
-  "text": "pertanyaan",
-  "start": 11.91,
-  "end": 12.75,
-  "estimated": true
+  "text": "dunia...",
+  "scene": "s00",
+  "start": 13.692,
+  "end": 14.358
  },
  {
   "i": 31,
-  "text": "bisa",
-  "start": 12.92,
-  "end": 13.32,
-  "estimated": true
+  "text": "kayaknya.",
+  "scene": "s00",
+  "start": 14.358,
+  "end": 15.22
  },
  {
   "i": 32,
-  "text": "nggak",
-  "start": 13.32,
-  "end": 13.53,
-  "estimated": true
+  "text": "Nah,",
+  "scene": "s00",
+  "start": 15.22,
+  "end": 15.627
  },
  {
   "i": 33,
-  "text": "mesin",
-  "start": 13.53,
-  "end": 13.93,
-  "estimated": true
+  "text": "pertanyaan",
+  "scene": "s00",
+  "start": 15.627,
+  "end": 16.44
  },
  {
   "i": 34,
-  "text": "berpikir",
-  "start": 14.0,
-  "end": 14.61,
-  "estimated": true
+  "text": "bisa",
+  "scene": "s00",
+  "start": 16.44,
+  "end": 16.86
  },
  {
   "i": 35,
-  "text": "itu",
-  "start": 14.78,
-  "end": 15.08,
-  "estimated": true
+  "text": "nggak",
+  "scene": "s00",
+  "start": 16.86,
+  "end": 17.07
  },
  {
   "i": 36,
-  "text": "udah",
-  "start": 15.08,
-  "end": 15.39,
-  "estimated": true
+  "text": "sih",
+  "scene": "s00",
+  "start": 17.07,
+  "end": 17.29
  },
  {
   "i": 37,
-  "text": "ditanyain",
-  "start": 15.39,
-  "end": 15.84,
-  "estimated": true
+  "text": "mesin",
+  "scene": "s00",
+  "start": 17.29,
+  "end": 17.663
  },
  {
   "i": 38,
-  "text": "manusia",
-  "start": 15.84,
-  "end": 16.3,
-  "estimated": true
+  "text": "berpikir",
+  "scene": "s00",
+  "start": 17.663,
+  "end": 18.237
  },
  {
   "i": 39,
-  "text": "lebih",
-  "start": 16.39,
-  "end": 16.48,
-  "estimated": true
+  "text": "itu",
+  "scene": "s00",
+  "start": 18.237,
+  "end": 18.619
  },
  {
   "i": 40,
-  "text": "dari",
-  "start": 16.61,
-  "end": 16.93,
-  "estimated": true
+  "text": "udah",
+  "scene": "s00",
+  "start": 18.619,
+  "end": 19.002
  },
  {
   "i": 41,
-  "text": "tujuh",
-  "start": 16.93,
-  "end": 17.25,
-  "estimated": true
+  "text": "ditanyain",
+  "scene": "s00",
+  "start": 19.002,
+  "end": 19.576
  },
  {
   "i": 42,
-  "text": "puluh",
-  "start": 17.25,
-  "end": 17.57,
-  "estimated": true
+  "text": "manusia",
+  "scene": "s00",
+  "start": 19.576,
+  "end": 20.15
  },
  {
   "i": 43,
-  "text": "tahun",
-  "start": 17.57,
-  "end": 17.89,
-  "estimated": true
+  "text": "lebih",
+  "scene": "s00",
+  "start": 20.15,
+  "end": 20.532
  },
  {
   "i": 44,
-  "text": "lalu?",
-  "start": 17.89,
-  "end": 18.49,
-  "estimated": true
+  "text": "dari",
+  "scene": "s00",
+  "start": 20.532,
+  "end": 20.915
  },
  {
   "i": 45,
-  "text": "Yuk,",
-  "start": 18.49,
-  "end": 18.76,
-  "estimated": true
+  "text": "tujuh",
+  "scene": "s00",
+  "start": 20.915,
+  "end": 21.297
  },
  {
   "i": 46,
-  "text": "gue",
-  "start": 18.76,
-  "end": 18.92,
-  "estimated": true
+  "text": "puluh",
+  "scene": "s00",
+  "start": 21.297,
+  "end": 21.68
  },
  {
   "i": 47,
-  "text": "buka",
-  "start": 18.92,
-  "end": 19.24,
-  "estimated": true
+  "text": "tahun",
+  "scene": "s00",
+  "start": 21.68,
+  "end": 22.063
  },
  {
   "i": 48,
-  "text": "Buku",
-  "start": 19.24,
-  "end": 19.56,
-  "estimated": true
+  "text": "lalu.",
+  "scene": "s00",
+  "start": 22.063,
+  "end": 22.713
  },
  {
   "i": 49,
-  "text": "Waktu,",
-  "start": 19.64,
-  "end": 20.97,
-  "estimated": true
+  "text": "Yuk,",
+  "scene": "s00",
+  "start": 22.713,
+  "end": 23.0
  },
  {
   "i": 50,
-  "text": "dan",
-  "start": 20.97,
-  "end": 21.12,
-  "estimated": true
+  "text": "gue",
+  "scene": "s00",
+  "start": 23.0,
+  "end": 23.49
  },
  {
   "i": 51,
-  "text": "NEX",
-  "start": 21.21,
-  "end": 21.33,
-  "estimated": true
+  "text": "buka",
+  "scene": "s00",
+  "start": 23.49,
+  "end": 23.93
  },
  {
   "i": 52,
-  "text": "ikut.",
-  "start": 21.44,
-  "end": 22.26,
-  "estimated": true
+  "text": "Buku",
+  "scene": "s00",
+  "start": 23.93,
+  "end": 24.37
  },
  {
   "i": 53,
-  "text": "Tahun",
-  "start": 22.54,
-  "end": 22.83,
-  "estimated": true
+  "text": "Waktu,",
+  "scene": "s00",
+  "start": 24.37,
+  "end": 24.92
  },
  {
   "i": 54,
-  "text": "1950,",
-  "start": 22.83,
-  "end": 23.08,
-  "estimated": true
+  "text": "NEX",
+  "scene": "s00",
+  "start": 24.92,
+  "end": 25.46
  },
  {
   "i": 55,
-  "text": "matematikawan",
-  "start": 23.18,
-  "end": 24.83,
-  "estimated": true
+  "text": "ikut.",
+  "scene": "s00",
+  "start": 25.46,
+  "end": 25.67
  },
  {
   "i": 56,
-  "text": "Inggris",
-  "start": 24.83,
-  "end": 25.15,
-  "estimated": true
+  "text": "Tahun",
+  "scene": "s01",
+  "start": 26.49,
+  "end": 26.812
  },
  {
   "i": 57,
-  "text": "Alan",
-  "start": 25.15,
-  "end": 25.46,
-  "estimated": true
+  "text": "1950,",
+  "scene": "s01",
+  "start": 26.812,
+  "end": 27.375
  },
  {
   "i": 58,
-  "text": "Turing",
-  "start": 25.46,
-  "end": 25.78,
-  "estimated": true
+  "text": "matematikawan",
+  "scene": "s01",
+  "start": 27.375,
+  "end": 28.34
  },
  {
   "i": 59,
-  "text": "nulis",
-  "start": 25.78,
-  "end": 26.1,
-  "estimated": true
+  "text": "Inggris",
+  "scene": "s01",
+  "start": 28.34,
+  "end": 28.665
  },
  {
   "i": 60,
-  "text": "paper",
-  "start": 26.1,
-  "end": 26.42,
-  "estimated": true
+  "text": "Alan",
+  "scene": "s01",
+  "start": 28.665,
+  "end": 28.99
  },
  {
   "i": 61,
-  "text": "dengan",
-  "start": 26.42,
-  "end": 26.73,
-  "estimated": true
+  "text": "Turing",
+  "scene": "s01",
+  "start": 28.99,
+  "end": 29.315
  },
  {
   "i": 62,
-  "text": "satu",
-  "start": 26.73,
-  "end": 27.05,
-  "estimated": true
+  "text": "nulis",
+  "scene": "s01",
+  "start": 29.315,
+  "end": 29.641
  },
  {
   "i": 63,
-  "text": "pertanyaan",
-  "start": 27.13,
-  "end": 27.58,
-  "estimated": true
+  "text": "paper",
+  "scene": "s01",
+  "start": 29.641,
+  "end": 29.966
  },
  {
   "i": 64,
-  "text": "besar:",
-  "start": 27.58,
-  "end": 27.99,
-  "estimated": true
+  "text": "dengan",
+  "scene": "s01",
+  "start": 29.966,
+  "end": 30.291
  },
  {
   "i": 65,
-  "text": "bisa",
-  "start": 28.08,
-  "end": 28.39,
-  "estimated": true
+  "text": "satu",
+  "scene": "s01",
+  "start": 30.291,
+  "end": 30.616
  },
  {
   "i": 66,
-  "text": "nggak",
-  "start": 28.39,
-  "end": 28.54,
-  "estimated": true
+  "text": "pertanyaan",
+  "scene": "s01",
+  "start": 30.616,
+  "end": 31.104
  },
  {
   "i": 67,
-  "text": "mesin",
-  "start": 28.62,
-  "end": 29.26,
-  "estimated": true
+  "text": "gede:",
+  "scene": "s01",
+  "start": 31.104,
+  "end": 31.51
  },
  {
   "i": 68,
-  "text": "berpikir?",
-  "start": 29.34,
-  "end": 30.18,
-  "estimated": true
+  "text": "bisa",
+  "scene": "s01",
+  "start": 31.51,
+  "end": 31.923
  },
  {
   "i": 69,
-  "text": "Dia",
-  "start": 30.64,
-  "end": 30.81,
-  "estimated": true
+  "text": "nggak",
+  "scene": "s01",
+  "start": 31.923,
+  "end": 32.13
  },
  {
   "i": 70,
-  "text": "juga",
-  "start": 30.81,
-  "end": 31.16,
-  "estimated": true
+  "text": "sih",
+  "scene": "s01",
+  "start": 32.13,
+  "end": 32.337
  },
  {
   "i": 71,
-  "text": "ngusulin",
-  "start": 31.16,
-  "end": 31.68,
-  "estimated": true
+  "text": "mesin",
+  "scene": "s01",
+  "start": 32.337,
+  "end": 32.75
  },
  {
   "i": 72,
-  "text": "tes:",
-  "start": 31.68,
-  "end": 31.97,
-  "estimated": true
+  "text": "berpikir?",
+  "scene": "s01",
+  "start": 32.75,
+  "end": 33.66
  },
  {
   "i": 73,
-  "text": "ngobrol",
-  "start": 31.97,
-  "end": 32.89,
-  "estimated": true
+  "text": "Terus",
+  "scene": "s01",
+  "start": 33.66,
+  "end": 34.13
  },
  {
   "i": 74,
-  "text": "sama",
-  "start": 32.89,
-  "end": 33.24,
-  "estimated": true
+  "text": "dia",
+  "scene": "s01",
+  "start": 34.13,
+  "end": 34.366
  },
  {
   "i": 75,
-  "text": "mesin",
-  "start": 33.24,
-  "end": 33.58,
-  "estimated": true
+  "text": "bikin",
+  "scene": "s01",
+  "start": 34.366,
+  "end": 34.836
  },
  {
   "i": 76,
-  "text": "lewat",
-  "start": 33.58,
-  "end": 33.93,
-  "estimated": true
+  "text": "tes:",
+  "scene": "s01",
+  "start": 34.836,
+  "end": 35.189
  },
  {
   "i": 77,
-  "text": "teks.",
-  "start": 34.05,
-  "end": 34.53,
-  "estimated": true
+  "text": "ngobrol",
+  "scene": "s01",
+  "start": 35.189,
+  "end": 35.659
  },
  {
   "i": 78,
-  "text": "Kalau",
-  "start": 34.53,
-  "end": 34.88,
-  "estimated": true
+  "text": "sama",
+  "scene": "s01",
+  "start": 35.659,
+  "end": 36.13
  },
  {
   "i": 79,
-  "text": "dalam",
-  "start": 34.88,
-  "end": 35.22,
-  "estimated": true
+  "text": "mesin",
+  "scene": "s01",
+  "start": 36.13,
+  "end": 36.6
  },
  {
   "i": 80,
-  "text": "lima",
-  "start": 35.3,
-  "end": 35.66,
-  "estimated": true
+  "text": "lewat",
+  "scene": "s01",
+  "start": 36.6,
+  "end": 37.023
  },
  {
   "i": 81,
-  "text": "menit",
-  "start": 35.91,
-  "end": 36.47,
-  "estimated": true
+  "text": "teks.",
+  "scene": "s01",
+  "start": 37.023,
+  "end": 37.531
  },
  {
   "i": 82,
-  "text": "kita",
-  "start": 36.47,
-  "end": 36.8,
-  "estimated": true
+  "text": "Kalau",
+  "scene": "s01",
+  "start": 37.531,
+  "end": 37.954
  },
  {
   "i": 83,
-  "text": "nggak",
-  "start": 36.8,
-  "end": 36.96,
-  "estimated": true
+  "text": "dalam",
+  "scene": "s01",
+  "start": 37.954,
+  "end": 38.377
  },
  {
   "i": 84,
-  "text": "bisa",
-  "start": 36.96,
-  "end": 37.29,
-  "estimated": true
+  "text": "lima",
+  "scene": "s01",
+  "start": 38.377,
+  "end": 38.8
  },
  {
   "i": 85,
-  "text": "bedain",
-  "start": 37.29,
-  "end": 37.62,
-  "estimated": true
+  "text": "menit",
+  "scene": "s01",
+  "start": 38.8,
+  "end": 39.12
  },
  {
   "i": 86,
-  "text": "itu",
-  "start": 37.62,
-  "end": 37.94,
-  "estimated": true
+  "text": "kita",
+  "scene": "s01",
+  "start": 39.12,
+  "end": 39.44
  },
  {
   "i": 87,
-  "text": "mesin",
-  "start": 37.94,
-  "end": 38.27,
-  "estimated": true
+  "text": "nggak",
+  "scene": "s01",
+  "start": 39.44,
+  "end": 39.6
  },
  {
   "i": 88,
-  "text": "atau",
-  "start": 38.27,
-  "end": 38.6,
-  "estimated": true
+  "text": "bisa",
+  "scene": "s01",
+  "start": 39.6,
+  "end": 39.92
  },
  {
   "i": 89,
-  "text": "manusia,",
-  "start": 38.6,
-  "end": 39.21,
-  "estimated": true
+  "text": "bedain",
+  "scene": "s01",
+  "start": 39.92,
+  "end": 40.297
  },
  {
   "i": 90,
-  "text": "ya",
-  "start": 39.21,
-  "end": 39.37,
-  "estimated": true
+  "text": "mana",
+  "scene": "s01",
+  "start": 40.297,
+  "end": 40.673
  },
  {
   "i": 91,
-  "text": "anggap",
-  "start": 39.69,
-  "end": 40.02,
-  "estimated": true
+  "text": "mesin",
+  "scene": "s01",
+  "start": 40.673,
+  "end": 41.05
  },
  {
   "i": 92,
-  "text": "dia",
-  "start": 40.02,
-  "end": 40.18,
-  "estimated": true
+  "text": "mana",
+  "scene": "s01",
+  "start": 41.05,
+  "end": 41.426
  },
  {
   "i": 93,
-  "text": "berpikir.",
-  "start": 40.18,
-  "end": 40.97,
-  "estimated": true
+  "text": "manusia,",
+  "scene": "s01",
+  "start": 41.426,
+  "end": 42.085
  },
  {
   "i": 94,
-  "text": "Tes",
-  "start": 41.53,
-  "end": 41.71,
-  "estimated": true
+  "text": "ya",
+  "scene": "s01",
+  "start": 42.085,
+  "end": 42.273
  },
  {
   "i": 95,
-  "text": "itu",
-  "start": 41.71,
-  "end": 42.07,
-  "estimated": true
+  "text": "anggap",
+  "scene": "s01",
+  "start": 42.273,
+  "end": 42.65
  },
  {
   "i": 96,
-  "text": "sekarang",
-  "start": 42.07,
-  "end": 42.6,
-  "estimated": true
+  "text": "aja",
+  "scene": "s01",
+  "start": 42.65,
+  "end": 43.186
  },
  {
   "i": 97,
-  "text": "terkenal",
-  "start": 42.6,
-  "end": 43.14,
-  "estimated": true
+  "text": "dia",
+  "scene": "s01",
+  "start": 43.186,
+  "end": 43.454
  },
  {
   "i": 98,
-  "text": "sebagai",
-  "start": 43.21,
-  "end": 43.8,
-  "estimated": true
+  "text": "bisa",
+  "scene": "s01",
+  "start": 43.454,
+  "end": 43.989
  },
  {
   "i": 99,
-  "text": "Turing",
-  "start": 43.87,
-  "end": 44.56,
-  "estimated": true
+  "text": "mikir.",
+  "scene": "s01",
+  "start": 43.989,
+  "end": 44.9
  },
  {
   "i": 100,
-  "text": "Test.",
-  "start": 44.8,
-  "end": 45.49,
-  "estimated": true
+  "text": "Simpel,",
+  "scene": "s01",
+  "start": 44.9,
+  "end": 45.57
  },
  {
   "i": 101,
-  "text": "Sayangnya,",
-  "start": 45.58,
-  "end": 46.2,
-  "estimated": true
+  "text": "kan?",
+  "scene": "s01",
+  "start": 45.57,
+  "end": 45.912
  },
  {
   "i": 102,
-  "text": "Turing",
-  "start": 46.28,
-  "end": 46.61,
-  "estimated": true
+  "text": "Nggak",
+  "scene": "s01",
+  "start": 45.912,
+  "end": 46.055
  },
  {
   "i": 103,
-  "text": "wafat",
-  "start": 46.61,
-  "end": 46.93,
-  "estimated": true
+  "text": "juga.",
+  "scene": "s01",
+  "start": 46.055,
+  "end": 46.54
  },
  {
   "i": 104,
-  "text": "tahun",
-  "start": 46.93,
-  "end": 47.26,
-  "estimated": true
+  "text": "Tes",
+  "scene": "s01",
+  "start": 46.54,
+  "end": 46.76
  },
  {
   "i": 105,
-  "text": "1954,",
-  "start": 47.26,
-  "end": 47.54,
-  "estimated": true
+  "text": "itu",
+  "scene": "s01",
+  "start": 46.76,
+  "end": 47.2
  },
  {
   "i": 106,
-  "text": "sebelum",
-  "start": 47.73,
-  "end": 48.23,
-  "estimated": true
+  "text": "sekarang",
+  "scene": "s01",
+  "start": 47.2,
+  "end": 47.653
  },
  {
   "i": 107,
-  "text": "jawabannya",
-  "start": 48.23,
-  "end": 48.9,
-  "estimated": true
+  "text": "terkenal",
+  "scene": "s01",
+  "start": 47.653,
+  "end": 48.107
  },
  {
   "i": 108,
-  "text": "ketemu.",
-  "start": 49.26,
-  "end": 49.95,
-  "estimated": true
+  "text": "sebagai",
+  "scene": "s01",
+  "start": 48.107,
+  "end": 48.56
  },
  {
   "i": 109,
-  "text": "Lalu,",
-  "start": 50.04,
-  "end": 50.49,
-  "estimated": true
+  "text": "Turing",
+  "scene": "s01",
+  "start": 48.56,
+  "end": 49.142
  },
  {
   "i": 110,
-  "text": "31",
-  "start": 50.49,
-  "end": 50.66,
-  "estimated": true
+  "text": "Test.",
+  "scene": "s01",
+  "start": 49.142,
+  "end": 49.84
  },
  {
   "i": 111,
-  "text": "Agustus",
-  "start": 50.66,
-  "end": 51.16,
-  "estimated": true
+  "text": "Sayangnya,",
+  "scene": "s01",
+  "start": 49.84,
+  "end": 50.66
  },
  {
   "i": 112,
-  "text": "1955,",
-  "start": 51.16,
-  "end": 51.44,
-  "estimated": true
+  "text": "Turing",
+  "scene": "s01",
+  "start": 50.66,
+  "end": 51.03
  },
  {
   "i": 113,
-  "text": "empat",
-  "start": 51.44,
-  "end": 51.77,
-  "estimated": true
+  "text": "wafat",
+  "scene": "s01",
+  "start": 51.03,
+  "end": 51.4
  },
  {
   "i": 114,
-  "text": "ilmuwan",
-  "start": 51.77,
-  "end": 52.27,
-  "estimated": true
+  "text": "tahun",
+  "scene": "s01",
+  "start": 51.4,
+  "end": 51.739
  },
  {
   "i": 115,
-  "text": "ngirim",
-  "start": 52.42,
-  "end": 52.75,
-  "estimated": true
+  "text": "1954,",
+  "scene": "s01",
+  "start": 51.739,
+  "end": 52.332
  },
  {
   "i": 116,
-  "text": "proposal",
-  "start": 52.75,
-  "end": 53.24,
-  "estimated": true
+  "text": "sebelum",
+  "scene": "s01",
+  "start": 52.332,
+  "end": 52.84
  },
  {
   "i": 117,
-  "text": "buat",
-  "start": 53.24,
-  "end": 53.4,
-  "estimated": true
+  "text": "jawabannya",
+  "scene": "s01",
+  "start": 52.84,
+  "end": 53.571
  },
  {
   "i": 118,
-  "text": "seminar",
-  "start": 53.4,
-  "end": 53.89,
-  "estimated": true
+  "text": "ketemu.",
+  "scene": "s01",
+  "start": 53.571,
+  "end": 54.12
  },
  {
   "i": 119,
-  "text": "musim",
-  "start": 53.89,
-  "end": 54.22,
-  "estimated": true
+  "text": "Terus,",
+  "scene": "s02",
+  "start": 54.9,
+  "end": 55.339
  },
  {
   "i": 120,
-  "text": "panas:",
-  "start": 54.22,
-  "end": 54.66,
-  "estimated": true
+  "text": "31",
+  "scene": "s02",
+  "start": 55.339,
+  "end": 55.69
  },
  {
   "i": 121,
-  "text": "John",
-  "start": 54.66,
-  "end": 54.82,
-  "estimated": true
+  "text": "Agustus",
+  "scene": "s02",
+  "start": 55.69,
+  "end": 56.261
  },
  {
   "i": 122,
-  "text": "McCarthy,",
-  "start": 54.82,
-  "end": 55.1,
-  "estimated": true
+  "text": "1955,",
+  "scene": "s02",
+  "start": 56.261,
+  "end": 56.927
  },
  {
   "i": 123,
-  "text": "Marvin",
-  "start": 55.1,
-  "end": 55.43,
-  "estimated": true
+  "text": "empat",
+  "scene": "s02",
+  "start": 56.927,
+  "end": 57.308
  },
  {
   "i": 124,
-  "text": "Minsky,",
-  "start": 55.8,
-  "end": 56.29,
-  "estimated": true
+  "text": "ilmuwan",
+  "scene": "s02",
+  "start": 57.308,
+  "end": 57.879
  },
  {
   "i": 125,
-  "text": "Nathaniel",
-  "start": 56.37,
-  "end": 56.6,
-  "estimated": true
+  "text": "ngirim",
+  "scene": "s02",
+  "start": 57.879,
+  "end": 58.26
  },
  {
   "i": 126,
-  "text": "Rochester,",
-  "start": 56.81,
-  "end": 57.48,
-  "estimated": true
+  "text": "proposal",
+  "scene": "s02",
+  "start": 58.26,
+  "end": 58.838
  },
  {
   "i": 127,
-  "text": "dan",
-  "start": 57.48,
-  "end": 57.66,
-  "estimated": true
+  "text": "buat",
+  "scene": "s02",
+  "start": 58.838,
+  "end": 59.03
  },
  {
   "i": 128,
-  "text": "Claude",
-  "start": 57.79,
-  "end": 58.07,
-  "estimated": true
+  "text": "seminar",
+  "scene": "s02",
+  "start": 59.03,
+  "end": 59.608
  },
  {
   "i": 129,
-  "text": "Shannon.",
-  "start": 58.07,
-  "end": 58.6,
-  "estimated": true
+  "text": "musim",
+  "scene": "s02",
+  "start": 59.608,
+  "end": 59.993
  },
  {
   "i": 130,
-  "text": "Nama",
-  "start": 58.6,
-  "end": 58.88,
-  "estimated": true
+  "text": "panas:",
+  "scene": "s02",
+  "start": 59.993,
+  "end": 60.475
  },
  {
   "i": 131,
-  "text": "barunya",
-  "start": 59.04,
-  "end": 59.5,
-  "estimated": true
+  "text": "John",
+  "scene": "s02",
+  "start": 60.475,
+  "end": 60.667
  },
  {
   "i": 132,
-  "text": "digarap",
-  "start": 59.5,
-  "end": 59.97,
-  "estimated": true
+  "text": "McCarthy,",
+  "scene": "s02",
+  "start": 60.667,
+  "end": 60.956
  },
  {
   "i": 133,
-  "text": "McCarthy:",
-  "start": 60.27,
-  "end": 60.39,
-  "estimated": true
+  "text": "Marvin",
+  "scene": "s02",
+  "start": 60.956,
+  "end": 61.341
  },
  {
   "i": 134,
-  "text": "artificial",
-  "start": 60.4,
-  "end": 61.0,
-  "estimated": true
+  "text": "Minsky,",
+  "scene": "s02",
+  "start": 61.341,
+  "end": 61.63
  },
  {
   "i": 135,
-  "text": "intelligence.",
-  "start": 61.0,
-  "end": 62.42,
-  "estimated": true
+  "text": "Nathaniel",
+  "scene": "s02",
+  "start": 61.63,
+  "end": 62.47
  },
  {
   "i": 136,
-  "text": "Musim",
-  "start": 62.5,
-  "end": 62.76,
-  "estimated": true
+  "text": "Rochester,",
+  "scene": "s02",
+  "start": 62.47,
+  "end": 62.98
  },
  {
   "i": 137,
-  "text": "panas",
-  "start": 62.76,
-  "end": 63.01,
-  "estimated": true
+  "text": "dan",
+  "scene": "s02",
+  "start": 62.98,
+  "end": 63.166
  },
  {
   "i": 138,
-  "text": "1956,",
-  "start": 63.09,
-  "end": 63.34,
-  "estimated": true
+  "text": "Claude",
+  "scene": "s02",
+  "start": 63.166,
+  "end": 63.538
  },
  {
   "i": 139,
-  "text": "di",
-  "start": 63.34,
-  "end": 63.49,
-  "estimated": true
+  "text": "Shannon.",
+  "scene": "s02",
+  "start": 63.538,
+  "end": 64.17
  },
  {
   "i": 140,
-  "text": "Dartmouth",
-  "start": 63.49,
-  "end": 63.79,
-  "estimated": true
+  "text": "Nah,",
+  "scene": "s02",
+  "start": 64.17,
+  "end": 64.487
  },
  {
   "i": 141,
-  "text": "College,",
-  "start": 64.33,
-  "end": 64.95,
-  "estimated": true
+  "text": "yang",
+  "scene": "s02",
+  "start": 64.487,
+  "end": 64.699
  },
  {
   "i": 142,
-  "text": "sekitar",
-  "start": 64.95,
-  "end": 65.45,
-  "estimated": true
+  "text": "nyiptain",
+  "scene": "s02",
+  "start": 64.699,
+  "end": 65.122
  },
  {
   "i": 143,
-  "text": "dua",
-  "start": 65.45,
-  "end": 65.62,
-  "estimated": true
+  "text": "nama",
+  "scene": "s02",
+  "start": 65.122,
+  "end": 65.546
  },
  {
   "i": 144,
-  "text": "puluh",
-  "start": 65.62,
-  "end": 65.95,
-  "estimated": true
+  "text": "artificial",
+  "scene": "s02",
+  "start": 65.546,
+  "end": 66.392
  },
  {
   "i": 145,
-  "text": "ilmuwan",
-  "start": 66.02,
-  "end": 66.52,
-  "estimated": true
+  "text": "intelligence",
+  "scene": "s02",
+  "start": 66.392,
+  "end": 67.451
  },
  {
   "i": 146,
-  "text": "ngumpul",
-  "start": 66.52,
-  "end": 66.86,
-  "estimated": true
+  "text": "itu",
+  "scene": "s02",
+  "start": 67.451,
+  "end": 67.874
  },
  {
   "i": 147,
-  "text": "hampir",
-  "start": 66.86,
-  "end": 67.19,
-  "estimated": true
+  "text": "McCarthy.",
+  "scene": "s02",
+  "start": 67.874,
+  "end": 68.382
  },
  {
   "i": 148,
-  "text": "dua",
-  "start": 67.26,
-  "end": 67.43,
-  "estimated": true
+  "text": "Jadi",
+  "scene": "s02",
+  "start": 68.382,
+  "end": 68.805
  },
  {
   "i": 149,
-  "text": "bulan.",
-  "start": 67.43,
-  "end": 68.07,
-  "estimated": true
+  "text": "AI",
+  "scene": "s02",
+  "start": 68.805,
+  "end": 69.017
  },
  {
   "i": 150,
-  "text": "Dari",
-  "start": 68.07,
-  "end": 68.41,
-  "estimated": true
+  "text": "itu",
+  "scene": "s02",
+  "start": 69.017,
+  "end": 69.44
  },
  {
   "i": 151,
-  "text": "situ,",
-  "start": 68.41,
-  "end": 68.87,
-  "estimated": true
+  "text": "nama",
+  "scene": "s02",
+  "start": 69.44,
+  "end": 69.67
  },
  {
   "i": 152,
-  "text": "AI",
-  "start": 68.87,
-  "end": 69.04,
-  "estimated": true
+  "text": "bidang,",
+  "scene": "s02",
+  "start": 69.67,
+  "end": 70.07
  },
  {
   "i": 153,
-  "text": "resmi",
-  "start": 69.11,
-  "end": 69.47,
-  "estimated": true
+  "text": "bukan",
+  "scene": "s02",
+  "start": 70.07,
+  "end": 70.45
  },
  {
   "i": 154,
-  "text": "punya",
-  "start": 69.47,
-  "end": 69.82,
-  "estimated": true
+  "text": "nama",
+  "scene": "s02",
+  "start": 70.45,
+  "end": 70.72
  },
  {
   "i": 155,
-  "text": "nama.",
-  "start": 69.82,
-  "end": 70.91,
-  "estimated": true
+  "text": "robot,",
+  "scene": "s02",
+  "start": 70.72,
+  "end": 71.36
  },
  {
   "i": 156,
-  "text": "Newell",
-  "start": 70.99,
-  "end": 71.15,
-  "estimated": true
+  "text": "ya.",
+  "scene": "s02",
+  "start": 71.36,
+  "end": 71.89
  },
  {
   "i": 157,
-  "text": "dan",
-  "start": 71.41,
-  "end": 71.53,
-  "estimated": true
+  "text": "Musim",
+  "scene": "s02",
+  "start": 71.89,
+  "end": 72.395
  },
  {
   "i": 158,
-  "text": "Simon",
-  "start": 71.63,
-  "end": 71.98,
-  "estimated": true
+  "text": "panas",
+  "scene": "s02",
+  "start": 72.395,
+  "end": 72.9
  },
  {
   "i": 159,
-  "text": "juga",
-  "start": 71.98,
-  "end": 72.34,
-  "estimated": true
+  "text": "1956,",
+  "scene": "s02",
+  "start": 72.9,
+  "end": 73.616
  },
  {
   "i": 160,
-  "text": "nunjukin",
-  "start": 72.34,
-  "end": 72.87,
-  "estimated": true
+  "text": "di",
+  "scene": "s02",
+  "start": 73.616,
+  "end": 73.821
  },
  {
   "i": 161,
-  "text": "Logic",
-  "start": 73.17,
-  "end": 73.26,
-  "estimated": true
+  "text": "Dartmouth",
+  "scene": "s02",
+  "start": 73.821,
+  "end": 74.24
  },
  {
   "i": 162,
-  "text": "Theorist,",
-  "start": 73.39,
-  "end": 73.82,
-  "estimated": true
+  "text": "College,",
+  "scene": "s02",
+  "start": 74.24,
+  "end": 74.964
  },
  {
   "i": 163,
-  "text": "program",
-  "start": 73.82,
-  "end": 74.13,
-  "estimated": true
+  "text": "sekitar",
+  "scene": "s02",
+  "start": 74.964,
+  "end": 75.593
  },
  {
   "i": 164,
-  "text": "yang",
-  "start": 74.13,
-  "end": 74.29,
-  "estimated": true
+  "text": "dua",
+  "scene": "s02",
+  "start": 75.593,
+  "end": 75.803
  },
  {
   "i": 165,
-  "text": "bisa",
-  "start": 74.29,
-  "end": 74.61,
-  "estimated": true
+  "text": "puluh",
+  "scene": "s02",
+  "start": 75.803,
+  "end": 76.222
  },
  {
   "i": 166,
-  "text": "membuktikan",
-  "start": 74.61,
-  "end": 75.24,
-  "estimated": true
+  "text": "ilmuwan",
+  "scene": "s02",
+  "start": 76.222,
+  "end": 76.851
  },
  {
   "i": 167,
-  "text": "teorema",
-  "start": 75.24,
-  "end": 75.72,
-  "estimated": true
+  "text": "ngumpul",
+  "scene": "s02",
+  "start": 76.851,
+  "end": 77.271
  },
  {
   "i": 168,
-  "text": "matematika.",
-  "start": 75.72,
-  "end": 77.03,
-  "estimated": true
+  "text": "hampir",
+  "scene": "s02",
+  "start": 77.271,
+  "end": 77.69
  },
  {
   "i": 169,
-  "text": "Awalnya",
-  "start": 77.03,
-  "end": 77.51,
-  "estimated": true
+  "text": "dua",
+  "scene": "s02",
+  "start": 77.69,
+  "end": 77.903
  },
  {
   "i": 170,
-  "text": "semua",
-  "start": 77.51,
-  "end": 77.82,
-  "estimated": true
+  "text": "bulan.",
+  "scene": "s02",
+  "start": 77.903,
+  "end": 78.627
  },
  {
   "i": 171,
-  "text": "seru.",
-  "start": 77.82,
-  "end": 78.42,
-  "estimated": true
+  "text": "Dari",
+  "scene": "s02",
+  "start": 78.627,
+  "end": 79.053
  },
  {
   "i": 172,
-  "text": "Tahun",
-  "start": 78.42,
-  "end": 78.74,
-  "estimated": true
+  "text": "situ,",
+  "scene": "s02",
+  "start": 79.053,
+  "end": 79.585
  },
  {
   "i": 173,
-  "text": "1966,",
-  "start": 79.1,
-  "end": 79.37,
-  "estimated": true
+  "text": "AI",
+  "scene": "s02",
+  "start": 79.585,
+  "end": 79.798
  },
  {
   "i": 174,
-  "text": "Joseph",
-  "start": 79.37,
-  "end": 79.69,
-  "estimated": true
+  "text": "resmi",
+  "scene": "s02",
+  "start": 79.798,
+  "end": 80.224
  },
  {
   "i": 175,
-  "text": "Weizenbaum",
-  "start": 79.69,
-  "end": 80.16,
-  "estimated": true
+  "text": "punya",
+  "scene": "s02",
+  "start": 80.224,
+  "end": 80.65
  },
  {
   "i": 176,
-  "text": "di",
-  "start": 80.16,
-  "end": 80.32,
-  "estimated": true
+  "text": "nama.",
+  "scene": "s02",
+  "start": 80.65,
+  "end": 81.35
  },
  {
   "i": 177,
-  "text": "MIT",
-  "start": 80.32,
-  "end": 80.48,
-  "estimated": true
+  "text": "Newell",
+  "scene": "s02",
+  "start": 81.35,
+  "end": 81.67
  },
  {
   "i": 178,
-  "text": "bikin",
-  "start": 80.99,
-  "end": 81.27,
-  "estimated": true
+  "text": "dan",
+  "scene": "s02",
+  "start": 81.67,
+  "end": 81.88
  },
  {
   "i": 179,
-  "text": "ELIZA,",
-  "start": 81.27,
-  "end": 81.79,
-  "estimated": true
+  "text": "Simon",
+  "scene": "s02",
+  "start": 81.88,
+  "end": 82.279
  },
  {
   "i": 180,
-  "text": "program",
-  "start": 81.79,
-  "end": 82.07,
-  "estimated": true
+  "text": "juga",
+  "scene": "s02",
+  "start": 82.279,
+  "end": 82.687
  },
  {
   "i": 181,
-  "text": "ngobrol",
-  "start": 82.07,
-  "end": 82.35,
-  "estimated": true
+  "text": "nunjukin",
+  "scene": "s02",
+  "start": 82.687,
+  "end": 83.3
  },
  {
   "i": 182,
-  "text": "pertama.",
-  "start": 82.35,
-  "end": 83.03,
-  "estimated": true
+  "text": "Logic",
+  "scene": "s02",
+  "start": 83.3,
+  "end": 83.62
  },
  {
   "i": 183,
-  "text": "Modalnya",
-  "start": 83.12,
-  "end": 83.57,
-  "estimated": true
+  "text": "Theorist,",
+  "scene": "s02",
+  "start": 83.62,
+  "end": 84.19
  },
  {
   "i": 184,
-  "text": "cuma",
-  "start": 83.57,
-  "end": 83.88,
-  "estimated": true
+  "text": "program",
+  "scene": "s02",
+  "start": 84.19,
+  "end": 84.645
  },
  {
   "i": 185,
-  "text": "nyocokin",
-  "start": 83.88,
-  "end": 84.33,
-  "estimated": true
+  "text": "yang",
+  "scene": "s02",
+  "start": 84.645,
+  "end": 84.873
  },
  {
   "i": 186,
-  "text": "kata,",
-  "start": 84.33,
-  "end": 84.74,
-  "estimated": true
+  "text": "bisa",
+  "scene": "s02",
+  "start": 84.873,
+  "end": 85.329
  },
  {
   "i": 187,
-  "text": "tapi",
-  "start": 84.81,
-  "end": 85.18,
-  "estimated": true
+  "text": "membuktikan",
+  "scene": "s02",
+  "start": 85.329,
+  "end": 86.24
  },
  {
   "i": 188,
-  "text": "banyak",
-  "start": 85.18,
-  "end": 85.56,
-  "estimated": true
+  "text": "teorema",
+  "scene": "s02",
+  "start": 86.24,
+  "end": 86.992
  },
  {
   "i": 189,
-  "text": "orang",
-  "start": 85.56,
-  "end": 85.93,
-  "estimated": true
+  "text": "matematika.",
+  "scene": "s02",
+  "start": 86.992,
+  "end": 88.598
  },
  {
   "i": 190,
-  "text": "ngerasa",
-  "start": 86.26,
-  "end": 86.68,
-  "estimated": true
+  "text": "Buat",
+  "scene": "s02",
+  "start": 88.598,
+  "end": 88.848
  },
  {
   "i": 191,
-  "text": "didengerin.",
-  "start": 86.68,
-  "end": 87.49,
-  "estimated": true
+  "text": "tahun",
+  "scene": "s02",
+  "start": 88.848,
+  "end": 89.35
  },
  {
   "i": 192,
-  "text": "Weizenbaum",
-  "start": 87.91,
-  "end": 88.39,
-  "estimated": true
+  "text": "segitu,",
+  "scene": "s02",
+  "start": 89.35,
+  "end": 90.005
  },
  {
   "i": 193,
-  "text": "sendiri",
-  "start": 88.39,
-  "end": 88.86,
-  "estimated": true
+  "text": "itu",
+  "scene": "s02",
+  "start": 90.005,
+  "end": 90.38
  },
  {
   "i": 194,
-  "text": "sampai",
-  "start": 88.86,
-  "end": 89.18,
-  "estimated": true
+  "text": "udah",
+  "scene": "s02",
+  "start": 90.38,
+  "end": 90.95
  },
  {
   "i": 195,
-  "text": "kaget.",
-  "start": 89.18,
-  "end": 90.05,
-  "estimated": true
+  "text": "kayak",
+  "scene": "s02",
+  "start": 90.95,
+  "end": 91.43
  },
  {
   "i": 196,
-  "text": "Tapi",
-  "start": 90.05,
-  "end": 90.37,
-  "estimated": true
+  "text": "sulap.",
+  "scene": "s02",
+  "start": 91.43,
+  "end": 91.91
  },
  {
   "i": 197,
-  "text": "janji-janji",
-  "start": 90.37,
-  "end": 91.0,
-  "estimated": true
+  "text": "Awalnya",
+  "scene": "s03",
+  "start": 92.81,
+  "end": 93.414
  },
  {
   "i": 198,
-  "text": "besarnya",
-  "start": 91.0,
-  "end": 91.48,
-  "estimated": true
+  "text": "semua",
+  "scene": "s03",
+  "start": 93.414,
+  "end": 93.816
  },
  {
   "i": 199,
-  "text": "nggak",
-  "start": 91.86,
-  "end": 92.03,
-  "estimated": true
+  "text": "seru.",
+  "scene": "s03",
+  "start": 93.816,
+  "end": 94.5
  },
  {
   "i": 200,
-  "text": "terwujud,",
-  "start": 92.03,
-  "end": 92.66,
-  "estimated": true
+  "text": "Tahun",
+  "scene": "s03",
+  "start": 94.5,
+  "end": 94.82
  },
  {
   "i": 201,
-  "text": "dana",
-  "start": 92.66,
-  "end": 93.01,
-  "estimated": true
+  "text": "1966,",
+  "scene": "s03",
+  "start": 94.82,
+  "end": 95.465
  },
  {
   "i": 202,
-  "text": "penelitian",
-  "start": 93.01,
-  "end": 94.62,
-  "estimated": true
+  "text": "Joseph",
+  "scene": "s03",
+  "start": 95.465,
+  "end": 95.833
  },
  {
   "i": 203,
-  "text": "dipotong,",
-  "start": 94.72,
-  "end": 95.01,
-  "estimated": true
+  "text": "Weizenbaum",
+  "scene": "s03",
+  "start": 95.833,
+  "end": 96.386
  },
  {
   "i": 204,
-  "text": "dan",
-  "start": 95.09,
-  "end": 95.26,
-  "estimated": true
+  "text": "di",
+  "scene": "s03",
+  "start": 96.386,
+  "end": 96.57
  },
  {
   "i": 205,
-  "text": "AI",
-  "start": 95.26,
-  "end": 95.42,
-  "estimated": true
+  "text": "MIT",
+  "scene": "s03",
+  "start": 96.57,
+  "end": 96.753
  },
  {
   "i": 206,
-  "text": "masuk",
-  "start": 95.42,
-  "end": 95.75,
-  "estimated": true
+  "text": "bikin",
+  "scene": "s03",
+  "start": 96.753,
+  "end": 97.119
  },
  {
   "i": 207,
-  "text": "musim",
-  "start": 95.75,
-  "end": 96.08,
-  "estimated": true
+  "text": "ELIZA,",
+  "scene": "s03",
+  "start": 97.119,
+  "end": 97.759
  },
  {
   "i": 208,
-  "text": "dingin.",
-  "start": 96.08,
-  "end": 96.71,
-  "estimated": true
+  "text": "program",
+  "scene": "s03",
+  "start": 97.759,
+  "end": 98.124
  },
  {
   "i": 209,
-  "text": "Banyak",
-  "start": 97.03,
-  "end": 97.36,
-  "estimated": true
+  "text": "ngobrol",
+  "scene": "s03",
+  "start": 98.124,
+  "end": 98.49
  },
  {
   "i": 210,
-  "text": "orang",
-  "start": 97.36,
-  "end": 97.69,
-  "estimated": true
+  "text": "pertama.",
+  "scene": "s03",
+  "start": 98.49,
+  "end": 99.501
  },
  {
   "i": 211,
-  "text": "bilang,",
-  "start": 97.69,
-  "end": 98.14,
-  "estimated": true
+  "text": "Modalnya",
+  "scene": "s03",
+  "start": 99.501,
+  "end": 100.19
  },
  {
   "i": 212,
-  "text": "mimpi",
-  "start": 98.21,
-  "end": 98.54,
-  "estimated": true
+  "text": "cuma",
+  "scene": "s03",
+  "start": 100.19,
+  "end": 100.627
  },
  {
   "i": 213,
-  "text": "kosong.",
-  "start": 98.64,
-  "end": 99.24,
-  "estimated": true
+  "text": "nyocokin",
+  "scene": "s03",
+  "start": 100.627,
+  "end": 101.283
  },
  {
   "i": 214,
-  "text": "Musim",
-  "start": 99.24,
-  "end": 99.56,
-  "estimated": true
+  "text": "kata,",
+  "scene": "s03",
+  "start": 101.283,
+  "end": 101.83
  },
  {
   "i": 215,
-  "text": "dinginnya",
-  "start": 99.56,
-  "end": 100.03,
-  "estimated": true
+  "text": "kayak",
+  "scene": "s03",
+  "start": 101.83,
+  "end": 102.03
  },
  {
   "i": 216,
-  "text": "mencair",
-  "start": 100.03,
-  "end": 100.35,
-  "estimated": true
+  "text": "temen",
+  "scene": "s03",
+  "start": 102.03,
+  "end": 102.43
  },
  {
   "i": 217,
-  "text": "tahun",
-  "start": 100.82,
-  "end": 101.18,
-  "estimated": true
+  "text": "yang",
+  "scene": "s03",
+  "start": 102.43,
+  "end": 102.63
  },
  {
   "i": 218,
-  "text": "1997.",
-  "start": 101.18,
-  "end": 101.68,
-  "estimated": true
+  "text": "jawabnya",
+  "scene": "s03",
+  "start": 102.63,
+  "end": 103.23
  },
  {
   "i": 219,
-  "text": "Komputer",
-  "start": 101.89,
-  "end": 102.39,
-  "estimated": true
+  "text": "iya",
+  "scene": "s03",
+  "start": 103.23,
+  "end": 103.63
  },
  {
   "i": 220,
-  "text": "IBM,",
-  "start": 102.39,
-  "end": 102.68,
-  "estimated": true
+  "text": "doang,",
+  "scene": "s03",
+  "start": 103.63,
+  "end": 103.93
  },
  {
   "i": 221,
-  "text": "Deep",
-  "start": 103.24,
-  "end": 103.4,
-  "estimated": true
+  "text": "tapi",
+  "scene": "s03",
+  "start": 103.93,
+  "end": 104.273
  },
  {
   "i": 222,
-  "text": "Blue,",
-  "start": 103.4,
-  "end": 103.66,
-  "estimated": true
+  "text": "banyak",
+  "scene": "s03",
+  "start": 104.273,
+  "end": 104.616
  },
  {
   "i": 223,
-  "text": "hadapi",
-  "start": 103.66,
-  "end": 104.13,
-  "estimated": true
+  "text": "orang",
+  "scene": "s03",
+  "start": 104.616,
+  "end": 104.959
  },
  {
   "i": 224,
-  "text": "juara",
-  "start": 104.13,
-  "end": 104.45,
-  "estimated": true
+  "text": "ngerasa",
+  "scene": "s03",
+  "start": 104.959,
+  "end": 105.474
  },
  {
   "i": 225,
-  "text": "dunia",
-  "start": 104.45,
-  "end": 104.76,
-  "estimated": true
+  "text": "didengerin.",
+  "scene": "s03",
+  "start": 105.474,
+  "end": 106.4
  },
  {
   "i": 226,
-  "text": "catur",
-  "start": 104.84,
-  "end": 105.16,
-  "estimated": true
+  "text": "Weizenbaum",
+  "scene": "s03",
+  "start": 106.4,
+  "end": 107.086
  },
  {
   "i": 227,
-  "text": "Garry",
-  "start": 105.16,
-  "end": 105.31,
-  "estimated": true
+  "text": "sendiri",
+  "scene": "s03",
+  "start": 107.086,
+  "end": 107.773
  },
  {
   "i": 228,
-  "text": "Kasparov.",
-  "start": 105.31,
-  "end": 106.07,
-  "estimated": true
+  "text": "sampai",
+  "scene": "s03",
+  "start": 107.773,
+  "end": 108.23
  },
  {
   "i": 229,
-  "text": "Skornya",
-  "start": 106.07,
-  "end": 106.38,
-  "estimated": true
+  "text": "kaget.",
+  "scene": "s03",
+  "start": 108.23,
+  "end": 109.009
  },
  {
   "i": 230,
-  "text": "tiga",
-  "start": 106.38,
-  "end": 106.7,
-  "estimated": true
+  "text": "Tapi",
+  "scene": "s03",
+  "start": 109.009,
+  "end": 109.467
  },
  {
   "i": 231,
-  "text": "setengah",
-  "start": 107.23,
-  "end": 107.69,
-  "estimated": true
+  "text": "janji-janji",
+  "scene": "s03",
+  "start": 109.467,
+  "end": 110.383
  },
  {
   "i": 232,
-  "text": "lawan",
-  "start": 107.69,
-  "end": 107.99,
-  "estimated": true
+  "text": "besarnya",
+  "scene": "s03",
+  "start": 110.383,
+  "end": 111.07
  },
  {
   "i": 233,
-  "text": "dua",
-  "start": 107.99,
-  "end": 108.15,
-  "estimated": true
+  "text": "nggak",
+  "scene": "s03",
+  "start": 111.07,
+  "end": 111.271
  },
  {
   "i": 234,
-  "text": "setengah,",
-  "start": 108.15,
-  "end": 108.71,
-  "estimated": true
+  "text": "terwujud,",
+  "scene": "s03",
+  "start": 111.271,
+  "end": 111.976
  },
  {
   "i": 235,
-  "text": "menang",
-  "start": 108.71,
-  "end": 109.02,
-  "estimated": true
+  "text": "dana",
+  "scene": "s03",
+  "start": 111.976,
+  "end": 112.378
  },
  {
   "i": 236,
-  "text": "buat",
-  "start": 109.1,
-  "end": 109.25,
-  "estimated": true
+  "text": "penelitian",
+  "scene": "s03",
+  "start": 112.378,
+  "end": 113.183
  },
  {
   "i": 237,
-  "text": "mesin.",
-  "start": 109.25,
-  "end": 109.84,
-  "estimated": true
+  "text": "dipotong,",
+  "scene": "s03",
+  "start": 113.183,
+  "end": 113.888
  },
  {
   "i": 238,
-  "text": "Ini",
-  "start": 109.84,
-  "end": 110.15,
-  "estimated": true
+  "text": "dan",
+  "scene": "s03",
+  "start": 113.888,
+  "end": 114.089
  },
  {
   "i": 239,
-  "text": "pertama",
-  "start": 110.15,
-  "end": 110.61,
-  "estimated": true
+  "text": "AI",
+  "scene": "s03",
+  "start": 114.089,
+  "end": 114.29
  },
  {
   "i": 240,
-  "text": "kalinya",
-  "start": 110.61,
-  "end": 111.07,
-  "estimated": true
+  "text": "masuk",
+  "scene": "s03",
+  "start": 114.29,
+  "end": 114.79
  },
  {
   "i": 241,
-  "text": "komputer",
-  "start": 111.07,
-  "end": 112.03,
-  "estimated": true
+  "text": "musim",
+  "scene": "s03",
+  "start": 114.79,
+  "end": 115.26
  },
  {
   "i": 242,
-  "text": "ngalahin",
-  "start": 112.03,
-  "end": 112.49,
-  "estimated": true
+  "text": "dingin.",
+  "scene": "s03",
+  "start": 115.26,
+  "end": 116.009
  },
  {
   "i": 243,
-  "text": "juara",
-  "start": 112.56,
-  "end": 112.94,
-  "estimated": true
+  "text": "Mirip",
+  "scene": "s03",
+  "start": 116.009,
+  "end": 116.45
  },
  {
   "i": 244,
-  "text": "dunia",
-  "start": 112.94,
-  "end": 113.32,
-  "estimated": true
+  "text": "HP",
+  "scene": "s03",
+  "start": 116.45,
+  "end": 116.67
  },
  {
   "i": 245,
-  "text": "catur",
-  "start": 113.32,
-  "end": 113.7,
-  "estimated": true
+  "text": "lo",
+  "scene": "s03",
+  "start": 116.67,
+  "end": 116.88
  },
  {
   "i": 246,
-  "text": "di",
-  "start": 113.7,
-  "end": 113.89,
-  "estimated": true
+  "text": "pas",
+  "scene": "s03",
+  "start": 116.88,
+  "end": 117.091
  },
  {
   "i": 247,
-  "text": "pertandingan",
-  "start": 114.25,
-  "end": 114.87,
-  "estimated": true
+  "text": "kena",
+  "scene": "s03",
+  "start": 117.091,
+  "end": 117.512
  },
  {
   "i": 248,
-  "text": "resmi.",
-  "start": 114.87,
-  "end": 115.87,
-  "estimated": true
+  "text": "mode",
+  "scene": "s03",
+  "start": 117.512,
+  "end": 117.933
  },
  {
   "i": 249,
-  "text": "Tapi",
-  "start": 115.87,
-  "end": 116.19,
-  "estimated": true
+  "text": "hemat",
+  "scene": "s03",
+  "start": 117.933,
+  "end": 118.354
  },
  {
   "i": 250,
-  "text": "jujur",
-  "start": 116.19,
-  "end": 116.5,
-  "estimated": true
+  "text": "baterai.",
+  "scene": "s03",
+  "start": 118.354,
+  "end": 119.28
  },
  {
   "i": 251,
-  "text": "aja,",
-  "start": 116.5,
-  "end": 116.92,
-  "estimated": true
+  "text": "Banyak",
+  "scene": "s03",
+  "start": 119.28,
+  "end": 119.646
  },
  {
   "i": 252,
-  "text": "Deep",
-  "start": 116.92,
-  "end": 117.07,
-  "estimated": true
+  "text": "orang",
+  "scene": "s03",
+  "start": 119.646,
+  "end": 120.012
  },
  {
   "i": 253,
-  "text": "Blue",
-  "start": 117.07,
-  "end": 117.23,
-  "estimated": true
+  "text": "bilang,",
+  "scene": "s03",
+  "start": 120.012,
+  "end": 120.47
  },
  {
   "i": 254,
-  "text": "belum",
-  "start": 117.23,
-  "end": 117.54,
-  "estimated": true
+  "text": "mimpi",
+  "scene": "s03",
+  "start": 120.47,
+  "end": 120.895
  },
  {
   "i": 255,
-  "text": "belajar",
-  "start": 117.54,
-  "end": 118.01,
-  "estimated": true
+  "text": "kosong.",
+  "scene": "s03",
+  "start": 120.895,
+  "end": 121.32
  },
  {
   "i": 256,
-  "text": "apa-apa.",
-  "start": 118.01,
-  "end": 118.75,
-  "estimated": true
+  "text": "Musim",
+  "scene": "s04",
+  "start": 122.12,
+  "end": 122.5
  },
  {
   "i": 257,
-  "text": "Dia",
-  "start": 118.75,
-  "end": 118.91,
-  "estimated": true
+  "text": "dinginnya",
+  "scene": "s04",
+  "start": 122.5,
+  "end": 123.071
  },
  {
   "i": 258,
-  "text": "cuma",
-  "start": 118.91,
-  "end": 119.22,
-  "estimated": true
+  "text": "mencair",
+  "scene": "s04",
+  "start": 123.071,
+  "end": 123.452
  },
  {
   "i": 259,
-  "text": "memeriksa",
-  "start": 119.22,
-  "end": 120.55,
-  "estimated": true
+  "text": "tahun",
+  "scene": "s04",
+  "start": 123.452,
+  "end": 123.832
  },
  {
   "i": 260,
-  "text": "ratusan",
-  "start": 120.55,
-  "end": 121.02,
-  "estimated": true
+  "text": "1997.",
+  "scene": "s04",
+  "start": 123.832,
+  "end": 124.669
  },
  {
   "i": 261,
-  "text": "juta",
-  "start": 121.13,
-  "end": 121.22,
-  "estimated": true
+  "text": "Komputer",
+  "scene": "s04",
+  "start": 124.669,
+  "end": 125.24
  },
  {
   "i": 262,
-  "text": "posisi",
-  "start": 121.3,
-  "end": 121.81,
-  "estimated": true
+  "text": "IBM,",
+  "scene": "s04",
+  "start": 125.24,
+  "end": 125.62
  },
  {
   "i": 263,
-  "text": "catur",
-  "start": 121.81,
-  "end": 122.16,
-  "estimated": true
+  "text": "Deep",
+  "scene": "s04",
+  "start": 125.62,
+  "end": 125.829
  },
  {
   "i": 264,
-  "text": "tiap",
-  "start": 122.16,
-  "end": 122.33,
-  "estimated": true
+  "text": "Blue,",
+  "scene": "s04",
+  "start": 125.829,
+  "end": 126.143
  },
  {
   "i": 265,
-  "text": "detik.",
-  "start": 122.33,
-  "end": 123.31,
-  "estimated": true
+  "text": "hadapi",
+  "scene": "s04",
+  "start": 126.143,
+  "end": 126.77
  },
  {
   "i": 266,
-  "text": "Lompatan",
-  "start": 123.31,
-  "end": 123.83,
-  "estimated": true
+  "text": "juara",
+  "scene": "s04",
+  "start": 126.77,
+  "end": 127.07
  },
  {
   "i": 267,
-  "text": "beneran",
-  "start": 123.83,
-  "end": 124.34,
-  "estimated": true
+  "text": "dunia",
+  "scene": "s04",
+  "start": 127.07,
+  "end": 127.56
  },
  {
   "i": 268,
-  "text": "terjadi",
-  "start": 124.34,
-  "end": 124.86,
-  "estimated": true
+  "text": "catur",
+  "scene": "s04",
+  "start": 127.56,
+  "end": 127.972
  },
  {
   "i": 269,
-  "text": "pas",
-  "start": 124.86,
-  "end": 125.03,
-  "estimated": true
+  "text": "Garry",
+  "scene": "s04",
+  "start": 127.972,
+  "end": 128.178
  },
  {
   "i": 270,
-  "text": "mesin",
-  "start": 125.03,
-  "end": 125.37,
-  "estimated": true
+  "text": "Kasparov.",
+  "scene": "s04",
+  "start": 128.178,
+  "end": 129.085
  },
  {
   "i": 271,
-  "text": "belajar",
-  "start": 125.44,
-  "end": 125.94,
-  "estimated": true
+  "text": "Skornya",
+  "scene": "s04",
+  "start": 129.085,
+  "end": 129.498
  },
  {
   "i": 272,
-  "text": "dari",
-  "start": 125.94,
-  "end": 127.02,
-  "estimated": true
+  "text": "tiga",
+  "scene": "s04",
+  "start": 129.498,
+  "end": 129.91
  },
  {
   "i": 273,
-  "text": "data.",
-  "start": 127.1,
-  "end": 127.71,
-  "estimated": true
+  "text": "setengah",
+  "scene": "s04",
+  "start": 129.91,
+  "end": 130.97
  },
  {
   "i": 274,
-  "text": "Tahun",
-  "start": 127.71,
-  "end": 128.03,
-  "estimated": true
+  "text": "lawan",
+  "scene": "s04",
+  "start": 130.97,
+  "end": 131.39
  },
  {
   "i": 275,
-  "text": "2012,",
-  "start": 128.03,
-  "end": 128.31,
-  "estimated": true
+  "text": "dua",
+  "scene": "s04",
+  "start": 131.39,
+  "end": 131.6
  },
  {
   "i": 276,
-  "text": "tim",
-  "start": 128.31,
-  "end": 128.47,
-  "estimated": true
+  "text": "setengah,",
+  "scene": "s04",
+  "start": 131.6,
+  "end": 132.349
  },
  {
   "i": 277,
-  "text": "Geoffrey",
-  "start": 128.47,
-  "end": 128.79,
-  "estimated": true
+  "text": "menang",
+  "scene": "s04",
+  "start": 132.349,
+  "end": 132.778
  },
  {
   "i": 278,
-  "text": "Hinton",
-  "start": 128.79,
-  "end": 129.11,
-  "estimated": true
+  "text": "buat",
+  "scene": "s04",
+  "start": 132.778,
+  "end": 132.992
  },
  {
   "i": 279,
-  "text": "di",
-  "start": 129.11,
-  "end": 129.27,
-  "estimated": true
+  "text": "mesin.",
+  "scene": "s04",
+  "start": 132.992,
+  "end": 133.73
  },
  {
   "i": 280,
-  "text": "Toronto",
-  "start": 129.27,
-  "end": 129.76,
-  "estimated": true
+  "text": "Ini",
+  "scene": "s04",
+  "start": 133.73,
+  "end": 134.136
  },
  {
   "i": 281,
-  "text": "bikin",
-  "start": 129.76,
-  "end": 130.82,
-  "estimated": true
+  "text": "pertama",
+  "scene": "s04",
+  "start": 134.136,
+  "end": 134.759
  },
  {
   "i": 282,
-  "text": "AlexNet,",
-  "start": 130.82,
-  "end": 131.41,
-  "estimated": true
+  "text": "kalinya",
+  "scene": "s04",
+  "start": 134.759,
+  "end": 135.383
  },
  {
   "i": 283,
-  "text": "menang",
-  "start": 131.41,
-  "end": 131.74,
-  "estimated": true
+  "text": "komputer",
+  "scene": "s04",
+  "start": 135.383,
+  "end": 136.006
  },
  {
   "i": 284,
-  "text": "telak",
-  "start": 131.74,
-  "end": 132.06,
-  "estimated": true
+  "text": "ngalahin",
+  "scene": "s04",
+  "start": 136.006,
+  "end": 136.63
  },
  {
   "i": 285,
-  "text": "di",
-  "start": 132.06,
-  "end": 132.22,
-  "estimated": true
+  "text": "juara",
+  "scene": "s04",
+  "start": 136.63,
+  "end": 137.008
  },
  {
   "i": 286,
-  "text": "lomba",
-  "start": 132.22,
-  "end": 132.54,
-  "estimated": true
+  "text": "dunia",
+  "scene": "s04",
+  "start": 137.008,
+  "end": 137.387
  },
  {
   "i": 287,
-  "text": "pengenalan",
-  "start": 132.54,
-  "end": 133.19,
-  "estimated": true
+  "text": "catur",
+  "scene": "s04",
+  "start": 137.387,
+  "end": 137.765
  },
  {
   "i": 288,
-  "text": "gambar",
-  "start": 133.19,
-  "end": 133.51,
-  "estimated": true
+  "text": "di",
+  "scene": "s04",
+  "start": 137.765,
+  "end": 137.954
  },
  {
   "i": 289,
-  "text": "ImageNet.",
-  "start": 133.51,
-  "end": 134.83,
-  "estimated": true
+  "text": "pertandingan",
+  "scene": "s04",
+  "start": 137.954,
+  "end": 138.71
  },
  {
   "i": 290,
-  "text": "Tahun",
-  "start": 134.83,
-  "end": 135.15,
-  "estimated": true
+  "text": "resmi.",
+  "scene": "s04",
+  "start": 138.71,
+  "end": 139.353
  },
  {
   "i": 291,
-  "text": "2016,",
-  "start": 135.15,
-  "end": 135.43,
-  "estimated": true
+  "text": "Tapi",
+  "scene": "s04",
+  "start": 139.353,
+  "end": 139.732
  },
  {
   "i": 292,
-  "text": "AlphaGo",
-  "start": 135.43,
-  "end": 135.91,
-  "estimated": true
+  "text": "jujur",
+  "scene": "s04",
+  "start": 139.732,
+  "end": 140.11
  },
  {
   "i": 293,
-  "text": "buatan",
-  "start": 135.91,
-  "end": 136.23,
-  "estimated": true
+  "text": "aja,",
+  "scene": "s04",
+  "start": 140.11,
+  "end": 140.848
  },
  {
   "i": 294,
-  "text": "DeepMind,",
-  "start": 136.23,
-  "end": 136.67,
-  "estimated": true
+  "text": "Deep",
+  "scene": "s04",
+  "start": 140.848,
+  "end": 141.144
  },
  {
   "i": 295,
-  "text": "lab",
-  "start": 136.67,
-  "end": 136.83,
-  "estimated": true
+  "text": "Blue",
+  "scene": "s04",
+  "start": 141.144,
+  "end": 141.439
  },
  {
   "i": 296,
-  "text": "yang",
-  "start": 136.83,
-  "end": 136.99,
-  "estimated": true
+  "text": "belum",
+  "scene": "s04",
+  "start": 141.439,
+  "end": 142.04
  },
  {
   "i": 297,
-  "text": "didirikan",
-  "start": 137.67,
-  "end": 138.25,
-  "estimated": true
+  "text": "belajar",
+  "scene": "s04",
+  "start": 142.04,
+  "end": 142.636
  },
  {
   "i": 298,
-  "text": "Demis",
-  "start": 138.25,
-  "end": 138.54,
-  "estimated": true
+  "text": "apa-apa.",
+  "scene": "s04",
+  "start": 142.636,
+  "end": 143.524
  },
  {
   "i": 299,
-  "text": "Hassabis,",
-  "start": 138.54,
-  "end": 139.08,
-  "estimated": true
+  "text": "Dia",
+  "scene": "s04",
+  "start": 143.524,
+  "end": 143.726
  },
  {
   "i": 300,
-  "text": "ngalahin",
-  "start": 139.16,
-  "end": 139.67,
-  "estimated": true
+  "text": "cuma",
+  "scene": "s04",
+  "start": 143.726,
+  "end": 144.13
  },
  {
   "i": 301,
-  "text": "juara",
-  "start": 139.67,
-  "end": 140.0,
-  "estimated": true
+  "text": "ngitung",
+  "scene": "s04",
+  "start": 144.13,
+  "end": 144.566
  },
  {
   "i": 302,
-  "text": "dunia",
-  "start": 140.0,
-  "end": 140.34,
-  "estimated": true
+  "text": "ratusan",
+  "scene": "s04",
+  "start": 144.566,
+  "end": 145.23
  },
  {
   "i": 303,
-  "text": "Go",
-  "start": 140.34,
-  "end": 140.51,
-  "estimated": true
+  "text": "juta",
+  "scene": "s04",
+  "start": 145.23,
+  "end": 145.615
  },
  {
   "i": 304,
-  "text": "Lee",
-  "start": 140.7,
-  "end": 140.84,
-  "estimated": true
+  "text": "posisi",
+  "scene": "s04",
+  "start": 145.615,
+  "end": 146.208
  },
  {
   "i": 305,
-  "text": "Sedol",
-  "start": 140.92,
-  "end": 141.22,
-  "estimated": true
+  "text": "catur",
+  "scene": "s04",
+  "start": 146.208,
+  "end": 146.602
  },
  {
   "i": 306,
-  "text": "empat",
-  "start": 141.22,
-  "end": 141.53,
-  "estimated": true
+  "text": "tiap",
+  "scene": "s04",
+  "start": 146.602,
+  "end": 146.8
  },
  {
   "i": 307,
-  "text": "lawan",
-  "start": 141.53,
-  "end": 141.83,
-  "estimated": true
+  "text": "detik.",
+  "scene": "s04",
+  "start": 146.8,
+  "end": 147.601
  },
  {
   "i": 308,
-  "text": "satu.",
-  "start": 141.83,
-  "end": 142.41,
-  "estimated": true
+  "text": "Jadi",
+  "scene": "s04",
+  "start": 147.601,
+  "end": 148.073
  },
  {
   "i": 309,
-  "text": "Dua",
-  "start": 142.54,
-  "end": 142.69,
-  "estimated": true
+  "text": "ya",
+  "scene": "s04",
+  "start": 148.073,
+  "end": 148.309
  },
  {
   "i": 310,
-  "text": "ratus",
-  "start": 142.69,
-  "end": 142.99,
-  "estimated": true
+  "text": "kayak",
+  "scene": "s04",
+  "start": 148.309,
+  "end": 148.79
  },
  {
   "i": 311,
-  "text": "juta",
-  "start": 142.99,
-  "end": 143.29,
-  "estimated": true
+  "text": "kalkulator",
+  "scene": "s04",
+  "start": 148.79,
+  "end": 149.528
  },
  {
   "i": 312,
-  "text": "orang",
-  "start": 143.29,
-  "end": 143.58,
-  "estimated": true
+  "text": "raksasa",
+  "scene": "s04",
+  "start": 149.528,
+  "end": 150.088
  },
  {
   "i": 313,
-  "text": "nonton.",
-  "start": 143.58,
-  "end": 144.15,
-  "estimated": true
+  "text": "yang",
+  "scene": "s04",
+  "start": 150.088,
+  "end": 150.275
  },
  {
   "i": 314,
-  "text": "Mesin",
-  "start": 144.15,
-  "end": 144.45,
-  "estimated": true
+  "text": "jago",
+  "scene": "s04",
+  "start": 150.275,
+  "end": 150.649
  },
  {
   "i": 315,
-  "text": "udah",
-  "start": 144.52,
-  "end": 144.66,
-  "estimated": true
+  "text": "catur,",
+  "scene": "s04",
+  "start": 150.649,
+  "end": 151.116
  },
  {
   "i": 316,
-  "text": "nggak",
-  "start": 144.73,
-  "end": 144.9,
-  "estimated": true
+  "text": "bukan",
+  "scene": "s04",
+  "start": 151.116,
+  "end": 151.49
  },
  {
   "i": 317,
-  "text": "cuma",
-  "start": 144.9,
-  "end": 145.24,
-  "estimated": true
+  "text": "yang",
+  "scene": "s04",
+  "start": 151.49,
+  "end": 151.695
  },
  {
   "i": 318,
-  "text": "diatur.",
-  "start": 145.24,
-  "end": 146.37,
-  "estimated": true
+  "text": "beneran",
+  "scene": "s04",
+  "start": 151.695,
+  "end": 152.31
  },
  {
   "i": 319,
-  "text": "Dia",
-  "start": 146.37,
-  "end": 146.54,
-  "estimated": true
+  "text": "mikir.",
+  "scene": "s04",
+  "start": 152.31,
+  "end": 152.73
  },
  {
   "i": 320,
-  "text": "bisa",
-  "start": 146.54,
-  "end": 146.88,
-  "estimated": true
+  "text": "Lompatan",
+  "scene": "s05",
+  "start": 153.65,
+  "end": 154.166
  },
  {
   "i": 321,
-  "text": "belajar",
-  "start": 146.88,
-  "end": 147.39,
-  "estimated": true
+  "text": "beneran",
+  "scene": "s05",
+  "start": 154.166,
+  "end": 154.682
  },
  {
   "i": 322,
-  "text": "sendiri.",
-  "start": 147.39,
-  "end": 148.87,
-  "estimated": true
+  "text": "terjadi",
+  "scene": "s05",
+  "start": 154.682,
+  "end": 155.198
  },
  {
   "i": 323,
-  "text": "Tahun",
-  "start": 148.87,
-  "end": 149.21,
-  "estimated": true
+  "text": "pas",
+  "scene": "s05",
+  "start": 155.198,
+  "end": 155.37
  },
  {
   "i": 324,
-  "text": "2017,",
-  "start": 149.21,
-  "end": 149.5,
-  "estimated": true
+  "text": "mesin",
+  "scene": "s05",
+  "start": 155.37,
+  "end": 155.774
  },
  {
   "i": 325,
-  "text": "delapan",
-  "start": 149.8,
-  "end": 150.31,
-  "estimated": true
+  "text": "belajar",
+  "scene": "s05",
+  "start": 155.774,
+  "end": 156.38
  },
  {
   "i": 326,
-  "text": "peneliti",
-  "start": 150.31,
-  "end": 151.0,
-  "estimated": true
+  "text": "dari",
+  "scene": "s05",
+  "start": 156.38,
+  "end": 156.783
  },
  {
   "i": 327,
-  "text": "di",
-  "start": 151.0,
-  "end": 151.17,
-  "estimated": true
+  "text": "data.",
+  "scene": "s05",
+  "start": 156.783,
+  "end": 157.48
  },
  {
   "i": 328,
-  "text": "Google",
-  "start": 151.5,
-  "end": 151.78,
-  "estimated": true
+  "text": "Tahun",
+  "scene": "s05",
+  "start": 157.48,
+  "end": 157.888
  },
  {
   "i": 329,
-  "text": "nerbitin",
-  "start": 151.78,
-  "end": 152.2,
-  "estimated": true
+  "text": "2012,",
+  "scene": "s05",
+  "start": 157.888,
+  "end": 158.621
  },
  {
   "i": 330,
-  "text": "paper",
-  "start": 152.2,
-  "end": 152.49,
-  "estimated": true
+  "text": "tim",
+  "scene": "s05",
+  "start": 158.621,
+  "end": 158.83
  },
  {
   "i": 331,
-  "text": "berjudul",
-  "start": 152.49,
-  "end": 152.91,
-  "estimated": true
+  "text": "Geoffrey",
+  "scene": "s05",
+  "start": 158.83,
+  "end": 159.187
  },
  {
   "i": 332,
-  "text": "Attention",
-  "start": 153.1,
-  "end": 153.6,
-  "estimated": true
+  "text": "Hinton",
+  "scene": "s05",
+  "start": 159.187,
+  "end": 159.545
  },
  {
   "i": 333,
-  "text": "Is",
-  "start": 153.6,
-  "end": 153.76,
-  "estimated": true
+  "text": "di",
+  "scene": "s05",
+  "start": 159.545,
+  "end": 159.724
  },
  {
   "i": 334,
-  "text": "All",
-  "start": 153.76,
-  "end": 153.93,
-  "estimated": true
+  "text": "Toronto",
+  "scene": "s05",
+  "start": 159.724,
+  "end": 160.26
  },
  {
   "i": 335,
-  "text": "You",
-  "start": 153.93,
-  "end": 154.1,
-  "estimated": true
+  "text": "bikin",
+  "scene": "s05",
+  "start": 160.26,
+  "end": 160.617
  },
  {
   "i": 336,
-  "text": "Need.",
-  "start": 154.1,
-  "end": 154.56,
-  "estimated": true
+  "text": "AlexNet,",
+  "scene": "s05",
+  "start": 160.617,
+  "end": 161.243
  },
  {
   "i": 337,
-  "text": "Arsitekturnya",
-  "start": 154.56,
-  "end": 155.39,
-  "estimated": true
+  "text": "menang",
+  "scene": "s05",
+  "start": 161.243,
+  "end": 161.6
  },
  {
   "i": 338,
-  "text": "disebut",
-  "start": 155.39,
-  "end": 155.89,
-  "estimated": true
+  "text": "telak",
+  "scene": "s05",
+  "start": 161.6,
+  "end": 161.965
  },
  {
   "i": 339,
-  "text": "Transformer,",
-  "start": 156.11,
-  "end": 156.74,
-  "estimated": true
+  "text": "di",
+  "scene": "s05",
+  "start": 161.965,
+  "end": 162.148
  },
  {
   "i": 340,
-  "text": "dan",
-  "start": 156.81,
-  "end": 157.05,
-  "estimated": true
+  "text": "lomba",
+  "scene": "s05",
+  "start": 162.148,
+  "end": 162.514
  },
  {
   "i": 341,
-  "text": "jadi",
-  "start": 157.05,
-  "end": 157.52,
-  "estimated": true
+  "text": "pengenalan",
+  "scene": "s05",
+  "start": 162.514,
+  "end": 163.245
  },
  {
   "i": 342,
-  "text": "fondasi",
-  "start": 157.8,
-  "end": 158.05,
-  "estimated": true
+  "text": "gambar",
+  "scene": "s05",
+  "start": 163.245,
+  "end": 163.61
  },
  {
   "i": 343,
-  "text": "hampir",
-  "start": 158.22,
-  "end": 158.51,
-  "estimated": true
+  "text": "ImageNet.",
+  "scene": "s05",
+  "start": 163.61,
+  "end": 164.85
  },
  {
   "i": 344,
-  "text": "semua",
-  "start": 158.51,
-  "end": 158.81,
-  "estimated": true
+  "text": "Mesin",
+  "scene": "s05",
+  "start": 164.85,
+  "end": 165.309
  },
  {
   "i": 345,
-  "text": "AI",
-  "start": 158.81,
-  "end": 158.96,
-  "estimated": true
+  "text": "akhirnya",
+  "scene": "s05",
+  "start": 165.309,
+  "end": 165.998
  },
  {
   "i": 346,
-  "text": "sekarang.",
-  "start": 158.96,
-  "end": 159.66,
-  "estimated": true
+  "text": "bisa",
+  "scene": "s05",
+  "start": 165.998,
+  "end": 166.457
  },
  {
   "i": 347,
-  "text": "Terus,",
-  "start": 159.66,
-  "end": 160.06,
-  "estimated": true
+  "text": "liat.",
+  "scene": "s05",
+  "start": 166.457,
+  "end": 167.008
  },
  {
   "i": 348,
-  "text": "tanggal",
-  "start": 160.24,
-  "end": 160.55,
-  "estimated": true
+  "text": "Terus",
+  "scene": "s05",
+  "start": 167.008,
+  "end": 167.467
  },
  {
   "i": 349,
-  "text": "30",
-  "start": 160.55,
-  "end": 160.71,
-  "estimated": true
+  "text": "tahun",
+  "scene": "s05",
+  "start": 167.467,
+  "end": 167.926
  },
  {
   "i": 350,
-  "text": "November",
-  "start": 160.71,
-  "end": 161.18,
-  "estimated": true
+  "text": "2016,",
+  "scene": "s05",
+  "start": 167.926,
+  "end": 168.73
  },
  {
   "i": 351,
-  "text": "2022,",
-  "start": 161.18,
-  "end": 161.44,
-  "estimated": true
+  "text": "AlphaGo",
+  "scene": "s05",
+  "start": 168.73,
+  "end": 169.168
  },
  {
   "i": 352,
-  "text": "OpenAI",
-  "start": 161.44,
-  "end": 161.91,
-  "estimated": true
+  "text": "buatan",
+  "scene": "s05",
+  "start": 169.168,
+  "end": 169.46
  },
  {
   "i": 353,
-  "text": "luncurin",
-  "start": 161.91,
-  "end": 162.38,
-  "estimated": true
+  "text": "DeepMind,",
+  "scene": "s05",
+  "start": 169.46,
+  "end": 170.049
  },
  {
   "i": 354,
-  "text": "ChatGPT.",
-  "start": 162.38,
-  "end": 162.82,
-  "estimated": true
+  "text": "lab",
+  "scene": "s05",
+  "start": 170.049,
+  "end": 170.284
  },
  {
   "i": 355,
-  "text": "Satu",
-  "start": 163.02,
-  "end": 163.38,
-  "estimated": true
+  "text": "yang",
+  "scene": "s05",
+  "start": 170.284,
+  "end": 170.52
  },
  {
   "i": 356,
-  "text": "juta",
-  "start": 163.54,
-  "end": 163.91,
-  "estimated": true
+  "text": "didirikan",
+  "scene": "s05",
+  "start": 170.52,
+  "end": 171.32
  },
  {
   "i": 357,
-  "text": "pemakai",
-  "start": 164.12,
-  "end": 164.65,
-  "estimated": true
+  "text": "Demis",
+  "scene": "s05",
+  "start": 171.32,
+  "end": 171.72
  },
  {
   "i": 358,
-  "text": "dalam",
-  "start": 164.65,
-  "end": 165.0,
-  "estimated": true
+  "text": "Hassabis,",
+  "scene": "s05",
+  "start": 171.72,
+  "end": 172.42
  },
  {
   "i": 359,
-  "text": "lima",
-  "start": 165.0,
-  "end": 165.36,
-  "estimated": true
+  "text": "ngalahin",
+  "scene": "s05",
+  "start": 172.42,
+  "end": 172.928
  },
  {
   "i": 360,
-  "text": "hari.",
-  "start": 165.36,
-  "end": 166.03,
-  "estimated": true
+  "text": "juara",
+  "scene": "s05",
+  "start": 172.928,
+  "end": 173.266
  },
  {
   "i": 361,
-  "text": "Seratus",
-  "start": 166.33,
-  "end": 166.86,
-  "estimated": true
+  "text": "dunia",
+  "scene": "s05",
+  "start": 173.266,
+  "end": 173.605
  },
  {
   "i": 362,
-  "text": "juta",
-  "start": 166.86,
-  "end": 167.21,
-  "estimated": true
+  "text": "Go",
+  "scene": "s05",
+  "start": 173.605,
+  "end": 173.774
  },
  {
   "i": 363,
-  "text": "orang",
-  "start": 167.21,
-  "end": 167.57,
-  "estimated": true
+  "text": "Lee",
+  "scene": "s05",
+  "start": 173.774,
+  "end": 173.943
  },
  {
   "i": 364,
-  "text": "dalam",
-  "start": 167.57,
-  "end": 167.92,
-  "estimated": true
+  "text": "Sedol",
+  "scene": "s05",
+  "start": 173.943,
+  "end": 174.282
  },
  {
   "i": 365,
-  "text": "dua",
-  "start": 167.92,
-  "end": 168.1,
-  "estimated": true
+  "text": "empat",
+  "scene": "s05",
+  "start": 174.282,
+  "end": 174.62
  },
  {
   "i": 366,
-  "text": "bulan.",
-  "start": 168.41,
-  "end": 168.94,
-  "estimated": true
+  "text": "lawan",
+  "scene": "s05",
+  "start": 174.62,
+  "end": 174.83
  },
  {
   "i": 367,
-  "text": "Jadi",
-  "start": 169.03,
-  "end": 169.34,
-  "estimated": true
+  "text": "satu.",
+  "scene": "s05",
+  "start": 174.83,
+  "end": 175.507
  },
  {
   "i": 368,
-  "text": "aplikasi",
-  "start": 169.34,
-  "end": 169.96,
-  "estimated": true
+  "text": "Dua",
+  "scene": "s05",
+  "start": 175.507,
+  "end": 175.706
  },
  {
   "i": 369,
-  "text": "yang",
-  "start": 169.96,
-  "end": 170.11,
-  "estimated": true
+  "text": "ratus",
+  "scene": "s05",
+  "start": 175.706,
+  "end": 176.105
  },
  {
   "i": 370,
-  "text": "paling",
-  "start": 170.11,
-  "end": 170.42,
-  "estimated": true
+  "text": "juta",
+  "scene": "s05",
+  "start": 176.105,
+  "end": 176.503
  },
  {
   "i": 371,
-  "text": "cepat",
-  "start": 170.42,
-  "end": 170.73,
-  "estimated": true
+  "text": "orang",
+  "scene": "s05",
+  "start": 176.503,
+  "end": 176.901
  },
  {
   "i": 372,
-  "text": "diambil",
-  "start": 170.95,
-  "end": 171.07,
-  "estimated": true
+  "text": "nonton.",
+  "scene": "s05",
+  "start": 176.901,
+  "end": 177.579
  },
  {
   "i": 373,
-  "text": "orang",
-  "start": 171.15,
-  "end": 171.48,
-  "estimated": true
+  "text": "Buat",
+  "scene": "s05",
+  "start": 177.579,
+  "end": 177.778
  },
  {
   "i": 374,
-  "text": "di",
-  "start": 171.48,
-  "end": 171.65,
-  "estimated": true
+  "text": "pertandingan",
+  "scene": "s05",
+  "start": 177.778,
+  "end": 178.575
  },
  {
   "i": 375,
-  "text": "dunia.",
-  "start": 171.65,
-  "end": 172.28,
-  "estimated": true
+  "text": "papan",
+  "scene": "s05",
+  "start": 178.575,
+  "end": 178.973
  },
  {
   "i": 376,
-  "text": "Dan",
-  "start": 172.28,
-  "end": 172.44,
-  "estimated": true
+  "text": "Go,",
+  "scene": "s05",
+  "start": 178.973,
+  "end": 179.272
  },
  {
   "i": 377,
-  "text": "sekarang?",
-  "start": 172.44,
-  "end": 173.24,
-  "estimated": true
+  "text": "itu",
+  "scene": "s05",
+  "start": 179.272,
+  "end": 179.67
  },
  {
   "i": 378,
-  "text": "AI",
-  "start": 173.48,
-  "end": 173.66,
-  "estimated": true
+  "text": "gila.",
+  "scene": "s05",
+  "start": 179.67,
+  "end": 180.564
  },
  {
   "i": 379,
-  "text": "ada",
-  "start": 173.77,
-  "end": 174.1,
-  "estimated": true
+  "text": "Mesin",
+  "scene": "s05",
+  "start": 180.564,
+  "end": 181.09
  },
  {
   "i": 380,
-  "text": "di",
-  "start": 174.1,
-  "end": 174.26,
-  "estimated": true
+  "text": "udah",
+  "scene": "s05",
+  "start": 181.09,
+  "end": 181.378
  },
  {
   "i": 381,
-  "text": "mana-mana.",
-  "start": 174.26,
-  "end": 175.3,
-  "estimated": true
+  "text": "nggak",
+  "scene": "s05",
+  "start": 181.378,
+  "end": 181.522
  },
  {
   "i": 382,
-  "text": "GPT",
-  "start": 175.3,
-  "end": 175.46,
-  "estimated": true
+  "text": "cuma",
+  "scene": "s05",
+  "start": 181.522,
+  "end": 181.81
  },
  {
   "i": 383,
-  "text": "dari",
-  "start": 175.46,
-  "end": 175.79,
-  "estimated": true
+  "text": "diatur.",
+  "scene": "s05",
+  "start": 181.81,
+  "end": 182.3
  },
  {
   "i": 384,
-  "text": "OpenAI,",
-  "start": 175.79,
-  "end": 176.39,
-  "estimated": true
+  "text": "Dia",
+  "scene": "s05",
+  "start": 182.3,
+  "end": 182.79
  },
  {
   "i": 385,
-  "text": "Gemini",
-  "start": 176.9,
-  "end": 177.48,
-  "estimated": true
+  "text": "bisa",
+  "scene": "s05",
+  "start": 182.79,
+  "end": 183.105
  },
  {
   "i": 386,
-  "text": "dari",
-  "start": 177.96,
-  "end": 178.26,
-  "estimated": true
+  "text": "belajar",
+  "scene": "s05",
+  "start": 183.105,
+  "end": 183.578
  },
  {
   "i": 387,
-  "text": "Google,",
-  "start": 178.26,
-  "end": 178.66,
-  "estimated": true
+  "text": "sendiri.",
+  "scene": "s05",
+  "start": 183.578,
+  "end": 184.05
  },
  {
   "i": 388,
-  "text": "Claude",
-  "start": 178.66,
-  "end": 178.95,
-  "estimated": true
+  "text": "Tahun",
+  "scene": "s06",
+  "start": 184.66,
+  "end": 184.94
  },
  {
   "i": 389,
-  "text": "dari",
-  "start": 178.95,
-  "end": 179.25,
-  "estimated": true
+  "text": "2017,",
+  "scene": "s06",
+  "start": 184.94,
+  "end": 185.47
  },
  {
   "i": 390,
-  "text": "Anthropic:",
-  "start": 179.51,
-  "end": 179.74,
-  "estimated": true
+  "text": "delapan",
+  "scene": "s06",
+  "start": 185.47,
+  "end": 185.924
  },
  {
   "i": 391,
-  "text": "semuanya",
-  "start": 179.82,
-  "end": 180.26,
-  "estimated": true
+  "text": "peneliti",
+  "scene": "s06",
+  "start": 185.924,
+  "end": 186.53
  },
  {
   "i": 392,
-  "text": "bisa",
-  "start": 180.26,
-  "end": 180.55,
-  "estimated": true
+  "text": "di",
+  "scene": "s06",
+  "start": 186.53,
+  "end": 186.731
  },
  {
   "i": 393,
-  "text": "baca",
-  "start": 180.55,
-  "end": 180.84,
-  "estimated": true
+  "text": "Google",
+  "scene": "s06",
+  "start": 186.731,
+  "end": 187.134
  },
  {
   "i": 394,
-  "text": "gambar,",
-  "start": 180.84,
-  "end": 181.23,
-  "estimated": true
+  "text": "nerbitin",
+  "scene": "s06",
+  "start": 187.134,
+  "end": 187.738
  },
  {
   "i": 395,
-  "text": "dengar",
-  "start": 181.32,
-  "end": 181.63,
-  "estimated": true
+  "text": "paper",
+  "scene": "s06",
+  "start": 187.738,
+  "end": 188.14
  },
  {
   "i": 396,
-  "text": "suara,",
-  "start": 181.63,
-  "end": 182.06,
-  "estimated": true
+  "text": "berjudul",
+  "scene": "s06",
+  "start": 188.14,
+  "end": 188.736
  },
  {
   "i": 397,
-  "text": "ngomong,",
-  "start": 182.06,
-  "end": 182.48,
-  "estimated": true
+  "text": "Attention",
+  "scene": "s06",
+  "start": 188.736,
+  "end": 189.332
  },
  {
   "i": 398,
-  "text": "dan",
-  "start": 182.71,
-  "end": 182.84,
-  "estimated": true
+  "text": "Is",
+  "scene": "s06",
+  "start": 189.332,
+  "end": 189.531
  },
  {
   "i": 399,
-  "text": "nulis",
-  "start": 182.84,
-  "end": 183.1,
-  "estimated": true
+  "text": "All",
+  "scene": "s06",
+  "start": 189.531,
+  "end": 189.73
  },
  {
   "i": 400,
-  "text": "kode.",
-  "start": 183.1,
-  "end": 183.67,
-  "estimated": true
+  "text": "You",
+  "scene": "s06",
+  "start": 189.73,
+  "end": 189.92
  },
  {
   "i": 401,
-  "text": "Ada",
-  "start": 183.76,
-  "end": 183.85,
-  "estimated": true
+  "text": "Need.",
+  "scene": "s06",
+  "start": 189.92,
+  "end": 190.454
  },
  {
   "i": 402,
-  "text": "AI",
-  "start": 183.94,
-  "end": 184.08,
-  "estimated": true
+  "text": "Arsitekturnya",
+  "scene": "s06",
+  "start": 190.454,
+  "end": 191.565
  },
  {
   "i": 403,
-  "text": "agent",
-  "start": 184.08,
-  "end": 184.37,
-  "estimated": true
+  "text": "disebut",
+  "scene": "s06",
+  "start": 191.565,
+  "end": 192.232
  },
  {
   "i": 404,
-  "text": "yang",
-  "start": 184.37,
-  "end": 184.52,
-  "estimated": true
+  "text": "Transformer,",
+  "scene": "s06",
+  "start": 192.232,
+  "end": 193.01
  },
  {
   "i": 405,
-  "text": "bisa",
-  "start": 184.52,
-  "end": 184.81,
-  "estimated": true
+  "text": "dan",
+  "scene": "s06",
+  "start": 193.01,
+  "end": 193.17
  },
  {
   "i": 406,
-  "text": "nyuruh",
-  "start": 184.81,
-  "end": 185.1,
-  "estimated": true
+  "text": "jadi",
+  "scene": "s06",
+  "start": 193.17,
+  "end": 193.49
  },
  {
   "i": 407,
-  "text": "komputer",
-  "start": 185.1,
-  "end": 185.53,
-  "estimated": true
+  "text": "fondasi",
+  "scene": "s06",
+  "start": 193.49,
+  "end": 193.97
  },
  {
   "i": 408,
-  "text": "sendiri,",
-  "start": 185.62,
-  "end": 186.15,
-  "estimated": true
+  "text": "hampir",
+  "scene": "s06",
+  "start": 193.97,
+  "end": 194.292
  },
  {
   "i": 409,
-  "text": "ada",
-  "start": 186.15,
-  "end": 186.43,
-  "estimated": true
+  "text": "semua",
+  "scene": "s06",
+  "start": 194.292,
+  "end": 194.615
  },
  {
   "i": 410,
-  "text": "yang",
-  "start": 186.67,
-  "end": 186.84,
-  "estimated": true
+  "text": "AI",
+  "scene": "s06",
+  "start": 194.615,
+  "end": 194.776
  },
  {
   "i": 411,
-  "text": "bikin",
-  "start": 186.84,
-  "end": 187.17,
-  "estimated": true
+  "text": "sekarang.",
+  "scene": "s06",
+  "start": 194.776,
+  "end": 195.485
  },
  {
   "i": 412,
-  "text": "gambar",
-  "start": 187.3,
-  "end": 187.63,
-  "estimated": true
+  "text": "Tapi",
+  "scene": "s06",
+  "start": 195.485,
+  "end": 195.808
  },
  {
   "i": 413,
-  "text": "dan",
-  "start": 187.63,
-  "end": 187.79,
-  "estimated": true
+  "text": "bukan",
+  "scene": "s06",
+  "start": 195.808,
+  "end": 196.13
  },
  {
   "i": 414,
-  "text": "video.",
-  "start": 187.79,
-  "end": 188.63,
-  "estimated": true
+  "text": "robot",
+  "scene": "s06",
+  "start": 196.13,
+  "end": 196.79
  },
  {
   "i": 415,
-  "text": "Versi",
-  "start": 188.81,
-  "end": 189.15,
-  "estimated": true
+  "text": "Transformer",
+  "scene": "s06",
+  "start": 196.79,
+  "end": 197.322
  },
  {
   "i": 416,
-  "text": "baru",
-  "start": 189.15,
-  "end": 189.49,
-  "estimated": true
+  "text": "yang",
+  "scene": "s06",
+  "start": 197.322,
+  "end": 197.5
  },
  {
   "i": 417,
-  "text": "keluar",
-  "start": 189.49,
-  "end": 189.82,
-  "estimated": true
+  "text": "di",
+  "scene": "s06",
+  "start": 197.5,
+  "end": 197.677
  },
  {
   "i": 418,
-  "text": "tiap",
-  "start": 189.82,
-  "end": 189.99,
-  "estimated": true
+  "text": "film",
+  "scene": "s06",
+  "start": 197.677,
+  "end": 197.855
  },
  {
   "i": 419,
-  "text": "beberapa",
-  "start": 189.99,
-  "end": 190.67,
-  "estimated": true
+  "text": "itu",
+  "scene": "s06",
+  "start": 197.855,
+  "end": 198.209
  },
  {
   "i": 420,
-  "text": "bulan.",
-  "start": 190.67,
-  "end": 191.31,
-  "estimated": true
+  "text": "ya,",
+  "scene": "s06",
+  "start": 198.209,
+  "end": 198.475
  },
  {
   "i": 421,
-  "text": "Tapi",
-  "start": 191.42,
-  "end": 191.81,
-  "estimated": true
+  "text": "yang",
+  "scene": "s06",
+  "start": 198.475,
+  "end": 198.653
  },
  {
   "i": 422,
-  "text": "inget:",
-  "start": 191.81,
-  "end": 192.34,
-  "estimated": true
+  "text": "bisa",
+  "scene": "s06",
+  "start": 198.653,
+  "end": 199.008
  },
  {
   "i": 423,
-  "text": "AI",
-  "start": 192.34,
-  "end": 192.53,
-  "estimated": true
+  "text": "berubah",
+  "scene": "s06",
+  "start": 199.008,
+  "end": 199.54
  },
  {
   "i": 424,
-  "text": "tetep",
-  "start": 192.53,
-  "end": 192.92,
-  "estimated": true
+  "text": "jadi",
+  "scene": "s06",
+  "start": 199.54,
+  "end": 199.846
  },
  {
   "i": 425,
-  "text": "bisa",
-  "start": 193.06,
-  "end": 193.37,
-  "estimated": true
+  "text": "truk.",
+  "scene": "s06",
+  "start": 199.846,
+  "end": 200.214
  },
  {
   "i": 426,
-  "text": "salah",
-  "start": 193.49,
-  "end": 193.82,
-  "estimated": true
+  "text": "Ini",
+  "scene": "s06",
+  "start": 200.214,
+  "end": 200.52
  },
  {
   "i": 427,
-  "text": "dengan",
-  "start": 193.82,
-  "end": 194.14,
-  "estimated": true
+  "text": "Transformer",
+  "scene": "s06",
+  "start": 200.52,
+  "end": 201.074
  },
  {
   "i": 428,
-  "text": "percaya",
-  "start": 194.14,
-  "end": 194.63,
-  "estimated": true
+  "text": "versi",
+  "scene": "s06",
+  "start": 201.074,
+  "end": 201.444
  },
  {
   "i": 429,
-  "text": "diri.",
-  "start": 194.63,
-  "end": 195.26,
-  "estimated": true
+  "text": "ngitung,",
+  "scene": "s06",
+  "start": 201.444,
+  "end": 201.906
  },
  {
   "i": 430,
-  "text": "Nggak",
-  "start": 195.26,
-  "end": 195.42,
-  "estimated": true
+  "text": "isinya",
+  "scene": "s06",
+  "start": 201.906,
+  "end": 202.46
  },
  {
   "i": 431,
-  "text": "semua",
-  "start": 196.05,
-  "end": 196.47,
-  "estimated": true
+  "text": "tumpukan",
+  "scene": "s06",
+  "start": 202.46,
+  "end": 203.196
  },
  {
   "i": 432,
-  "text": "jawabannya",
-  "start": 197.02,
-  "end": 197.52,
-  "estimated": true
+  "text": "angka",
+  "scene": "s06",
+  "start": 203.196,
+  "end": 203.686
  },
  {
   "i": 433,
-  "text": "bener.",
-  "start": 197.66,
-  "end": 198.35,
-  "estimated": true
+  "text": "dan",
+  "scene": "s06",
+  "start": 203.686,
+  "end": 203.931
  },
  {
   "i": 434,
-  "text": "Jadi",
-  "start": 198.35,
-  "end": 198.71,
-  "estimated": true
+  "text": "panah,",
+  "scene": "s06",
+  "start": 203.931,
+  "end": 204.544
  },
  {
   "i": 435,
-  "text": "AI",
-  "start": 198.71,
-  "end": 198.89,
-  "estimated": true
+  "text": "nggak",
+  "scene": "s06",
+  "start": 204.544,
+  "end": 204.79
  },
  {
   "i": 436,
-  "text": "bukan",
-  "start": 198.89,
-  "end": 199.25,
-  "estimated": true
+  "text": "bisa",
+  "scene": "s06",
+  "start": 204.79,
+  "end": 205.28
  },
  {
   "i": 437,
-  "text": "sihir",
-  "start": 199.49,
-  "end": 199.67,
-  "estimated": true
+  "text": "berubah",
+  "scene": "s06",
+  "start": 205.28,
+  "end": 205.906
  },
  {
   "i": 438,
-  "text": "yang",
-  "start": 199.78,
-  "end": 199.93,
-  "estimated": true
+  "text": "jadi",
+  "scene": "s06",
+  "start": 205.906,
+  "end": 206.323
  },
  {
   "i": 439,
-  "text": "muncul",
-  "start": 199.93,
-  "end": 200.23,
-  "estimated": true
+  "text": "apa-apa.",
+  "scene": "s06",
+  "start": 206.323,
+  "end": 207.24
  },
  {
   "i": 440,
-  "text": "dadakan.",
-  "start": 200.23,
-  "end": 200.96,
-  "estimated": true
+  "text": "Terus,",
+  "scene": "s06",
+  "start": 207.24,
+  "end": 207.75
  },
  {
   "i": 441,
-  "text": "Dia",
-  "start": 201.33,
-  "end": 201.55,
-  "estimated": true
+  "text": "tanggal",
+  "scene": "s06",
+  "start": 207.75,
+  "end": 208.146
  },
  {
   "i": 442,
-  "text": "hasil",
-  "start": 201.68,
-  "end": 202.14,
-  "estimated": true
+  "text": "30",
+  "scene": "s06",
+  "start": 208.146,
+  "end": 208.541
  },
  {
   "i": 443,
-  "text": "lebih",
-  "start": 202.31,
-  "end": 202.63,
-  "estimated": true
+  "text": "November",
+  "scene": "s06",
+  "start": 208.541,
+  "end": 209.134
  },
  {
   "i": 444,
-  "text": "dari",
-  "start": 202.63,
-  "end": 202.94,
-  "estimated": true
+  "text": "2022,",
+  "scene": "s06",
+  "start": 209.134,
+  "end": 209.827
  },
  {
   "i": 445,
-  "text": "tujuh",
-  "start": 202.94,
-  "end": 203.26,
-  "estimated": true
+  "text": "OpenAI",
+  "scene": "s06",
+  "start": 209.827,
+  "end": 210.42
  },
  {
   "i": 446,
-  "text": "puluh",
-  "start": 203.26,
-  "end": 203.58,
-  "estimated": true
+  "text": "luncurin",
+  "scene": "s06",
+  "start": 210.42,
+  "end": 210.975
  },
  {
   "i": 447,
-  "text": "tahun",
-  "start": 203.58,
-  "end": 203.89,
-  "estimated": true
+  "text": "ChatGPT.",
+  "scene": "s06",
+  "start": 210.975,
+  "end": 211.42
  },
  {
   "i": 448,
-  "text": "kerja",
-  "start": 203.89,
-  "end": 204.21,
-  "estimated": true
+  "text": "Satu",
+  "scene": "s06",
+  "start": 211.42,
+  "end": 211.79
  },
  {
   "i": 449,
-  "text": "banyak",
-  "start": 204.4,
-  "end": 204.58,
-  "estimated": true
+  "text": "juta",
+  "scene": "s06",
+  "start": 211.79,
+  "end": 211.98
  },
  {
   "i": 450,
-  "text": "orang:",
-  "start": 204.68,
-  "end": 205.08,
-  "estimated": true
+  "text": "pemakai",
+  "scene": "s06",
+  "start": 211.98,
+  "end": 213.07
  },
  {
   "i": 451,
-  "text": "dari",
-  "start": 205.08,
-  "end": 205.37,
-  "estimated": true
+  "text": "dalam",
+  "scene": "s06",
+  "start": 213.07,
+  "end": 213.47
  },
  {
   "i": 452,
-  "text": "pertanyaan",
-  "start": 205.37,
-  "end": 205.81,
-  "estimated": true
+  "text": "lima",
+  "scene": "s06",
+  "start": 213.47,
+  "end": 213.87
  },
  {
   "i": 453,
-  "text": "Turing,",
-  "start": 205.89,
-  "end": 206.36,
-  "estimated": true
+  "text": "hari.",
+  "scene": "s06",
+  "start": 213.87,
+  "end": 214.55
  },
  {
   "i": 454,
-  "text": "nama",
-  "start": 206.36,
-  "end": 206.71,
-  "estimated": true
+  "text": "Seratus",
+  "scene": "s06",
+  "start": 214.55,
+  "end": 215.15
  },
  {
   "i": 455,
-  "text": "di",
-  "start": 206.71,
-  "end": 206.89,
-  "estimated": true
+  "text": "juta",
+  "scene": "s06",
+  "start": 215.15,
+  "end": 215.55
  },
  {
   "i": 456,
-  "text": "Dartmouth,",
-  "start": 206.89,
-  "end": 207.36,
-  "estimated": true
+  "text": "orang",
+  "scene": "s06",
+  "start": 215.55,
+  "end": 215.955
  },
  {
   "i": 457,
-  "text": "sampai",
-  "start": 207.36,
-  "end": 207.71,
-  "estimated": true
+  "text": "dalam",
+  "scene": "s06",
+  "start": 215.955,
+  "end": 216.36
  },
  {
   "i": 458,
-  "text": "layar",
-  "start": 207.8,
-  "end": 208.1,
-  "estimated": true
+  "text": "dua",
+  "scene": "s06",
+  "start": 216.36,
+  "end": 216.563
  },
  {
   "i": 459,
-  "text": "di",
-  "start": 208.22,
-  "end": 208.41,
-  "estimated": true
+  "text": "bulan.",
+  "scene": "s06",
+  "start": 216.563,
+  "end": 217.252
  },
  {
   "i": 460,
-  "text": "tangan",
-  "start": 208.41,
-  "end": 208.8,
-  "estimated": true
+  "text": "Jadi",
+  "scene": "s06",
+  "start": 217.252,
+  "end": 217.657
  },
  {
   "i": 461,
-  "text": "lo.",
-  "start": 208.8,
-  "end": 209.35,
-  "estimated": true
+  "text": "aplikasi",
+  "scene": "s06",
+  "start": 217.657,
+  "end": 218.467
  },
  {
   "i": 462,
-  "text": "Lo",
-  "start": 209.52,
-  "end": 209.8,
-  "estimated": true
+  "text": "yang",
+  "scene": "s06",
+  "start": 218.467,
+  "end": 218.67
  },
  {
   "i": 463,
-  "text": "boleh",
-  "start": 209.8,
-  "end": 210.35,
-  "estimated": true
+  "text": "paling",
+  "scene": "s06",
+  "start": 218.67,
+  "end": 219.075
  },
  {
   "i": 464,
-  "text": "kagum,",
-  "start": 210.44,
-  "end": 211.02,
-  "estimated": true
+  "text": "cepet",
+  "scene": "s06",
+  "start": 219.075,
+  "end": 219.48
  },
  {
   "i": 465,
-  "text": "boleh",
-  "start": 211.02,
-  "end": 211.32,
-  "estimated": true
+  "text": "diambil",
+  "scene": "s06",
+  "start": 219.48,
+  "end": 219.61
  },
  {
   "i": 466,
-  "text": "pake.",
-  "start": 211.32,
-  "end": 211.89,
-  "estimated": true
+  "text": "orang",
+  "scene": "s06",
+  "start": 219.61,
+  "end": 220.051
  },
  {
   "i": 467,
-  "text": "Tapi",
-  "start": 212.21,
-  "end": 212.5,
-  "estimated": true
+  "text": "di",
+  "scene": "s06",
+  "start": 220.051,
+  "end": 220.271
  },
  {
   "i": 468,
-  "text": "jangan",
-  "start": 212.66,
-  "end": 212.96,
-  "estimated": true
+  "text": "dunia.",
+  "scene": "s06",
+  "start": 220.271,
+  "end": 221.02
  },
  {
   "i": 469,
-  "text": "percaya",
-  "start": 212.96,
-  "end": 213.41,
-  "estimated": true
+  "text": "Serius.",
+  "scene": "s06",
+  "start": 221.02,
+  "end": 221.57
  },
  {
   "i": 470,
-  "text": "mentah-mentah.",
-  "start": 213.63,
-  "end": 215.31,
-  "estimated": true
+  "text": "Dan",
+  "scene": "s07",
+  "start": 222.34,
+  "end": 222.577
  },
  {
   "i": 471,
-  "text": "Karena",
-  "start": 215.31,
-  "end": 215.94,
-  "estimated": true
+  "text": "sekarang?",
+  "scene": "s07",
+  "start": 222.577,
+  "end": 223.62
  },
  {
   "i": 472,
-  "text": "yang",
-  "start": 215.94,
-  "end": 216.15,
-  "estimated": true
+  "text": "AI",
+  "scene": "s07",
+  "start": 223.62,
+  "end": 223.85
  },
  {
   "i": 473,
-  "text": "megang",
-  "start": 216.42,
-  "end": 216.53,
-  "estimated": true
+  "text": "ada",
+  "scene": "s07",
+  "start": 223.85,
+  "end": 224.252
  },
  {
   "i": 474,
-  "text": "kendali,",
-  "start": 216.72,
-  "end": 217.35,
-  "estimated": true
+  "text": "di",
+  "scene": "s07",
+  "start": 224.252,
+  "end": 224.454
  },
  {
   "i": 475,
-  "text": "harus",
-  "start": 217.35,
-  "end": 217.69,
-  "estimated": true
+  "text": "mana-mana.",
+  "scene": "s07",
+  "start": 224.454,
+  "end": 225.54
  },
  {
   "i": 476,
-  "text": "tetap",
-  "start": 218.01,
-  "end": 218.45,
-  "estimated": true
+  "text": "GPT",
+  "scene": "s07",
+  "start": 225.54,
+  "end": 225.703
  },
  {
   "i": 477,
+  "text": "dari",
+  "scene": "s07",
+  "start": 225.703,
+  "end": 226.028
+ },
+ {
+  "i": 478,
+  "text": "OpenAI,",
+  "scene": "s07",
+  "start": 226.028,
+  "end": 226.597
+ },
+ {
+  "i": 479,
+  "text": "Gemini",
+  "scene": "s07",
+  "start": 226.597,
+  "end": 227.085
+ },
+ {
+  "i": 480,
+  "text": "dari",
+  "scene": "s07",
+  "start": 227.085,
+  "end": 227.41
+ },
+ {
+  "i": 481,
+  "text": "Google,",
+  "scene": "s07",
+  "start": 227.41,
+  "end": 227.873
+ },
+ {
+  "i": 482,
+  "text": "Claude",
+  "scene": "s07",
+  "start": 227.873,
+  "end": 228.244
+ },
+ {
+  "i": 483,
+  "text": "dari",
+  "scene": "s07",
+  "start": 228.244,
+  "end": 228.615
+ },
+ {
+  "i": 484,
+  "text": "Anthropic:",
+  "scene": "s07",
+  "start": 228.615,
+  "end": 229.263
+ },
+ {
+  "i": 485,
+  "text": "semuanya",
+  "scene": "s07",
+  "start": 229.263,
+  "end": 229.819
+ },
+ {
+  "i": 486,
+  "text": "bisa",
+  "scene": "s07",
+  "start": 229.819,
+  "end": 230.19
+ },
+ {
+  "i": 487,
+  "text": "baca",
+  "scene": "s07",
+  "start": 230.19,
+  "end": 230.508
+ },
+ {
+  "i": 488,
+  "text": "gambar,",
+  "scene": "s07",
+  "start": 230.508,
+  "end": 230.906
+ },
+ {
+  "i": 489,
+  "text": "dengar",
+  "scene": "s07",
+  "start": 230.906,
+  "end": 231.224
+ },
+ {
+  "i": 490,
+  "text": "suara,",
+  "scene": "s07",
+  "start": 231.224,
+  "end": 231.622
+ },
+ {
+  "i": 491,
+  "text": "ngomong,",
+  "scene": "s07",
+  "start": 231.622,
+  "end": 232.02
+ },
+ {
+  "i": 492,
+  "text": "dan",
+  "scene": "s07",
+  "start": 232.02,
+  "end": 232.187
+ },
+ {
+  "i": 493,
+  "text": "nulis",
+  "scene": "s07",
+  "start": 232.187,
+  "end": 232.522
+ },
+ {
+  "i": 494,
+  "text": "kode.",
+  "scene": "s07",
+  "start": 232.522,
+  "end": 233.09
+ },
+ {
+  "i": 495,
+  "text": "Ada",
+  "scene": "s07",
+  "start": 233.09,
+  "end": 233.477
+ },
+ {
+  "i": 496,
+  "text": "AI",
+  "scene": "s07",
+  "start": 233.477,
+  "end": 233.67
+ },
+ {
+  "i": 497,
+  "text": "agent",
+  "scene": "s07",
+  "start": 233.67,
+  "end": 234.15
+ },
+ {
+  "i": 498,
+  "text": "yang",
+  "scene": "s07",
+  "start": 234.15,
+  "end": 234.39
+ },
+ {
+  "i": 499,
+  "text": "bisa",
+  "scene": "s07",
+  "start": 234.39,
+  "end": 234.87
+ },
+ {
+  "i": 500,
+  "text": "nyuruh",
+  "scene": "s07",
+  "start": 234.87,
+  "end": 235.196
+ },
+ {
+  "i": 501,
+  "text": "komputer",
+  "scene": "s07",
+  "start": 235.196,
+  "end": 235.685
+ },
+ {
+  "i": 502,
+  "text": "sendiri,",
+  "scene": "s07",
+  "start": 235.685,
+  "end": 236.256
+ },
+ {
+  "i": 503,
+  "text": "ada",
+  "scene": "s07",
+  "start": 236.256,
+  "end": 236.582
+ },
+ {
+  "i": 504,
+  "text": "yang",
+  "scene": "s07",
+  "start": 236.582,
+  "end": 236.745
+ },
+ {
+  "i": 505,
+  "text": "bikin",
+  "scene": "s07",
+  "start": 236.745,
+  "end": 237.071
+ },
+ {
+  "i": 506,
+  "text": "gambar",
+  "scene": "s07",
+  "start": 237.071,
+  "end": 237.397
+ },
+ {
+  "i": 507,
+  "text": "dan",
+  "scene": "s07",
+  "start": 237.397,
+  "end": 237.56
+ },
+ {
+  "i": 508,
+  "text": "video.",
+  "scene": "s07",
+  "start": 237.56,
+  "end": 238.098
+ },
+ {
+  "i": 509,
+  "text": "Versi",
+  "scene": "s07",
+  "start": 238.098,
+  "end": 238.415
+ },
+ {
+  "i": 510,
+  "text": "baru",
+  "scene": "s07",
+  "start": 238.415,
+  "end": 238.732
+ },
+ {
+  "i": 511,
+  "text": "keluar",
+  "scene": "s07",
+  "start": 238.732,
+  "end": 239.048
+ },
+ {
+  "i": 512,
+  "text": "tiap",
+  "scene": "s07",
+  "start": 239.048,
+  "end": 239.207
+ },
+ {
+  "i": 513,
+  "text": "beberapa",
+  "scene": "s07",
+  "start": 239.207,
+  "end": 239.84
+ },
+ {
+  "i": 514,
+  "text": "bulan,",
+  "scene": "s07",
+  "start": 239.84,
+  "end": 240.24
+ },
+ {
+  "i": 515,
+  "text": "kadang",
+  "scene": "s07",
+  "start": 240.24,
+  "end": 240.56
+ },
+ {
+  "i": 516,
+  "text": "lo",
+  "scene": "s07",
+  "start": 240.56,
+  "end": 240.72
+ },
+ {
+  "i": 517,
+  "text": "belum",
+  "scene": "s07",
+  "start": 240.72,
+  "end": 241.04
+ },
+ {
+  "i": 518,
+  "text": "sempet",
+  "scene": "s07",
+  "start": 241.04,
+  "end": 241.36
+ },
+ {
+  "i": 519,
+  "text": "update,",
+  "scene": "s07",
+  "start": 241.36,
+  "end": 241.92
+ },
+ {
+  "i": 520,
+  "text": "udah",
+  "scene": "s07",
+  "start": 241.92,
+  "end": 242.14
+ },
+ {
+  "i": 521,
+  "text": "ada",
+  "scene": "s07",
+  "start": 242.14,
+  "end": 242.461
+ },
+ {
+  "i": 522,
+  "text": "yang",
+  "scene": "s07",
+  "start": 242.461,
+  "end": 242.622
+ },
+ {
+  "i": 523,
+  "text": "lebih",
+  "scene": "s07",
+  "start": 242.622,
+  "end": 242.944
+ },
+ {
+  "i": 524,
+  "text": "baru.",
+  "scene": "s07",
+  "start": 242.944,
+  "end": 243.49
+ },
+ {
+  "i": 525,
+  "text": "Tapi",
+  "scene": "s07",
+  "start": 243.49,
+  "end": 244.014
+ },
+ {
+  "i": 526,
+  "text": "inget:",
+  "scene": "s07",
+  "start": 244.014,
+  "end": 244.669
+ },
+ {
+  "i": 527,
+  "text": "AI",
+  "scene": "s07",
+  "start": 244.669,
+  "end": 244.932
+ },
+ {
+  "i": 528,
+  "text": "tetep",
+  "scene": "s07",
+  "start": 244.932,
+  "end": 245.456
+ },
+ {
+  "i": 529,
+  "text": "bisa",
+  "scene": "s07",
+  "start": 245.456,
+  "end": 245.98
+ },
+ {
+  "i": 530,
+  "text": "salah",
+  "scene": "s07",
+  "start": 245.98,
+  "end": 246.19
+ },
+ {
+  "i": 531,
+  "text": "dengan",
+  "scene": "s07",
+  "start": 246.19,
+  "end": 246.6
+ },
+ {
+  "i": 532,
+  "text": "percaya",
+  "scene": "s07",
+  "start": 246.6,
+  "end": 247.214
+ },
+ {
+  "i": 533,
+  "text": "diri.",
+  "scene": "s07",
+  "start": 247.214,
+  "end": 247.911
+ },
+ {
+  "i": 534,
+  "text": "Kayak",
+  "scene": "s07",
+  "start": 247.911,
+  "end": 248.32
+ },
+ {
+  "i": 535,
+  "text": "orang",
+  "scene": "s07",
+  "start": 248.32,
+  "end": 248.73
+ },
+ {
+  "i": 536,
+  "text": "ngeyel,",
+  "scene": "s07",
+  "start": 248.73,
+  "end": 249.153
+ },
+ {
+  "i": 537,
+  "text": "padahal",
+  "scene": "s07",
+  "start": 249.153,
+  "end": 249.66
+ },
+ {
+  "i": 538,
+  "text": "jawabannya",
+  "scene": "s07",
+  "start": 249.66,
+  "end": 250.508
+ },
+ {
+  "i": 539,
+  "text": "ngawur.",
+  "scene": "s07",
+  "start": 250.508,
+  "end": 251.228
+ },
+ {
+  "i": 540,
+  "text": "Nggak",
+  "scene": "s07",
+  "start": 251.228,
+  "end": 251.44
+ },
+ {
+  "i": 541,
+  "text": "semua",
+  "scene": "s07",
+  "start": 251.44,
+  "end": 251.78
+ },
+ {
+  "i": 542,
+  "text": "jawabannya",
+  "scene": "s07",
+  "start": 251.78,
+  "end": 252.46
+ },
+ {
+  "i": 543,
+  "text": "bener.",
+  "scene": "s07",
+  "start": 252.46,
+  "end": 252.8
+ },
+ {
+  "i": 544,
+  "text": "Jadi",
+  "scene": "s08",
+  "start": 253.55,
+  "end": 254.197
+ },
+ {
+  "i": 545,
+  "text": "AI",
+  "scene": "s08",
+  "start": 254.197,
+  "end": 254.52
+ },
+ {
+  "i": 546,
+  "text": "bukan",
+  "scene": "s08",
+  "start": 254.52,
+  "end": 254.845
+ },
+ {
+  "i": 547,
+  "text": "sihir",
+  "scene": "s08",
+  "start": 254.845,
+  "end": 255.169
+ },
+ {
+  "i": 548,
+  "text": "yang",
+  "scene": "s08",
+  "start": 255.169,
+  "end": 255.331
+ },
+ {
+  "i": 549,
+  "text": "muncul",
+  "scene": "s08",
+  "start": 255.331,
+  "end": 255.656
+ },
+ {
+  "i": 550,
+  "text": "dadakan.",
+  "scene": "s08",
+  "start": 255.656,
+  "end": 256.37
+ },
+ {
+  "i": 551,
+  "text": "Dia",
+  "scene": "s08",
+  "start": 256.37,
+  "end": 256.64
+ },
+ {
+  "i": 552,
+  "text": "hasil",
+  "scene": "s08",
+  "start": 256.64,
+  "end": 257.18
+ },
+ {
+  "i": 553,
+  "text": "lebih",
+  "scene": "s08",
+  "start": 257.18,
+  "end": 257.515
+ },
+ {
+  "i": 554,
+  "text": "dari",
+  "scene": "s08",
+  "start": 257.515,
+  "end": 257.85
+ },
+ {
+  "i": 555,
+  "text": "tujuh",
+  "scene": "s08",
+  "start": 257.85,
+  "end": 258.237
+ },
+ {
+  "i": 556,
+  "text": "puluh",
+  "scene": "s08",
+  "start": 258.237,
+  "end": 258.623
+ },
+ {
+  "i": 557,
+  "text": "tahun",
+  "scene": "s08",
+  "start": 258.623,
+  "end": 259.02
+ },
+ {
+  "i": 558,
+  "text": "kerja",
+  "scene": "s08",
+  "start": 259.02,
+  "end": 259.395
+ },
+ {
+  "i": 559,
+  "text": "banyak",
+  "scene": "s08",
+  "start": 259.395,
+  "end": 259.78
+ },
+ {
+  "i": 560,
+  "text": "orang:",
+  "scene": "s08",
+  "start": 259.78,
+  "end": 260.275
+ },
+ {
+  "i": 561,
+  "text": "dari",
+  "scene": "s08",
+  "start": 260.275,
+  "end": 260.671
+ },
+ {
+  "i": 562,
+  "text": "pertanyaan",
+  "scene": "s08",
+  "start": 260.671,
+  "end": 261.265
+ },
+ {
+  "i": 563,
+  "text": "Turing,",
+  "scene": "s08",
+  "start": 261.265,
+  "end": 261.77
+ },
+ {
+  "i": 564,
+  "text": "nama",
+  "scene": "s08",
+  "start": 261.77,
+  "end": 262.16
+ },
+ {
+  "i": 565,
+  "text": "di",
+  "scene": "s08",
+  "start": 262.16,
+  "end": 262.36
+ },
+ {
+  "i": 566,
+  "text": "Dartmouth,",
+  "scene": "s08",
+  "start": 262.36,
+  "end": 262.86
+ },
+ {
+  "i": 567,
+  "text": "sampai",
+  "scene": "s08",
+  "start": 262.86,
+  "end": 263.26
+ },
+ {
+  "i": 568,
+  "text": "layar",
+  "scene": "s08",
+  "start": 263.26,
+  "end": 263.712
+ },
+ {
+  "i": 569,
+  "text": "di",
+  "scene": "s08",
+  "start": 263.712,
+  "end": 263.938
+ },
+ {
+  "i": 570,
+  "text": "tangan",
+  "scene": "s08",
+  "start": 263.938,
+  "end": 264.4
+ },
+ {
+  "i": 571,
+  "text": "lo.",
+  "scene": "s08",
+  "start": 264.4,
+  "end": 264.965
+ },
+ {
+  "i": 572,
+  "text": "Lo",
+  "scene": "s08",
+  "start": 264.965,
+  "end": 265.204
+ },
+ {
+  "i": 573,
+  "text": "boleh",
+  "scene": "s08",
+  "start": 265.204,
+  "end": 265.683
+ },
+ {
+  "i": 574,
+  "text": "kagum,",
+  "scene": "s08",
+  "start": 265.683,
+  "end": 266.281
+ },
+ {
+  "i": 575,
+  "text": "boleh",
+  "scene": "s08",
+  "start": 266.281,
+  "end": 266.77
+ },
+ {
+  "i": 576,
+  "text": "pake.",
+  "scene": "s08",
+  "start": 266.77,
+  "end": 267.427
+ },
+ {
+  "i": 577,
+  "text": "Tapi",
+  "scene": "s08",
+  "start": 267.427,
+  "end": 267.82
+ },
+ {
+  "i": 578,
+  "text": "jangan",
+  "scene": "s08",
+  "start": 267.82,
+  "end": 268.25
+ },
+ {
+  "i": 579,
+  "text": "percaya",
+  "scene": "s08",
+  "start": 268.25,
+  "end": 269.17
+ },
+ {
+  "i": 580,
+  "text": "mentah-mentah.",
+  "scene": "s08",
+  "start": 269.17,
+  "end": 270.371
+ },
+ {
+  "i": 581,
+  "text": "Karena",
+  "scene": "s08",
+  "start": 270.371,
+  "end": 271.038
+ },
+ {
+  "i": 582,
+  "text": "yang",
+  "scene": "s08",
+  "start": 271.038,
+  "end": 271.26
+ },
+ {
+  "i": 583,
+  "text": "megang",
+  "scene": "s08",
+  "start": 271.26,
+  "end": 271.649
+ },
+ {
+  "i": 584,
+  "text": "kendali,",
+  "scene": "s08",
+  "start": 271.649,
+  "end": 272.331
+ },
+ {
+  "i": 585,
+  "text": "tetep",
+  "scene": "s08",
+  "start": 272.331,
+  "end": 272.72
+ },
+ {
+  "i": 586,
+  "text": "harus",
+  "scene": "s08",
+  "start": 272.72,
+  "end": 272.95
+ },
+ {
+  "i": 587,
   "text": "manusia.",
-  "start": 218.45,
-  "end": 219.1,
-  "estimated": true
+  "scene": "s08",
+  "start": 272.95,
+  "end": 273.87
  }
 ]

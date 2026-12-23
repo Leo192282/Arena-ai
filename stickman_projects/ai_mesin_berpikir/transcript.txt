@@ -1,58 +1,67 @@
-Gue Leo.
-Tadi malam gue ngobrol sama layar HP.
-Yang jawab bukan manusia, tapi AI.
-Namanya NEX.
-Dia bisa bantu nulis, bikin gambar, sampai video.
-Tapi lo tau nggak sih, pertanyaan bisa nggak mesin berpikir itu udah ditanyain manusia lebih dari tujuh puluh
-tahun lalu?
-Yuk, gue buka Buku Waktu, dan NEX ikut.
-Tahun 1950, matematikawan Inggris Alan Turing nulis paper dengan satu pertanyaan besar: bisa nggak mesin berpikir?
-Dia juga ngusulin tes: ngobrol sama mesin lewat teks.
-Kalau dalam lima menit kita nggak bisa bedain itu mesin atau manusia, ya anggap dia berpikir.
-Tes itu sekarang terkenal sebagai Turing Test.
-Sayangnya, Turing wafat tahun 1954, sebelum jawabannya ketemu.
-Lalu, 31 Agustus 1955, empat ilmuwan ngirim proposal buat seminar musim panas: John McCarthy, Marvin Minsky, Nathaniel Rochester,
-dan Claude Shannon.
-Nama barunya digarap McCarthy: artificial intelligence.
-Musim panas 1956, di Dartmouth College, sekitar dua puluh ilmuwan ngumpul hampir dua bulan.
-Dari situ, AI resmi punya nama.
-Newell dan Simon juga nunjukin Logic Theorist, program yang bisa membuktikan teorema matematika.
-Awalnya semua seru.
-Tahun 1966, Joseph Weizenbaum di MIT bikin ELIZA, program ngobrol pertama.
-Modalnya cuma nyocokin kata, tapi banyak orang ngerasa didengerin.
-Weizenbaum sendiri sampai kaget.
-Tapi janji-janji besarnya nggak terwujud, dana penelitian dipotong, dan AI masuk musim dingin.
-Banyak orang bilang, mimpi kosong.
-Musim dinginnya mencair tahun 1997.
-Komputer IBM, Deep Blue, hadapi juara dunia catur Garry Kasparov.
-Skornya tiga setengah lawan dua setengah, menang buat mesin.
-Ini pertama kalinya komputer ngalahin juara dunia catur di pertandingan resmi.
-Tapi jujur aja, Deep Blue belum belajar apa-apa.
-Dia cuma memeriksa ratusan juta posisi catur tiap detik.
-Lompatan beneran terjadi pas mesin belajar dari data.
-Tahun 2012, tim Geoffrey Hinton di Toronto bikin AlexNet, menang telak di lomba pengenalan gambar ImageNet.
-Tahun 2016, AlphaGo buatan DeepMind, lab yang didirikan Demis Hassabis, ngalahin juara dunia Go Lee Sedol empat lawan
-satu.
-Dua ratus juta orang nonton.
-Mesin udah nggak cuma diatur.
-Dia bisa belajar sendiri.
-Tahun 2017, delapan peneliti di Google nerbitin paper berjudul Attention Is All You Need.
-Arsitekturnya disebut Transformer, dan jadi fondasi hampir semua AI sekarang.
-Terus, tanggal 30 November 2022, OpenAI luncurin ChatGPT.
-Satu juta pemakai dalam lima hari.
-Seratus juta orang dalam dua bulan.
-Jadi aplikasi yang paling cepat diambil orang di dunia.
-Dan sekarang?
-AI ada di mana-mana.
-GPT dari OpenAI, Gemini dari Google, Claude dari Anthropic: semuanya bisa baca gambar, dengar suara, ngomong, dan nulis
-kode.
-Ada AI agent yang bisa nyuruh komputer sendiri, ada yang bikin gambar dan video.
-Versi baru keluar tiap beberapa bulan.
-Tapi inget: AI tetep bisa salah dengan percaya diri.
-Nggak semua jawabannya bener.
-Jadi AI bukan sihir yang muncul dadakan.
-Dia hasil lebih dari tujuh puluh tahun kerja banyak orang: dari pertanyaan Turing, nama di Dartmouth, sampai layar
-di tangan lo.
-Lo boleh kagum, boleh pake.
-Tapi jangan percaya mentah-mentah.
-Karena yang megang kendali, harus tetap manusia.
+[   0.26 –   1.03] Gue Leo.
+[   1.03 –   3.99] Tadi malam gue ngobrol sama layar HP.
+[   3.99 –   7.08] Yang jawab bukan manusia, tapi AI.
+[   7.08 –   8.07] Namanya NEX.
+[   8.07 –  10.95] Bisa bantu nulis, bikin gambar, sampai video.
+[  10.95 –  14.36] Santai, dia belum bakal ngambil alih dunia...
+[  14.36 –  15.22] kayaknya.
+[  15.22 –  22.71] Nah, pertanyaan bisa nggak sih mesin berpikir itu udah ditanyain manusia lebih dari tujuh puluh tahun lalu.
+[  22.71 –  25.67] Yuk, gue buka Buku Waktu, NEX ikut.
+[  26.49 –  33.66] Tahun 1950, matematikawan Inggris Alan Turing nulis paper dengan satu pertanyaan gede: bisa nggak sih mesin berpikir?
+[  33.66 –  37.53] Terus dia bikin tes: ngobrol sama mesin lewat teks.
+[  37.53 –  44.90] Kalau dalam lima menit kita nggak bisa bedain mana mesin mana manusia, ya anggap aja dia bisa mikir.
+[  44.90 –  45.91] Simpel, kan?
+[  45.91 –  46.54] Nggak juga.
+[  46.54 –  49.84] Tes itu sekarang terkenal sebagai Turing Test.
+[  49.84 –  54.12] Sayangnya, Turing wafat tahun 1954, sebelum jawabannya ketemu.
+[  54.90 –  64.17] Terus, 31 Agustus 1955, empat ilmuwan ngirim proposal buat seminar musim panas: John McCarthy, Marvin Minsky, Nathaniel Rochester, dan Claude Shannon.
+[  64.17 –  68.38] Nah, yang nyiptain nama artificial intelligence itu McCarthy.
+[  68.38 –  71.89] Jadi AI itu nama bidang, bukan nama robot, ya.
+[  71.89 –  78.63] Musim panas 1956, di Dartmouth College, sekitar dua puluh ilmuwan ngumpul hampir dua bulan.
+[  78.63 –  81.35] Dari situ, AI resmi punya nama.
+[  81.35 –  88.60] Newell dan Simon juga nunjukin Logic Theorist, program yang bisa membuktikan teorema matematika.
+[  88.60 –  91.91] Buat tahun segitu, itu udah kayak sulap.
+[  92.81 –  94.50] Awalnya semua seru.
+[  94.50 –  99.50] Tahun 1966, Joseph Weizenbaum di MIT bikin ELIZA, program ngobrol pertama.
+[  99.50 – 106.40] Modalnya cuma nyocokin kata, kayak temen yang jawabnya iya doang, tapi banyak orang ngerasa didengerin.
+[ 106.40 – 109.01] Weizenbaum sendiri sampai kaget.
+[ 109.01 – 116.01] Tapi janji-janji besarnya nggak terwujud, dana penelitian dipotong, dan AI masuk musim dingin.
+[ 116.01 – 119.28] Mirip HP lo pas kena mode hemat baterai.
+[ 119.28 – 121.32] Banyak orang bilang, mimpi kosong.
+[ 122.12 – 124.67] Musim dinginnya mencair tahun 1997.
+[ 124.67 – 129.09] Komputer IBM, Deep Blue, hadapi juara dunia catur Garry Kasparov.
+[ 129.09 – 133.73] Skornya tiga setengah lawan dua setengah, menang buat mesin.
+[ 133.73 – 139.35] Ini pertama kalinya komputer ngalahin juara dunia catur di pertandingan resmi.
+[ 139.35 – 143.52] Tapi jujur aja, Deep Blue belum belajar apa-apa.
+[ 143.52 – 147.60] Dia cuma ngitung ratusan juta posisi catur tiap detik.
+[ 147.60 – 152.73] Jadi ya kayak kalkulator raksasa yang jago catur, bukan yang beneran mikir.
+[ 153.65 – 157.48] Lompatan beneran terjadi pas mesin belajar dari data.
+[ 157.48 – 164.85] Tahun 2012, tim Geoffrey Hinton di Toronto bikin AlexNet, menang telak di lomba pengenalan gambar ImageNet.
+[ 164.85 – 167.01] Mesin akhirnya bisa liat.
+[ 167.01 – 175.51] Terus tahun 2016, AlphaGo buatan DeepMind, lab yang didirikan Demis Hassabis, ngalahin juara dunia Go Lee Sedol empat lawan satu.
+[ 175.51 – 177.58] Dua ratus juta orang nonton.
+[ 177.58 – 180.56] Buat pertandingan papan Go, itu gila.
+[ 180.56 – 182.30] Mesin udah nggak cuma diatur.
+[ 182.30 – 184.05] Dia bisa belajar sendiri.
+[ 184.66 – 190.45] Tahun 2017, delapan peneliti di Google nerbitin paper berjudul Attention Is All You Need.
+[ 190.45 – 195.49] Arsitekturnya disebut Transformer, dan jadi fondasi hampir semua AI sekarang.
+[ 195.49 – 200.21] Tapi bukan robot Transformer yang di film itu ya, yang bisa berubah jadi truk.
+[ 200.21 – 207.24] Ini Transformer versi ngitung, isinya tumpukan angka dan panah, nggak bisa berubah jadi apa-apa.
+[ 207.24 – 211.42] Terus, tanggal 30 November 2022, OpenAI luncurin ChatGPT.
+[ 211.42 – 214.55] Satu juta pemakai dalam lima hari.
+[ 214.55 – 217.25] Seratus juta orang dalam dua bulan.
+[ 217.25 – 221.02] Jadi aplikasi yang paling cepet diambil orang di dunia.
+[ 221.02 – 221.57] Serius.
+[ 222.34 – 223.62] Dan sekarang?
+[ 223.62 – 225.54] AI ada di mana-mana.
+[ 225.54 – 233.09] GPT dari OpenAI, Gemini dari Google, Claude dari Anthropic: semuanya bisa baca gambar, dengar suara, ngomong, dan nulis kode.
+[ 233.09 – 238.10] Ada AI agent yang bisa nyuruh komputer sendiri, ada yang bikin gambar dan video.
+[ 238.10 – 243.49] Versi baru keluar tiap beberapa bulan, kadang lo belum sempet update, udah ada yang lebih baru.
+[ 243.49 – 247.91] Tapi inget: AI tetep bisa salah dengan percaya diri.
+[ 247.91 – 251.23] Kayak orang ngeyel, padahal jawabannya ngawur.
+[ 251.23 – 252.80] Nggak semua jawabannya bener.
+[ 253.55 – 256.37] Jadi AI bukan sihir yang muncul dadakan.
+[ 256.37 – 264.96] Dia hasil lebih dari tujuh puluh tahun kerja banyak orang: dari pertanyaan Turing, nama di Dartmouth, sampai layar di tangan lo.
+[ 264.96 – 267.43] Lo boleh kagum, boleh pake.
+[ 267.43 – 270.37] Tapi jangan percaya mentah-mentah.
+[ 270.37 – 273.87] Karena yang megang kendali, tetep harus manusia.

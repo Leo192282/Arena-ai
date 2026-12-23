@@ -1,10 +1,62 @@
 {
- "method": "pauses-dp",
- "pauses": 189,
- "anchored": 147,
- "sentenceBreaks": 52,
- "speechSpan": [
-  0.03,
-  219.11
- ]
+  "method": "pause-anchor + energy-dip DP",
+  "scenes": [
+    {
+      "scene": "s00",
+      "words": 56,
+      "anchors": 19,
+      "dip_delta_db": -12.59
+    },
+    {
+      "scene": "s01",
+      "words": 63,
+      "anchors": 15,
+      "dip_delta_db": 1.0
+    },
+    {
+      "scene": "s02",
+      "words": 78,
+      "anchors": 26,
+      "dip_delta_db": -3.03
+    },
+    {
+      "scene": "s03",
+      "words": 59,
+      "anchors": 17,
+      "dip_delta_db": -2.09
+    },
+    {
+      "scene": "s04",
+      "words": 64,
+      "anchors": 17,
+      "dip_delta_db": -1.16
+    },
+    {
+      "scene": "s05",
+      "words": 68,
+      "anchors": 15,
+      "dip_delta_db": -11.3
+    },
+    {
+      "scene": "s06",
+      "words": 82,
+      "anchors": 23,
+      "dip_delta_db": -3.26
+    },
+    {
+      "scene": "s07",
+      "words": 74,
+      "anchors": 19,
+      "dip_delta_db": -2.01
+    },
+    {
+      "scene": "s08",
+      "words": 44,
+      "anchors": 16,
+      "dip_delta_db": -4.54
+    }
+  ],
+  "words": 588,
+  "pauses": 219,
+  "duration": 273.87
 }

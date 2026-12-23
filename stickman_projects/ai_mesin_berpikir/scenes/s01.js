@@ -42,17 +42,17 @@ export default function (S) {
   turing.act([
     { t: 0, pose: 'stand', blend: 0 },
     { t: 0.8, pose: 'work', blend: 0.35 },
-    { t: at('ngusulin') - 0.4, pose: 'point', blend: 0.3 },
+    { t: at('bikin') - 0.4, pose: 'point', blend: 0.3 },
     { t: at('lima') - 0.3, pose: 'think', blend: 0.3 },
     { t: at('1954') - 0.4, pose: 'sad', blend: 0.4 },
   ]);
   turing.face([
     { t: 0, eyes: 'normal', mouth: 'flat', look: [0.1, 0] },
     { t: at('paper') - 0.3, eyes: 'normal', mouth: 'smile', look: [0, -0.1] },
-    { t: at('ngusulin') - 0.2, eyes: 'wide', mouth: 'open', brows: 'raised', look: [0.4, 0] },
+    { t: at('bikin') - 0.2, eyes: 'wide', mouth: 'open', brows: 'raised', look: [0.4, 0] },
     { t: at('1954') - 0.3, eyes: 'half', mouth: 'frown', brows: 'sad', look: [0, 0.1] },
   ]);
-  turing.reach([{ hand: 'both', target: { obj: 'tw', offset: [0, 0.12, 0.1] }, from: 0.4, to: at('ngusulin') - 0.5 }]);
+  turing.reach([{ hand: 'both', target: { obj: 'tw', offset: [0, 0.12, 0.1] }, from: 0.4, to: at('bikin') - 0.5 }]);
 
   // kertas paper MIND 1950 di meja
   const paper = W.sprite({
@@ -117,8 +117,8 @@ export default function (S) {
   /* kamera (kalibrasi: fov 58 ≈ full body pada dist 4,2 m) */
   cuts(cam, [
     { t: 0, target: [0, 1.15, -0.6], yaw: 6, pitch: 4, dist: 3.8, fov: 58 },
-    { t: at('paper') + 0.3, cut: true, target: [0.52, 1.0, -0.78], yaw: 52, pitch: 14, dist: 2.6, fov: 54 },
-    { t: at('ngusulin') + 0.5, cut: true, target: [0, 1.3, -0.7], yaw: 2, pitch: 3, dist: 3.9, fov: 58 },
+    { t: at('paper') + 0.3, cut: true, target: [0.16, 1.06, -0.92], yaw: 32, pitch: 8, dist: 3.1, fov: 56 },
+    { t: at('bikin') + 0.5, cut: true, target: [0, 1.3, -0.7], yaw: 2, pitch: 3, dist: 3.9, fov: 58 },
     { t: at('Turing', 2) + 0.5, cut: true, target: [0, 1.38, -0.6], yaw: 12, pitch: 4, dist: 3.2, fov: 54 },
     { t: duration + 0.4, target: [0.05, 1.3, -0.7], yaw: 18, pitch: 4, dist: 3.4, fov: 54 },
   ]);
@@ -127,7 +127,7 @@ export default function (S) {
   return {
     update(t) {
       // kotak percakapan muncul saat "ngusulin tes"
-      const q = S.prog(t, at('ngusulin') + 0.2, at('ngusulin') + 1.0, 'outBack');
+      const q = S.prog(t, at('bikin') + 0.2, at('bikin') + 1.0, 'outBack');
       for (const g of [boxH, boxM]) {
         g.b.visible = q > 0.02; g.b.opacity = Math.min(1, q * 1.6); g.tg.opacity = q;
         const sc = 0.92 + 0.08 * q;

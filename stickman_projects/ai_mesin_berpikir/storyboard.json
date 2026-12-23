@@ -6,18 +6,102 @@
   "audio": "audio/narration.mp3",
   "backend3d": "three",
   "mode": "3d",
-  "defaultTransition": { "type": "crossfade", "dur": 0.34 },
-  "captionStyle": { "y": 0.795, "sizeRel": 0.062, "weight": 800, "strokeRel": 0.2, "shadow": "rgba(0,0,0,0.55)", "pop": 0.1, "highlight": "#ffd23f" },
-  "grade": { "vignette": 0.26 },
+  "defaultTransition": {
+    "type": "crossfade",
+    "dur": 0.34
+  },
+  "captionStyle": {
+    "y": 0.795,
+    "sizeRel": 0.062,
+    "weight": 800,
+    "strokeRel": 0.2,
+    "shadow": "rgba(0,0,0,0.55)",
+    "pop": 0.1,
+    "highlight": "#ffd23f"
+  },
+  "grade": {
+    "vignette": 0.26
+  },
   "scenes": [
-    { "id": "s00", "startWord": 0, "notes": "Kamar Leo malam: ngobrol sama HP, NEX keluar dari layar, Buku Waktu dibuka", "transition": { "type": "cut" } },
-    { "id": "s01", "startWord": 53, "notes": "Turing 1950: mesin ketik, paper MIND 1950, tes lima menit, 1954", "transition": { "type": "crossfade", "dur": 0.4 } },
-    { "id": "s02", "startWord": 109, "notes": "Dartmouth 1956: proposal 4 ilmuwan, papan ARTIFICIAL INTELLIGENCE, Logic Theorist", "transition": { "type": "crossfade", "dur": 0.4 } },
-    { "id": "s03", "startWord": 169, "notes": "ELIZA 1966 lalu musim dingin AI: terminal hijau, antrean, salju, NEX redup", "transition": { "type": "dip", "dur": 0.45 } },
-    { "id": "s04", "startWord": 214, "notes": "Deep Blue 1997: panggung catur, skor 3,5-2,5, ratusan juta posisi", "transition": { "type": "zoom", "dur": 0.42 } },
-    { "id": "s05", "startWord": 266, "notes": "AlexNet 2012 + AlphaGo 2016: mesin belajar, NEX menyala penuh", "transition": { "type": "crossfade", "dur": 0.38 } },
-    { "id": "s06", "startWord": 323, "notes": "Transformer 2017 + ChatGPT 2022: dokumen melayang, jendela chat, angka pengguna", "transition": { "type": "crossfade", "dur": 0.38 } },
-    { "id": "s07", "startWord": 376, "notes": "Sekarang: kamar modern, ikon kemampuan, AI agent, bisa salah", "transition": { "type": "dip", "dur": 0.4 } },
-    { "id": "s08", "startWord": 434, "notes": "Penutup: Buku Waktu ditutup, kamera mundur, title card", "transition": { "type": "crossfade", "dur": 0.45 } }
+    {
+      "id": "s00",
+      "startWord": 0,
+      "notes": "Kamar Leo malam: ngobrol sama HP, NEX keluar dari layar, Buku Waktu dibuka",
+      "transition": {
+        "type": "cut"
+      }
+    },
+    {
+      "id": "s01",
+      "startWord": 56,
+      "notes": "Turing 1950: mesin ketik, paper MIND 1950, tes lima menit, 1954",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.4
+      }
+    },
+    {
+      "id": "s02",
+      "startWord": 119,
+      "notes": "Dartmouth 1956: proposal 4 ilmuwan, papan ARTIFICIAL INTELLIGENCE, Logic Theorist",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.4
+      }
+    },
+    {
+      "id": "s03",
+      "startWord": 197,
+      "notes": "ELIZA 1966 lalu musim dingin AI: terminal hijau, antrean, salju, NEX redup",
+      "transition": {
+        "type": "dip",
+        "dur": 0.45
+      }
+    },
+    {
+      "id": "s04",
+      "startWord": 256,
+      "notes": "Deep Blue 1997: panggung catur, skor 3,5-2,5, ratusan juta posisi",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.42
+      }
+    },
+    {
+      "id": "s05",
+      "startWord": 320,
+      "notes": "AlexNet 2012 + AlphaGo 2016: mesin belajar, NEX menyala penuh",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.38
+      }
+    },
+    {
+      "id": "s06",
+      "startWord": 388,
+      "notes": "Transformer 2017 + ChatGPT 2022: dokumen melayang, jendela chat, angka pengguna",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.38
+      }
+    },
+    {
+      "id": "s07",
+      "startWord": 470,
+      "notes": "Sekarang: kamar modern, ikon kemampuan, AI agent, bisa salah",
+      "transition": {
+        "type": "dip",
+        "dur": 0.4
+      }
+    },
+    {
+      "id": "s08",
+      "startWord": 544,
+      "notes": "Penutup: Buku Waktu ditutup, kamera mundur, title card",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.45
+      }
+    }
   ]
 }

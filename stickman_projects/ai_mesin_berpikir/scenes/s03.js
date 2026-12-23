@@ -1,5 +1,6 @@
 // S03 — ELIZA 1966 dan musim dingin AI pertama: terminal hijau, antrean, lalu membeku.
 import { makeNex, crowd, txt, pill, projector, label3d, cuts, textCanvas, blit } from './lib/common.js';
+import { drawBattery } from './lib/gags.js';
 
 export const meta = {
   mode: '3d',
@@ -111,6 +112,10 @@ export default function (S) {
       people.forEach((h) => { h.face([{ t: 0, eyes: 'normal', mouth: 'smile' }, { t: at('musim'), eyes: 'half', mouth: 'frown', brows: 'sad', look: [0, 0.3] }]); });
     },
     overlay(ctx, t, Wd, Hd) {
+      // gag "mode hemat baterai"
+      const tHem = at('hemat');
+      const gB = S.envelope(t, tHem - 0.2, tHem + 1.9, 0.28, 0.4);
+      if (gB > 0.02) drawBattery(ctx, Wd * 0.78, Hd * 0.30, Hd * 0.11, gB);
       const pr = projector(S);
       label3d(ctx, pr(t, [2.35, 2.02, 0.1]), 'WEIZENBAUM', { size: Hd * 0.016, W: Wd, H: Hd, alpha: 1 });
       // tahun + label musim dingin
