@@ -24,15 +24,18 @@ export function leoRoom(W, P, { w = 5.6, d = 5.2, h = 2.85, night = true, modern
   // jendela malam
   P.windowOn(W, r.back, { x: -0.9, y: 1.55, size: [1.5, 1.15], sky: night ? ['#0a1330', '#1c3a63'] : ['#7ec4ff', '#d6efff'], moon: night });
   // poster
-  const posAI = textCanvas('AI', { ph: 240, color: '#5ad1ff' });
-  const posSub = textCanvas('MESIN YANG BELAJAR', { ph: 96, color: '#9fb6d8' });
+  // poster abstrak (tanpa teks — aturan: teks di layar hanya tahun, label, caption, title card)
   P.wallDecal(W, r.back, { x: 1.25, y: 1.7, size: [0.86, 1.06], draw: (ctx, W2, H2) => {
     ctx.fillStyle = night ? '#1b2a4a' : '#e9f2ff'; ctx.fillRect(0, 0, W2, H2);
     ctx.strokeStyle = '#5ad1ff'; ctx.lineWidth = 6; ctx.strokeRect(8, 8, W2 - 16, H2 - 16);
-    const a = posAI.aspect, h1 = H2 * 0.24;
-    blit(ctx, posAI, W2 / 2 - (h1 * a) / 2, -H2 * 0.94, h1 * a, h1);
-    const s2 = posSub.aspect, w2 = W2 * 0.8, h2b = w2 / s2;
-    ctx.drawImage(posSub.canvas, W2 * 0.1, -H2 * 0.3, w2, h2b);
+    ctx.strokeStyle = 'rgba(90,209,255,0.85)'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.ellipse(W2 * 0.5, H2 * 0.46, W2 * 0.26, H2 * 0.2, 0, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(W2 * 0.5, H2 * 0.46, W2 * 0.12, H2 * 0.09, 0, 0, 7); ctx.stroke();
+    ctx.strokeStyle = 'rgba(159,182,216,0.7)'; ctx.lineWidth = 4;
+    for (let i = 0; i < 3; i++) {
+      const y = H2 * (0.76 + i * 0.06);
+      ctx.beginPath(); ctx.moveTo(W2 * 0.22, y); ctx.lineTo(W2 * (0.5 + 0.12 * Math.sin(i)), y); ctx.stroke();
+    }
   } });
   // meja kerja (prefab: tinggi meja 0,72 m)
   P.table(W, { pos: [0.55, 0, -1.35], size: [1.55, 0.75, 0.72], color: night ? '#8a6640' : '#b08050' });

@@ -112,7 +112,8 @@ export default function (S) {
     { t: 0, pos: [0.15, 1.52, 4.35], target: [-0.1, 1.02, -0.85], fov: 46 },
     { t: at('streaming') - 0.3, cut: true, pos: [2.95, 1.55, 3.05], target: [0.0, 1.0, -1.0], fov: 44 },
     { t: at('datar') + 0.2, cut: true, pos: [1.75, 2.9, 3.45], target: [-0.6, 0.85, -1.0], fov: 52 },
-    { t: duration + 0.4, pos: [0.8, 2.4, 2.9], target: [0.1, 0.9, -0.95], fov: 46 },
+    { t: at('cakram') - 1.4, cut: true, pos: [1.15, 1.62, 4.9], target: [-0.1, 1.0, -0.85], fov: 46 },
+    { t: duration + 0.4, cut: true, pos: [0.55, 1.5, 3.3], target: [-0.15, 1.0, -1.0], fov: 44 },
   ]);
 
   const tEnd = duration - 0.5;

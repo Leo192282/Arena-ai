@@ -6,10 +6,93 @@
   "audio": "audio/narration.mp3",
   "backend3d": "three",
   "mode": "3d",
-  "defaultTransition": { "type": "crossfade", "dur": 0.34 },
-  "captionStyle": { "y": 0.795, "sizeRel": 0.062, "weight": 800, "strokeRel": 0.2, "shadow": "rgba(0,0,0,0.55)", "pop": 0.1, "highlight": "#ffd23f" },
-  "grade": { "vignette": 0.26 },
+  "defaultTransition": {
+    "type": "crossfade",
+    "dur": 0.34
+  },
+  "captionStyle": {
+    "y": 0.795,
+    "sizeRel": 0.062,
+    "weight": 800,
+    "strokeRel": 0.2,
+    "shadow": "rgba(0,0,0,0.55)",
+    "pop": 0.1,
+    "highlight": "#ffd23f"
+  },
+  "grade": {
+    "vignette": 0.26
+  },
   "scenes": [
-    { "id": "s00", "startWord": 0, "notes": "Kamar Leo: TV modern + TV tabung, Buku Waktu dibuka (3 sudut: depan, 45, tinggi)", "transition": { "type": "cut" } }
+    {
+      "id": "s00",
+      "startWord": 0,
+      "notes": "Kamar Leo: TV modern + TV tabung, Buku Waktu dibuka (3 sudut kamera)",
+      "transition": {
+        "type": "cut"
+      }
+    },
+    {
+      "id": "s01",
+      "startWord": 22,
+      "notes": "Nipkow 1884: cakram pemindai berlubang berputar",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.45
+      }
+    },
+    {
+      "id": "s02",
+      "startWord": 57,
+      "notes": "Baird 1926: demonstrasi televisi mekanik, layar wajah bergerak",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.36
+      }
+    },
+    {
+      "id": "s03",
+      "startWord": 88,
+      "notes": "1927: Farnsworth (image dissector) + Zworykin (tabung kamera/penerima)",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.36
+      }
+    },
+    {
+      "id": "s04",
+      "startWord": 128,
+      "notes": "BBC 1936: studio, kamera elektronik, siaran terjadwal",
+      "transition": {
+        "type": "dip",
+        "dur": 0.4
+      }
+    },
+    {
+      "id": "s05",
+      "startWord": 164,
+      "notes": "1953: TV warna NTSC, insinyur RCA, TV hitam-putih di samping",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.34
+      }
+    },
+    {
+      "id": "s06",
+      "startWord": 201,
+      "notes": "TV tabung → layar datar → smart TV (streaming, internet)",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.34
+      }
+    },
+    {
+      "id": "s07",
+      "startWord": 237,
+      "notes": "Penutup: buku ditutup, jempol, title card",
+      "transition": {
+        "type": "dip",
+        "dur": 0.42
+      }
+    }
   ]
 }

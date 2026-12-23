@@ -33,9 +33,107 @@
       "transition": {
         "type": "cut"
       },
-      "notes": "Kamar Leo: TV modern + TV tabung, Buku Waktu dibuka (3 sudut: depan, 45, tinggi)",
-      "end": 154.06666666666666,
+      "notes": "Kamar Leo: TV modern + TV tabung, Buku Waktu dibuka (3 sudut kamera)",
+      "end": 12.933333333333334,
       "startFrame": 0,
+      "endFrame": 388
+    },
+    {
+      "id": "s01",
+      "file": "scenes/s01.js",
+      "start": 12.933333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.45
+      },
+      "notes": "Nipkow 1884: cakram pemindai berlubang berputar",
+      "end": 31.1,
+      "startFrame": 388,
+      "endFrame": 933
+    },
+    {
+      "id": "s02",
+      "file": "scenes/s02.js",
+      "start": 31.1,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.36
+      },
+      "notes": "Baird 1926: demonstrasi televisi mekanik, layar wajah bergerak",
+      "end": 48.3,
+      "startFrame": 933,
+      "endFrame": 1449
+    },
+    {
+      "id": "s03",
+      "file": "scenes/s03.js",
+      "start": 48.3,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.36
+      },
+      "notes": "1927: Farnsworth (image dissector) + Zworykin (tabung kamera/penerima)",
+      "end": 72.16666666666667,
+      "startFrame": 1449,
+      "endFrame": 2165
+    },
+    {
+      "id": "s04",
+      "file": "scenes/s04.js",
+      "start": 72.16666666666667,
+      "mode": "3d",
+      "transition": {
+        "type": "dip",
+        "dur": 0.4
+      },
+      "notes": "BBC 1936: studio, kamera elektronik, siaran terjadwal",
+      "end": 93.23333333333333,
+      "startFrame": 2165,
+      "endFrame": 2797
+    },
+    {
+      "id": "s05",
+      "file": "scenes/s05.js",
+      "start": 93.23333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.34
+      },
+      "notes": "1953: TV warna NTSC, insinyur RCA, TV hitam-putih di samping",
+      "end": 112.0,
+      "startFrame": 2797,
+      "endFrame": 3360
+    },
+    {
+      "id": "s06",
+      "file": "scenes/s06.js",
+      "start": 112.0,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.34
+      },
+      "notes": "TV tabung → layar datar → smart TV (streaming, internet)",
+      "end": 132.33333333333334,
+      "startFrame": 3360,
+      "endFrame": 3970
+    },
+    {
+      "id": "s07",
+      "file": "scenes/s07.js",
+      "start": 132.33333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "dip",
+        "dur": 0.42
+      },
+      "notes": "Penutup: buku ditutup, jempol, title card",
+      "end": 154.06666666666666,
+      "startFrame": 3970,
       "endFrame": 4622
     }
   ]
