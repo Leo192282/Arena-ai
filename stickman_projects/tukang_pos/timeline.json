@@ -1,0 +1,94 @@
+{
+  "title": "tukang_pos",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "width": 720,
+  "height": 1280,
+  "duration": 37.733333333333334,
+  "totalFrames": 1132,
+  "audio": "audio/narration.mp3",
+  "words": "words.json",
+  "captions": "captions.json",
+  "captionStyle": {
+    "y": 0.74
+  },
+  "grade": {
+    "vignette": 0.3
+  },
+  "backend3d": "three",
+  "timingSource": "estimated",
+  "scenes": [
+    {
+      "id": "s01",
+      "file": "scenes/s01.js",
+      "start": 0.0,
+      "mode": "3d",
+      "transition": {
+        "type": "cut"
+      },
+      "notes": "HOOK — ketukan sekali, sangat pelan, lalu pergi",
+      "end": 8.433333333333334,
+      "startFrame": 0,
+      "endFrame": 253
+    },
+    {
+      "id": "s02",
+      "file": "scenes/s02.js",
+      "start": 8.433333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.3
+      },
+      "notes": "tetangga menertawakan + pasang kamera",
+      "end": 16.133333333333333,
+      "startFrame": 253,
+      "endFrame": 484
+    },
+    {
+      "id": "s03",
+      "file": "scenes/s03.js",
+      "start": 16.133333333333333,
+      "mode": "2d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.24,
+        "dir": "up"
+      },
+      "notes": "rekaman: berdiri diam, telinga ke pintu",
+      "end": 22.266666666666666,
+      "startFrame": 484,
+      "endFrame": 668
+    },
+    {
+      "id": "s04",
+      "file": "scenes/s04.js",
+      "start": 22.266666666666666,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.3
+      },
+      "notes": "tidak ada jawaban → tunggu → ambulans",
+      "end": 29.066666666666666,
+      "startFrame": 668,
+      "endFrame": 872
+    },
+    {
+      "id": "s05",
+      "file": "scenes/s05.js",
+      "start": 29.066666666666666,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.28,
+        "dir": "left"
+      },
+      "notes": "TWIST — nenek di balik pintu",
+      "end": 37.733333333333334,
+      "startFrame": 872,
+      "endFrame": 1132
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "method": "energy-pauses",
+  "pauses": 22,
+  "sentenceBreaks": 12,
+  "snappedToPauses": 11,
+  "confidence": "perkiraan — umumnya meleset ±0.25s (median), kadang hingga ~1–1.5s; batas kalimat di-snap ke jeda"
+}

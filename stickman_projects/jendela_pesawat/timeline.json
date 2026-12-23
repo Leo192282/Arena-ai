@@ -1,0 +1,168 @@
+{
+  "title": "lubang_jendela_pesawat",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "width": 720,
+  "height": 1280,
+  "duration": 84.06666666666666,
+  "totalFrames": 2522,
+  "audio": "audio/narration.mp3",
+  "words": "words.json",
+  "captions": "captions.json",
+  "captionStyle": {
+    "y": 0.8,
+    "sizeRel": 0.066,
+    "weight": 800,
+    "strokeRel": 0.21,
+    "shadow": "rgba(0,0,0,0.5)",
+    "pop": 0.1,
+    "highlight": "#ffd23f"
+  },
+  "grade": {
+    "vignette": 0.3
+  },
+  "backend3d": "three",
+  "timingSource": "transcript",
+  "scenes": [
+    {
+      "id": "s00",
+      "file": "scenes/s00.js",
+      "start": 0.0,
+      "mode": "3d",
+      "transition": {
+        "type": "cut"
+      },
+      "notes": "HOOK close-up lubang + judul",
+      "end": 6.533333333333333,
+      "startFrame": 0,
+      "endFrame": 196
+    },
+    {
+      "id": "s01",
+      "file": "scenes/s01.js",
+      "start": 6.533333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "dip",
+        "dur": 0.3
+      },
+      "notes": "Penumpang melihat lubang, panik",
+      "end": 15.133333333333333,
+      "startFrame": 196,
+      "endFrame": 454
+    },
+    {
+      "id": "s02",
+      "file": "scenes/s02.js",
+      "start": 15.133333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "dip",
+        "dur": 0.3
+      },
+      "notes": "Panggil pramugari, tunjuk jendela",
+      "end": 19.966666666666665,
+      "startFrame": 454,
+      "endFrame": 599
+    },
+    {
+      "id": "s03",
+      "file": "scenes/s03.js",
+      "start": 19.966666666666665,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.35
+      },
+      "notes": "Tiga panel akrilik (exploded view)",
+      "end": 32.63333333333333,
+      "startFrame": 599,
+      "endFrame": 979
+    },
+    {
+      "id": "s04",
+      "file": "scenes/s04.js",
+      "start": 32.63333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.35
+      },
+      "notes": "Ketinggian: udara tipis & -50 °C",
+      "end": 39.86666666666667,
+      "startFrame": 979,
+      "endFrame": 1196
+    },
+    {
+      "id": "s05",
+      "file": "scenes/s05.js",
+      "start": 39.86666666666667,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.32
+      },
+      "notes": "Beda tekanan kabin vs luar",
+      "end": 43.833333333333336,
+      "startFrame": 1196,
+      "endFrame": 1315
+    },
+    {
+      "id": "s06",
+      "file": "scenes/s06.js",
+      "start": 43.833333333333336,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.32
+      },
+      "notes": "Lubang menyalurkan tekanan; panel luar memikul",
+      "end": 56.9,
+      "startFrame": 1315,
+      "endFrame": 1707
+    },
+    {
+      "id": "s07",
+      "file": "scenes/s07.js",
+      "start": 56.9,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.3
+      },
+      "notes": "Uap air dibuang; tanpa itu embun & es",
+      "end": 68.66666666666667,
+      "startFrame": 1707,
+      "endFrame": 2060
+    },
+    {
+      "id": "s08",
+      "file": "scenes/s08.js",
+      "start": 68.66666666666667,
+      "mode": "3d",
+      "transition": {
+        "type": "dip",
+        "dur": 0.3
+      },
+      "notes": "Ternyata bleed hole, sengaja dibuat",
+      "end": 74.96666666666667,
+      "startFrame": 2060,
+      "endFrame": 2249
+    },
+    {
+      "id": "s09",
+      "file": "scenes/s09.js",
+      "start": 74.96666666666667,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.4
+      },
+      "notes": "Penutup + sumber + CTA komentar",
+      "end": 84.06666666666666,
+      "startFrame": 2249,
+      "endFrame": 2522
+    }
+  ]
+}
