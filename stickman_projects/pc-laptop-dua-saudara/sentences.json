@@ -1,0 +1,331 @@
+[
+  {
+    "text": "Gue Leo.",
+    "start": 0.04,
+    "end": 0.77,
+    "w0": 0,
+    "w1": 1
+  },
+  {
+    "text": "Di meja gue ada dua benda: PC dan laptop.",
+    "start": 0.99,
+    "end": 3.35,
+    "w0": 2,
+    "w1": 10
+  },
+  {
+    "text": "Keliatannya beda banget.",
+    "start": 3.54,
+    "end": 4.09,
+    "w0": 11,
+    "w1": 13
+  },
+  {
+    "text": "Yang satu gede dan berat, yang satu bisa dilipat dan dibawa ke mana-mana.",
+    "start": 4.32,
+    "end": 10.01,
+    "w0": 14,
+    "w1": 26
+  },
+  {
+    "text": "Tapi sebenernya mereka saudaraan.",
+    "start": 10.16,
+    "end": 11.88,
+    "w0": 27,
+    "w1": 30
+  },
+  {
+    "text": "Dan ceritanya dimulai dari mesin yang lebih besar dari kamar lo.",
+    "start": 12.07,
+    "end": 15.96,
+    "w0": 31,
+    "w1": 41
+  },
+  {
+    "text": "Tahun 1945, John Mauchly dan J.",
+    "start": 16.14,
+    "end": 18.06,
+    "w0": 42,
+    "w1": 47
+  },
+  {
+    "text": "Presper Eckert bikin ENIAC, komputer elektronik pertama yang bisa diprogram.",
+    "start": 18.32,
+    "end": 25.27,
+    "w0": 48,
+    "w1": 57
+  },
+  {
+    "text": "Ukurannya sebesar ruangan.",
+    "start": 25.41,
+    "end": 27.08,
+    "w0": 58,
+    "w1": 60
+  },
+  {
+    "text": "Nggak ada layar, nggak ada mouse.",
+    "start": 27.58,
+    "end": 29.92,
+    "w0": 61,
+    "w1": 66
+  },
+  {
+    "text": "Buat nyuruh dia kerja, enam perempuan matematikawan ngatur ulang kabel dan sakelarnya.",
+    "start": 30.18,
+    "end": 35.92,
+    "w0": 67,
+    "w1": 78
+  },
+  {
+    "text": "Gimana benda segede itu jadi kecil?",
+    "start": 36.11,
+    "end": 39.65,
+    "w0": 79,
+    "w1": 84
+  },
+  {
+    "text": "Jawabannya tahun 1971: Intel bikin chip 4004, mikroprosesor pertama.",
+    "start": 39.85,
+    "end": 46.01,
+    "w0": 85,
+    "w1": 93
+  },
+  {
+    "text": "Isinya cuma 2.300 transistor.",
+    "start": 46.02,
+    "end": 49.32,
+    "w0": 94,
+    "w1": 97
+  },
+  {
+    "text": "Yang ngembangin: Federico Faggin, Ted Hoff, Stanley Mazor, dan Masatoshi Shima.",
+    "start": 49.53,
+    "end": 53.33,
+    "w0": 98,
+    "w1": 108
+  },
+  {
+    "text": "Awalnya buat kalkulator Jepang, tapi akhirnya jadi otak di banyak komputer.",
+    "start": 53.52,
+    "end": 59.6,
+    "w0": 109,
+    "w1": 119
+  },
+  {
+    "text": "Tahun 1981, IBM ngeluarin PC model 5150.",
+    "start": 59.77,
+    "end": 63.91,
+    "w0": 120,
+    "w1": 126
+  },
+  {
+    "text": "Timnya dipimpin Bill Lowe dan Don Estridge.",
+    "start": 64.08,
+    "end": 67.77,
+    "w0": 127,
+    "w1": 133
+  },
+  {
+    "text": "Prosesornya Intel 8088, sistem operasinya dari Microsoft.",
+    "start": 67.78,
+    "end": 74.01,
+    "w0": 134,
+    "w1": 140
+  },
+  {
+    "text": "Yang bikin ini penting: arsitekturnya terbuka.",
+    "start": 74.14,
+    "end": 77.64,
+    "w0": 141,
+    "w1": 146
+  },
+  {
+    "text": "Siapa pun boleh bikin PC kompatibel.",
+    "start": 78.15,
+    "end": 80.63,
+    "w0": 147,
+    "w1": 152
+  },
+  {
+    "text": "Dari situ lah istilah PC jadi nama umum, dan lahir komputer rakitan.",
+    "start": 80.88,
+    "end": 85.95,
+    "w0": 153,
+    "w1": 164
+  },
+  {
+    "text": "Kalau laptop, idenya lebih tua.",
+    "start": 86.15,
+    "end": 88.36,
+    "w0": 165,
+    "w1": 169
+  },
+  {
+    "text": "Alan Kay udah bayangin komputer tipis yang bisa dibawa-bawa sejak 70-an, namanya Dynabook.",
+    "start": 88.57,
+    "end": 94.73,
+    "w0": 170,
+    "w1": 182
+  },
+  {
+    "text": "Tahun 1981, Osborne 1 muncul: bisa dibawa tapi sebelas kilo dan nggak bisa dilipat.",
+    "start": 94.86,
+    "end": 103.1,
+    "w0": 183,
+    "w1": 196
+  },
+  {
+    "text": "Tahun 1982, Bill Moggridge desain GRiD Compass: layar lipat, bodi magnesium, layar dari Sharp.",
+    "start": 103.34,
+    "end": 109.71,
+    "w0": 197,
+    "w1": 210
+  },
+  {
+    "text": "Itu nenek moyang laptop lo.",
+    "start": 109.94,
+    "end": 111.38,
+    "w0": 211,
+    "w1": 215
+  },
+  {
+    "text": "Sejak itu semua komponen berkembang bareng: prosesor, RAM, penyimpanan, layar, baterai.",
+    "start": 111.55,
+    "end": 117.64,
+    "w0": 216,
+    "w1": 226
+  },
+  {
+    "text": "Dulu layar tebel pake tabung, sekarang tipis.",
+    "start": 117.78,
+    "end": 121.19,
+    "w0": 227,
+    "w1": 233
+  },
+  {
+    "text": "Dulu hard disk muter, sekarang SSD.",
+    "start": 121.4,
+    "end": 124.02,
+    "w0": 234,
+    "w1": 239
+  },
+  {
+    "text": "Dulu nggak ada baterai, sekarang bisa dibawa tanpa colokan.",
+    "start": 124.2,
+    "end": 129.93,
+    "w0": 240,
+    "w1": 248
+  },
+  {
+    "text": "Dan satu hal jujur: nggak semua komponen punya satu penemu.",
+    "start": 130.14,
+    "end": 134.24,
+    "w0": 249,
+    "w1": 258
+  },
+  {
+    "text": "RAM, SSD, GPU—itu hasil kerja banyak orang dan banyak perusahaan.",
+    "start": 134.46,
+    "end": 138.42,
+    "w0": 259,
+    "w1": 268
+  },
+  {
+    "text": "Terus apa bedanya PC sama laptop?",
+    "start": 138.58,
+    "end": 140.68,
+    "w0": 269,
+    "w1": 274
+  },
+  {
+    "text": "Komponennya sama: prosesor, RAM, storage, GPU.",
+    "start": 140.93,
+    "end": 145.23,
+    "w0": 275,
+    "w1": 280
+  },
+  {
+    "text": "Bedanya semua itu dijejelin dalam satu badan.",
+    "start": 145.46,
+    "end": 148.46,
+    "w0": 281,
+    "w1": 287
+  },
+  {
+    "text": "Ruangnya sempit, jadi laptop harus hemat daya dan gampang panas.",
+    "start": 148.67,
+    "end": 152.47,
+    "w0": 288,
+    "w1": 297
+  },
+  {
+    "text": "PC punya ruang lebih luas: pendingin lebih gede, performa lebih stabil lama.",
+    "start": 152.62,
+    "end": 156.08,
+    "w0": 298,
+    "w1": 309
+  },
+  {
+    "text": "Jadi, PC: lebih murah buat performa yang sama, gampang di-upgrade, layar bisa gede.",
+    "start": 156.29,
+    "end": 161.41,
+    "w0": 310,
+    "w1": 322
+  },
+  {
+    "text": "Kekurangannya: nggak bisa dibawa dan butuh colokan.",
+    "start": 161.72,
+    "end": 166.3,
+    "w0": 323,
+    "w1": 329
+  },
+  {
+    "text": "Laptop: bisa dibawa ke mana-mana dan ada baterai.",
+    "start": 166.48,
+    "end": 170.73,
+    "w0": 330,
+    "w1": 337
+  },
+  {
+    "text": "Kekurangannya: lebih mahal buat spek setara, upgrade terbatas, baterai lama-lama melemah.",
+    "start": 170.97,
+    "end": 176.51,
+    "w0": 338,
+    "w1": 348
+  },
+  {
+    "text": "Jadi PC dan laptop bukan saingan.",
+    "start": 177.07,
+    "end": 180.08,
+    "w0": 349,
+    "w1": 354
+  },
+  {
+    "text": "Mereka dua saudara dari satu ide: komputer buat semua orang.",
+    "start": 180.3,
+    "end": 184.23,
+    "w0": 355,
+    "w1": 364
+  },
+  {
+    "text": "Yang satu pengen kuat, yang satu pengen bebas.",
+    "start": 184.39,
+    "end": 187.21,
+    "w0": 365,
+    "w1": 372
+  },
+  {
+    "text": "Pilih yang mana?",
+    "start": 187.44,
+    "end": 188.08,
+    "w0": 373,
+    "w1": 375
+  },
+  {
+    "text": "Tergantung lo mau bawa dia ke mana.",
+    "start": 188.32,
+    "end": 190.71,
+    "w0": 376,
+    "w1": 382
+  }
+]

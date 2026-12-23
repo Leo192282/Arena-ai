@@ -1,0 +1,83 @@
+{
+  "method": "energy-pauses",
+  "confidence": "perkiraan; batas chunk TTS diketahui, timing kata diestimasi dari energi audio dan jeda",
+  "source": "audio/narration.wav",
+  "chunk_alignment": [
+    {
+      "chunk": 1,
+      "pauses": 11,
+      "sentenceBreaks": 5,
+      "snappedToPauses": 5
+    },
+    {
+      "chunk": 2,
+      "pauses": 11,
+      "sentenceBreaks": 2,
+      "snappedToPauses": 2
+    },
+    {
+      "chunk": 3,
+      "pauses": 5,
+      "sentenceBreaks": 1,
+      "snappedToPauses": 1
+    },
+    {
+      "chunk": 4,
+      "parts": [
+        {
+          "pauses": 3,
+          "sentenceBreaks": 1,
+          "snappedToPauses": 1
+        },
+        {
+          "pauses": 12,
+          "sentenceBreaks": 3,
+          "snappedToPauses": 2
+        }
+      ],
+      "manual_anchor": "1971:"
+    },
+    {
+      "chunk": 5,
+      "pauses": 14,
+      "sentenceBreaks": 3,
+      "snappedToPauses": 2
+    },
+    {
+      "chunk": 6,
+      "pauses": 6,
+      "sentenceBreaks": 1,
+      "snappedToPauses": 1
+    },
+    {
+      "chunk": 7,
+      "pauses": 20,
+      "sentenceBreaks": 4,
+      "snappedToPauses": 4
+    },
+    {
+      "chunk": 8,
+      "pauses": 27,
+      "sentenceBreaks": 5,
+      "snappedToPauses": 5
+    },
+    {
+      "chunk": 9,
+      "pauses": 33,
+      "sentenceBreaks": 8,
+      "snappedToPauses": 8
+    },
+    {
+      "chunk": 10,
+      "pauses": 12,
+      "sentenceBreaks": 4,
+      "snappedToPauses": 4
+    }
+  ],
+  "phonetic_tts_only": {
+    "ENIAC": "E-ni-ak",
+    "Dynabook": "Di-na-buk",
+    "Osborne": "Oz-born",
+    "Moggridge": "Mog-ridj"
+  }
+}

@@ -1,0 +1,15 @@
+Gue Leo. Di meja gue ada dua benda: PC dan laptop. Keliatannya beda banget. Yang satu gede dan berat, yang satu bisa dilipat dan dibawa ke mana-mana. Tapi sebenernya mereka saudaraan. Dan ceritanya dimulai dari mesin yang lebih besar dari kamar lo.
+
+Tahun 1945, John Mauchly dan J. Presper Eckert bikin ENIAC, komputer elektronik pertama yang bisa diprogram. Ukurannya sebesar ruangan. Nggak ada layar, nggak ada mouse. Buat nyuruh dia kerja, enam perempuan matematikawan ngatur ulang kabel dan sakelarnya.
+
+Gimana benda segede itu jadi kecil? Jawabannya tahun 1971: Intel bikin chip 4004, mikroprosesor pertama. Isinya cuma 2.300 transistor. Yang ngembangin: Federico Faggin, Ted Hoff, Stanley Mazor, dan Masatoshi Shima. Awalnya buat kalkulator Jepang, tapi akhirnya jadi otak di banyak komputer.
+
+Tahun 1981, IBM ngeluarin PC model 5150. Timnya dipimpin Bill Lowe dan Don Estridge. Prosesornya Intel 8088, sistem operasinya dari Microsoft. Yang bikin ini penting: arsitekturnya terbuka. Siapa pun boleh bikin PC kompatibel. Dari situ lah istilah PC jadi nama umum, dan lahir komputer rakitan.
+
+Kalau laptop, idenya lebih tua. Alan Kay udah bayangin komputer tipis yang bisa dibawa-bawa sejak 70-an, namanya Dynabook. Tahun 1981, Osborne 1 muncul: bisa dibawa tapi sebelas kilo dan nggak bisa dilipat. Tahun 1982, Bill Moggridge desain GRiD Compass: layar lipat, bodi magnesium, layar dari Sharp. Itu nenek moyang laptop lo.
+
+Sejak itu semua komponen berkembang bareng: prosesor, RAM, penyimpanan, layar, baterai. Dulu layar tebel pake tabung, sekarang tipis. Dulu hard disk muter, sekarang SSD. Dulu nggak ada baterai, sekarang bisa dibawa tanpa colokan. Dan satu hal jujur: nggak semua komponen punya satu penemu. RAM, SSD, GPU—itu hasil kerja banyak orang dan banyak perusahaan.
+
+Terus apa bedanya PC sama laptop? Komponennya sama: prosesor, RAM, storage, GPU. Bedanya semua itu dijejelin dalam satu badan. Ruangnya sempit, jadi laptop harus hemat daya dan gampang panas. PC punya ruang lebih luas: pendingin lebih gede, performa lebih stabil lama. Jadi, PC: lebih murah buat performa yang sama, gampang di-upgrade, layar bisa gede. Kekurangannya: nggak bisa dibawa dan butuh colokan. Laptop: bisa dibawa ke mana-mana dan ada baterai. Kekurangannya: lebih mahal buat spek setara, upgrade terbatas, baterai lama-lama melemah.
+
+Jadi PC dan laptop bukan saingan. Mereka dua saudara dari satu ide: komputer buat semua orang. Yang satu pengen kuat, yang satu pengen bebas. Pilih yang mana? Tergantung lo mau bawa dia ke mana.

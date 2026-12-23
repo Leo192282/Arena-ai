@@ -1,0 +1,10 @@
+import path from 'node:path';
+import { Canvas, flush, shutdown } from './canvas_node.mjs';
+const c=new Canvas(320,180), x=c.getContext('2d');
+const g=x.createLinearGradient(0,0,320,180); g.addColorStop(0,'#102039'); g.addColorStop(1,'#f97316'); x.fillStyle=g; x.fillRect(0,0,320,180);
+x.save(); x.translate(160,90); x.rotate(.15); x.fillStyle='rgba(255,255,255,.8)'; x.strokeStyle='#111827'; x.lineWidth=4; x.beginPath(); x.roundRect(-72,-45,144,90,18); x.fill(); x.stroke(); x.restore();
+x.font='700 24px Poppins, Arial'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#fff'; x.strokeStyle='#111827'; x.lineWidth=3; x.strokeText('LEO 3D',160,90); x.fillText('LEO 3D',160,90);
+const w=x.measureText('LEO 3D').width; if(w<60)throw new Error('Font Poppins tidak terukur: '+w);
+const p=path.resolve(path.dirname(new URL(import.meta.url).pathname),'../render/tests/canvas.png'); const r=flush({canvas:c.id,path:p,format:'png'}); if(r.width!==320||r.height!==180)throw new Error('Dimensi salah');
+const empty=new Canvas(20,20), ex=empty.getContext('2d'); ex.fillRect(0,0,20,20); if(flush({canvas:empty.id}).width!==20)throw new Error('Canvas awal salah'); empty.width=0; if(flush({canvas:empty.id}).width!==0)throw new Error('Resize nol tidak diproses'); empty.width=32; empty.height=24; ex.fillStyle='#f97316'; ex.fillRect(0,0,32,24); const resized=flush({canvas:empty.id}); if(resized.width!==32||resized.height!==24)throw new Error('Resize ulang salah');
+console.log(JSON.stringify({ok:true,width:w,bytes:r.bytes,path:p,resize:true})); shutdown();

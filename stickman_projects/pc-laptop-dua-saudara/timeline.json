@@ -1,0 +1,140 @@
+{
+  "title": "PC & LAPTOP: DUA SAUDARA",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "width": 1080,
+  "height": 1920,
+  "duration": 190.76666666666668,
+  "totalFrames": 5723,
+  "audio": "audio/final_mix.wav",
+  "words": "words.json",
+  "captions": "captions.json",
+  "captionStyle": {
+    "y": 0.76,
+    "sizeRel": 0.064,
+    "uppercase": true,
+    "highlight": "#ffd166"
+  },
+  "grade": {
+    "vignette": 0.2
+  },
+  "backend3d": "lite",
+  "timingSource": "estimated-from-audio",
+  "scenes": [
+    {
+      "id": "s01",
+      "file": "scenes/s01.js",
+      "start": 0.0,
+      "mode": "3d",
+      "transition": {
+        "type": "cut"
+      },
+      "notes": "Meja Leo: Dek kiri, Lap kanan; Leo duduk; Buku Waktu membuka portal.",
+      "end": 16.133333333333333,
+      "startFrame": 0,
+      "endFrame": 484
+    },
+    {
+      "id": "s02",
+      "file": "scenes/s02.js",
+      "start": 16.133333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.4
+      },
+      "notes": "Transisi Buku Waktu ke ENIAC; Mauchly, Eckert, enam programmer; sepia dan aksen biru.",
+      "end": 36.1,
+      "startFrame": 484,
+      "endFrame": 1083
+    },
+    {
+      "id": "s03",
+      "file": "scenes/s03.js",
+      "start": 36.1,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.35
+      },
+      "notes": "Kontras ENIAC vs chip 4004; empat tokoh Intel dan kalkulator siluet.",
+      "end": 59.766666666666666,
+      "startFrame": 1083,
+      "endFrame": 1793
+    },
+    {
+      "id": "s04",
+      "file": "scenes/s04.js",
+      "start": 59.766666666666666,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.3
+      },
+      "notes": "IBM 5150; Bill Lowe dan Don Estridge; arsitektur terbuka menjadi banyak PC kompatibel.",
+      "end": 86.13333333333334,
+      "startFrame": 1793,
+      "endFrame": 2584
+    },
+    {
+      "id": "s05",
+      "file": "scenes/s05.js",
+      "start": 86.13333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "slide",
+        "dur": 0.35,
+        "dir": "left"
+      },
+      "notes": "Dynabook, Osborne 1, GRiD Compass; Leo bercanda mengangkat Osborne.",
+      "end": 111.53333333333333,
+      "startFrame": 2584,
+      "endFrame": 3346
+    },
+    {
+      "id": "s06",
+      "file": "scenes/s06.js",
+      "start": 111.53333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.3,
+        "dir": "right"
+      },
+      "notes": "Perbandingan komponen dua layar: prosesor, RAM, storage, layar, baterai; HDD ke SSD.",
+      "end": 138.56666666666666,
+      "startFrame": 3346,
+      "endFrame": 4157
+    },
+    {
+      "id": "s07",
+      "file": "scenes/s07.js",
+      "start": 138.56666666666666,
+      "mode": "3d",
+      "transition": {
+        "type": "slide",
+        "dur": 0.3,
+        "dir": "left"
+      },
+      "notes": "Dek vs Lap, Leo penengah; kelebihan hijau, kekurangan merah; Dek dan Lap saling menoleh.",
+      "end": 177.06666666666666,
+      "startFrame": 4157,
+      "endFrame": 5312
+    },
+    {
+      "id": "s08",
+      "file": "scenes/s08.js",
+      "start": 177.06666666666666,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.4
+      },
+      "notes": "Leo menutup Buku Waktu; meja malam hangat; cahaya Dek dan Lap menyatu; title card.",
+      "end": 190.76666666666668,
+      "startFrame": 5312,
+      "endFrame": 5723
+    }
+  ]
+}

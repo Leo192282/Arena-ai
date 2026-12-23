@@ -1,0 +1,33 @@
+/* Skia's Linux wheel links GL/EGL even for CPU-only raster surfaces. These
+ * symbols satisfy the dynamic loader on machines without GPU libraries.
+ * The project never initializes a GPU context; GPU calls are intentionally
+ * disabled. The stubs are not a GPU driver and are not installed system-wide. */
+#define F(n) long n(void) { return 0; }
+F(eglGetCurrentDisplay) F(eglGetProcAddress) F(eglQueryString)
+F(glActiveTexture) F(glAttachShader) F(glBindAttribLocation) F(glBindBuffer)
+F(glBindFramebuffer) F(glBindRenderbuffer) F(glBindTexture) F(glBlendColor)
+F(glBlendEquation) F(glBlendFunc) F(glBufferData) F(glBufferSubData)
+F(glCheckFramebufferStatus) F(glClear) F(glClearColor) F(glClearStencil)
+F(glColorMask) F(glCompileShader) F(glCompressedTexImage2D) F(glCompressedTexSubImage2D)
+F(glCopyTexSubImage2D) F(glCreateProgram) F(glCreateShader) F(glCullFace)
+F(glDeleteBuffers) F(glDeleteFramebuffers) F(glDeleteProgram) F(glDeleteRenderbuffers)
+F(glDeleteShader) F(glDeleteTextures) F(glDepthMask) F(glDisable)
+F(glDisableVertexAttribArray) F(glDrawArrays) F(glDrawElements) F(glEnable)
+F(glEnableVertexAttribArray) F(glFinish) F(glFlush) F(glFramebufferRenderbuffer)
+F(glFramebufferTexture2D) F(glFrontFace) F(glGenBuffers) F(glGenFramebuffers)
+F(glGenRenderbuffers) F(glGenTextures) F(glGenerateMipmap) F(glGetBufferParameteriv)
+F(glGetError) F(glGetFramebufferAttachmentParameteriv) F(glGetIntegerv)
+F(glGetProgramInfoLog) F(glGetProgramiv) F(glGetRenderbufferParameteriv)
+F(glGetShaderInfoLog) F(glGetShaderPrecisionFormat) F(glGetShaderiv) F(glGetString)
+F(glGetUniformLocation) F(glIsTexture) F(glLineWidth) F(glLinkProgram)
+F(glPixelStorei) F(glReadPixels) F(glRenderbufferStorage) F(glScissor)
+F(glShaderSource) F(glStencilFunc) F(glStencilFuncSeparate) F(glStencilMask)
+F(glStencilMaskSeparate) F(glStencilOp) F(glStencilOpSeparate) F(glTexImage2D)
+F(glTexParameterf) F(glTexParameterfv) F(glTexParameteri) F(glTexParameteriv)
+F(glTexSubImage2D) F(glUniform1f) F(glUniform1fv) F(glUniform1i) F(glUniform1iv)
+F(glUniform2f) F(glUniform2fv) F(glUniform2i) F(glUniform2iv) F(glUniform3f)
+F(glUniform3fv) F(glUniform3i) F(glUniform3iv) F(glUniform4f) F(glUniform4fv)
+F(glUniform4i) F(glUniform4iv) F(glUniformMatrix2fv) F(glUniformMatrix3fv)
+F(glUniformMatrix4fv) F(glUseProgram) F(glVertexAttrib1f) F(glVertexAttrib2fv)
+F(glVertexAttrib3fv) F(glVertexAttrib4fv) F(glVertexAttribPointer) F(glViewport)
+F(glXGetCurrentContext) F(glXGetProcAddress)

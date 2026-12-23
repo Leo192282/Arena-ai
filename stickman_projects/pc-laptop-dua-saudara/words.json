@@ -1,0 +1,3066 @@
+[
+  {
+    "i": 0,
+    "text": "Gue",
+    "start": 0.04,
+    "end": 0.24,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 1,
+    "text": "Leo.",
+    "start": 0.24,
+    "end": 0.77,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 2,
+    "text": "Di",
+    "start": 0.99,
+    "end": 1.12,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 3,
+    "text": "meja",
+    "start": 1.12,
+    "end": 1.4,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 4,
+    "text": "gue",
+    "start": 1.4,
+    "end": 1.53,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 5,
+    "text": "ada",
+    "start": 1.53,
+    "end": 1.81,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 6,
+    "text": "dua",
+    "start": 1.81,
+    "end": 1.95,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 7,
+    "text": "benda:",
+    "start": 1.95,
+    "end": 2.36,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 8,
+    "text": "PC",
+    "start": 2.36,
+    "end": 2.49,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 9,
+    "text": "dan",
+    "start": 2.49,
+    "end": 2.85,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 10,
+    "text": "laptop.",
+    "start": 2.85,
+    "end": 3.35,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 11,
+    "text": "Keliatannya",
+    "start": 3.54,
+    "end": 3.76,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 12,
+    "text": "beda",
+    "start": 3.76,
+    "end": 3.88,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 13,
+    "text": "banget.",
+    "start": 3.88,
+    "end": 4.09,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 14,
+    "text": "Yang",
+    "start": 4.32,
+    "end": 4.49,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 15,
+    "text": "satu",
+    "start": 4.49,
+    "end": 4.85,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 16,
+    "text": "gede",
+    "start": 4.85,
+    "end": 5.21,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 17,
+    "text": "dan",
+    "start": 5.21,
+    "end": 5.49,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 18,
+    "text": "berat,",
+    "start": 5.49,
+    "end": 6.03,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 19,
+    "text": "yang",
+    "start": 6.03,
+    "end": 6.21,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 20,
+    "text": "satu",
+    "start": 6.21,
+    "end": 6.57,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 21,
+    "text": "bisa",
+    "start": 6.57,
+    "end": 6.93,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 22,
+    "text": "dilipat",
+    "start": 6.93,
+    "end": 7.69,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 23,
+    "text": "dan",
+    "start": 7.69,
+    "end": 7.87,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 24,
+    "text": "dibawa",
+    "start": 7.87,
+    "end": 8.5,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 25,
+    "text": "ke",
+    "start": 8.5,
+    "end": 8.68,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 26,
+    "text": "mana-mana.",
+    "start": 8.68,
+    "end": 10.01,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 27,
+    "text": "Tapi",
+    "start": 10.16,
+    "end": 10.41,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 28,
+    "text": "sebenernya",
+    "start": 10.41,
+    "end": 10.91,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 29,
+    "text": "mereka",
+    "start": 10.91,
+    "end": 11.29,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 30,
+    "text": "saudaraan.",
+    "start": 11.29,
+    "end": 11.88,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 31,
+    "text": "Dan",
+    "start": 12.07,
+    "end": 12.23,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 32,
+    "text": "ceritanya",
+    "start": 12.23,
+    "end": 12.9,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 33,
+    "text": "dimulai",
+    "start": 12.9,
+    "end": 13.61,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 34,
+    "text": "dari",
+    "start": 13.61,
+    "end": 13.95,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 35,
+    "text": "mesin",
+    "start": 13.95,
+    "end": 14.28,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 36,
+    "text": "yang",
+    "start": 14.28,
+    "end": 14.45,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 37,
+    "text": "lebih",
+    "start": 14.45,
+    "end": 14.78,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 38,
+    "text": "besar",
+    "start": 14.78,
+    "end": 15.12,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 39,
+    "text": "dari",
+    "start": 15.12,
+    "end": 15.45,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 40,
+    "text": "kamar",
+    "start": 15.45,
+    "end": 15.79,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 41,
+    "text": "lo.",
+    "start": 15.79,
+    "end": 15.96,
+    "estimated": true,
+    "chunk": 1
+  },
+  {
+    "i": 42,
+    "text": "Tahun",
+    "start": 16.14,
+    "end": 16.42,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 43,
+    "text": "1945,",
+    "start": 16.42,
+    "end": 17.12,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 44,
+    "text": "John",
+    "start": 17.12,
+    "end": 17.26,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 45,
+    "text": "Mauchly",
+    "start": 17.26,
+    "end": 17.55,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 46,
+    "text": "dan",
+    "start": 17.55,
+    "end": 17.69,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 47,
+    "text": "J.",
+    "start": 17.69,
+    "end": 18.06,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 48,
+    "text": "Presper",
+    "start": 18.32,
+    "end": 18.75,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 49,
+    "text": "Eckert",
+    "start": 18.75,
+    "end": 19.28,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 50,
+    "text": "bikin",
+    "start": 19.28,
+    "end": 19.72,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 51,
+    "text": "ENIAC,",
+    "start": 19.72,
+    "end": 20.55,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 52,
+    "text": "komputer",
+    "start": 20.55,
+    "end": 21.58,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 53,
+    "text": "elektronik",
+    "start": 21.58,
+    "end": 22.94,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 54,
+    "text": "pertama",
+    "start": 22.94,
+    "end": 23.6,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 55,
+    "text": "yang",
+    "start": 23.6,
+    "end": 23.82,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 56,
+    "text": "bisa",
+    "start": 23.82,
+    "end": 24.26,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 57,
+    "text": "diprogram.",
+    "start": 24.26,
+    "end": 25.27,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 58,
+    "text": "Ukurannya",
+    "start": 25.41,
+    "end": 26.15,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 59,
+    "text": "sebesar",
+    "start": 26.15,
+    "end": 26.7,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 60,
+    "text": "ruangan.",
+    "start": 26.7,
+    "end": 27.08,
+    "estimated": true,
+    "chunk": 2
+  },
+  {
+    "i": 61,
+    "text": "Nggak",
+    "start": 27.58,
+    "end": 27.78,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 62,
+    "text": "ada",
+    "start": 27.78,
+    "end": 28.18,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 63,
+    "text": "layar,",
+    "start": 28.18,
+    "end": 28.58,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 64,
+    "text": "nggak",
+    "start": 28.58,
+    "end": 28.79,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 65,
+    "text": "ada",
+    "start": 28.79,
+    "end": 29.19,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 66,
+    "text": "mouse.",
+    "start": 29.19,
+    "end": 29.92,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 67,
+    "text": "Buat",
+    "start": 30.18,
+    "end": 30.35,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 68,
+    "text": "nyuruh",
+    "start": 30.35,
+    "end": 30.71,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 69,
+    "text": "dia",
+    "start": 30.71,
+    "end": 30.89,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 70,
+    "text": "kerja,",
+    "start": 30.89,
+    "end": 31.42,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 71,
+    "text": "enam",
+    "start": 31.42,
+    "end": 32.02,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 72,
+    "text": "perempuan",
+    "start": 32.02,
+    "end": 32.55,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 73,
+    "text": "matematikawan",
+    "start": 32.55,
+    "end": 33.76,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 74,
+    "text": "ngatur",
+    "start": 33.76,
+    "end": 34.31,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 75,
+    "text": "ulang",
+    "start": 34.31,
+    "end": 34.67,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 76,
+    "text": "kabel",
+    "start": 34.67,
+    "end": 35.02,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 77,
+    "text": "dan",
+    "start": 35.02,
+    "end": 35.2,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 78,
+    "text": "sakelarnya.",
+    "start": 35.2,
+    "end": 35.92,
+    "estimated": true,
+    "chunk": 3
+  },
+  {
+    "i": 79,
+    "text": "Gimana",
+    "start": 36.11,
+    "end": 36.72,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 80,
+    "text": "benda",
+    "start": 36.72,
+    "end": 37.13,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 81,
+    "text": "segede",
+    "start": 37.13,
+    "end": 37.89,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 82,
+    "text": "itu",
+    "start": 37.89,
+    "end": 38.3,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 83,
+    "text": "jadi",
+    "start": 38.3,
+    "end": 38.91,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 84,
+    "text": "kecil?",
+    "start": 38.91,
+    "end": 39.65,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 85,
+    "text": "Jawabannya",
+    "start": 39.85,
+    "end": 40.54,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 86,
+    "text": "tahun",
+    "start": 40.54,
+    "end": 40.89,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 87,
+    "text": "1971:",
+    "start": 40.89,
+    "end": 41.59,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 88,
+    "text": "Intel",
+    "start": 42.27,
+    "end": 42.62,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 89,
+    "text": "bikin",
+    "start": 42.62,
+    "end": 42.97,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 90,
+    "text": "chip",
+    "start": 42.97,
+    "end": 43.15,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 91,
+    "text": "4004,",
+    "start": 43.15,
+    "end": 44.12,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 92,
+    "text": "mikroprosesor",
+    "start": 44.12,
+    "end": 45.19,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 93,
+    "text": "pertama.",
+    "start": 45.19,
+    "end": 46.01,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 94,
+    "text": "Isinya",
+    "start": 46.02,
+    "end": 46.83,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 95,
+    "text": "cuma",
+    "start": 46.83,
+    "end": 47.3,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 96,
+    "text": "2.300",
+    "start": 47.3,
+    "end": 48.24,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 97,
+    "text": "transistor.",
+    "start": 48.24,
+    "end": 49.32,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 98,
+    "text": "Yang",
+    "start": 49.53,
+    "end": 49.64,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 99,
+    "text": "ngembangin:",
+    "start": 49.64,
+    "end": 50.1,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 100,
+    "text": "Federico",
+    "start": 50.1,
+    "end": 50.64,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 101,
+    "text": "Faggin,",
+    "start": 50.64,
+    "end": 50.99,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 102,
+    "text": "Ted",
+    "start": 50.99,
+    "end": 51.11,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 103,
+    "text": "Hoff,",
+    "start": 51.11,
+    "end": 51.34,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 104,
+    "text": "Stanley",
+    "start": 51.34,
+    "end": 51.79,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 105,
+    "text": "Mazor,",
+    "start": 51.79,
+    "end": 52.13,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 106,
+    "text": "dan",
+    "start": 52.13,
+    "end": 52.45,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 107,
+    "text": "Masatoshi",
+    "start": 52.45,
+    "end": 52.91,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 108,
+    "text": "Shima.",
+    "start": 52.91,
+    "end": 53.33,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 109,
+    "text": "Awalnya",
+    "start": 53.52,
+    "end": 54.17,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 110,
+    "text": "buat",
+    "start": 54.17,
+    "end": 54.38,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 111,
+    "text": "kalkulator",
+    "start": 54.38,
+    "end": 55.25,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 112,
+    "text": "Jepang,",
+    "start": 55.25,
+    "end": 55.9,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 113,
+    "text": "tapi",
+    "start": 55.9,
+    "end": 56.34,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 114,
+    "text": "akhirnya",
+    "start": 56.34,
+    "end": 57.27,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 115,
+    "text": "jadi",
+    "start": 57.27,
+    "end": 57.7,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 116,
+    "text": "otak",
+    "start": 57.7,
+    "end": 58.13,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 117,
+    "text": "di",
+    "start": 58.13,
+    "end": 58.35,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 118,
+    "text": "banyak",
+    "start": 58.35,
+    "end": 58.86,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 119,
+    "text": "komputer.",
+    "start": 58.86,
+    "end": 59.6,
+    "estimated": true,
+    "chunk": 4
+  },
+  {
+    "i": 120,
+    "text": "Tahun",
+    "start": 59.77,
+    "end": 60.16,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 121,
+    "text": "1981,",
+    "start": 60.16,
+    "end": 61.14,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 122,
+    "text": "IBM",
+    "start": 61.14,
+    "end": 61.33,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 123,
+    "text": "ngeluarin",
+    "start": 61.33,
+    "end": 62.02,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 124,
+    "text": "PC",
+    "start": 62.02,
+    "end": 62.42,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 125,
+    "text": "model",
+    "start": 62.42,
+    "end": 62.81,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 126,
+    "text": "5150.",
+    "start": 62.81,
+    "end": 63.91,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 127,
+    "text": "Timnya",
+    "start": 64.08,
+    "end": 64.54,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 128,
+    "text": "dipimpin",
+    "start": 64.54,
+    "end": 65.24,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 129,
+    "text": "Bill",
+    "start": 65.24,
+    "end": 65.47,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 130,
+    "text": "Lowe",
+    "start": 65.47,
+    "end": 66.13,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 131,
+    "text": "dan",
+    "start": 66.13,
+    "end": 66.36,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 132,
+    "text": "Don",
+    "start": 66.36,
+    "end": 66.6,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 133,
+    "text": "Estridge.",
+    "start": 66.6,
+    "end": 67.77,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 134,
+    "text": "Prosesornya",
+    "start": 67.78,
+    "end": 68.7,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 135,
+    "text": "Intel",
+    "start": 68.7,
+    "end": 69.4,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 136,
+    "text": "8088,",
+    "start": 69.4,
+    "end": 70.55,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 137,
+    "text": "sistem",
+    "start": 70.55,
+    "end": 71.02,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 138,
+    "text": "operasinya",
+    "start": 71.02,
+    "end": 72.38,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 139,
+    "text": "dari",
+    "start": 72.38,
+    "end": 72.84,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 140,
+    "text": "Microsoft.",
+    "start": 72.84,
+    "end": 74.01,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 141,
+    "text": "Yang",
+    "start": 74.14,
+    "end": 74.32,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 142,
+    "text": "bikin",
+    "start": 74.32,
+    "end": 74.78,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 143,
+    "text": "ini",
+    "start": 74.78,
+    "end": 75.14,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 144,
+    "text": "penting:",
+    "start": 75.14,
+    "end": 75.98,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 145,
+    "text": "arsitekturnya",
+    "start": 75.98,
+    "end": 77.01,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 146,
+    "text": "terbuka.",
+    "start": 77.01,
+    "end": 77.64,
+    "estimated": true,
+    "chunk": 5
+  },
+  {
+    "i": 147,
+    "text": "Siapa",
+    "start": 78.15,
+    "end": 78.49,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 148,
+    "text": "pun",
+    "start": 78.49,
+    "end": 78.78,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 149,
+    "text": "boleh",
+    "start": 78.78,
+    "end": 79.13,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 150,
+    "text": "bikin",
+    "start": 79.13,
+    "end": 79.47,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 151,
+    "text": "PC",
+    "start": 79.47,
+    "end": 79.65,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 152,
+    "text": "kompatibel.",
+    "start": 79.65,
+    "end": 80.63,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 153,
+    "text": "Dari",
+    "start": 80.88,
+    "end": 81.24,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 154,
+    "text": "situ",
+    "start": 81.24,
+    "end": 81.6,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 155,
+    "text": "lah",
+    "start": 81.6,
+    "end": 81.86,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 156,
+    "text": "istilah",
+    "start": 81.86,
+    "end": 82.48,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 157,
+    "text": "PC",
+    "start": 82.48,
+    "end": 82.66,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 158,
+    "text": "jadi",
+    "start": 82.66,
+    "end": 83.02,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 159,
+    "text": "nama",
+    "start": 83.02,
+    "end": 83.38,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 160,
+    "text": "umum,",
+    "start": 83.38,
+    "end": 84.24,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 161,
+    "text": "dan",
+    "start": 84.24,
+    "end": 84.42,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 162,
+    "text": "lahir",
+    "start": 84.42,
+    "end": 84.78,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 163,
+    "text": "komputer",
+    "start": 84.78,
+    "end": 85.32,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 164,
+    "text": "rakitan.",
+    "start": 85.32,
+    "end": 85.95,
+    "estimated": true,
+    "chunk": 6
+  },
+  {
+    "i": 165,
+    "text": "Kalau",
+    "start": 86.15,
+    "end": 86.45,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 166,
+    "text": "laptop,",
+    "start": 86.45,
+    "end": 87.18,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 167,
+    "text": "idenya",
+    "start": 87.18,
+    "end": 87.65,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 168,
+    "text": "lebih",
+    "start": 87.65,
+    "end": 87.95,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 169,
+    "text": "tua.",
+    "start": 87.95,
+    "end": 88.36,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 170,
+    "text": "Alan",
+    "start": 88.57,
+    "end": 88.93,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 171,
+    "text": "Kay",
+    "start": 88.93,
+    "end": 89.12,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 172,
+    "text": "udah",
+    "start": 89.12,
+    "end": 89.49,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 173,
+    "text": "bayangin",
+    "start": 89.49,
+    "end": 89.86,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 174,
+    "text": "komputer",
+    "start": 89.86,
+    "end": 90.41,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 175,
+    "text": "tipis",
+    "start": 90.41,
+    "end": 90.88,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 176,
+    "text": "yang",
+    "start": 90.88,
+    "end": 91.06,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 177,
+    "text": "bisa",
+    "start": 91.06,
+    "end": 91.43,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 178,
+    "text": "dibawa-bawa",
+    "start": 91.43,
+    "end": 92.35,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 179,
+    "text": "sejak",
+    "start": 92.35,
+    "end": 92.72,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 180,
+    "text": "70-an,",
+    "start": 92.72,
+    "end": 93.32,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 181,
+    "text": "namanya",
+    "start": 93.32,
+    "end": 93.88,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 182,
+    "text": "Dynabook.",
+    "start": 93.88,
+    "end": 94.73,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 183,
+    "text": "Tahun",
+    "start": 94.86,
+    "end": 95.26,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 184,
+    "text": "1981,",
+    "start": 95.26,
+    "end": 96.38,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 185,
+    "text": "Osborne",
+    "start": 96.38,
+    "end": 97.23,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 186,
+    "text": "1",
+    "start": 97.23,
+    "end": 97.64,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 187,
+    "text": "muncul:",
+    "start": 97.64,
+    "end": 98.46,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 188,
+    "text": "bisa",
+    "start": 98.46,
+    "end": 98.86,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 189,
+    "text": "dibawa",
+    "start": 98.86,
+    "end": 99.66,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 190,
+    "text": "tapi",
+    "start": 99.66,
+    "end": 100.06,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 191,
+    "text": "sebelas",
+    "start": 100.06,
+    "end": 100.67,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 192,
+    "text": "kilo",
+    "start": 100.67,
+    "end": 101.07,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 193,
+    "text": "dan",
+    "start": 101.07,
+    "end": 101.36,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 194,
+    "text": "nggak",
+    "start": 101.36,
+    "end": 101.77,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 195,
+    "text": "bisa",
+    "start": 101.77,
+    "end": 102.17,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 196,
+    "text": "dilipat.",
+    "start": 102.17,
+    "end": 103.1,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 197,
+    "text": "Tahun",
+    "start": 103.34,
+    "end": 103.68,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 198,
+    "text": "1982,",
+    "start": 103.68,
+    "end": 104.53,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 199,
+    "text": "Bill",
+    "start": 104.53,
+    "end": 104.7,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 200,
+    "text": "Moggridge",
+    "start": 104.7,
+    "end": 105.21,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 201,
+    "text": "desain",
+    "start": 105.21,
+    "end": 105.56,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 202,
+    "text": "GRiD",
+    "start": 105.56,
+    "end": 105.73,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 203,
+    "text": "Compass:",
+    "start": 105.73,
+    "end": 106.47,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 204,
+    "text": "layar",
+    "start": 106.47,
+    "end": 106.64,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 205,
+    "text": "lipat,",
+    "start": 106.64,
+    "end": 107.54,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 206,
+    "text": "bodi",
+    "start": 107.54,
+    "end": 107.88,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 207,
+    "text": "magnesium,",
+    "start": 107.88,
+    "end": 108.57,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 208,
+    "text": "layar",
+    "start": 108.57,
+    "end": 108.92,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 209,
+    "text": "dari",
+    "start": 108.92,
+    "end": 109.26,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 210,
+    "text": "Sharp.",
+    "start": 109.26,
+    "end": 109.71,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 211,
+    "text": "Itu",
+    "start": 109.94,
+    "end": 110.35,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 212,
+    "text": "nenek",
+    "start": 110.35,
+    "end": 110.65,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 213,
+    "text": "moyang",
+    "start": 110.65,
+    "end": 110.8,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 214,
+    "text": "laptop",
+    "start": 110.8,
+    "end": 111.23,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 215,
+    "text": "lo.",
+    "start": 111.23,
+    "end": 111.38,
+    "estimated": true,
+    "chunk": 7
+  },
+  {
+    "i": 216,
+    "text": "Sejak",
+    "start": 111.55,
+    "end": 111.88,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 217,
+    "text": "itu",
+    "start": 111.88,
+    "end": 112.33,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 218,
+    "text": "semua",
+    "start": 112.33,
+    "end": 112.66,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 219,
+    "text": "komponen",
+    "start": 112.66,
+    "end": 113.16,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 220,
+    "text": "berkembang",
+    "start": 113.16,
+    "end": 113.79,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 221,
+    "text": "bareng:",
+    "start": 113.79,
+    "end": 114.29,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 222,
+    "text": "prosesor,",
+    "start": 114.29,
+    "end": 115.08,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 223,
+    "text": "RAM,",
+    "start": 115.08,
+    "end": 115.41,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 224,
+    "text": "penyimpanan,",
+    "start": 115.41,
+    "end": 116.38,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 225,
+    "text": "layar,",
+    "start": 116.38,
+    "end": 116.87,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 226,
+    "text": "baterai.",
+    "start": 116.87,
+    "end": 117.64,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 227,
+    "text": "Dulu",
+    "start": 117.78,
+    "end": 118.13,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 228,
+    "text": "layar",
+    "start": 118.13,
+    "end": 118.31,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 229,
+    "text": "tebel",
+    "start": 118.31,
+    "end": 118.81,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 230,
+    "text": "pake",
+    "start": 118.81,
+    "end": 119.47,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 231,
+    "text": "tabung,",
+    "start": 119.47,
+    "end": 120.0,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 232,
+    "text": "sekarang",
+    "start": 120.0,
+    "end": 120.54,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 233,
+    "text": "tipis.",
+    "start": 120.54,
+    "end": 121.19,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 234,
+    "text": "Dulu",
+    "start": 121.4,
+    "end": 121.75,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 235,
+    "text": "hard",
+    "start": 121.75,
+    "end": 121.92,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 236,
+    "text": "disk",
+    "start": 121.92,
+    "end": 122.2,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 237,
+    "text": "muter,",
+    "start": 122.2,
+    "end": 122.91,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 238,
+    "text": "sekarang",
+    "start": 122.91,
+    "end": 123.44,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 239,
+    "text": "SSD.",
+    "start": 123.44,
+    "end": 124.02,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 240,
+    "text": "Dulu",
+    "start": 124.2,
+    "end": 124.62,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 241,
+    "text": "nggak",
+    "start": 124.62,
+    "end": 124.84,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 242,
+    "text": "ada",
+    "start": 124.84,
+    "end": 125.46,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 243,
+    "text": "baterai,",
+    "start": 125.46,
+    "end": 126.39,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 244,
+    "text": "sekarang",
+    "start": 126.39,
+    "end": 127.28,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 245,
+    "text": "bisa",
+    "start": 127.28,
+    "end": 127.71,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 246,
+    "text": "dibawa",
+    "start": 127.71,
+    "end": 128.35,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 247,
+    "text": "tanpa",
+    "start": 128.35,
+    "end": 128.94,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 248,
+    "text": "colokan.",
+    "start": 128.94,
+    "end": 129.93,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 249,
+    "text": "Dan",
+    "start": 130.14,
+    "end": 130.3,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 250,
+    "text": "satu",
+    "start": 130.3,
+    "end": 130.64,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 251,
+    "text": "hal",
+    "start": 130.64,
+    "end": 130.81,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 252,
+    "text": "jujur:",
+    "start": 130.81,
+    "end": 131.32,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 253,
+    "text": "nggak",
+    "start": 131.32,
+    "end": 131.49,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 254,
+    "text": "semua",
+    "start": 131.49,
+    "end": 131.82,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 255,
+    "text": "komponen",
+    "start": 131.82,
+    "end": 132.6,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 256,
+    "text": "punya",
+    "start": 132.6,
+    "end": 132.94,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 257,
+    "text": "satu",
+    "start": 132.94,
+    "end": 133.46,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 258,
+    "text": "penemu.",
+    "start": 133.46,
+    "end": 134.24,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 259,
+    "text": "RAM,",
+    "start": 134.46,
+    "end": 134.87,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 260,
+    "text": "SSD,",
+    "start": 134.87,
+    "end": 135.52,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 261,
+    "text": "GPU—itu",
+    "start": 135.52,
+    "end": 135.94,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 262,
+    "text": "hasil",
+    "start": 135.94,
+    "end": 136.27,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 263,
+    "text": "kerja",
+    "start": 136.27,
+    "end": 136.6,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 264,
+    "text": "banyak",
+    "start": 136.6,
+    "end": 136.93,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 265,
+    "text": "orang",
+    "start": 136.93,
+    "end": 137.26,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 266,
+    "text": "dan",
+    "start": 137.26,
+    "end": 137.43,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 267,
+    "text": "banyak",
+    "start": 137.43,
+    "end": 137.76,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 268,
+    "text": "perusahaan.",
+    "start": 137.76,
+    "end": 138.42,
+    "estimated": true,
+    "chunk": 8
+  },
+  {
+    "i": 269,
+    "text": "Terus",
+    "start": 138.58,
+    "end": 138.87,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 270,
+    "text": "apa",
+    "start": 138.87,
+    "end": 139.16,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 271,
+    "text": "bedanya",
+    "start": 139.16,
+    "end": 139.6,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 272,
+    "text": "PC",
+    "start": 139.6,
+    "end": 139.75,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 273,
+    "text": "sama",
+    "start": 139.75,
+    "end": 140.05,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 274,
+    "text": "laptop?",
+    "start": 140.05,
+    "end": 140.68,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 275,
+    "text": "Komponennya",
+    "start": 140.93,
+    "end": 141.73,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 276,
+    "text": "sama:",
+    "start": 141.73,
+    "end": 142.61,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 277,
+    "text": "prosesor,",
+    "start": 142.61,
+    "end": 143.49,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 278,
+    "text": "RAM,",
+    "start": 143.49,
+    "end": 143.89,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 279,
+    "text": "storage,",
+    "start": 143.89,
+    "end": 144.7,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 280,
+    "text": "GPU.",
+    "start": 144.7,
+    "end": 145.23,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 281,
+    "text": "Bedanya",
+    "start": 145.46,
+    "end": 145.94,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 282,
+    "text": "semua",
+    "start": 145.94,
+    "end": 146.26,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 283,
+    "text": "itu",
+    "start": 146.26,
+    "end": 146.58,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 284,
+    "text": "dijejelin",
+    "start": 146.58,
+    "end": 147.23,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 285,
+    "text": "dalam",
+    "start": 147.23,
+    "end": 147.55,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 286,
+    "text": "satu",
+    "start": 147.55,
+    "end": 147.87,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 287,
+    "text": "badan.",
+    "start": 147.87,
+    "end": 148.46,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 288,
+    "text": "Ruangnya",
+    "start": 148.67,
+    "end": 149.01,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 289,
+    "text": "sempit,",
+    "start": 149.01,
+    "end": 149.52,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 290,
+    "text": "jadi",
+    "start": 149.52,
+    "end": 150.14,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 291,
+    "text": "laptop",
+    "start": 150.14,
+    "end": 150.48,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 292,
+    "text": "harus",
+    "start": 150.48,
+    "end": 150.82,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 293,
+    "text": "hemat",
+    "start": 150.82,
+    "end": 151.17,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 294,
+    "text": "daya",
+    "start": 151.17,
+    "end": 151.34,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 295,
+    "text": "dan",
+    "start": 151.34,
+    "end": 151.51,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 296,
+    "text": "gampang",
+    "start": 151.51,
+    "end": 151.85,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 297,
+    "text": "panas.",
+    "start": 151.85,
+    "end": 152.47,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 298,
+    "text": "PC",
+    "start": 152.62,
+    "end": 152.73,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 299,
+    "text": "punya",
+    "start": 152.73,
+    "end": 153.06,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 300,
+    "text": "ruang",
+    "start": 153.06,
+    "end": 153.18,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 301,
+    "text": "lebih",
+    "start": 153.18,
+    "end": 153.41,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 302,
+    "text": "luas:",
+    "start": 153.41,
+    "end": 153.65,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 303,
+    "text": "pendingin",
+    "start": 153.65,
+    "end": 154.0,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 304,
+    "text": "lebih",
+    "start": 154.0,
+    "end": 154.24,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 305,
+    "text": "gede,",
+    "start": 154.24,
+    "end": 154.59,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 306,
+    "text": "performa",
+    "start": 154.59,
+    "end": 155.18,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 307,
+    "text": "lebih",
+    "start": 155.18,
+    "end": 155.41,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 308,
+    "text": "stabil",
+    "start": 155.41,
+    "end": 155.65,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 309,
+    "text": "lama.",
+    "start": 155.65,
+    "end": 156.08,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 310,
+    "text": "Jadi,",
+    "start": 156.29,
+    "end": 156.75,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 311,
+    "text": "PC:",
+    "start": 156.75,
+    "end": 157.06,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 312,
+    "text": "lebih",
+    "start": 157.06,
+    "end": 157.37,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 313,
+    "text": "murah",
+    "start": 157.37,
+    "end": 157.79,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 314,
+    "text": "buat",
+    "start": 157.79,
+    "end": 157.95,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 315,
+    "text": "performa",
+    "start": 157.95,
+    "end": 158.51,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 316,
+    "text": "yang",
+    "start": 158.51,
+    "end": 158.74,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 317,
+    "text": "sama,",
+    "start": 158.74,
+    "end": 159.21,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 318,
+    "text": "gampang",
+    "start": 159.21,
+    "end": 159.76,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 319,
+    "text": "di-upgrade,",
+    "start": 159.76,
+    "end": 160.38,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 320,
+    "text": "layar",
+    "start": 160.38,
+    "end": 160.53,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 321,
+    "text": "bisa",
+    "start": 160.53,
+    "end": 160.85,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 322,
+    "text": "gede.",
+    "start": 160.85,
+    "end": 161.41,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 323,
+    "text": "Kekurangannya:",
+    "start": 161.72,
+    "end": 163.26,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 324,
+    "text": "nggak",
+    "start": 163.26,
+    "end": 163.45,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 325,
+    "text": "bisa",
+    "start": 163.45,
+    "end": 163.81,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 326,
+    "text": "dibawa",
+    "start": 163.81,
+    "end": 164.7,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 327,
+    "text": "dan",
+    "start": 164.7,
+    "end": 164.89,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 328,
+    "text": "butuh",
+    "start": 164.89,
+    "end": 165.25,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 329,
+    "text": "colokan.",
+    "start": 165.25,
+    "end": 166.3,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 330,
+    "text": "Laptop:",
+    "start": 166.48,
+    "end": 166.99,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 331,
+    "text": "bisa",
+    "start": 166.99,
+    "end": 167.33,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 332,
+    "text": "dibawa",
+    "start": 167.33,
+    "end": 168.32,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 333,
+    "text": "ke",
+    "start": 168.32,
+    "end": 168.74,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 334,
+    "text": "mana-mana",
+    "start": 168.74,
+    "end": 169.43,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 335,
+    "text": "dan",
+    "start": 169.43,
+    "end": 169.6,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 336,
+    "text": "ada",
+    "start": 169.6,
+    "end": 169.94,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 337,
+    "text": "baterai.",
+    "start": 169.94,
+    "end": 170.73,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 338,
+    "text": "Kekurangannya:",
+    "start": 170.97,
+    "end": 171.82,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 339,
+    "text": "lebih",
+    "start": 171.82,
+    "end": 172.42,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 340,
+    "text": "mahal",
+    "start": 172.42,
+    "end": 172.71,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 341,
+    "text": "buat",
+    "start": 172.71,
+    "end": 172.85,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 342,
+    "text": "spek",
+    "start": 172.85,
+    "end": 172.99,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 343,
+    "text": "setara,",
+    "start": 172.99,
+    "end": 173.56,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 344,
+    "text": "upgrade",
+    "start": 173.56,
+    "end": 174.22,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 345,
+    "text": "terbatas,",
+    "start": 174.22,
+    "end": 174.87,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 346,
+    "text": "baterai",
+    "start": 174.87,
+    "end": 175.5,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 347,
+    "text": "lama-lama",
+    "start": 175.5,
+    "end": 176.08,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 348,
+    "text": "melemah.",
+    "start": 176.08,
+    "end": 176.51,
+    "estimated": true,
+    "chunk": 9
+  },
+  {
+    "i": 349,
+    "text": "Jadi",
+    "start": 177.07,
+    "end": 177.55,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 350,
+    "text": "PC",
+    "start": 177.55,
+    "end": 177.79,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 351,
+    "text": "dan",
+    "start": 177.79,
+    "end": 178.16,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 352,
+    "text": "laptop",
+    "start": 178.16,
+    "end": 178.64,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 353,
+    "text": "bukan",
+    "start": 178.64,
+    "end": 179.21,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 354,
+    "text": "saingan.",
+    "start": 179.21,
+    "end": 180.08,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 355,
+    "text": "Mereka",
+    "start": 180.3,
+    "end": 180.75,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 356,
+    "text": "dua",
+    "start": 180.75,
+    "end": 180.9,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 357,
+    "text": "saudara",
+    "start": 180.9,
+    "end": 181.36,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 358,
+    "text": "dari",
+    "start": 181.36,
+    "end": 181.66,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 359,
+    "text": "satu",
+    "start": 181.66,
+    "end": 181.97,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 360,
+    "text": "ide:",
+    "start": 181.97,
+    "end": 182.65,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 361,
+    "text": "komputer",
+    "start": 182.65,
+    "end": 183.22,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 362,
+    "text": "buat",
+    "start": 183.22,
+    "end": 183.37,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 363,
+    "text": "semua",
+    "start": 183.37,
+    "end": 183.68,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 364,
+    "text": "orang.",
+    "start": 183.68,
+    "end": 184.23,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 365,
+    "text": "Yang",
+    "start": 184.39,
+    "end": 184.54,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 366,
+    "text": "satu",
+    "start": 184.54,
+    "end": 184.94,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 367,
+    "text": "pengen",
+    "start": 184.94,
+    "end": 185.25,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 368,
+    "text": "kuat,",
+    "start": 185.25,
+    "end": 185.56,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 369,
+    "text": "yang",
+    "start": 185.56,
+    "end": 185.96,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 370,
+    "text": "satu",
+    "start": 185.96,
+    "end": 186.27,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 371,
+    "text": "pengen",
+    "start": 186.27,
+    "end": 186.65,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 372,
+    "text": "bebas.",
+    "start": 186.65,
+    "end": 187.21,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 373,
+    "text": "Pilih",
+    "start": 187.44,
+    "end": 187.63,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 374,
+    "text": "yang",
+    "start": 187.63,
+    "end": 187.73,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 375,
+    "text": "mana?",
+    "start": 187.73,
+    "end": 188.08,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 376,
+    "text": "Tergantung",
+    "start": 188.32,
+    "end": 188.97,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 377,
+    "text": "lo",
+    "start": 188.97,
+    "end": 189.18,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 378,
+    "text": "mau",
+    "start": 189.18,
+    "end": 189.4,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 379,
+    "text": "bawa",
+    "start": 189.4,
+    "end": 189.84,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 380,
+    "text": "dia",
+    "start": 189.84,
+    "end": 190.05,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 381,
+    "text": "ke",
+    "start": 190.05,
+    "end": 190.27,
+    "estimated": true,
+    "chunk": 10
+  },
+  {
+    "i": 382,
+    "text": "mana.",
+    "start": 190.27,
+    "end": 190.71,
+    "estimated": true,
+    "chunk": 10
+  }
+]

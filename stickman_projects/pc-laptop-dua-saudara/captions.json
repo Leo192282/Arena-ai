@@ -1,0 +1,314 @@
+[
+  {
+    "text": "DUA SAUDARA",
+    "start": 11.29,
+    "end": 12.79,
+    "words": [
+      30
+    ],
+    "hl": false
+  },
+  {
+    "text": "MESIN SEBESAR KAMAR",
+    "start": 14.45,
+    "end": 16.25,
+    "words": [
+      37,
+      38,
+      39,
+      40
+    ],
+    "hl": false
+  },
+  {
+    "text": "1945",
+    "start": 16.42,
+    "end": 17.82,
+    "words": [
+      43
+    ],
+    "hl": true
+  },
+  {
+    "text": "ENIAC",
+    "start": 19.72,
+    "end": 21.22,
+    "words": [
+      51
+    ],
+    "hl": false
+  },
+  {
+    "text": "SEBESAR RUANGAN",
+    "start": 26.15,
+    "end": 27.75,
+    "words": [
+      59,
+      60
+    ],
+    "hl": false
+  },
+  {
+    "text": "6 PROGRAMMER",
+    "start": 31.42,
+    "end": 33.22,
+    "words": [
+      71,
+      72,
+      73
+    ],
+    "hl": false
+  },
+  {
+    "text": "1971",
+    "start": 40.89,
+    "end": 42.29,
+    "words": [
+      87
+    ],
+    "hl": true
+  },
+  {
+    "text": "INTEL 4004",
+    "start": 43.15,
+    "end": 44.04,
+    "words": [
+      91
+    ],
+    "hl": true
+  },
+  {
+    "text": "MIKROPROSESOR PERTAMA",
+    "start": 44.12,
+    "end": 45.92,
+    "words": [
+      92,
+      93
+    ],
+    "hl": false
+  },
+  {
+    "text": "2.300 TRANSISTOR",
+    "start": 47.3,
+    "end": 49.0,
+    "words": [
+      96,
+      97
+    ],
+    "hl": false
+  },
+  {
+    "text": "1981",
+    "start": 60.16,
+    "end": 61.56,
+    "words": [
+      121
+    ],
+    "hl": true
+  },
+  {
+    "text": "IBM 5150",
+    "start": 62.81,
+    "end": 64.41,
+    "words": [
+      126
+    ],
+    "hl": false
+  },
+  {
+    "text": "ARSITEKTUR TERBUKA",
+    "start": 75.98,
+    "end": 77.78,
+    "words": [
+      145,
+      146
+    ],
+    "hl": true
+  },
+  {
+    "text": "PC JADI",
+    "start": 82.48,
+    "end": 82.94,
+    "words": [
+      157,
+      158
+    ],
+    "hl": false
+  },
+  {
+    "text": "NAMA UMUM",
+    "start": 83.02,
+    "end": 84.22,
+    "words": [
+      159,
+      160
+    ],
+    "hl": false
+  },
+  {
+    "text": "DYNABOOK",
+    "start": 93.88,
+    "end": 95.38,
+    "words": [
+      182
+    ],
+    "hl": false
+  },
+  {
+    "text": "OSBORNE 1",
+    "start": 96.38,
+    "end": 97.98,
+    "words": [
+      185,
+      186
+    ],
+    "hl": false
+  },
+  {
+    "text": "GRiD COMPASS",
+    "start": 105.56,
+    "end": 106.39,
+    "words": [
+      202,
+      203
+    ],
+    "hl": false
+  },
+  {
+    "text": "LAYAR LIPAT PERTAMA",
+    "start": 106.47,
+    "end": 108.27,
+    "words": [
+      204,
+      205
+    ],
+    "hl": false
+  },
+  {
+    "text": "PROSESOR",
+    "start": 114.29,
+    "end": 115.0,
+    "words": [
+      222
+    ],
+    "hl": false
+  },
+  {
+    "text": "RAM",
+    "start": 115.08,
+    "end": 116.28,
+    "words": [
+      223
+    ],
+    "hl": false
+  },
+  {
+    "text": "BATERAI",
+    "start": 116.87,
+    "end": 118.17,
+    "words": [
+      226
+    ],
+    "hl": false
+  },
+  {
+    "text": "SSD",
+    "start": 123.44,
+    "end": 124.84,
+    "words": [
+      239
+    ],
+    "hl": true
+  },
+  {
+    "text": "BANYAK ORANG",
+    "start": 136.6,
+    "end": 138.3,
+    "words": [
+      264,
+      265
+    ],
+    "hl": false
+  },
+  {
+    "text": "BEDANYA?",
+    "start": 138.87,
+    "end": 140.27,
+    "words": [
+      270,
+      271
+    ],
+    "hl": false
+  },
+  {
+    "text": "PC: LEBIH KUAT",
+    "start": 154.59,
+    "end": 156.29,
+    "words": [
+      306,
+      307,
+      308
+    ],
+    "hl": false
+  },
+  {
+    "text": "KELEBIHAN",
+    "start": 157.06,
+    "end": 158.36,
+    "words": [
+      312,
+      313
+    ],
+    "hl": false
+  },
+  {
+    "text": "KEKURANGAN",
+    "start": 161.72,
+    "end": 163.12,
+    "words": [
+      323
+    ],
+    "hl": false
+  },
+  {
+    "text": "LAPTOP: LEBIH BEBAS",
+    "start": 166.48,
+    "end": 168.18,
+    "words": [
+      330,
+      331,
+      332
+    ],
+    "hl": false
+  },
+  {
+    "text": "BUKAN SAINGAN",
+    "start": 178.64,
+    "end": 180.34,
+    "words": [
+      353,
+      354
+    ],
+    "hl": true
+  },
+  {
+    "text": "DUA SAUDARA",
+    "start": 180.75,
+    "end": 182.25,
+    "words": [
+      356,
+      357
+    ],
+    "hl": false
+  },
+  {
+    "text": "TERGANTUNG KEBUTUHAN",
+    "start": 188.32,
+    "end": 190.12,
+    "words": [
+      376,
+      377
+    ],
+    "hl": false
+  }
+]

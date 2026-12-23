@@ -1,0 +1,44 @@
+{
+  "LEO": {
+    "role": "tokoh utama dan narator",
+    "body": "stickman remaja; garis tubuh hitam",
+    "hoodie": "oranye",
+    "glasses": "bulat hitam",
+    "bag": "tas selempang biru",
+    "shoes": "putih",
+    "locked": ["kacamata bulat", "hoodie oranye", "tas selempang biru"]
+  },
+  "DEK": {
+    "role": "PC desktop",
+    "tower": "abu-abu gelap; LED cyan di panel depan",
+    "monitor": "24 inci; bersinar biru muda",
+    "keyboard": "hitam",
+    "mouse": "hitam",
+    "placement": "selalu terlihat di meja; terhubung kabel"
+  },
+  "LAP": {
+    "role": "laptop",
+    "body": "putih keperakan; garis biru muda di tepi",
+    "screen": "bisa dilipat",
+    "sticker": "bulat kuning kecil di sudut kanan bodi",
+    "power": "tidak punya kabel daya saat dipakai"
+  },
+  "BUKU WAKTU": {
+    "role": "buku catatan cokelat milik Leo",
+    "effect": "gambar hidup; garis cahaya biru sebagai transisi ke masa lalu"
+  },
+  "historical": [
+    {"name": "John Mauchly", "label": "John Mauchly", "scene": 2},
+    {"name": "J. Presper Eckert", "label": "J. Presper Eckert", "scene": 2},
+    {"name": "Enam programmer perempuan ENIAC", "label": "6 PROGRAMMER ENIAC", "count": 6, "scene": 2},
+    {"name": "Federico Faggin", "label": "Federico Faggin", "scene": 3},
+    {"name": "Ted Hoff", "label": "Ted Hoff", "scene": 3},
+    {"name": "Stanley Mazor", "label": "Stanley Mazor", "scene": 3},
+    {"name": "Masatoshi Shima", "label": "Masatoshi Shima", "scene": 3},
+    {"name": "Bill Lowe", "label": "Bill Lowe", "scene": 4},
+    {"name": "Don Estridge", "label": "Don Estridge", "scene": 4},
+    {"name": "Alan Kay", "label": "Alan Kay", "scene": 5},
+    {"name": "Adam Osborne", "label": "Adam Osborne", "scene": 5},
+    {"name": "Bill Moggridge", "label": "Bill Moggridge", "scene": 5}
+  ]
+}

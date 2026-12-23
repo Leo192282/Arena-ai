@@ -1,0 +1,21 @@
+{
+  "source": "audio/narration.wav",
+  "output": "audio/final_mix.wav",
+  "duration": 190.76666666666668,
+  "sampleRate": 24000,
+  "channels": 1,
+  "sampleWidth": 2,
+  "voicePeak": 0.682098388671875,
+  "musicRms": 0.0037132737751061785,
+  "mixPeak": 0.6802119600890707,
+  "gain": 1,
+  "originalProceduralMusic": true,
+  "copyrightedAssets": false,
+  "events": [
+    13.5,
+    40.9,
+    59.8,
+    123.45,
+    177.2
+  ]
+}

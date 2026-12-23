@@ -1,0 +1,16 @@
+{
+  "file": "PC_LAPTOP_DUA_SAUDARA_v1.mp4",
+  "size": 72983685,
+  "sha256": "5cbb5c5750ee4a63f5e644aa43ee5a33ae5888cb6efa715125423dfc19220b0b",
+  "duration": 190.766667,
+  "frames": 5723,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "videoCodec": "h264",
+  "audioCodec": "aac",
+  "audioChannels": 1,
+  "audioSampleRate": "48000",
+  "backend": "lite",
+  "raster": "Skia CPU"
+}

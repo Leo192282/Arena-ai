@@ -1,0 +1,23 @@
+{
+  "title": "PC & LAPTOP: DUA SAUDARA",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "audio": "audio/final_mix.wav",
+  "mode": "3d",
+  "backend3d": "lite",
+  "timingSource": "estimated-from-audio",
+  "defaultTransition": {"type": "whip", "dur": 0.3, "dir": "left"},
+  "captionStyle": {"y": 0.76, "sizeRel": 0.064, "uppercase": true, "highlight": "#ffd166"},
+  "grade": {"vignette": 0.2},
+  "scenes": [
+    {"id": "s01", "startWord": 0, "lead": 0, "notes": "Meja Leo: Dek kiri, Lap kanan; Leo duduk; Buku Waktu membuka portal.", "transition": {"type": "cut"}},
+    {"id": "s02", "startAt": "Tahun 1945", "lead": 0, "notes": "Transisi Buku Waktu ke ENIAC; Mauchly, Eckert, enam programmer; sepia dan aksen biru.", "transition": {"type": "zoom", "dur": 0.4}},
+    {"id": "s03", "startAt": "Gimana benda segede itu jadi kecil", "lead": 0, "notes": "Kontras ENIAC vs chip 4004; empat tokoh Intel dan kalkulator siluet.", "transition": {"type": "zoom", "dur": 0.35}},
+    {"id": "s04", "startAt": "Tahun 1981 IBM", "lead": 0, "notes": "IBM 5150; Bill Lowe dan Don Estridge; arsitektur terbuka menjadi banyak PC kompatibel.", "transition": {"type": "crossfade", "dur": 0.3}},
+    {"id": "s05", "startAt": "Kalau laptop", "lead": 0, "notes": "Dynabook, Osborne 1, GRiD Compass; Leo bercanda mengangkat Osborne.", "transition": {"type": "slide", "dur": 0.35, "dir": "left"}},
+    {"id": "s06", "startAt": "Sejak itu semua komponen", "lead": 0, "notes": "Perbandingan komponen dua layar: prosesor, RAM, storage, layar, baterai; HDD ke SSD.", "transition": {"type": "whip", "dur": 0.3, "dir": "right"}},
+    {"id": "s07", "startAt": "Terus apa bedanya", "lead": 0, "notes": "Dek vs Lap, Leo penengah; kelebihan hijau, kekurangan merah; Dek dan Lap saling menoleh.", "transition": {"type": "slide", "dur": 0.3, "dir": "left"}},
+    {"id": "s08", "startAt": "Jadi PC dan laptop bukan saingan", "lead": 0, "notes": "Leo menutup Buku Waktu; meja malam hangat; cahaya Dek dan Lap menyatu; title card.", "transition": {"type": "crossfade", "dur": 0.4}}
+  ]
+}
