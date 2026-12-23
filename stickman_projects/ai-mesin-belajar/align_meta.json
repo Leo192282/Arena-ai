@@ -1,0 +1,11 @@
+{
+  "method": "energy-pauses per-adegan + jangkar batas adegan terukur (ffprobe)",
+  "perSceneClips": true,
+  "sceneStartSource": "produksi/scene_offsets.json",
+  "voice": "voice-03",
+  "atempo": 1.1036,
+  "wpm": 133.3,
+  "confidence": "batas ATAS/BAWAH tiap adegan akurat (terukur dari file audio); timing per kata di dalam adegan tetap PERKIRAAN ±0,25s (median) — model Whisper tidak bisa diunduh di sandbox (Hugging Face diblokir)",
+  "words": 588,
+  "totalSec": 267.468
+}

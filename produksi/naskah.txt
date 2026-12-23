@@ -1,0 +1,26 @@
+[s01 — NGOBROL SAMA LAYAR | 0-24 dtk]
+Gue Leo. Tadi malam gue ngobrol sama layar HP. Yang jawab bukan manusia, tapi AI. Namanya NEX. Bisa bantu nulis, bikin gambar, sampai video. Santai, dia belum bakal ngambil alih dunia... kayaknya. Nah, pertanyaan 'bisa nggak sih mesin berpikir' itu udah ditanyain manusia lebih dari tujuh puluh tahun lalu. Yuk, gue buka Buku Waktu, NEX ikut.
+
+[s02 — ALAN TURING 1950 | 24-54 dtk]
+Tahun 1950, matematikawan Inggris Alan Turing nulis paper dengan satu pertanyaan gede: bisa nggak sih mesin berpikir? Terus dia bikin tes: ngobrol sama mesin lewat teks. Kalau dalam lima menit kita nggak bisa bedain mana mesin mana manusia, ya anggap aja dia bisa mikir. Simpel, kan? Nggak juga. Tes itu sekarang terkenal sebagai Turing Test. Sayangnya, Turing wafat tahun 1954, sebelum jawabannya ketemu.
+
+[s03 — DARTMOUTH 1956: AI PUNYA NAMA | 54-90 dtk]
+Terus, 31 Agustus 1955, empat ilmuwan ngirim proposal buat seminar musim panas: John McCarthy, Marvin Minsky, Nathaniel Rochester, dan Claude Shannon. Nah, yang nyiptain nama artificial intelligence itu McCarthy. Jadi AI itu nama bidang, bukan nama robot, ya. Musim panas 1956, di Dartmouth College, sekitar dua puluh ilmuwan ngumpul hampir dua bulan. Dari situ, AI resmi punya nama. Newell dan Simon juga nunjukin Logic Theorist, program yang bisa membuktikan teorema matematika. Buat tahun segitu, itu udah kayak sulap.
+
+[s04 — ELIZA 1966 & MUSIM DINGIN AI | 90-116 dtk]
+Awalnya semua seru. Tahun 1966, Joseph Weizenbaum di MIT bikin ELIZA, program ngobrol pertama. Modalnya cuma nyocokin kata, kayak temen yang jawabnya 'iya' doang, tapi banyak orang ngerasa didengerin. Weizenbaum sendiri sampai kaget. Tapi janji-janji besarnya nggak terwujud, dana penelitian dipotong, dan AI masuk musim dingin. Mirip HP lo pas kena mode hemat baterai. Banyak orang bilang, mimpi kosong.
+
+[s05 — DEEP BLUE 1997 | 116-144 dtk]
+Musim dinginnya mencair tahun 1997. Komputer IBM, Deep Blue, hadapi juara dunia catur Garry Kasparov. Skornya tiga setengah lawan dua setengah, menang buat mesin. Ini pertama kalinya komputer ngalahin juara dunia catur di pertandingan resmi. Tapi jujur aja, Deep Blue belum belajar apa-apa. Dia cuma ngitung ratusan juta posisi catur tiap detik. Jadi ya kayak kalkulator raksasa yang jago catur, bukan yang beneran mikir.
+
+[s06 — MESIN BELAJAR: ALEXNET & ALPHAGO | 144-174 dtk]
+Lompatan beneran terjadi pas mesin belajar dari data. Tahun 2012, tim Geoffrey Hinton di Toronto bikin AlexNet, menang telak di lomba pengenalan gambar ImageNet. Mesin akhirnya bisa 'liat'. Terus tahun 2016, AlphaGo buatan DeepMind, lab yang didirikan Demis Hassabis, ngalahin juara dunia Go Lee Sedol empat lawan satu. Dua ratus juta orang nonton. Buat pertandingan papan Go, itu gila. Mesin udah nggak cuma diatur. Dia bisa belajar sendiri.
+
+[s07 — TRANSFORMER 2017 & CHATGPT 2022 | 174-210 dtk]
+Tahun 2017, delapan peneliti di Google nerbitin paper berjudul Attention Is All You Need. Arsitekturnya disebut Transformer, dan jadi fondasi hampir semua AI sekarang. Tapi bukan robot Transformer yang di film itu ya, yang bisa berubah jadi truk. Ini Transformer versi ngitung, isinya tumpukan angka dan panah, nggak bisa berubah jadi apa-apa. Terus, tanggal 30 November 2022, OpenAI luncurin ChatGPT. Satu juta pemakai dalam lima hari. Seratus juta orang dalam dua bulan. Jadi aplikasi yang paling cepet diambil orang di dunia. Serius.
+
+[s08 — ZAMAN SEKARANG | 210-243 dtk]
+Dan sekarang? AI ada di mana-mana. GPT dari OpenAI, Gemini dari Google, Claude dari Anthropic: semuanya bisa baca gambar, dengar suara, ngomong, dan nulis kode. Ada AI agent yang bisa nyuruh komputer sendiri, ada yang bikin gambar dan video. Versi baru keluar tiap beberapa bulan, kadang lo belum sempet update, udah ada yang lebih baru. Tapi inget: AI tetep bisa salah dengan percaya diri. Kayak orang ngeyel, padahal jawabannya ngawur. Nggak semua jawabannya bener.
+
+[s09 — PENUTUP | 243-263 dtk]
+Jadi AI bukan sihir yang muncul dadakan. Dia hasil lebih dari tujuh puluh tahun kerja banyak orang: dari pertanyaan Turing, nama di Dartmouth, sampai layar di tangan lo. Lo boleh kagum, boleh pake. Tapi jangan percaya mentah-mentah. Karena yang megang kendali, tetep harus manusia.

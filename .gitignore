@@ -22,3 +22,13 @@
 
 # Folder clone repo installer (punya .git sendiri)
 /creative-aldi-stickman-animation/
+
+# --- Produksi video "AI: MESIN YANG BELAJAR BERPIKIR" ---
+# Frame render, klip, dan MP4 hasil render terlalu besar untuk Git (seratus-an MB).
+stickman_projects/**/render/
+stickman_projects/**/exports/
+stickman_projects/**/*.wav
+produksi/audio_f/
+produksi/audio_v1/
+produksi/_*.mp3
+produksi/_list.txt

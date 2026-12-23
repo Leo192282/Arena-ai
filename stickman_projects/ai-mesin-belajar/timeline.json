@@ -1,0 +1,155 @@
+{
+  "title": "AI: MESIN YANG BELAJAR BERPIKIR",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "width": 1080,
+  "height": 1920,
+  "duration": 267.5,
+  "totalFrames": 8025,
+  "audio": "audio/narration_sfx.mp3",
+  "words": "words.json",
+  "captions": "captions.json",
+  "captionStyle": {
+    "y": 0.7,
+    "sizeRel": 0.062,
+    "uppercase": true,
+    "highlight": "#ffd23f"
+  },
+  "grade": {
+    "vignette": 0.24
+  },
+  "backend3d": "lite",
+  "timingSource": "estimated-anchored",
+  "scenes": [
+    {
+      "id": "s01",
+      "file": "scenes/s01.js",
+      "start": 0.0,
+      "mode": "3d",
+      "transition": {
+        "type": "cut"
+      },
+      "notes": "NGOBROL SAMA LAYAR | caption: GUE LEO, INI NEX, 70 TAHUN LALU",
+      "end": 27.933333333333334,
+      "startFrame": 0,
+      "endFrame": 838
+    },
+    {
+      "id": "s02",
+      "file": "scenes/s02.js",
+      "start": 27.933333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.45
+      },
+      "notes": "ALAN TURING 1950 | caption: 1950, ALAN TURING, TES TURING, 1954",
+      "end": 54.36666666666667,
+      "startFrame": 838,
+      "endFrame": 1631
+    },
+    {
+      "id": "s03",
+      "file": "scenes/s03.js",
+      "start": 54.36666666666667,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.35,
+        "dir": "right"
+      },
+      "notes": "DARTMOUTH 1956: AI PUNYA NAMA | caption: 31 AGUSTUS 1955, 4 ILMUWAN, DARTMOUTH 1956, AI PUNYA NAMA, LOGIC THEORIST",
+      "end": 93.53333333333333,
+      "startFrame": 1631,
+      "endFrame": 2806
+    },
+    {
+      "id": "s04",
+      "file": "scenes/s04.js",
+      "start": 93.53333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.5
+      },
+      "notes": "ELIZA 1966 & MUSIM DINGIN AI | caption: 1966, ELIZA, MUSIM DINGIN AI, MODE HEMAT",
+      "end": 121.36666666666666,
+      "startFrame": 2806,
+      "endFrame": 3641
+    },
+    {
+      "id": "s05",
+      "file": "scenes/s05.js",
+      "start": 121.36666666666666,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.35,
+        "dir": "right"
+      },
+      "notes": "DEEP BLUE 1997 | caption: 1997, DEEP BLUE, 3,5 - 2,5, RATUSAN JUTA POSISI",
+      "end": 151.53333333333333,
+      "startFrame": 3641,
+      "endFrame": 4546
+    },
+    {
+      "id": "s06",
+      "file": "scenes/s06.js",
+      "start": 151.53333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.4
+      },
+      "notes": "MESIN BELAJAR: ALEXNET & ALPHAGO | caption: 2012, ALEXNET, 2016, ALPHAGO, 4 - 1, BELAJAR SENDIRI",
+      "end": 181.53333333333333,
+      "startFrame": 4546,
+      "endFrame": 5446
+    },
+    {
+      "id": "s07",
+      "file": "scenes/s07.js",
+      "start": 181.53333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.35,
+        "dir": "left"
+      },
+      "notes": "TRANSFORMER 2017 & CHATGPT 2022 | caption: 2017, TRANSFORMER, BUKAN YANG ITU, 30 NOVEMBER 2022, CHATGPT, 100 JUTA ORANG",
+      "end": 215.46666666666667,
+      "startFrame": 5446,
+      "endFrame": 6464
+    },
+    {
+      "id": "s08",
+      "file": "scenes/s08.js",
+      "start": 215.46666666666667,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.35,
+        "dir": "right"
+      },
+      "notes": "ZAMAN SEKARANG | caption: SEKARANG, MULTIMODA, AI AGENT, BISA SALAH",
+      "end": 246.23333333333332,
+      "startFrame": 6464,
+      "endFrame": 7387
+    },
+    {
+      "id": "s09",
+      "file": "scenes/s09.js",
+      "start": 246.23333333333332,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.6
+      },
+      "notes": "PENUTUP | caption: BUKAN SIHIR, 70 TAHUN, KENDALI MANUSIA",
+      "end": 267.5,
+      "startFrame": 7387,
+      "endFrame": 8025
+    }
+  ]
+}
