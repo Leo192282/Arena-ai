@@ -26,7 +26,8 @@
 # --- Produksi video "AI: MESIN YANG BELAJAR BERPIKIR" ---
 # Frame render, klip, dan MP4 hasil render terlalu besar untuk Git (seratus-an MB).
 stickman_projects/**/render/
-stickman_projects/**/exports/
+stickman_projects/**/exports/*
+!stickman_projects/**/exports/*.mp4
 stickman_projects/**/*.wav
 produksi/audio_f/
 produksi/audio_v1/
