@@ -1,0 +1,10 @@
+{
+ "method": "pauses-dp",
+ "pauses": 189,
+ "anchored": 147,
+ "sentenceBreaks": 52,
+ "speechSpan": [
+  0.03,
+  219.11
+ ]
+}

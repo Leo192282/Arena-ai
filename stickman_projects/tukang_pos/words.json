@@ -1,0 +1,562 @@
+[
+  {
+    "i": 0,
+    "text": "Setiap",
+    "start": 0.16,
+    "end": 0.44,
+    "estimated": true
+  },
+  {
+    "i": 1,
+    "text": "pagi,",
+    "start": 0.44,
+    "end": 0.96,
+    "estimated": true
+  },
+  {
+    "i": 2,
+    "text": "seorang",
+    "start": 0.96,
+    "end": 1.58,
+    "estimated": true
+  },
+  {
+    "i": 3,
+    "text": "tukang",
+    "start": 1.58,
+    "end": 1.87,
+    "estimated": true
+  },
+  {
+    "i": 4,
+    "text": "pos",
+    "start": 1.87,
+    "end": 2.01,
+    "estimated": true
+  },
+  {
+    "i": 5,
+    "text": "mengetuk",
+    "start": 2.01,
+    "end": 2.45,
+    "estimated": true
+  },
+  {
+    "i": 6,
+    "text": "pintu",
+    "start": 2.45,
+    "end": 2.86,
+    "estimated": true
+  },
+  {
+    "i": 7,
+    "text": "nenek",
+    "start": 2.86,
+    "end": 3.15,
+    "estimated": true
+  },
+  {
+    "i": 8,
+    "text": "itu",
+    "start": 3.15,
+    "end": 3.44,
+    "estimated": true
+  },
+  {
+    "i": 9,
+    "text": "sekali.",
+    "start": 3.44,
+    "end": 4.11,
+    "estimated": true
+  },
+  {
+    "i": 10,
+    "text": "Sangat",
+    "start": 4.73,
+    "end": 5.0,
+    "estimated": true
+  },
+  {
+    "i": 11,
+    "text": "pelan.",
+    "start": 5.0,
+    "end": 5.59,
+    "estimated": true
+  },
+  {
+    "i": 12,
+    "text": "Lalu",
+    "start": 6.4,
+    "end": 6.68,
+    "estimated": true
+  },
+  {
+    "i": 13,
+    "text": "dia",
+    "start": 6.68,
+    "end": 6.83,
+    "estimated": true
+  },
+  {
+    "i": 14,
+    "text": "pergi",
+    "start": 6.83,
+    "end": 7.12,
+    "estimated": true
+  },
+  {
+    "i": 15,
+    "text": "tanpa",
+    "start": 7.12,
+    "end": 7.41,
+    "estimated": true
+  },
+  {
+    "i": 16,
+    "text": "menunggu.",
+    "start": 7.41,
+    "end": 8.08,
+    "estimated": true
+  },
+  {
+    "i": 17,
+    "text": "Tetangga",
+    "start": 8.54,
+    "end": 8.95,
+    "estimated": true
+  },
+  {
+    "i": 18,
+    "text": "menertawakannya.",
+    "start": 8.95,
+    "end": 10.01,
+    "estimated": true
+  },
+  {
+    "i": 19,
+    "text": "Malas,",
+    "start": 10.67,
+    "end": 10.86,
+    "estimated": true
+  },
+  {
+    "i": 20,
+    "text": "kata",
+    "start": 10.86,
+    "end": 10.98,
+    "estimated": true
+  },
+  {
+    "i": 21,
+    "text": "mereka.",
+    "start": 10.98,
+    "end": 11.28,
+    "estimated": true
+  },
+  {
+    "i": 22,
+    "text": "Suatu",
+    "start": 11.74,
+    "end": 12.03,
+    "estimated": true
+  },
+  {
+    "i": 23,
+    "text": "hari,",
+    "start": 12.03,
+    "end": 12.46,
+    "estimated": true
+  },
+  {
+    "i": 24,
+    "text": "seorang",
+    "start": 12.46,
+    "end": 13.25,
+    "estimated": true
+  },
+  {
+    "i": 25,
+    "text": "tetangga",
+    "start": 13.25,
+    "end": 13.69,
+    "estimated": true
+  },
+  {
+    "i": 26,
+    "text": "memasang",
+    "start": 13.69,
+    "end": 14.83,
+    "estimated": true
+  },
+  {
+    "i": 27,
+    "text": "kamera",
+    "start": 14.83,
+    "end": 15.26,
+    "estimated": true
+  },
+  {
+    "i": 28,
+    "text": "di",
+    "start": 15.26,
+    "end": 15.41,
+    "estimated": true
+  },
+  {
+    "i": 29,
+    "text": "depan",
+    "start": 15.41,
+    "end": 15.7,
+    "estimated": true
+  },
+  {
+    "i": 30,
+    "text": "rumah.",
+    "start": 15.7,
+    "end": 16.23,
+    "estimated": true
+  },
+  {
+    "i": 31,
+    "text": "Rekaman",
+    "start": 16.24,
+    "end": 16.62,
+    "estimated": true
+  },
+  {
+    "i": 32,
+    "text": "itu",
+    "start": 16.62,
+    "end": 16.88,
+    "estimated": true
+  },
+  {
+    "i": 33,
+    "text": "menunjukkan",
+    "start": 16.88,
+    "end": 17.78,
+    "estimated": true
+  },
+  {
+    "i": 34,
+    "text": "tukang",
+    "start": 17.78,
+    "end": 18.04,
+    "estimated": true
+  },
+  {
+    "i": 35,
+    "text": "pos",
+    "start": 18.04,
+    "end": 18.17,
+    "estimated": true
+  },
+  {
+    "i": 36,
+    "text": "berdiri",
+    "start": 18.17,
+    "end": 18.56,
+    "estimated": true
+  },
+  {
+    "i": 37,
+    "text": "diam",
+    "start": 18.56,
+    "end": 18.69,
+    "estimated": true
+  },
+  {
+    "i": 38,
+    "text": "tiga",
+    "start": 18.69,
+    "end": 18.95,
+    "estimated": true
+  },
+  {
+    "i": 39,
+    "text": "detik,",
+    "start": 18.95,
+    "end": 19.34,
+    "estimated": true
+  },
+  {
+    "i": 40,
+    "text": "menempelkan",
+    "start": 19.34,
+    "end": 19.86,
+    "estimated": true
+  },
+  {
+    "i": 41,
+    "text": "telinga",
+    "start": 19.86,
+    "end": 20.25,
+    "estimated": true
+  },
+  {
+    "i": 42,
+    "text": "ke",
+    "start": 20.25,
+    "end": 20.38,
+    "estimated": true
+  },
+  {
+    "i": 43,
+    "text": "pintu,",
+    "start": 20.38,
+    "end": 21.08,
+    "estimated": true
+  },
+  {
+    "i": 44,
+    "text": "lalu",
+    "start": 21.08,
+    "end": 21.34,
+    "estimated": true
+  },
+  {
+    "i": 45,
+    "text": "berjalan",
+    "start": 21.34,
+    "end": 21.73,
+    "estimated": true
+  },
+  {
+    "i": 46,
+    "text": "pergi.",
+    "start": 21.73,
+    "end": 22.2,
+    "estimated": true
+  },
+  {
+    "i": 47,
+    "text": "Lalu",
+    "start": 22.37,
+    "end": 22.61,
+    "estimated": true
+  },
+  {
+    "i": 48,
+    "text": "suatu",
+    "start": 22.61,
+    "end": 22.85,
+    "estimated": true
+  },
+  {
+    "i": 49,
+    "text": "pagi,",
+    "start": 22.85,
+    "end": 23.22,
+    "estimated": true
+  },
+  {
+    "i": 50,
+    "text": "tidak",
+    "start": 23.22,
+    "end": 24.06,
+    "estimated": true
+  },
+  {
+    "i": 51,
+    "text": "ada",
+    "start": 24.06,
+    "end": 24.3,
+    "estimated": true
+  },
+  {
+    "i": 52,
+    "text": "jawaban.",
+    "start": 24.3,
+    "end": 24.87,
+    "estimated": true
+  },
+  {
+    "i": 53,
+    "text": "Dia",
+    "start": 25.05,
+    "end": 25.2,
+    "estimated": true
+  },
+  {
+    "i": 54,
+    "text": "menunggu.",
+    "start": 25.2,
+    "end": 25.93,
+    "estimated": true
+  },
+  {
+    "i": 55,
+    "text": "Lalu",
+    "start": 26.21,
+    "end": 26.57,
+    "estimated": true
+  },
+  {
+    "i": 56,
+    "text": "dia",
+    "start": 26.57,
+    "end": 26.75,
+    "estimated": true
+  },
+  {
+    "i": 57,
+    "text": "menelepon",
+    "start": 26.75,
+    "end": 28.0,
+    "estimated": true
+  },
+  {
+    "i": 58,
+    "text": "ambulans.",
+    "start": 28.0,
+    "end": 28.83,
+    "estimated": true
+  },
+  {
+    "i": 59,
+    "text": "Nenek",
+    "start": 29.18,
+    "end": 29.44,
+    "estimated": true
+  },
+  {
+    "i": 60,
+    "text": "itu",
+    "start": 29.44,
+    "end": 29.7,
+    "estimated": true
+  },
+  {
+    "i": 61,
+    "text": "tidak",
+    "start": 29.7,
+    "end": 29.97,
+    "estimated": true
+  },
+  {
+    "i": 62,
+    "text": "bisa",
+    "start": 29.97,
+    "end": 30.23,
+    "estimated": true
+  },
+  {
+    "i": 63,
+    "text": "mendengar.",
+    "start": 30.23,
+    "end": 30.84,
+    "estimated": true
+  },
+  {
+    "i": 64,
+    "text": "Ketukan",
+    "start": 31.13,
+    "end": 31.51,
+    "estimated": true
+  },
+  {
+    "i": 65,
+    "text": "pelan",
+    "start": 31.51,
+    "end": 31.76,
+    "estimated": true
+  },
+  {
+    "i": 66,
+    "text": "itulah",
+    "start": 31.76,
+    "end": 32.14,
+    "estimated": true
+  },
+  {
+    "i": 67,
+    "text": "satu-satunya",
+    "start": 32.14,
+    "end": 32.77,
+    "estimated": true
+  },
+  {
+    "i": 68,
+    "text": "suara",
+    "start": 32.77,
+    "end": 33.03,
+    "estimated": true
+  },
+  {
+    "i": 69,
+    "text": "yang",
+    "start": 33.03,
+    "end": 33.15,
+    "estimated": true
+  },
+  {
+    "i": 70,
+    "text": "bisa",
+    "start": 33.15,
+    "end": 33.41,
+    "estimated": true
+  },
+  {
+    "i": 71,
+    "text": "dia",
+    "start": 33.41,
+    "end": 33.53,
+    "estimated": true
+  },
+  {
+    "i": 72,
+    "text": "rasakan.",
+    "start": 33.53,
+    "end": 34.12,
+    "estimated": true
+  },
+  {
+    "i": 73,
+    "text": "Dan",
+    "start": 34.61,
+    "end": 34.74,
+    "estimated": true
+  },
+  {
+    "i": 74,
+    "text": "pagi",
+    "start": 34.74,
+    "end": 35.01,
+    "estimated": true
+  },
+  {
+    "i": 75,
+    "text": "itu,",
+    "start": 35.01,
+    "end": 35.41,
+    "estimated": true
+  },
+  {
+    "i": 76,
+    "text": "ketukan",
+    "start": 35.41,
+    "end": 36.13,
+    "estimated": true
+  },
+  {
+    "i": 77,
+    "text": "pelannya",
+    "start": 36.13,
+    "end": 36.54,
+    "estimated": true
+  },
+  {
+    "i": 78,
+    "text": "menyelamatkan",
+    "start": 36.54,
+    "end": 37.21,
+    "estimated": true
+  },
+  {
+    "i": 79,
+    "text": "nyawa.",
+    "start": 37.21,
+    "end": 37.48,
+    "estimated": true
+  }
+]

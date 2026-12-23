@@ -1,0 +1,154 @@
+{
+  "title": "ai_mesin_berpikir",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "width": 1080,
+  "height": 1920,
+  "duration": 219.16666666666666,
+  "totalFrames": 6575,
+  "audio": "audio/narration.mp3",
+  "words": "words.json",
+  "captions": "captions.json",
+  "captionStyle": {
+    "y": 0.795,
+    "sizeRel": 0.062,
+    "weight": 800,
+    "strokeRel": 0.2,
+    "shadow": "rgba(0,0,0,0.55)",
+    "pop": 0.1,
+    "highlight": "#ffd23f"
+  },
+  "grade": {
+    "vignette": 0.26
+  },
+  "backend3d": "three",
+  "timingSource": "transcript",
+  "scenes": [
+    {
+      "id": "s00",
+      "file": "scenes/s00.js",
+      "start": 0.0,
+      "mode": "3d",
+      "transition": {
+        "type": "cut"
+      },
+      "notes": "Kamar Leo malam: ngobrol sama HP, NEX keluar dari layar, Buku Waktu dibuka",
+      "end": 22.433333333333334,
+      "startFrame": 0,
+      "endFrame": 673
+    },
+    {
+      "id": "s01",
+      "file": "scenes/s01.js",
+      "start": 22.433333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.4
+      },
+      "notes": "Turing 1950: mesin ketik, paper MIND 1950, tes lima menit, 1954",
+      "end": 49.93333333333333,
+      "startFrame": 673,
+      "endFrame": 1498
+    },
+    {
+      "id": "s02",
+      "file": "scenes/s02.js",
+      "start": 49.93333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.4
+      },
+      "notes": "Dartmouth 1956: proposal 4 ilmuwan, papan ARTIFICIAL INTELLIGENCE, Logic Theorist",
+      "end": 76.9,
+      "startFrame": 1498,
+      "endFrame": 2307
+    },
+    {
+      "id": "s03",
+      "file": "scenes/s03.js",
+      "start": 76.9,
+      "mode": "3d",
+      "transition": {
+        "type": "dip",
+        "dur": 0.45
+      },
+      "notes": "ELIZA 1966 lalu musim dingin AI: terminal hijau, antrean, salju, NEX redup",
+      "end": 99.13333333333334,
+      "startFrame": 2307,
+      "endFrame": 2974
+    },
+    {
+      "id": "s04",
+      "file": "scenes/s04.js",
+      "start": 99.13333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.42
+      },
+      "notes": "Deep Blue 1997: panggung catur, skor 3,5-2,5, ratusan juta posisi",
+      "end": 123.2,
+      "startFrame": 2974,
+      "endFrame": 3696
+    },
+    {
+      "id": "s05",
+      "file": "scenes/s05.js",
+      "start": 123.2,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.38
+      },
+      "notes": "AlexNet 2012 + AlphaGo 2016: mesin belajar, NEX menyala penuh",
+      "end": 148.73333333333332,
+      "startFrame": 3696,
+      "endFrame": 4462
+    },
+    {
+      "id": "s06",
+      "file": "scenes/s06.js",
+      "start": 148.73333333333332,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.38
+      },
+      "notes": "Transformer 2017 + ChatGPT 2022: dokumen melayang, jendela chat, angka pengguna",
+      "end": 172.16666666666666,
+      "startFrame": 4462,
+      "endFrame": 5165
+    },
+    {
+      "id": "s07",
+      "file": "scenes/s07.js",
+      "start": 172.16666666666666,
+      "mode": "3d",
+      "transition": {
+        "type": "dip",
+        "dur": 0.4
+      },
+      "notes": "Sekarang: kamar modern, ikon kemampuan, AI agent, bisa salah",
+      "end": 198.23333333333332,
+      "startFrame": 5165,
+      "endFrame": 5947
+    },
+    {
+      "id": "s08",
+      "file": "scenes/s08.js",
+      "start": 198.23333333333332,
+      "mode": "3d",
+      "transition": {
+        "type": "crossfade",
+        "dur": 0.45
+      },
+      "notes": "Penutup: Buku Waktu ditutup, kamera mundur, title card",
+      "end": 219.16666666666666,
+      "startFrame": 5947,
+      "endFrame": 6575
+    }
+  ]
+}

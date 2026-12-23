@@ -1,0 +1,19 @@
+{
+  "title": "demo_sandbox",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "audio": "audio/narration.mp3",
+  "timingSource": "estimated",
+  "backend3d": "three",
+  "mode": "3d",
+  "defaultTransition": { "type": "whip", "dur": 0.28, "dir": "left" },
+  "captionStyle": { "y": 0.72 },
+  "grade": { "vignette": 0.34 },
+  "scenes": [
+    { "id": "s01", "startWord": 0, "notes": "HOOK — malam, Budi mau ambil segelas air" },
+    { "id": "s02", "startWord": 8, "transition": { "type": "zoom", "dur": 0.32 }, "notes": "langkah berhenti, suara dari dapur" },
+    { "id": "s03", "startWord": 15, "transition": { "type": "whip", "dur": 0.26, "dir": "up" }, "notes": "jantung dag-dig-dug, lampu dinyalakan" },
+    { "id": "s04", "startWord": 24, "transition": { "type": "whip", "dur": 0.3, "dir": "left" }, "notes": "reveal Momo si kucing" }
+  ]
+}

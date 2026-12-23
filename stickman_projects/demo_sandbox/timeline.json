@@ -1,0 +1,80 @@
+{
+  "title": "demo_sandbox",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "720p",
+  "width": 720,
+  "height": 1280,
+  "duration": 17.2,
+  "totalFrames": 516,
+  "audio": "audio/narration.mp3",
+  "words": "words.json",
+  "captions": "captions.json",
+  "captionStyle": {
+    "y": 0.72
+  },
+  "grade": {
+    "vignette": 0.34
+  },
+  "backend3d": "three",
+  "timingSource": "estimated",
+  "scenes": [
+    {
+      "id": "s01",
+      "file": "scenes/s01.js",
+      "start": 0.0,
+      "mode": "3d",
+      "transition": {
+        "type": "cut"
+      },
+      "notes": "HOOK — malam, Budi mau ambil segelas air",
+      "end": 4.233333333333333,
+      "startFrame": 0,
+      "endFrame": 127
+    },
+    {
+      "id": "s02",
+      "file": "scenes/s02.js",
+      "start": 4.233333333333333,
+      "mode": "3d",
+      "transition": {
+        "type": "zoom",
+        "dur": 0.32
+      },
+      "notes": "langkah berhenti, suara dari dapur",
+      "end": 8.333333333333334,
+      "startFrame": 127,
+      "endFrame": 250
+    },
+    {
+      "id": "s03",
+      "file": "scenes/s03.js",
+      "start": 8.333333333333334,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.26,
+        "dir": "up"
+      },
+      "notes": "jantung dag-dig-dug, lampu dinyalakan",
+      "end": 14.2,
+      "startFrame": 250,
+      "endFrame": 426
+    },
+    {
+      "id": "s04",
+      "file": "scenes/s04.js",
+      "start": 14.2,
+      "mode": "3d",
+      "transition": {
+        "type": "whip",
+        "dur": 0.3,
+        "dir": "left"
+      },
+      "notes": "reveal Momo si kucing",
+      "end": 17.2,
+      "startFrame": 426,
+      "endFrame": 516
+    }
+  ]
+}

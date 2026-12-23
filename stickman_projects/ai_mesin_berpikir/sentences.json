@@ -1,0 +1,373 @@
+[
+  {
+    "text": "Gue Leo.",
+    "start": 0.03,
+    "end": 0.63,
+    "w0": 0,
+    "w1": 1
+  },
+  {
+    "text": "Tadi malam gue ngobrol sama layar HP.",
+    "start": 0.79,
+    "end": 3.85,
+    "w0": 2,
+    "w1": 8
+  },
+  {
+    "text": "Yang jawab bukan manusia, tapi AI.",
+    "start": 4.02,
+    "end": 6.3,
+    "w0": 9,
+    "w1": 14
+  },
+  {
+    "text": "Namanya NEX.",
+    "start": 6.47,
+    "end": 7.11,
+    "w0": 15,
+    "w1": 16
+  },
+  {
+    "text": "Dia bisa bantu nulis, bikin gambar, sampai video.",
+    "start": 7.39,
+    "end": 10.6,
+    "w0": 17,
+    "w1": 24
+  },
+  {
+    "text": "Tapi lo tau nggak sih, pertanyaan bisa nggak mesin berpikir itu udah ditanyain manusia lebih dari tujuh puluh tahun lalu?",
+    "start": 10.61,
+    "end": 17.77,
+    "w0": 25,
+    "w1": 44
+  },
+  {
+    "text": "Yuk, gue buka Buku Waktu, dan NEX ikut.",
+    "start": 17.78,
+    "end": 20.37,
+    "w0": 45,
+    "w1": 52
+  },
+  {
+    "text": "Tahun 1950, matematikawan Inggris Alan Turing nulis paper dengan satu pertanyaan besar: bisa nggak mesin berpikir?",
+    "start": 20.73,
+    "end": 29.12,
+    "w0": 53,
+    "w1": 68
+  },
+  {
+    "text": "Dia juga ngusulin tes: ngobrol sama mesin lewat teks.",
+    "start": 29.13,
+    "end": 32.08,
+    "w0": 69,
+    "w1": 77
+  },
+  {
+    "text": "Kalau dalam lima menit kita nggak bisa bedain itu mesin atau manusia, ya anggap dia berpikir.",
+    "start": 32.66,
+    "end": 39.37,
+    "w0": 78,
+    "w1": 93
+  },
+  {
+    "text": "Tes itu sekarang terkenal sebagai Turing Test.",
+    "start": 39.69,
+    "end": 43.22,
+    "w0": 94,
+    "w1": 100
+  },
+  {
+    "text": "Sayangnya, Turing wafat tahun 1954, sebelum jawabannya ketemu.",
+    "start": 43.38,
+    "end": 47.54,
+    "w0": 101,
+    "w1": 108
+  },
+  {
+    "text": "Lalu, 31 Agustus 1955, empat ilmuwan ngirim proposal buat seminar musim panas: John McCarthy, Marvin Minsky, Nathaniel Rochester, dan Claude Shannon.",
+    "start": 47.73,
+    "end": 57.66,
+    "w0": 109,
+    "w1": 129
+  },
+  {
+    "text": "Nama barunya digarap McCarthy: artificial intelligence.",
+    "start": 57.79,
+    "end": 61.94,
+    "w0": 130,
+    "w1": 135
+  },
+  {
+    "text": "Musim panas 1956, di Dartmouth College, sekitar dua puluh ilmuwan ngumpul hampir dua bulan.",
+    "start": 62.28,
+    "end": 67.6,
+    "w0": 136,
+    "w1": 149
+  },
+  {
+    "text": "Dari situ, AI resmi punya nama.",
+    "start": 67.61,
+    "end": 70.12,
+    "w0": 150,
+    "w1": 155
+  },
+  {
+    "text": "Newell dan Simon juga nunjukin Logic Theorist, program yang bisa membuktikan teorema matematika.",
+    "start": 70.54,
+    "end": 76.29,
+    "w0": 156,
+    "w1": 168
+  },
+  {
+    "text": "Awalnya semua seru.",
+    "start": 76.3,
+    "end": 77.67,
+    "w0": 169,
+    "w1": 171
+  },
+  {
+    "text": "Tahun 1966, Joseph Weizenbaum di MIT bikin ELIZA, program ngobrol pertama.",
+    "start": 77.68,
+    "end": 83.11,
+    "w0": 172,
+    "w1": 182
+  },
+  {
+    "text": "Modalnya cuma nyocokin kata, tapi banyak orang ngerasa didengerin.",
+    "start": 83.12,
+    "end": 87.49,
+    "w0": 183,
+    "w1": 191
+  },
+  {
+    "text": "Weizenbaum sendiri sampai kaget.",
+    "start": 87.91,
+    "end": 89.6,
+    "w0": 192,
+    "w1": 195
+  },
+  {
+    "text": "Tapi janji-janji besarnya nggak terwujud, dana penelitian dipotong, dan AI masuk musim dingin.",
+    "start": 89.8,
+    "end": 96.82,
+    "w0": 196,
+    "w1": 208
+  },
+  {
+    "text": "Banyak orang bilang, mimpi kosong.",
+    "start": 97.03,
+    "end": 99.1,
+    "w0": 209,
+    "w1": 213
+  },
+  {
+    "text": "Musim dinginnya mencair tahun 1997.",
+    "start": 99.11,
+    "end": 101.68,
+    "w0": 214,
+    "w1": 218
+  },
+  {
+    "text": "Komputer IBM, Deep Blue, hadapi juara dunia catur Garry Kasparov.",
+    "start": 101.87,
+    "end": 106.7,
+    "w0": 219,
+    "w1": 228
+  },
+  {
+    "text": "Skornya tiga setengah lawan dua setengah, menang buat mesin.",
+    "start": 107.23,
+    "end": 110.22,
+    "w0": 229,
+    "w1": 237
+  },
+  {
+    "text": "Ini pertama kalinya komputer ngalahin juara dunia catur di pertandingan resmi.",
+    "start": 110.23,
+    "end": 115.22,
+    "w0": 238,
+    "w1": 248
+  },
+  {
+    "text": "Tapi jujur aja, Deep Blue belum belajar apa-apa.",
+    "start": 115.61,
+    "end": 119.5,
+    "w0": 249,
+    "w1": 256
+  },
+  {
+    "text": "Dia cuma memeriksa ratusan juta posisi catur tiap detik.",
+    "start": 120.22,
+    "end": 122.62,
+    "w0": 257,
+    "w1": 265
+  },
+  {
+    "text": "Lompatan beneran terjadi pas mesin belajar dari data.",
+    "start": 122.95,
+    "end": 126.13,
+    "w0": 266,
+    "w1": 273
+  },
+  {
+    "text": "Tahun 2012, tim Geoffrey Hinton di Toronto bikin AlexNet, menang telak di lomba pengenalan gambar ImageNet.",
+    "start": 126.84,
+    "end": 134.25,
+    "w0": 274,
+    "w1": 289
+  },
+  {
+    "text": "Tahun 2016, AlphaGo buatan DeepMind, lab yang didirikan Demis Hassabis, ngalahin juara dunia Go Lee Sedol empat lawan satu.",
+    "start": 134.57,
+    "end": 143.34,
+    "w0": 290,
+    "w1": 308
+  },
+  {
+    "text": "Dua ratus juta orang nonton.",
+    "start": 143.35,
+    "end": 145.4,
+    "w0": 309,
+    "w1": 313
+  },
+  {
+    "text": "Mesin udah nggak cuma diatur.",
+    "start": 145.89,
+    "end": 147.54,
+    "w0": 314,
+    "w1": 318
+  },
+  {
+    "text": "Dia bisa belajar sendiri.",
+    "start": 148.21,
+    "end": 149.51,
+    "w0": 319,
+    "w1": 322
+  },
+  {
+    "text": "Tahun 2017, delapan peneliti di Google nerbitin paper berjudul Attention Is All You Need.",
+    "start": 149.8,
+    "end": 155.89,
+    "w0": 323,
+    "w1": 336
+  },
+  {
+    "text": "Arsitekturnya disebut Transformer, dan jadi fondasi hampir semua AI sekarang.",
+    "start": 156.11,
+    "end": 160.07,
+    "w0": 337,
+    "w1": 346
+  },
+  {
+    "text": "Terus, tanggal 30 November 2022, OpenAI luncurin ChatGPT.",
+    "start": 160.24,
+    "end": 166.03,
+    "w0": 347,
+    "w1": 354
+  },
+  {
+    "text": "Satu juta pemakai dalam lima hari.",
+    "start": 166.33,
+    "end": 168.12,
+    "w0": 355,
+    "w1": 360
+  },
+  {
+    "text": "Seratus juta orang dalam dua bulan.",
+    "start": 168.41,
+    "end": 170.73,
+    "w0": 361,
+    "w1": 366
+  },
+  {
+    "text": "Jadi aplikasi yang paling cepat diambil orang di dunia.",
+    "start": 170.93,
+    "end": 173.25,
+    "w0": 367,
+    "w1": 375
+  },
+  {
+    "text": "Dan sekarang?",
+    "start": 173.47,
+    "end": 175.04,
+    "w0": 376,
+    "w1": 377
+  },
+  {
+    "text": "AI ada di mana-mana.",
+    "start": 175.05,
+    "end": 176.4,
+    "w0": 378,
+    "w1": 381
+  },
+  {
+    "text": "GPT dari OpenAI, Gemini dari Google, Claude dari Anthropic: semuanya bisa baca gambar, dengar suara, ngomong, dan nulis kode.",
+    "start": 176.89,
+    "end": 186.43,
+    "w0": 382,
+    "w1": 400
+  },
+  {
+    "text": "Ada AI agent yang bisa nyuruh komputer sendiri, ada yang bikin gambar dan video.",
+    "start": 186.67,
+    "end": 191.06,
+    "w0": 401,
+    "w1": 414
+  },
+  {
+    "text": "Versi baru keluar tiap beberapa bulan.",
+    "start": 191.07,
+    "end": 193.06,
+    "w0": 415,
+    "w1": 420
+  },
+  {
+    "text": "Tapi inget: AI tetep bisa salah dengan percaya diri.",
+    "start": 193.2,
+    "end": 199.25,
+    "w0": 421,
+    "w1": 429
+  },
+  {
+    "text": "Nggak semua jawabannya bener.",
+    "start": 199.49,
+    "end": 200.96,
+    "w0": 430,
+    "w1": 433
+  },
+  {
+    "text": "Jadi AI bukan sihir yang muncul dadakan.",
+    "start": 201.32,
+    "end": 202.14,
+    "w0": 434,
+    "w1": 440
+  },
+  {
+    "text": "Dia hasil lebih dari tujuh puluh tahun kerja banyak orang: dari pertanyaan Turing, nama di Dartmouth, sampai layar di tangan lo.",
+    "start": 202.31,
+    "end": 210.45,
+    "w0": 441,
+    "w1": 461
+  },
+  {
+    "text": "Lo boleh kagum, boleh pake.",
+    "start": 210.64,
+    "end": 213.41,
+    "w0": 462,
+    "w1": 466
+  },
+  {
+    "text": "Tapi jangan percaya mentah-mentah.",
+    "start": 213.62,
+    "end": 216.16,
+    "w0": 467,
+    "w1": 470
+  },
+  {
+    "text": "Karena yang megang kendali, harus tetap manusia.",
+    "start": 216.41,
+    "end": 219.1,
+    "w0": 471,
+    "w1": 477
+  }
+]

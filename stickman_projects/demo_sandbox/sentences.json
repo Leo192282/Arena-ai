@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Malam itu, Budi cuma mau ambil segelas air.",
+    "start": 0.16,
+    "end": 3.58,
+    "w0": 0,
+    "w1": 7
+  },
+  {
+    "text": "Tapi langkahnya berhenti.",
+    "start": 4.34,
+    "end": 5.76,
+    "w0": 8,
+    "w1": 10
+  },
+  {
+    "text": "Ada suara dari dapur.",
+    "start": 6.5,
+    "end": 7.92,
+    "w0": 11,
+    "w1": 14
+  },
+  {
+    "text": "Jantungnya dag dig dug.",
+    "start": 8.44,
+    "end": 9.76,
+    "w0": 15,
+    "w1": 18
+  },
+  {
+    "text": "Dia memberanikan diri menyalakan lampu.",
+    "start": 10.29,
+    "end": 13.9,
+    "w0": 19,
+    "w1": 23
+  },
+  {
+    "text": "Ternyata cuma Momo, kucing yang kelaparan.",
+    "start": 14.31,
+    "end": 16.91,
+    "w0": 24,
+    "w1": 29
+  }
+]
