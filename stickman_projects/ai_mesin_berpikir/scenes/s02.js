@@ -168,13 +168,13 @@ export default function (S) {
       const pr = projector(S);
       const sz = Hd * 0.0165;
       sci.forEach((g, i) => {
-        const p = pr(t, [g.c.x, 2.02, -2.6]);
+        const p = pr(t, [g.c.x, 1.94, -2.6]);
         if (p.depth > 0.2 && tagQ[i] > 0.02) label3d(ctx, p, g.c.short, { size: sz, W: Wd, H: Hd, alpha: Math.min(1, tagQ[i] * 1.4) });
       });
       const lq2 = S.prog(t, at('Newell') - 0.2, at('Newell') + 0.9, 'outCubic');
       if (lq2 > 0.02) {
-        label3d(ctx, pr(t, [labNewell.x, 2.0, labNewell.z]), 'NEWELL', { size: sz, W: Wd, H: Hd, alpha: lq2, bg: '#d8ffe4', border: '#2f6b45' });
-        label3d(ctx, pr(t, [labSimon.x, 1.98, labSimon.z]), 'SIMON', { size: sz, W: Wd, H: Hd, alpha: lq2, bg: '#ffe9c9', border: '#7a4a2f' });
+        label3d(ctx, pr(t, [labNewell.x, 1.94, labNewell.z]), 'NEWELL', { size: sz, W: Wd, H: Hd, alpha: lq2, bg: '#d8ffe4', border: '#2f6b45' });
+        label3d(ctx, pr(t, [labSimon.x, 1.94, labSimon.z]), 'SIMON', { size: sz, W: Wd, H: Hd, alpha: lq2, bg: '#ffe9c9', border: '#7a4a2f' });
       }
       const y = Hd * 0.115;
       const a1 = t > at('Nama') - 0.3;

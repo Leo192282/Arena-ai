@@ -2,6 +2,11 @@
 export const FONT = 'Poppins, Arial, sans-serif';
 export const INK = '#12151f';
 
+/** Teks mengambang (tahun, status, nama program) dimatikan: yang boleh tampil cuma nama tokoh
+ *  di atas kepala + title card penutup. */
+let TEXT_ON = false;
+export function showText(v) { TEXT_ON = !!v; }
+
 const TEXC = new Map();
 
 /** Kanvas teks beresolusi tinggi: bitmap diskalakan ke dunia → teks selalu tajam. */
@@ -33,6 +38,7 @@ export function textCanvas(text, { ph = 180, color = '#141926', bg = null, borde
 export function blit(ctx, tex, x, y, w, h) { ctx.drawImage(tex.canvas, x, y, w, h); }
 
 export function txt(ctx, s, x, y, size, { color = '#fff', weight = 700, align = 'center', base = 'middle', stroke = 0, strokeColor = 'rgba(0,0,0,0.85)', alpha = 1, tracking = 0, glow = 0 } = {}) {
+  if (!TEXT_ON) return;
   ctx.save();
   ctx.globalAlpha = alpha;
   ctx.font = `${weight} ${size}px ${FONT}`;
@@ -54,6 +60,7 @@ export function txt(ctx, s, x, y, size, { color = '#fff', weight = 700, align = 
 }
 
 export function pill(ctx, x, y, w, h, { fill = 'rgba(10,16,26,0.72)', stroke = 'rgba(255,255,255,0.22)', r = null, lw = 2 } = {}) {
+  if (!TEXT_ON) return;
   const rr = r == null ? h / 2 : r;
   ctx.save();
   ctx.beginPath();

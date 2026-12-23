@@ -1,5 +1,5 @@
 // S08 — Penutup: Buku Waktu ditutup, NEX di samping Leo, title card.
-import {makeNex, txt, pill, cuts} from './lib/common.js';
+import { makeNex, txt, pill, cuts, showText } from './lib/common.js';
 import { LEO_STYLE, leoRoom, bukuWaktu } from './lib/leo.js';
 
 export const meta = {
@@ -75,6 +75,7 @@ export default function (S) {
       // title card
       const tq = S.prog(t, duration - 5.4, duration - 4.5, 'outCubic');
       if (tq > 0.01) {
+        showText(true);
         ctx.save();
         ctx.globalAlpha = tq * 0.62;
         ctx.fillStyle = '#070b14';

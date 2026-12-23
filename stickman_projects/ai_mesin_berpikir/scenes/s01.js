@@ -145,6 +145,9 @@ export default function (S) {
       paper.visible = t < at('1954') - 0.2;
     },
     overlay(ctx, t, Wd, Hd) {
+      // nama tokoh di atas kepala
+      const pr = projector(S);
+      label3d(ctx, pr(t, [-0.1, 1.95, -0.05]), 'ALAN TURING', { size: Hd * 0.016, W: Wd, H: Hd });
       // tahun besar di kiri atas
       const y = Hd * 0.115;
       pill(ctx, Wd * 0.235, y, Wd * 0.28, Hd * 0.062, { fill: 'rgba(20,14,8,0.55)', stroke: 'rgba(240,215,170,0.45)' });

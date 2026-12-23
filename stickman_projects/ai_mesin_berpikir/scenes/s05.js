@@ -119,8 +119,8 @@ export default function (S) {
         pill(ctx, Wd * 0.5, Hd * 0.185, Wd * 0.52, Hd * 0.062, { fill: 'rgba(40,22,10,0.86)', stroke: 'rgba(255,200,120,0.9)' });
         txt(ctx, 'ALPHAGO', Wd * 0.5, Hd * 0.185, Wd * 0.042, { color: '#ffd9a0', alpha: gq, tracking: 2 });
       }
-      label3d(ctx, pr(t, [R + 1.1, 2.0, -1.0]), 'LEE SEDOL', { size: Hd * 0.016, W: Wd, H: Hd, alpha: gq });
-      label3d(ctx, pr(t, [team[0].x, 2.0, -1.4]), 'HINTON', { size: Hd * 0.016, W: Wd, H: Hd, alpha: aq });
+      label3d(ctx, pr(t, [R + 1.05, 1.94, -1.0]), 'LEE SEDOL', { size: Hd * 0.016, W: Wd, H: Hd, alpha: gq });
+      label3d(ctx, pr(t, [team[0].x, 1.94, -1.4]), 'HINTON', { size: Hd * 0.016, W: Wd, H: Hd, alpha: aq });
       const sq = S.envelope(t, at('empat') - 0.2, at('empat') + 0.3, 0.4, 3.0);
       if (sq > 0.02) {
         pill(ctx, Wd * 0.5, Hd * 0.22, Wd * 0.34, Hd * 0.07, { fill: 'rgba(8,16,28,0.85)', stroke: 'rgba(255,210,63,0.9)', lw: 3 });

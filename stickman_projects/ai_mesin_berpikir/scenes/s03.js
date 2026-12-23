@@ -88,7 +88,8 @@ export default function (S) {
   /* kamera */
   cuts(cam, [
     { t: 0, target: [0.4, 1.2, -0.9], yaw: 0, pitch: 3, dist: 5.6, fov: 58 },
-    { t: at('ELIZA') + 0.2, cut: true, target: [1.45, 1.35, -1.85], yaw: -12, pitch: 2, dist: 3.2, fov: 54 },
+    { t: at('ELIZA') + 0.2, cut: true, target: [2.3, 1.5, 0.05], yaw: -24, pitch: 3, dist: 3.5, fov: 54 },
+    { t: at('ELIZA') + 3.4, cut: true, target: [1.45, 1.35, -1.85], yaw: -12, pitch: 2, dist: 3.2, fov: 54 },
     { t: at('banyak') + 0.2, cut: true, target: [-0.6, 1.2, 0.0], yaw: 8, pitch: 3, dist: 5.0, fov: 58 },
     { t: at('kaget') + 0.3, cut: true, target: [1.7, 1.3, 0.1], yaw: -18, pitch: 3, dist: 4.0, fov: 56 },
     { t: at('dana') + 0.2, cut: true, target: [-0.35, 1.55, -1.9], yaw: 2, pitch: 4, dist: 4.6, fov: 58 },
@@ -117,7 +118,7 @@ export default function (S) {
       const gB = S.envelope(t, tHem - 0.2, tHem + 1.9, 0.28, 0.4);
       if (gB > 0.02) drawBattery(ctx, Wd * 0.78, Hd * 0.30, Hd * 0.11, gB);
       const pr = projector(S);
-      label3d(ctx, pr(t, [2.35, 2.02, 0.1]), 'WEIZENBAUM', { size: Hd * 0.016, W: Wd, H: Hd, alpha: 1 });
+      label3d(ctx, pr(t, [2.35, 1.96, 0.06]), 'WEIZENBAUM', { size: Hd * 0.016, W: Wd, H: Hd, alpha: 1 });
       // tahun + label musim dingin
       const y = Hd * 0.115;
       pill(ctx, Wd * 0.22, y, Wd * 0.26, Hd * 0.058, { fill: 'rgba(16,26,18,0.55)', stroke: 'rgba(180,240,200,0.4)' });

@@ -103,7 +103,7 @@ export default function (S) {
       const y = Hd * 0.115;
       pill(ctx, Wd * 0.22, y, Wd * 0.24, Hd * 0.058, { fill: 'rgba(8,16,28,0.6)', stroke: 'rgba(180,220,255,0.4)' });
       txt(ctx, '1997', Wd * 0.22, y, Wd * 0.04, { color: '#dceeff', tracking: 3 });
-      label3d(ctx, pr(t, [-1.15, 2.02, -0.5]), 'KASPAROV', { size: Hd * 0.016, W: Wd, H: Hd });
+      label3d(ctx, pr(t, [-1.15, 1.95, -0.5]), 'KASPAROV', { size: Hd * 0.016, W: Wd, H: Hd });
       // tanda tanya di atas Deep Blue saat "belum belajar apa-apa"
       const q = S.prog(t, at('belajar') - 0.2, at('belajar') + 0.7, 'outCubic');
       if (q > 0.02) {
