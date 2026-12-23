@@ -1,0 +1,1969 @@
+[
+ {
+  "i": 0,
+  "text": "Gue",
+  "scene": "s00",
+  "start": 0.28,
+  "end": 0.591
+ },
+ {
+  "i": 1,
+  "text": "Leo.",
+  "scene": "s00",
+  "start": 0.591,
+  "end": 1.337
+ },
+ {
+  "i": 2,
+  "text": "Sekarang",
+  "scene": "s00",
+  "start": 1.337,
+  "end": 2.269
+ },
+ {
+  "i": 3,
+  "text": "TV",
+  "scene": "s00",
+  "start": 2.269,
+  "end": 2.58
+ },
+ {
+  "i": 4,
+  "text": "bisa",
+  "scene": "s00",
+  "start": 2.58,
+  "end": 2.924
+ },
+ {
+  "i": 5,
+  "text": "tipis",
+  "scene": "s00",
+  "start": 2.924,
+  "end": 3.268
+ },
+ {
+  "i": 6,
+  "text": "dan",
+  "scene": "s00",
+  "start": 3.268,
+  "end": 3.44
+ },
+ {
+  "i": 7,
+  "text": "bisa",
+  "scene": "s00",
+  "start": 3.44,
+  "end": 3.86
+ },
+ {
+  "i": 8,
+  "text": "streaming.",
+  "scene": "s00",
+  "start": 3.86,
+  "end": 4.886
+ },
+ {
+  "i": 9,
+  "text": "Tapi",
+  "scene": "s00",
+  "start": 4.886,
+  "end": 5.49
+ },
+ {
+  "i": 10,
+  "text": "perjalanannya",
+  "scene": "s00",
+  "start": 5.49,
+  "end": 6.554
+ },
+ {
+  "i": 11,
+  "text": "nggak",
+  "scene": "s00",
+  "start": 6.554,
+  "end": 6.767
+ },
+ {
+  "i": 12,
+  "text": "dimulai",
+  "scene": "s00",
+  "start": 6.767,
+  "end": 7.405
+ },
+ {
+  "i": 13,
+  "text": "dari",
+  "scene": "s00",
+  "start": 7.405,
+  "end": 7.831
+ },
+ {
+  "i": 14,
+  "text": "layar",
+  "scene": "s00",
+  "start": 7.831,
+  "end": 8.256
+ },
+ {
+  "i": 15,
+  "text": "datar.",
+  "scene": "s00",
+  "start": 8.256,
+  "end": 8.98
+ },
+ {
+  "i": 16,
+  "text": "Ceritanya",
+  "scene": "s00",
+  "start": 8.98,
+  "end": 9.89
+ },
+ {
+  "i": 17,
+  "text": "dimulai",
+  "scene": "s00",
+  "start": 9.89,
+  "end": 10.568
+ },
+ {
+  "i": 18,
+  "text": "dari",
+  "scene": "s00",
+  "start": 10.568,
+  "end": 11.02
+ },
+ {
+  "i": 19,
+  "text": "satu",
+  "scene": "s00",
+  "start": 11.02,
+  "end": 11.349
+ },
+ {
+  "i": 20,
+  "text": "cakram",
+  "scene": "s00",
+  "start": 11.349,
+  "end": 11.677
+ },
+ {
+  "i": 21,
+  "text": "berlubang.",
+  "scene": "s00",
+  "start": 11.677,
+  "end": 12.17
+ },
+ {
+  "i": 22,
+  "text": "Tahun",
+  "scene": "s01",
+  "start": 13.06,
+  "end": 13.511
+ },
+ {
+  "i": 23,
+  "text": "1884,",
+  "scene": "s01",
+  "start": 13.511,
+  "end": 14.301
+ },
+ {
+  "i": 24,
+  "text": "Paul",
+  "scene": "s01",
+  "start": 14.301,
+  "end": 14.526
+ },
+ {
+  "i": 25,
+  "text": "Nipkow",
+  "scene": "s01",
+  "start": 14.526,
+  "end": 14.978
+ },
+ {
+  "i": 26,
+  "text": "mematenkan",
+  "scene": "s01",
+  "start": 14.978,
+  "end": 15.88
+ },
+ {
+  "i": 27,
+  "text": "konsep",
+  "scene": "s01",
+  "start": 15.88,
+  "end": 16.245
+ },
+ {
+  "i": 28,
+  "text": "cakram",
+  "scene": "s01",
+  "start": 16.245,
+  "end": 16.61
+ },
+ {
+  "i": 29,
+  "text": "pemindai",
+  "scene": "s01",
+  "start": 16.61,
+  "end": 17.158
+ },
+ {
+  "i": 30,
+  "text": "di",
+  "scene": "s01",
+  "start": 17.158,
+  "end": 17.34
+ },
+ {
+  "i": 31,
+  "text": "Jerman.",
+  "scene": "s01",
+  "start": 17.34,
+  "end": 18.028
+ },
+ {
+  "i": 32,
+  "text": "Saat",
+  "scene": "s01",
+  "start": 18.028,
+  "end": 18.23
+ },
+ {
+  "i": 33,
+  "text": "cakram",
+  "scene": "s01",
+  "start": 18.23,
+  "end": 18.634
+ },
+ {
+  "i": 34,
+  "text": "berputar,",
+  "scene": "s01",
+  "start": 18.634,
+  "end": 19.342
+ },
+ {
+  "i": 35,
+  "text": "lubang-lubangnya",
+  "scene": "s01",
+  "start": 19.342,
+  "end": 20.353
+ },
+ {
+  "i": 36,
+  "text": "membaca",
+  "scene": "s01",
+  "start": 20.353,
+  "end": 20.96
+ },
+ {
+  "i": 37,
+  "text": "gambar",
+  "scene": "s01",
+  "start": 20.96,
+  "end": 21.405
+ },
+ {
+  "i": 38,
+  "text": "baris",
+  "scene": "s01",
+  "start": 21.405,
+  "end": 21.851
+ },
+ {
+  "i": 39,
+  "text": "demi",
+  "scene": "s01",
+  "start": 21.851,
+  "end": 22.296
+ },
+ {
+  "i": 40,
+  "text": "baris.",
+  "scene": "s01",
+  "start": 22.296,
+  "end": 23.054
+ },
+ {
+  "i": 41,
+  "text": "Ide",
+  "scene": "s01",
+  "start": 23.054,
+  "end": 23.499
+ },
+ {
+  "i": 42,
+  "text": "ini",
+  "scene": "s01",
+  "start": 23.499,
+  "end": 23.945
+ },
+ {
+  "i": 43,
+  "text": "jadi",
+  "scene": "s01",
+  "start": 23.945,
+  "end": 24.39
+ },
+ {
+  "i": 44,
+  "text": "dasar",
+  "scene": "s01",
+  "start": 24.39,
+  "end": 24.829
+ },
+ {
+  "i": 45,
+  "text": "pemindaian",
+  "scene": "s01",
+  "start": 24.829,
+  "end": 25.487
+ },
+ {
+  "i": 46,
+  "text": "televisi",
+  "scene": "s01",
+  "start": 25.487,
+  "end": 26.364
+ },
+ {
+  "i": 47,
+  "text": "mekanik,",
+  "scene": "s01",
+  "start": 26.364,
+  "end": 27.131
+ },
+ {
+  "i": 48,
+  "text": "tapi",
+  "scene": "s01",
+  "start": 27.131,
+  "end": 27.57
+ },
+ {
+  "i": 49,
+  "text": "Nipkow",
+  "scene": "s01",
+  "start": 27.57,
+  "end": 27.915
+ },
+ {
+  "i": 50,
+  "text": "sendiri",
+  "scene": "s01",
+  "start": 27.915,
+  "end": 28.432
+ },
+ {
+  "i": 51,
+  "text": "belum",
+  "scene": "s01",
+  "start": 28.432,
+  "end": 28.778
+ },
+ {
+  "i": 52,
+  "text": "membuat",
+  "scene": "s01",
+  "start": 28.778,
+  "end": 29.123
+ },
+ {
+  "i": 53,
+  "text": "TV",
+  "scene": "s01",
+  "start": 29.123,
+  "end": 29.295
+ },
+ {
+  "i": 54,
+  "text": "yang",
+  "scene": "s01",
+  "start": 29.295,
+  "end": 29.468
+ },
+ {
+  "i": 55,
+  "text": "bisa",
+  "scene": "s01",
+  "start": 29.468,
+  "end": 29.812
+ },
+ {
+  "i": 56,
+  "text": "bekerja.",
+  "scene": "s01",
+  "start": 29.812,
+  "end": 30.33
+ },
+ {
+  "i": 57,
+  "text": "Baru",
+  "scene": "s02",
+  "start": 31.21,
+  "end": 31.631
+ },
+ {
+  "i": 58,
+  "text": "tahun",
+  "scene": "s02",
+  "start": 31.631,
+  "end": 32.051
+ },
+ {
+  "i": 59,
+  "text": "1926,",
+  "scene": "s02",
+  "start": 32.051,
+  "end": 32.787
+ },
+ {
+  "i": 60,
+  "text": "John",
+  "scene": "s02",
+  "start": 32.787,
+  "end": 32.997
+ },
+ {
+  "i": 61,
+  "text": "Logie",
+  "scene": "s02",
+  "start": 32.997,
+  "end": 33.418
+ },
+ {
+  "i": 62,
+  "text": "Baird",
+  "scene": "s02",
+  "start": 33.418,
+  "end": 33.628
+ },
+ {
+  "i": 63,
+  "text": "mendemonstrasikan",
+  "scene": "s02",
+  "start": 33.628,
+  "end": 34.889
+ },
+ {
+  "i": 64,
+  "text": "gambar",
+  "scene": "s02",
+  "start": 34.889,
+  "end": 35.31
+ },
+ {
+  "i": 65,
+  "text": "wajah",
+  "scene": "s02",
+  "start": 35.31,
+  "end": 35.778
+ },
+ {
+  "i": 66,
+  "text": "bergerak",
+  "scene": "s02",
+  "start": 35.778,
+  "end": 36.48
+ },
+ {
+  "i": 67,
+  "text": "lewat",
+  "scene": "s02",
+  "start": 36.48,
+  "end": 36.947
+ },
+ {
+  "i": 68,
+  "text": "sistem",
+  "scene": "s02",
+  "start": 36.947,
+  "end": 37.415
+ },
+ {
+  "i": 69,
+  "text": "mekaniknya.",
+  "scene": "s02",
+  "start": 37.415,
+  "end": 38.678
+ },
+ {
+  "i": 70,
+  "text": "Hasilnya",
+  "scene": "s02",
+  "start": 38.678,
+  "end": 39.38
+ },
+ {
+  "i": 71,
+  "text": "masih",
+  "scene": "s02",
+  "start": 39.38,
+  "end": 39.67
+ },
+ {
+  "i": 72,
+  "text": "kasar",
+  "scene": "s02",
+  "start": 39.67,
+  "end": 40.171
+ },
+ {
+  "i": 73,
+  "text": "dan",
+  "scene": "s02",
+  "start": 40.171,
+  "end": 40.421
+ },
+ {
+  "i": 74,
+  "text": "berkedip,",
+  "scene": "s02",
+  "start": 40.421,
+  "end": 41.298
+ },
+ {
+  "i": 75,
+  "text": "tapi",
+  "scene": "s02",
+  "start": 41.298,
+  "end": 41.799
+ },
+ {
+  "i": 76,
+  "text": "ini",
+  "scene": "s02",
+  "start": 41.799,
+  "end": 42.3
+ },
+ {
+  "i": 77,
+  "text": "menunjukkan",
+  "scene": "s02",
+  "start": 42.3,
+  "end": 43.276
+ },
+ {
+  "i": 78,
+  "text": "TV",
+  "scene": "s02",
+  "start": 43.276,
+  "end": 43.52
+ },
+ {
+  "i": 79,
+  "text": "bisa",
+  "scene": "s02",
+  "start": 43.52,
+  "end": 43.901
+ },
+ {
+  "i": 80,
+  "text": "menampilkan",
+  "scene": "s02",
+  "start": 43.901,
+  "end": 44.663
+ },
+ {
+  "i": 81,
+  "text": "gambar",
+  "scene": "s02",
+  "start": 44.663,
+  "end": 45.043
+ },
+ {
+  "i": 82,
+  "text": "bergerak,",
+  "scene": "s02",
+  "start": 45.043,
+  "end": 45.71
+ },
+ {
+  "i": 83,
+  "text": "bukan",
+  "scene": "s02",
+  "start": 45.71,
+  "end": 45.95
+ },
+ {
+  "i": 84,
+  "text": "cuma",
+  "scene": "s02",
+  "start": 45.95,
+  "end": 46.427
+ },
+ {
+  "i": 85,
+  "text": "konsep",
+  "scene": "s02",
+  "start": 46.427,
+  "end": 46.904
+ },
+ {
+  "i": 86,
+  "text": "di",
+  "scene": "s02",
+  "start": 46.904,
+  "end": 47.143
+ },
+ {
+  "i": 87,
+  "text": "kertas.",
+  "scene": "s02",
+  "start": 47.143,
+  "end": 47.62
+ },
+ {
+  "i": 88,
+  "text": "Sistem",
+  "scene": "s03",
+  "start": 48.43,
+  "end": 48.79
+ },
+ {
+  "i": 89,
+  "text": "mekanik",
+  "scene": "s03",
+  "start": 48.79,
+  "end": 49.33
+ },
+ {
+  "i": 90,
+  "text": "punya",
+  "scene": "s03",
+  "start": 49.33,
+  "end": 49.941
+ },
+ {
+  "i": 91,
+  "text": "batas.",
+  "scene": "s03",
+  "start": 49.941,
+  "end": 50.98
+ },
+ {
+  "i": 92,
+  "text": "Karena",
+  "scene": "s03",
+  "start": 50.98,
+  "end": 51.604
+ },
+ {
+  "i": 93,
+  "text": "itu,",
+  "scene": "s03",
+  "start": 51.604,
+  "end": 52.125
+ },
+ {
+  "i": 94,
+  "text": "Philo",
+  "scene": "s03",
+  "start": 52.125,
+  "end": 52.541
+ },
+ {
+  "i": 95,
+  "text": "Farnsworth",
+  "scene": "s03",
+  "start": 52.541,
+  "end": 52.957
+ },
+ {
+  "i": 96,
+  "text": "mengembangkan",
+  "scene": "s03",
+  "start": 52.957,
+  "end": 53.79
+ },
+ {
+  "i": 97,
+  "text": "kamera",
+  "scene": "s03",
+  "start": 53.79,
+  "end": 54.621
+ },
+ {
+  "i": 98,
+  "text": "elektronik",
+  "scene": "s03",
+  "start": 54.621,
+  "end": 55.73
+ },
+ {
+  "i": 99,
+  "text": "image",
+  "scene": "s03",
+  "start": 55.73,
+  "end": 56.308
+ },
+ {
+  "i": 100,
+  "text": "dissector,",
+  "scene": "s03",
+  "start": 56.308,
+  "end": 56.982
+ },
+ {
+  "i": 101,
+  "text": "dan",
+  "scene": "s03",
+  "start": 56.982,
+  "end": 57.174
+ },
+ {
+  "i": 102,
+  "text": "pada",
+  "scene": "s03",
+  "start": 57.174,
+  "end": 57.559
+ },
+ {
+  "i": 103,
+  "text": "1927",
+  "scene": "s03",
+  "start": 57.559,
+  "end": 58.137
+ },
+ {
+  "i": 104,
+  "text": "gambar",
+  "scene": "s03",
+  "start": 58.137,
+  "end": 58.522
+ },
+ {
+  "i": 105,
+  "text": "elektronik",
+  "scene": "s03",
+  "start": 58.522,
+  "end": 59.292
+ },
+ {
+  "i": 106,
+  "text": "pertamanya",
+  "scene": "s03",
+  "start": 59.292,
+  "end": 60.062
+ },
+ {
+  "i": 107,
+  "text": "berhasil",
+  "scene": "s03",
+  "start": 60.062,
+  "end": 60.64
+ },
+ {
+  "i": 108,
+  "text": "dikirim",
+  "scene": "s03",
+  "start": 60.64,
+  "end": 61.218
+ },
+ {
+  "i": 109,
+  "text": "berupa",
+  "scene": "s03",
+  "start": 61.218,
+  "end": 61.795
+ },
+ {
+  "i": 110,
+  "text": "garis",
+  "scene": "s03",
+  "start": 61.795,
+  "end": 62.18
+ },
+ {
+  "i": 111,
+  "text": "sederhana.",
+  "scene": "s03",
+  "start": 62.18,
+  "end": 63.22
+ },
+ {
+  "i": 112,
+  "text": "Sementara",
+  "scene": "s03",
+  "start": 63.22,
+  "end": 64.06
+ },
+ {
+  "i": 113,
+  "text": "itu,",
+  "scene": "s03",
+  "start": 64.06,
+  "end": 64.53
+ },
+ {
+  "i": 114,
+  "text": "Vladimir",
+  "scene": "s03",
+  "start": 64.53,
+  "end": 65.118
+ },
+ {
+  "i": 115,
+  "text": "Zworykin",
+  "scene": "s03",
+  "start": 65.118,
+  "end": 65.52
+ },
+ {
+  "i": 116,
+  "text": "mengembangkan",
+  "scene": "s03",
+  "start": 65.52,
+  "end": 66.321
+ },
+ {
+  "i": 117,
+  "text": "tabung",
+  "scene": "s03",
+  "start": 66.321,
+  "end": 66.726
+ },
+ {
+  "i": 118,
+  "text": "kamera",
+  "scene": "s03",
+  "start": 66.726,
+  "end": 67.334
+ },
+ {
+  "i": 119,
+  "text": "dan",
+  "scene": "s03",
+  "start": 67.334,
+  "end": 67.537
+ },
+ {
+  "i": 120,
+  "text": "penerima",
+  "scene": "s03",
+  "start": 67.537,
+  "end": 68.347
+ },
+ {
+  "i": 121,
+  "text": "yang",
+  "scene": "s03",
+  "start": 68.347,
+  "end": 68.55
+ },
+ {
+  "i": 122,
+  "text": "jadi",
+  "scene": "s03",
+  "start": 68.55,
+  "end": 68.978
+ },
+ {
+  "i": 123,
+  "text": "bagian",
+  "scene": "s03",
+  "start": 68.978,
+  "end": 69.407
+ },
+ {
+  "i": 124,
+  "text": "penting",
+  "scene": "s03",
+  "start": 69.407,
+  "end": 69.835
+ },
+ {
+  "i": 125,
+  "text": "sistem",
+  "scene": "s03",
+  "start": 69.835,
+  "end": 70.263
+ },
+ {
+  "i": 126,
+  "text": "televisi",
+  "scene": "s03",
+  "start": 70.263,
+  "end": 71.12
+ },
+ {
+  "i": 127,
+  "text": "elektronik.",
+  "scene": "s03",
+  "start": 71.12,
+  "end": 71.38
+ },
+ {
+  "i": 128,
+  "text": "Tahun",
+  "scene": "s04",
+  "start": 72.28,
+  "end": 72.695
+ },
+ {
+  "i": 129,
+  "text": "1936,",
+  "scene": "s04",
+  "start": 72.695,
+  "end": 73.421
+ },
+ {
+  "i": 130,
+  "text": "BBC",
+  "scene": "s04",
+  "start": 73.421,
+  "end": 73.628
+ },
+ {
+  "i": 131,
+  "text": "memulai",
+  "scene": "s04",
+  "start": 73.628,
+  "end": 74.25
+ },
+ {
+  "i": 132,
+  "text": "layanan",
+  "scene": "s04",
+  "start": 74.25,
+  "end": 74.824
+ },
+ {
+  "i": 133,
+  "text": "televisi",
+  "scene": "s04",
+  "start": 74.824,
+  "end": 75.59
+ },
+ {
+  "i": 134,
+  "text": "reguler",
+  "scene": "s04",
+  "start": 75.59,
+  "end": 76.164
+ },
+ {
+  "i": 135,
+  "text": "yang",
+  "scene": "s04",
+  "start": 76.164,
+  "end": 76.356
+ },
+ {
+  "i": 136,
+  "text": "mereka",
+  "scene": "s04",
+  "start": 76.356,
+  "end": 76.93
+ },
+ {
+  "i": 137,
+  "text": "sebut",
+  "scene": "s04",
+  "start": 76.93,
+  "end": 77.329
+ },
+ {
+  "i": 138,
+  "text": "layanan",
+  "scene": "s04",
+  "start": 77.329,
+  "end": 77.927
+ },
+ {
+  "i": 139,
+  "text": "resolusi",
+  "scene": "s04",
+  "start": 77.927,
+  "end": 78.725
+ },
+ {
+  "i": 140,
+  "text": "tinggi",
+  "scene": "s04",
+  "start": 78.725,
+  "end": 79.124
+ },
+ {
+  "i": 141,
+  "text": "pertama",
+  "scene": "s04",
+  "start": 79.124,
+  "end": 79.723
+ },
+ {
+  "i": 142,
+  "text": "di",
+  "scene": "s04",
+  "start": 79.723,
+  "end": 79.922
+ },
+ {
+  "i": 143,
+  "text": "dunia",
+  "scene": "s04",
+  "start": 79.922,
+  "end": 80.321
+ },
+ {
+  "i": 144,
+  "text": "dari",
+  "scene": "s04",
+  "start": 80.321,
+  "end": 80.72
+ },
+ {
+  "i": 145,
+  "text": "Alexandra",
+  "scene": "s04",
+  "start": 80.72,
+  "end": 81.62
+ },
+ {
+  "i": 146,
+  "text": "Palace.",
+  "scene": "s04",
+  "start": 81.62,
+  "end": 82.61
+ },
+ {
+  "i": 147,
+  "text": "Sistem",
+  "scene": "s04",
+  "start": 82.61,
+  "end": 82.98
+ },
+ {
+  "i": 148,
+  "text": "elektronik",
+  "scene": "s04",
+  "start": 82.98,
+  "end": 83.96
+ },
+ {
+  "i": 149,
+  "text": "Marconi-EMI",
+  "scene": "s04",
+  "start": 83.96,
+  "end": 84.777
+ },
+ {
+  "i": 150,
+  "text": "kemudian",
+  "scene": "s04",
+  "start": 84.777,
+  "end": 85.39
+ },
+ {
+  "i": 151,
+  "text": "menggantikan",
+  "scene": "s04",
+  "start": 85.39,
+  "end": 86.221
+ },
+ {
+  "i": 152,
+  "text": "sistem",
+  "scene": "s04",
+  "start": 86.221,
+  "end": 86.637
+ },
+ {
+  "i": 153,
+  "text": "mekanik",
+  "scene": "s04",
+  "start": 86.637,
+  "end": 87.26
+ },
+ {
+  "i": 154,
+  "text": "Baird,",
+  "scene": "s04",
+  "start": 87.26,
+  "end": 87.626
+ },
+ {
+  "i": 155,
+  "text": "dan",
+  "scene": "s04",
+  "start": 87.626,
+  "end": 87.87
+ },
+ {
+  "i": 156,
+  "text": "televisi",
+  "scene": "s04",
+  "start": 87.87,
+  "end": 88.727
+ },
+ {
+  "i": 157,
+  "text": "mulai",
+  "scene": "s04",
+  "start": 88.727,
+  "end": 89.156
+ },
+ {
+  "i": 158,
+  "text": "punya",
+  "scene": "s04",
+  "start": 89.156,
+  "end": 89.584
+ },
+ {
+  "i": 159,
+  "text": "studio,",
+  "scene": "s04",
+  "start": 89.584,
+  "end": 90.12
+ },
+ {
+  "i": 160,
+  "text": "kamera,",
+  "scene": "s04",
+  "start": 90.12,
+  "end": 90.83
+ },
+ {
+  "i": 161,
+  "text": "serta",
+  "scene": "s04",
+  "start": 90.83,
+  "end": 91.1
+ },
+ {
+  "i": 162,
+  "text": "siaran",
+  "scene": "s04",
+  "start": 91.1,
+  "end": 91.564
+ },
+ {
+  "i": 163,
+  "text": "terjadwal.",
+  "scene": "s04",
+  "start": 91.564,
+  "end": 92.26
+ },
+ {
+  "i": 164,
+  "text": "Warna",
+  "scene": "s05",
+  "start": 93.36,
+  "end": 93.759
+ },
+ {
+  "i": 165,
+  "text": "juga",
+  "scene": "s05",
+  "start": 93.759,
+  "end": 94.157
+ },
+ {
+  "i": 166,
+  "text": "bukan",
+  "scene": "s05",
+  "start": 94.157,
+  "end": 94.556
+ },
+ {
+  "i": 167,
+  "text": "hasil",
+  "scene": "s05",
+  "start": 94.556,
+  "end": 94.954
+ },
+ {
+  "i": 168,
+  "text": "satu",
+  "scene": "s05",
+  "start": 94.954,
+  "end": 95.353
+ },
+ {
+  "i": 169,
+  "text": "penemu.",
+  "scene": "s05",
+  "start": 95.353,
+  "end": 96.23
+ },
+ {
+  "i": 170,
+  "text": "Setelah",
+  "scene": "s05",
+  "start": 96.23,
+  "end": 96.875
+ },
+ {
+  "i": 171,
+  "text": "berbagai",
+  "scene": "s05",
+  "start": 96.875,
+  "end": 97.52
+ },
+ {
+  "i": 172,
+  "text": "percobaan,",
+  "scene": "s05",
+  "start": 97.52,
+  "end": 98.273
+ },
+ {
+  "i": 173,
+  "text": "standar",
+  "scene": "s05",
+  "start": 98.273,
+  "end": 98.703
+ },
+ {
+  "i": 174,
+  "text": "NTSC",
+  "scene": "s05",
+  "start": 98.703,
+  "end": 98.918
+ },
+ {
+  "i": 175,
+  "text": "color",
+  "scene": "s05",
+  "start": 98.918,
+  "end": 99.348
+ },
+ {
+  "i": 176,
+  "text": "disetujui",
+  "scene": "s05",
+  "start": 99.348,
+  "end": 100.208
+ },
+ {
+  "i": 177,
+  "text": "pada",
+  "scene": "s05",
+  "start": 100.208,
+  "end": 100.638
+ },
+ {
+  "i": 178,
+  "text": "1953",
+  "scene": "s05",
+  "start": 100.638,
+  "end": 101.283
+ },
+ {
+  "i": 179,
+  "text": "dan",
+  "scene": "s05",
+  "start": 101.283,
+  "end": 101.498
+ },
+ {
+  "i": 180,
+  "text": "bisa",
+  "scene": "s05",
+  "start": 101.498,
+  "end": 101.928
+ },
+ {
+  "i": 181,
+  "text": "kompatibel",
+  "scene": "s05",
+  "start": 101.928,
+  "end": 102.788
+ },
+ {
+  "i": 182,
+  "text": "dengan",
+  "scene": "s05",
+  "start": 102.788,
+  "end": 103.218
+ },
+ {
+  "i": 183,
+  "text": "TV",
+  "scene": "s05",
+  "start": 103.218,
+  "end": 103.433
+ },
+ {
+  "i": 184,
+  "text": "hitam-putih.",
+  "scene": "s05",
+  "start": 103.433,
+  "end": 104.595
+ },
+ {
+  "i": 185,
+  "text": "Peran",
+  "scene": "s05",
+  "start": 104.595,
+  "end": 105.025
+ },
+ {
+  "i": 186,
+  "text": "insinyur",
+  "scene": "s05",
+  "start": 105.025,
+  "end": 105.67
+ },
+ {
+  "i": 187,
+  "text": "RCA",
+  "scene": "s05",
+  "start": 105.67,
+  "end": 105.885
+ },
+ {
+  "i": 188,
+  "text": "dan",
+  "scene": "s05",
+  "start": 105.885,
+  "end": 106.1
+ },
+ {
+  "i": 189,
+  "text": "industri",
+  "scene": "s05",
+  "start": 106.1,
+  "end": 106.745
+ },
+ {
+  "i": 190,
+  "text": "lain",
+  "scene": "s05",
+  "start": 106.745,
+  "end": 106.96
+ },
+ {
+  "i": 191,
+  "text": "penting",
+  "scene": "s05",
+  "start": 106.96,
+  "end": 107.39
+ },
+ {
+  "i": 192,
+  "text": "dalam",
+  "scene": "s05",
+  "start": 107.39,
+  "end": 107.82
+ },
+ {
+  "i": 193,
+  "text": "menggabungkan",
+  "scene": "s05",
+  "start": 107.82,
+  "end": 108.632
+ },
+ {
+  "i": 194,
+  "text": "gambar",
+  "scene": "s05",
+  "start": 108.632,
+  "end": 109.038
+ },
+ {
+  "i": 195,
+  "text": "warna",
+  "scene": "s05",
+  "start": 109.038,
+  "end": 109.444
+ },
+ {
+  "i": 196,
+  "text": "dengan",
+  "scene": "s05",
+  "start": 109.444,
+  "end": 109.85
+ },
+ {
+  "i": 197,
+  "text": "sistem",
+  "scene": "s05",
+  "start": 109.85,
+  "end": 110.259
+ },
+ {
+  "i": 198,
+  "text": "yang",
+  "scene": "s05",
+  "start": 110.259,
+  "end": 110.463
+ },
+ {
+  "i": 199,
+  "text": "sudah",
+  "scene": "s05",
+  "start": 110.463,
+  "end": 110.871
+ },
+ {
+  "i": 200,
+  "text": "ada.",
+  "scene": "s05",
+  "start": 110.871,
+  "end": 111.28
+ },
+ {
+  "i": 201,
+  "text": "Setelah",
+  "scene": "s06",
+  "start": 112.13,
+  "end": 112.75
+ },
+ {
+  "i": 202,
+  "text": "itu,",
+  "scene": "s06",
+  "start": 112.75,
+  "end": 113.32
+ },
+ {
+  "i": 203,
+  "text": "TV",
+  "scene": "s06",
+  "start": 113.32,
+  "end": 113.54
+ },
+ {
+  "i": 204,
+  "text": "tabung",
+  "scene": "s06",
+  "start": 113.54,
+  "end": 113.98
+ },
+ {
+  "i": 205,
+  "text": "besar",
+  "scene": "s06",
+  "start": 113.98,
+  "end": 114.42
+ },
+ {
+  "i": 206,
+  "text": "perlahan",
+  "scene": "s06",
+  "start": 114.42,
+  "end": 115.084
+ },
+ {
+  "i": 207,
+  "text": "digantikan",
+  "scene": "s06",
+  "start": 115.084,
+  "end": 115.97
+ },
+ {
+  "i": 208,
+  "text": "layar",
+  "scene": "s06",
+  "start": 115.97,
+  "end": 116.412
+ },
+ {
+  "i": 209,
+  "text": "datar",
+  "scene": "s06",
+  "start": 116.412,
+  "end": 116.855
+ },
+ {
+  "i": 210,
+  "text": "LCD",
+  "scene": "s06",
+  "start": 116.855,
+  "end": 117.076
+ },
+ {
+  "i": 211,
+  "text": "dan",
+  "scene": "s06",
+  "start": 117.076,
+  "end": 117.298
+ },
+ {
+  "i": 212,
+  "text": "LED.",
+  "scene": "s06",
+  "start": 117.298,
+  "end": 117.829
+ },
+ {
+  "i": 213,
+  "text": "Lalu",
+  "scene": "s06",
+  "start": 117.829,
+  "end": 118.272
+ },
+ {
+  "i": 214,
+  "text": "muncul",
+  "scene": "s06",
+  "start": 118.272,
+  "end": 118.715
+ },
+ {
+  "i": 215,
+  "text": "smart",
+  "scene": "s06",
+  "start": 118.715,
+  "end": 118.936
+ },
+ {
+  "i": 216,
+  "text": "TV",
+  "scene": "s06",
+  "start": 118.936,
+  "end": 119.157
+ },
+ {
+  "i": 217,
+  "text": "dengan",
+  "scene": "s06",
+  "start": 119.157,
+  "end": 119.6
+ },
+ {
+  "i": 218,
+  "text": "aplikasi,",
+  "scene": "s06",
+  "start": 119.6,
+  "end": 120.686
+ },
+ {
+  "i": 219,
+  "text": "streaming,",
+  "scene": "s06",
+  "start": 120.686,
+  "end": 121.289
+ },
+ {
+  "i": 220,
+  "text": "dan",
+  "scene": "s06",
+  "start": 121.289,
+  "end": 121.53
+ },
+ {
+  "i": 221,
+  "text": "internet.",
+  "scene": "s06",
+  "start": 121.53,
+  "end": 122.4
+ },
+ {
+  "i": 222,
+  "text": "Bentuknya",
+  "scene": "s06",
+  "start": 122.4,
+  "end": 123.226
+ },
+ {
+  "i": 223,
+  "text": "berubah",
+  "scene": "s06",
+  "start": 123.226,
+  "end": 124.051
+ },
+ {
+  "i": 224,
+  "text": "total,",
+  "scene": "s06",
+  "start": 124.051,
+  "end": 124.74
+ },
+ {
+  "i": 225,
+  "text": "tapi",
+  "scene": "s06",
+  "start": 124.74,
+  "end": 125.29
+ },
+ {
+  "i": 226,
+  "text": "intinya",
+  "scene": "s06",
+  "start": 125.29,
+  "end": 126.079
+ },
+ {
+  "i": 227,
+  "text": "tetap",
+  "scene": "s06",
+  "start": 126.079,
+  "end": 126.604
+ },
+ {
+  "i": 228,
+  "text": "sama:",
+  "scene": "s06",
+  "start": 126.604,
+  "end": 127.261
+ },
+ {
+  "i": 229,
+  "text": "kamera",
+  "scene": "s06",
+  "start": 127.261,
+  "end": 128.05
+ },
+ {
+  "i": 230,
+  "text": "atau",
+  "scene": "s06",
+  "start": 128.05,
+  "end": 128.705
+ },
+ {
+  "i": 231,
+  "text": "sumber",
+  "scene": "s06",
+  "start": 128.705,
+  "end": 129.36
+ },
+ {
+  "i": 232,
+  "text": "gambar,",
+  "scene": "s06",
+  "start": 129.36,
+  "end": 130.2
+ },
+ {
+  "i": 233,
+  "text": "sinyal,",
+  "scene": "s06",
+  "start": 130.2,
+  "end": 130.95
+ },
+ {
+  "i": 234,
+  "text": "layar,",
+  "scene": "s06",
+  "start": 130.95,
+  "end": 131.281
+ },
+ {
+  "i": 235,
+  "text": "dan",
+  "scene": "s06",
+  "start": 131.281,
+  "end": 131.417
+ },
+ {
+  "i": 236,
+  "text": "program.",
+  "scene": "s06",
+  "start": 131.417,
+  "end": 131.69
+ },
+ {
+  "i": 237,
+  "text": "Jadi",
+  "scene": "s07",
+  "start": 132.47,
+  "end": 133.01
+ },
+ {
+  "i": 238,
+  "text": "TV",
+  "scene": "s07",
+  "start": 133.01,
+  "end": 133.28
+ },
+ {
+  "i": 239,
+  "text": "bukan",
+  "scene": "s07",
+  "start": 133.28,
+  "end": 133.68
+ },
+ {
+  "i": 240,
+  "text": "karya",
+  "scene": "s07",
+  "start": 133.68,
+  "end": 134.08
+ },
+ {
+  "i": 241,
+  "text": "satu",
+  "scene": "s07",
+  "start": 134.08,
+  "end": 134.48
+ },
+ {
+  "i": 242,
+  "text": "orang.",
+  "scene": "s07",
+  "start": 134.48,
+  "end": 135.16
+ },
+ {
+  "i": 243,
+  "text": "Ada",
+  "scene": "s07",
+  "start": 135.16,
+  "end": 135.43
+ },
+ {
+  "i": 244,
+  "text": "ide",
+  "scene": "s07",
+  "start": 135.43,
+  "end": 135.808
+ },
+ {
+  "i": 245,
+  "text": "Nipkow,",
+  "scene": "s07",
+  "start": 135.808,
+  "end": 136.28
+ },
+ {
+  "i": 246,
+  "text": "percobaan",
+  "scene": "s07",
+  "start": 136.28,
+  "end": 136.87
+ },
+ {
+  "i": 247,
+  "text": "Baird,",
+  "scene": "s07",
+  "start": 136.87,
+  "end": 137.235
+ },
+ {
+  "i": 248,
+  "text": "pengembangan",
+  "scene": "s07",
+  "start": 137.235,
+  "end": 138.21
+ },
+ {
+  "i": 249,
+  "text": "elektronik",
+  "scene": "s07",
+  "start": 138.21,
+  "end": 139.007
+ },
+ {
+  "i": 250,
+  "text": "Farnsworth",
+  "scene": "s07",
+  "start": 139.007,
+  "end": 139.406
+ },
+ {
+  "i": 251,
+  "text": "dan",
+  "scene": "s07",
+  "start": 139.406,
+  "end": 139.605
+ },
+ {
+  "i": 252,
+  "text": "Zworykin,",
+  "scene": "s07",
+  "start": 139.605,
+  "end": 140.104
+ },
+ {
+  "i": 253,
+  "text": "lalu",
+  "scene": "s07",
+  "start": 140.104,
+  "end": 140.503
+ },
+ {
+  "i": 254,
+  "text": "kerja",
+  "scene": "s07",
+  "start": 140.503,
+  "end": 140.901
+ },
+ {
+  "i": 255,
+  "text": "banyak",
+  "scene": "s07",
+  "start": 140.901,
+  "end": 141.3
+ },
+ {
+  "i": 256,
+  "text": "insinyur",
+  "scene": "s07",
+  "start": 141.3,
+  "end": 141.927
+ },
+ {
+  "i": 257,
+  "text": "penyiaran",
+  "scene": "s07",
+  "start": 141.927,
+  "end": 142.554
+ },
+ {
+  "i": 258,
+  "text": "dan",
+  "scene": "s07",
+  "start": 142.554,
+  "end": 142.763
+ },
+ {
+  "i": 259,
+  "text": "warna.",
+  "scene": "s07",
+  "start": 142.763,
+  "end": 143.474
+ },
+ {
+  "i": 260,
+  "text": "Dari",
+  "scene": "s07",
+  "start": 143.474,
+  "end": 143.892
+ },
+ {
+  "i": 261,
+  "text": "gambar",
+  "scene": "s07",
+  "start": 143.892,
+  "end": 144.32
+ },
+ {
+  "i": 262,
+  "text": "kasar",
+  "scene": "s07",
+  "start": 144.32,
+  "end": 144.62
+ },
+ {
+  "i": 263,
+  "text": "sampai",
+  "scene": "s07",
+  "start": 144.62,
+  "end": 145.039
+ },
+ {
+  "i": 264,
+  "text": "smart",
+  "scene": "s07",
+  "start": 145.039,
+  "end": 145.248
+ },
+ {
+  "i": 265,
+  "text": "TV,",
+  "scene": "s07",
+  "start": 145.248,
+  "end": 145.563
+ },
+ {
+  "i": 266,
+  "text": "semuanya",
+  "scene": "s07",
+  "start": 145.563,
+  "end": 146.191
+ },
+ {
+  "i": 267,
+  "text": "lahir",
+  "scene": "s07",
+  "start": 146.191,
+  "end": 146.61
+ },
+ {
+  "i": 268,
+  "text": "dari",
+  "scene": "s07",
+  "start": 146.61,
+  "end": 147.2
+ },
+ {
+  "i": 269,
+  "text": "percobaan",
+  "scene": "s07",
+  "start": 147.2,
+  "end": 147.847
+ },
+ {
+  "i": 270,
+  "text": "yang",
+  "scene": "s07",
+  "start": 147.847,
+  "end": 148.062
+ },
+ {
+  "i": 271,
+  "text": "terus",
+  "scene": "s07",
+  "start": 148.062,
+  "end": 148.494
+ },
+ {
+  "i": 272,
+  "text": "diperbaiki.",
+  "scene": "s07",
+  "start": 148.494,
+  "end": 149.658
+ },
+ {
+  "i": 273,
+  "text": "Teknologi",
+  "scene": "s07",
+  "start": 149.658,
+  "end": 150.52
+ },
+ {
+  "i": 274,
+  "text": "besar",
+  "scene": "s07",
+  "start": 150.52,
+  "end": 150.85
+ },
+ {
+  "i": 275,
+  "text": "jarang",
+  "scene": "s07",
+  "start": 150.85,
+  "end": 151.39
+ },
+ {
+  "i": 276,
+  "text": "lahir",
+  "scene": "s07",
+  "start": 151.39,
+  "end": 151.93
+ },
+ {
+  "i": 277,
+  "text": "dari",
+  "scene": "s07",
+  "start": 151.93,
+  "end": 152.4
+ },
+ {
+  "i": 278,
+  "text": "satu",
+  "scene": "s07",
+  "start": 152.4,
+  "end": 152.87
+ },
+ {
+  "i": 279,
+  "text": "orang",
+  "scene": "s07",
+  "start": 152.87,
+  "end": 153.34
+ },
+ {
+  "i": 280,
+  "text": "saja.",
+  "scene": "s07",
+  "start": 153.34,
+  "end": 153.81
+ }
+]

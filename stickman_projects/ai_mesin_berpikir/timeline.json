@@ -9,7 +9,7 @@
   "totalFrames": 8227,
   "audio": "audio/narration.mp3",
   "words": "words.json",
-  "captions": null,
+  "captions": "captions.json",
   "captionStyle": {
     "y": 0.795,
     "sizeRel": 0.062,

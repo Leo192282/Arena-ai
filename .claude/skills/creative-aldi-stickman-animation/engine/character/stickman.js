@@ -42,6 +42,10 @@ export const DEFAULT_STYLE = {
   bag: null,          // warna tas selempang di pinggul
   bagFlap: null,      // warna tutup tas (default: bag lebih terang)
   bagBuckle: null,    // warna gesper tas
+  badgeText: null,    // huruf di dalam lencana dada, mis. 'L'
+  badgeTextColor: '#ffffff',
+  shorts: null,       // warna celana pendek (menutup pangkal paha)
+  sole: null,         // warna sol sepatu (garis tipis di bawah kaki)
   scale: 1,
 };
 
@@ -237,6 +241,13 @@ export function drawStickman(ctx, x, y, size, st = {}) {
     ctx.beginPath();
     const fx = L.end[0] + (turn !== 0 ? Math.sign(turn) * 0.02 : sgn * 0.012);
     ctx.ellipse(fx, L.end[1] - 0.005, 0.04, 0.022, 0, 0, Math.PI * 2); ctx.fill();
+    if (S.sole) { ctx.fillStyle = S.sole; ctx.beginPath(); ctx.ellipse(fx, L.end[1] + 0.013, 0.042, 0.009, 0, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = S.feet; }
+  }
+  // celana pendek
+  if (S.shorts) {
+    const sw = S.torsoW * 0.62, sl = S.thigh * 0.62;
+    ctx.fillStyle = S.shorts;
+    roundRect(ctx, -sw - 0.006, -0.035, sw * 2 + 0.012, sl, sw * 0.5); ctx.fill();
   }
 
   // --- upper body (ikut lean) ---
@@ -338,8 +349,18 @@ export function drawStickman(ctx, x, y, size, st = {}) {
     if (S.badge && !back) {
       ctx.fillStyle = S.badge; ctx.beginPath();
       const bx = (st.flip ? -1 : 1) * w * 0.18 + turn * 0.03, by = torsoTop + 0.1;
-      for (let i = 0; i < 10; i++) { const r = i % 2 ? 0.012 : 0.026, an = (i / 10) * Math.PI * 2 - Math.PI / 2; ctx.lineTo(bx + Math.cos(an) * r, by + Math.sin(an) * r); }
+      if (S.badgeText) { ctx.arc(bx, by, 0.03, 0, Math.PI * 2); }
+      else {
+        for (let i = 0; i < 10; i++) { const r = i % 2 ? 0.012 : 0.026, an = (i / 10) * Math.PI * 2 - Math.PI / 2; ctx.lineTo(bx + Math.cos(an) * r, by + Math.sin(an) * r); }
+      }
       ctx.closePath(); ctx.fill();
+      if (S.badgeText) {
+        ctx.save(); ctx.fillStyle = S.badgeTextColor;
+        ctx.font = `800 ${0.042}px Poppins, Arial, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(S.badgeText, bx, by + 0.002);
+        ctx.restore();
+      }
     }
   } else {
     ctx.strokeStyle = S.line; ctx.lineWidth = S.lineW;

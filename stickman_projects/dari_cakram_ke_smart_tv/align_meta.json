@@ -1,0 +1,56 @@
+{
+  "method": "pause-anchor + energy-dip DP",
+  "scenes": [
+    {
+      "scene": "s00",
+      "words": 22,
+      "anchors": 7,
+      "dip_delta_db": -6.66
+    },
+    {
+      "scene": "s01",
+      "words": 35,
+      "anchors": 5,
+      "dip_delta_db": -5.44
+    },
+    {
+      "scene": "s02",
+      "words": 31,
+      "anchors": 7,
+      "dip_delta_db": -1.5
+    },
+    {
+      "scene": "s03",
+      "words": 40,
+      "anchors": 10,
+      "dip_delta_db": -3.33
+    },
+    {
+      "scene": "s04",
+      "words": 36,
+      "anchors": 12,
+      "dip_delta_db": -1.5
+    },
+    {
+      "scene": "s05",
+      "words": 37,
+      "anchors": 3,
+      "dip_delta_db": -1.1
+    },
+    {
+      "scene": "s06",
+      "words": 36,
+      "anchors": 11,
+      "dip_delta_db": -5.09
+    },
+    {
+      "scene": "s07",
+      "words": 44,
+      "anchors": 14,
+      "dip_delta_db": -4.4
+    }
+  ],
+  "words": 281,
+  "pauses": 101,
+  "duration": 153.81
+}

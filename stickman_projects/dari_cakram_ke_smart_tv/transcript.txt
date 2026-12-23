@@ -1,0 +1,24 @@
+[   0.28 –   1.34] Gue Leo.
+[   1.34 –   4.89] Sekarang TV bisa tipis dan bisa streaming.
+[   4.89 –   8.98] Tapi perjalanannya nggak dimulai dari layar datar.
+[   8.98 –  12.17] Ceritanya dimulai dari satu cakram berlubang.
+[  13.06 –  18.03] Tahun 1884, Paul Nipkow mematenkan konsep cakram pemindai di Jerman.
+[  18.03 –  23.05] Saat cakram berputar, lubang-lubangnya membaca gambar baris demi baris.
+[  23.05 –  30.33] Ide ini jadi dasar pemindaian televisi mekanik, tapi Nipkow sendiri belum membuat TV yang bisa bekerja.
+[  31.21 –  38.68] Baru tahun 1926, John Logie Baird mendemonstrasikan gambar wajah bergerak lewat sistem mekaniknya.
+[  38.68 –  47.62] Hasilnya masih kasar dan berkedip, tapi ini menunjukkan TV bisa menampilkan gambar bergerak, bukan cuma konsep di kertas.
+[  48.43 –  50.98] Sistem mekanik punya batas.
+[  50.98 –  63.22] Karena itu, Philo Farnsworth mengembangkan kamera elektronik image dissector, dan pada 1927 gambar elektronik pertamanya berhasil dikirim berupa garis sederhana.
+[  63.22 –  71.38] Sementara itu, Vladimir Zworykin mengembangkan tabung kamera dan penerima yang jadi bagian penting sistem televisi elektronik.
+[  72.28 –  82.61] Tahun 1936, BBC memulai layanan televisi reguler yang mereka sebut layanan resolusi tinggi pertama di dunia dari Alexandra Palace.
+[  82.61 –  92.26] Sistem elektronik Marconi-EMI kemudian menggantikan sistem mekanik Baird, dan televisi mulai punya studio, kamera, serta siaran terjadwal.
+[  93.36 –  96.23] Warna juga bukan hasil satu penemu.
+[  96.23 – 104.59] Setelah berbagai percobaan, standar NTSC color disetujui pada 1953 dan bisa kompatibel dengan TV hitam-putih.
+[ 104.59 – 111.28] Peran insinyur RCA dan industri lain penting dalam menggabungkan gambar warna dengan sistem yang sudah ada.
+[ 112.13 – 117.83] Setelah itu, TV tabung besar perlahan digantikan layar datar LCD dan LED.
+[ 117.83 – 122.40] Lalu muncul smart TV dengan aplikasi, streaming, dan internet.
+[ 122.40 – 131.69] Bentuknya berubah total, tapi intinya tetap sama: kamera atau sumber gambar, sinyal, layar, dan program.
+[ 132.47 – 135.16] Jadi TV bukan karya satu orang.
+[ 135.16 – 143.47] Ada ide Nipkow, percobaan Baird, pengembangan elektronik Farnsworth dan Zworykin, lalu kerja banyak insinyur penyiaran dan warna.
+[ 143.47 – 149.66] Dari gambar kasar sampai smart TV, semuanya lahir dari percobaan yang terus diperbaiki.
+[ 149.66 – 153.81] Teknologi besar jarang lahir dari satu orang saja.

@@ -1,0 +1,42 @@
+{
+  "title": "dari_cakram_ke_smart_tv",
+  "fps": 30,
+  "aspect": "9:16",
+  "resolution": "1080p",
+  "width": 1080,
+  "height": 1920,
+  "duration": 154.06666666666666,
+  "totalFrames": 4622,
+  "audio": "audio/narration.mp3",
+  "words": "words.json",
+  "captions": "captions.json",
+  "captionStyle": {
+    "y": 0.795,
+    "sizeRel": 0.062,
+    "weight": 800,
+    "strokeRel": 0.2,
+    "shadow": "rgba(0,0,0,0.55)",
+    "pop": 0.1,
+    "highlight": "#ffd23f"
+  },
+  "grade": {
+    "vignette": 0.26
+  },
+  "backend3d": "three",
+  "timingSource": "transcript",
+  "scenes": [
+    {
+      "id": "s00",
+      "file": "scenes/s00.js",
+      "start": 0.0,
+      "mode": "3d",
+      "transition": {
+        "type": "cut"
+      },
+      "notes": "Kamar Leo: TV modern + TV tabung, Buku Waktu dibuka (3 sudut: depan, 45, tinggi)",
+      "end": 154.06666666666666,
+      "startFrame": 0,
+      "endFrame": 4622
+    }
+  ]
+}

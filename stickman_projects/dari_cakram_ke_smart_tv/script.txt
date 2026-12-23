@@ -1,0 +1,15 @@
+Gue Leo. Sekarang TV bisa tipis dan bisa streaming. Tapi perjalanannya nggak dimulai dari layar datar. Ceritanya dimulai dari satu cakram berlubang.
+
+Tahun 1884, Paul Nipkow mematenkan konsep cakram pemindai di Jerman. Saat cakram berputar, lubang-lubangnya membaca gambar baris demi baris. Ide ini jadi dasar pemindaian televisi mekanik, tapi Nipkow sendiri belum membuat TV yang bisa bekerja.
+
+Baru tahun 1926, John Logie Baird mendemonstrasikan gambar wajah bergerak lewat sistem mekaniknya. Hasilnya masih kasar dan berkedip, tapi ini menunjukkan TV bisa menampilkan gambar bergerak, bukan cuma konsep di kertas.
+
+Sistem mekanik punya batas. Karena itu, Philo Farnsworth mengembangkan kamera elektronik image dissector, dan pada 1927 gambar elektronik pertamanya berhasil dikirim berupa garis sederhana. Sementara itu, Vladimir Zworykin mengembangkan tabung kamera dan penerima yang jadi bagian penting sistem televisi elektronik.
+
+Tahun 1936, BBC memulai layanan televisi reguler yang mereka sebut layanan resolusi tinggi pertama di dunia dari Alexandra Palace. Sistem elektronik Marconi-EMI kemudian menggantikan sistem mekanik Baird, dan televisi mulai punya studio, kamera, serta siaran terjadwal.
+
+Warna juga bukan hasil satu penemu. Setelah berbagai percobaan, standar NTSC color disetujui pada 1953 dan bisa kompatibel dengan TV hitam-putih. Peran insinyur RCA dan industri lain penting dalam menggabungkan gambar warna dengan sistem yang sudah ada.
+
+Setelah itu, TV tabung besar perlahan digantikan layar datar LCD dan LED. Lalu muncul smart TV dengan aplikasi, streaming, dan internet. Bentuknya berubah total, tapi intinya tetap sama: kamera atau sumber gambar, sinyal, layar, dan program.
+
+Jadi TV bukan karya satu orang. Ada ide Nipkow, percobaan Baird, pengembangan elektronik Farnsworth dan Zworykin, lalu kerja banyak insinyur penyiaran dan warna. Dari gambar kasar sampai smart TV, semuanya lahir dari percobaan yang terus diperbaiki. Teknologi besar jarang lahir dari satu orang saja.
