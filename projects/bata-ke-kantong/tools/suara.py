@@ -42,9 +42,11 @@ K = {q['adegan']: q['kata'] for q in json.load(open(f'{R}/audio/kata_per_adegan.
 N = json.load(open(f'{R}/naskah/narasi.json')); out = [np.zeros(int(LEAD * SR))]; t = LEAD; sc = []; SM = {}
 for d in N:
     k = d['adegan']; x, r = sf.read(f'{R}/audio/mentah/s{k}.wav'); assert r == SR and x.ndim == 1; words = d['narasi'].split(); a, b, H = hening(x); T = [q['t0'] for q in K[k]]; B = pasang(words, T, H); c = np.concatenate([[0], np.cumsum([suku(w) for w in words])]); st = [a] + [q for _, q in H]; en = [p for p, _ in H] + [b]; parts = []; W = []; tt = 0; j0 = 0; fr = []
+    segs = [x[max(0, st[i] - int(.02 * SR)):en[i] + int(.02 * SR)].copy() for i in range(len(B))]; ln = np.array([len(q) for q in segs])
+    sf.write('/tmp/_a.wav', np.concatenate(segs), SR); subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_a.wav', '-af', f'rubberband=tempo={TEMPO}:pitch=1:transients=smooth:formant=preserved:pitchq=quality', '-ar', str(SR), '-c:a', 'pcm_s16le', '/tmp/_b.wav'], check=True); Y, _ = sf.read('/tmp/_b.wav')
+    edg = np.concatenate([[0], np.cumsum(ln)]) / ln.sum() * len(Y)                      # satu lintasan tempo untuk seluruh adegan: tanpa sambungan per potongan
     for i, k1 in enumerate(B):
-        seg = x[max(0, st[i] - int(.02 * SR)):en[i] + int(.02 * SR)].copy(); f = int(.012 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
-        sf.write('/tmp/_a.wav', seg, SR); subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_a.wav', '-af', f'rubberband=tempo={TEMPO}:pitch=1:transients=smooth:formant=preserved:pitchq=quality', '-ar', str(SR), '-c:a', 'pcm_s16le', '/tmp/_b.wav'], check=True); y, _ = sf.read('/tmp/_b.wav'); L = len(y) / SR
+        y = Y[int(round(edg[i])):int(round(edg[i + 1]))].copy(); f = int(.008 * SR); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); L = len(y) / SR
         q = c[j0:k1 + 1] - c[j0]; q = q / q[-1] * L; W += [{'w': words[j], 't0': tt + q[j - j0], 't1': tt + q[j - j0 + 1]} for j in range(j0, k1)]; parts.append(y); tt += L; fr.append(' '.join(words[j0:k1]))
         if i < len(H): g = (H[i][1] - H[i][0]) / SR; g = max(min(g, .14) + max(0, g - .14) * RAPAT - .04, KETUK.get((k, words[k1 - 1]), 0)); parts.append(ruang(x, H[i], g)); tt += int(g * SR) / SR
         j0 = k1
