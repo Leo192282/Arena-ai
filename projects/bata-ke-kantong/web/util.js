@@ -11,5 +11,7 @@ export const mixDeep = (a, b, w) => {
   return w > 0.5 ? b : a;
 };
 /** keys: [tTiba, durasi, nilaiSebagian, easing?]; tiap kunci melapis hasil sebelumnya, jadi pose bisa ditahan. */
-export const keys = (t, base, K) => { let s = base; for (const [t1, d, p, e] of K) { const w = (e || smooth)((t - (t1 - d)) / d); if (w > 0) s = mixDeep(s, p, w); } return s; };
+export const keys = (t, base, K) => { let s = structuredClone(base); /* salinan: pose bersama (POSE, G) tidak boleh ikut berubah */ for (const [t1, d, p, e] of K) { const w = (e || smooth)((t - (t1 - d)) / d); if (w > 0) s = mixDeep(s, p, w); } return s; };
 export const rng = (seed) => { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); };
+/** bekukan pose bersama: perubahan tak sengaja langsung jadi galat, bukan merusak adegan lain */
+export const beku = (o) => { for (const k in o) if (o[k] && typeof o[k] === 'object') beku(o[k]); return Object.freeze(o); };

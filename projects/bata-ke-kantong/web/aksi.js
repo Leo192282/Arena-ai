@@ -1,5 +1,5 @@
 // Gerakan yang dipakai berulang: gestur tangan, Buku Waktu di tangan Leo, putaran dengan kecepatan berubah.
-import { clamp, lerp, smooth, mixDeep, ramp } from './util.js';
+import { clamp, lerp, smooth, mixDeep, ramp, beku } from './util.js';
 export const G = {
   tunjuk: { x: -0.42, y: 1.0, z: 0.12, idx: 0, oth: 0.95, th: 0.1, dir: [-1, 0.05, 0.25], aim: 1, thumb: [0, 1, 0], out: 0.4, py: -1, pz: -0.4 },
   tunjukAtas: { x: -0.4, y: 1.16, z: 0.12, idx: 0, oth: 0.95, th: 0.1, dir: [-0.85, 0.5, 0.1], aim: 1, thumb: [0, 1, 0], out: 0.5, py: -1, pz: -0.3 },
@@ -9,6 +9,7 @@ export const G = {
   pinggang: { x: -0.185, y: 0.76, z: 0.06, idx: 0.5, oth: 0.6, th: 0.3, dir: [0.9, -0.3, 0.2], aim: 0.8, thumb: [0, 1, 0.2], out: 1.2, py: 0, pz: -0.4 },
   turun: { x: -0.235, y: 0.56, z: 0.06, idx: 0.3, oth: 0.4, th: 0.3, dir: [0, -1, 0.15], aim: 0.5, thumb: [0.35, 0, 1], out: 0.7, py: -0.6, pz: -0.5 },
 };
+beku(G);
 /** cermin gestur ke tangan satunya */
 export const cermin = (g) => ({ ...g, x: -g.x, dir: g.dir && [-g.dir[0], g.dir[1], g.dir[2]], thumb: g.thumb && [-g.thumb[0], g.thumb[1], g.thumb[2]] });
 const SISI = { x: 0.29, y: 0.6, z: -0.06, rx: 0.05, ry: 0.08, rz: 0.05, open: 0, glow: 0, s: 1 }, BACA = { x: 0, y: 0.86, z: 0.3, rx: -0.42, ry: Math.PI, rz: 0, open: 0.92, glow: 0.22 };

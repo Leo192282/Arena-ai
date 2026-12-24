@@ -1,6 +1,6 @@
 // Kerangka stickman 3D + LEO (satu-satunya definisi Leo; semua adegan memakai kelas ini).
 import { THREE, mat, flat, mesh, box, rbox, cyl, ball, capsule, Tube, contact } from './engine.js';
-import { clamp, lerp } from './util.js';
+import { clamp, lerp, beku } from './util.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 
 export const HIP = 0.68, R = 0.27;                       // tinggi pinggul, jari-jari kepala
@@ -129,6 +129,7 @@ export class Leo extends Dasar {
 export const POSE = { x: 0, y: 0, z: 0, yaw: 0, sway: 0, crouch: 0.012, lean: 0, twist: 0, tilt: 0, head: { pitch: 0, yaw: 0, roll: 0 }, face: { lookX: 0, lookY: 0, blink: 0, browY: 0, browA: 0, browD: 0, smile: 0.6, open: 0, wide: 0 },
   L: { x: 0.235, y: 0.56, z: 0.06, idx: 0.3, oth: 0.4, th: 0.3, out: 0.7, thumb: [-0.35, 0, 1] }, R: { x: -0.235, y: 0.56, z: 0.06, idx: 0.3, oth: 0.4, th: 0.3, out: 0.7, thumb: [0.35, 0, 1] },
   fL: { x: 0.095, y: 0, z: 0.02, yaw: 0.28 }, fR: { x: -0.095, y: 0, z: 0.02, yaw: -0.28 } };
+beku(POSE);
 
 /** gerak hidup: napas, ayun halus, kedip, mulut mengikuti energi suara asli */
 export const alive = (p, t, env, seed = 1, talk = 1) => {
@@ -140,4 +141,4 @@ export const alive = (p, t, env, seed = 1, talk = 1) => {
 /** titik dunia -> ruang akar tokoh pada pose p (untuk target tangan) */
 export const loc = (p, w) => { const dx = w[0] - p.x, dz = w[2] - p.z, c = Math.cos(p.yaw), s = Math.sin(p.yaw), k = p.skala || 1; return { x: (dx * c - dz * s) / k, y: (w[1] - (p.y || 0)) / k, z: (dx * s + dz * c) / k }; };
 /** jalan kaki: geser x dari a ke b pada [t0,t1], badan menoleh ke arah jalan, kaki dan tangan berayun */
-export const jalan = (p, t, a, b, t0, t1) => { if (t <= t0 || t >= t1) return; const u = (t - t0) / (t1 - t0), k = Math.min(1, u / 0.18, (1 - u) / 0.18), e = Math.sin(Math.min(1, k) * Math.PI / 2), D = Math.abs(b - a), dir = Math.sign(b - a), d = D * (u < 0.5 ? 2 * u * u * 0.6 + u * 0.4 : 1 - (2 * (1 - u) ** 2 * 0.6 + (1 - u) * 0.4)); p.x = a + dir * d; p.yaw = lerp(p.yaw, dir * 1.25, e); const f = d / 0.5 * Math.PI, A = 0.17 * e; for (const [F, o] of [[p.fL, 0], [p.fR, Math.PI]]) { F.z = 0.02 + A * Math.cos(f + o); F.y = 0.065 * e * Math.max(0, -Math.sin(f + o)); F.pitch = -0.35 * e * Math.sin(f + o) * (Math.cos(f + o) < 0 ? 1 : 0.4); F.yaw *= 1 - e; F.x *= 1 - 0.3 * e; } p.crouch += 0.02 * e * (0.5 + 0.5 * Math.cos(2 * f)); for (const [H, o, s] of [[p.R, 0, -1], [p.L, Math.PI, 1]]) { H.x = lerp(H.x, s * 0.2, e); H.y = lerp(H.y, 0.6, e); H.z = lerp(H.z, 0.05 + 0.17 * Math.cos(f + o), e); if (H.dir) H.dir = [lerp(H.dir[0], 0, e), lerp(H.dir[1], -1, e), lerp(H.dir[2], 0.3, e)]; } p.lean += 0.05 * e; p.head.yaw *= 1 - 0.6 * e; };
+export const jalan = (p, t, a, b, t0, t1) => { if (t <= t0 || t >= t1) return; for (const k of ['fL', 'fR', 'R', 'L', 'head']) p[k] = structuredClone(p[k]); const u = (t - t0) / (t1 - t0), k = Math.min(1, u / 0.18, (1 - u) / 0.18), e = Math.sin(Math.min(1, k) * Math.PI / 2), D = Math.abs(b - a), dir = Math.sign(b - a), d = D * (u < 0.5 ? 2 * u * u * 0.6 + u * 0.4 : 1 - (2 * (1 - u) ** 2 * 0.6 + (1 - u) * 0.4)); p.x = a + dir * d; p.yaw = lerp(p.yaw, dir * 1.25, e); const f = d / 0.5 * Math.PI, A = 0.17 * e; for (const [F, o] of [[p.fL, 0], [p.fR, Math.PI]]) { F.z = 0.02 + A * Math.cos(f + o); F.y = 0.065 * e * Math.max(0, -Math.sin(f + o)); F.pitch = -0.35 * e * Math.sin(f + o) * (Math.cos(f + o) < 0 ? 1 : 0.4); F.yaw *= 1 - e; F.x *= 1 - 0.3 * e; } p.crouch += 0.02 * e * (0.5 + 0.5 * Math.cos(2 * f)); for (const [H, o, s] of [[p.R, 0, -1], [p.L, Math.PI, 1]]) { H.x = lerp(H.x, s * 0.2, e); H.y = lerp(H.y, 0.6, e); H.z = lerp(H.z, 0.05 + 0.17 * Math.cos(f + o), e); if (H.dir) H.dir = [lerp(H.dir[0], 0, e), lerp(H.dir[1], -1, e), lerp(H.dir[2], 0.3, e)]; } p.lean += 0.05 * e; p.head.yaw *= 1 - 0.6 * e; };
