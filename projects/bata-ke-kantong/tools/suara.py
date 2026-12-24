@@ -20,6 +20,14 @@ def hening(x):
         if r[i + 1][0] - r[i][1] < .1 * SR: r[i] = (r[i][0], r[i + 1][1]); r.pop(i + 1)
         else: i += 1
     return a, b, r
+def ruang(x, p, g):
+    """Jeda di antara dua potongan: pakai nada ruangan dari rekaman itu sendiri (bukan nol mutlak), supaya tidak terdengar terputus."""
+    n = int(g * SR); s = x[p[0]:p[1]].copy()
+    if len(s) < 2 * SR // 100 or n <= 0: return np.zeros(n)
+    if len(s) >= n: a0 = (len(s) - n) // 2; r = s[a0:a0 + n].copy()
+    else: r = np.resize(s, n)
+    f = min(int(.03 * SR), n // 2); r[:f] *= np.linspace(0, 1, f); r[-f:] *= np.linspace(1, 0, f)
+    return r
 def pasang(words, T, H):
     """DP: tiap jeda -> batas kata, dari waktu kata DTW (selaras_kata.py) + tanda baca. Koma/titik tanpa jeda juga dihukum."""
     n, m = len(words), len(H); C = np.full((m + 1, n + 1), 1e9); C[0, 0] = 0; P = {}; tb = [0] + [1.0 if w[-1] in '.:?' else .45 if w[-1] in ',' else 0 for w in words[:-1]] + [0]; tb = [max(q, .45 if j < n and words[j][0] == "'" else 0) for j, q in enumerate(tb)]; lewat = np.cumsum(tb)
@@ -35,10 +43,10 @@ N = json.load(open(f'{R}/naskah/narasi.json')); out = [np.zeros(int(LEAD * SR))]
 for d in N:
     k = d['adegan']; x, r = sf.read(f'{R}/audio/mentah/s{k}.wav'); assert r == SR and x.ndim == 1; words = d['narasi'].split(); a, b, H = hening(x); T = [q['t0'] for q in K[k]]; B = pasang(words, T, H); c = np.concatenate([[0], np.cumsum([suku(w) for w in words])]); st = [a] + [q for _, q in H]; en = [p for p, _ in H] + [b]; parts = []; W = []; tt = 0; j0 = 0; fr = []
     for i, k1 in enumerate(B):
-        seg = x[max(0, st[i] - int(.02 * SR)):en[i] + int(.02 * SR)].copy(); f = int(.006 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+        seg = x[max(0, st[i] - int(.02 * SR)):en[i] + int(.02 * SR)].copy(); f = int(.012 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
         sf.write('/tmp/_a.wav', seg, SR); subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', '/tmp/_a.wav', '-af', f'rubberband=tempo={TEMPO}:pitch=1:transients=smooth:formant=preserved:pitchq=quality', '-ar', str(SR), '-c:a', 'pcm_s16le', '/tmp/_b.wav'], check=True); y, _ = sf.read('/tmp/_b.wav'); L = len(y) / SR
         q = c[j0:k1 + 1] - c[j0]; q = q / q[-1] * L; W += [{'w': words[j], 't0': tt + q[j - j0], 't1': tt + q[j - j0 + 1]} for j in range(j0, k1)]; parts.append(y); tt += L; fr.append(' '.join(words[j0:k1]))
-        if i < len(H): g = (H[i][1] - H[i][0]) / SR; g = max(min(g, .14) + max(0, g - .14) * RAPAT - .04, KETUK.get((k, words[k1 - 1]), 0)); parts.append(np.zeros(int(g * SR))); tt += int(g * SR) / SR
+        if i < len(H): g = (H[i][1] - H[i][0]) / SR; g = max(min(g, .14) + max(0, g - .14) * RAPAT - .04, KETUK.get((k, words[k1 - 1]), 0)); parts.append(ruang(x, H[i], g)); tt += int(g * SR) / SR
         j0 = k1
     y = np.concatenate(parts); SM[k] = (len(x) / SR, tt, len(words) / tt * 60, fr); sc.append({'adegan': k, 'judul': d['judul'], 'suara0': round(t, 3), 'suara1': round(t + len(y) / SR, 3), 'kata': [{'w': q['w'], 't0': round(t + q['t0'], 3), 't1': round(t + q['t1'], 3)} for q in W]}); out.append(y); t += len(y) / SR
     if k in GAP: out.append(np.zeros(int(GAP[k] * SR))); t += GAP[k]
