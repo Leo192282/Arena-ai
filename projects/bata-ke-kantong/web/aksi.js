@@ -23,3 +23,11 @@ export const bawaBuku = (book, p, t, s, { masuk = 1, keluar = 1 } = {}) => {
 /** integral kecepatan putar w(t) dari t0 ke t (deterministik) */
 export const putaran = (w, t0, t, dt = 0.04) => { let a = 0, x = t0; for (; x + dt < t; x += dt) a += w(x + dt / 2) * dt; return a + w((x + t) / 2) * Math.max(0, t - x); };
 export const kilat = (t, s, masuk = 1, keluar = 1) => Math.max(masuk ? 1 - smooth(ramp(t, s.t0, s.t0 + 0.5)) : 0, keluar ? smooth(ramp(t, s.t1 - 0.36, s.t1)) : 0);
+/** titik di ruang tokoh -> dunia, dan memasang benda pada titik itu */
+export const dunia = (p, q) => { const c = Math.cos(p.yaw), s = Math.sin(p.yaw); return [p.x + q[0] * c + q[2] * s, (p.y || 0) + q[1], p.z - q[0] * s + q[2] * c]; };
+export const pasang = (o, p, q) => { o.position.set(...dunia(p, [q.x, q.y, q.z])); o.rotation.set(q.rx || 0, p.yaw + (q.ry || 0), q.rz || 0, 'YXZ'); };
+/** genggaman tangan pada ponsel tegak di titik q (ruang tokoh): samping = jari ke depan, telinga = telapak menutup punggung ponsel */
+export const GENGGAM = { samping: (q, s = -1, l = 0.076, dy = 0) => ({ x: q.x + s * l, y: q.y + dy, z: q.z - 0.034, idx: 0.5, oth: 0.5, th: 0.75, dir: [-s * 0.1, 0.03, 1], aim: 1, thumb: [0, 1, 0], out: 1, py: -0.9, pz: -0.4 }), telinga: (q, s = -1, l = 0.062) => ({ x: q.x + s * l, y: q.y - 0.07, z: q.z - 0.004, idx: 0.55, oth: 0.6, th: 0.55, dir: [-s * 0.16, 1, 0.06], aim: 1, thumb: [0, 0.05, -1], out: 1.1, py: -1, pz: 0.1 }) };
+export const goyang = (t, t0, a = 0.35, f = 9, d = 2.6) => t < t0 ? 0 : a * Math.cos((t - t0) * f) * Math.exp(-(t - t0) * d);
+/** kamera mengitari titik c: sudut a, jarak r, tinggi h */
+export const orbit = (k) => ({ pos: [k.c[0] + k.r * Math.sin(k.a), k.h, k.c[2] + k.r * Math.cos(k.a)], look: k.c, fov: k.fov });

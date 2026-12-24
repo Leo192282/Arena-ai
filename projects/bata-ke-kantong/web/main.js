@@ -1,10 +1,13 @@
 import { THREE, renderer, camera, renderScene, setPost, glCanvas, PW, PH } from './engine.js';
 import { drawCaption } from './caption.js';
 import { build as adegan1 } from './adegan1.js';
+import { adegan2, adegan3 } from './adegan2_3.js';
+import { adegan4, adegan5 } from './adegan4_5.js';
+import { adegan6, adegan7, adegan8 } from './adegan6_8.js';
 const TL = await (await fetch('timeline.json')).json(); await document.fonts.load('100px Lalezar');
 const out = document.getElementById('out'); out.width = PW; out.height = PH; const g = out.getContext('2d');
 const env = (t) => { const x = t * TL.fps, i = Math.floor(x), a = TL.env; const v = (j) => a[Math.max(0, Math.min(a.length - 1, j))]; return (v(i) * 0.6 + v(i - 1) * 0.2 + v(i + 1) * 0.2); };
-const BUILD = { 1: adegan1 }, cache = {}; const get = (id) => (cache[id] ||= BUILD[id]());
+const BUILD = { 1: adegan1, 2: adegan2, 3: adegan3, 4: adegan4, 5: adegan5, 6: adegan6, 7: adegan7, 8: adegan8 }, cache = {}; const get = (id) => (cache[id] ||= BUILD[id]());
 /** waktu mulai kata ke-n (mulai 0) di adegan, dari audio asli */
 const wordT = (id) => (w, n = 0) => { const q = TL.adegan[id - 1].kata.filter((k) => k.w === w); if (!q[n]) throw Error(`kata "${w}"#${n} tidak ada di adegan ${id}`); return q[n].t0; };
 window.renderAt = (t, cam = 'path', cap = true) => {
