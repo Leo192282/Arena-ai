@@ -19,7 +19,7 @@ Urutan kerja:
 bash tools/pasang_alat.sh                      # alat ke /tmp/t, tanpa root
 export PATH=/tmp/t/venv/bin:/tmp/t/bin:$PATH LD_LIBRARY_PATH=/tmp/t/libs/lib:/tmp/t/libs
 python tools/selaras_kata.py                   # waktu kata dari rekaman (butuh pip install espeakng_loader)
-python tools/suara.py                          # rapatkan jeda, tempo 1,12x, master + timeline + transkrip
+python tools/suara.py                          # rapatkan jeda, tempo 1,03x (hampir natural), master + timeline + transkrip
 python tools/bunyi.py                          # efek suara + musik latar + narasi
 node tools/render.mjs <folder> 0-5253          # semua frame, sekitar 3 jam di 2 inti CPU (RESUME=1 untuk melanjutkan)
 bash tools/gabung.sh <folder> <keluaran.mp4> 24

@@ -1,9 +1,9 @@
 """Rakit narasi: rapatkan jeda, atur tempo (rubberband, nada tetap), sisipkan ketukan, tulis master + timeline + transkrip.
-Isi ucapan tidak diubah. TEMPO=1.12 RAPAT=0.6 python tools/suara.py
+Isi ucapan tidak diubah. TEMPO=1.03 RAPAT=0.15 python tools/suara.py
 Waktu kata = hitungan: jeda asli rekaman dipasangkan ke batas kata (DTW + tanda baca), lalu dibagi menurut suku kata di antara jeda."""
 import json, os, re, subprocess, numpy as np, soundfile as sf
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); FPS = 30; SR = 24000
-TEMPO = float(os.environ.get('TEMPO', 1.12)); RAPAT = float(os.environ.get('RAPAT', .6)); LEAD, TAIL = .4, 3.0
+TEMPO = float(os.environ.get('TEMPO', 1.03)); RAPAT = float(os.environ.get('RAPAT', .15)); LEAD, TAIL = .4, 3.0
 GAP = {i: .62 for i in range(1, 7)}; GAP[7] = 1.05                      # 7 = ketukan sebelum "Jadi HP itu hasil kerja banyak orang"
 KETUK = {(1, 'bata.'): .75, (3, '1983'): .5, (4, 'isinya'): .5, (4, "Christmas'."): .6, (8, 'lo,'): .5}   # jeda minimum setelah kata ini
 UCAP = {'HP': 'hape', '1973.': 'seribu sembilan ratus tujuh puluh tiga', '1973,': 'seribu sembilan ratus tujuh puluh tiga', '8000X': 'delapan ribu eks', '1983': 'seribu sembilan ratus delapan puluh tiga', '3.995': 'tiga ribu sembilan ratus sembilan puluh lima', '30': 'tiga puluh', '1992.': 'seribu sembilan ratus sembilan puluh dua', '1011': 'sepuluh sebelas', '1994,': 'seribu sembilan ratus sembilan puluh empat', '899': 'delapan ratus sembilan puluh sembilan', '9': 'sembilan', '29': 'dua puluh sembilan', '2007,': 'dua ribu tujuh', '1,4': 'satu koma empat', 'SMS.': 'es em es', 'GSM': 'ji es em', 'GSM,': 'ji es em', 'IBM': 'ai bi em', '4G': 'empat ji', '5G,': 'lima ji', 'iPhone': 'aifon', 'Bell': 'bel', 'Steve': 'stif', 'Jobs': 'jobs', 'Apple': 'epel', 'HTC': 'eic ti si', 'stylus,': 'stailus', 'nge-charge-nya': 'nge cas nya', 'smartphone': 'smart fon', 'Google': 'gugel', 'Store': 'stor', 'DynaTAC': 'dainatek', 'York': 'york'}
