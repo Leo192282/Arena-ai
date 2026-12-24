@@ -11,6 +11,8 @@ const BUILD = { 1: adegan1, 2: adegan2, 3: adegan3, 4: adegan4, 5: adegan5, 6: a
 const wordT = (id) => (w, n = 0) => { const q = TL.adegan[id - 1].kata.filter((k) => k.w === w); if (!q[n]) throw Error(`kata "${w}"#${n} tidak ada di adegan ${id}`); return q[n].t0; };
 window.renderAt = (t, cam = 'path', cap = true) => {
   const s = TL.adegan.find((a) => t < a.t1) || TL.adegan.at(-1), S = get(s.adegan), W = wordT(s.adegan), C = (S.cams[cam] || S.cams.path)(t, W, s); S.update(t, W, env, C, s);
+  if (s.adegan > 1 && cam === 'path') { // napas kamera: bingkai tidak pernah benar-benar diam
+    const o = s.adegan * 1.9, d = Math.hypot(...C.pos.map((v, i) => v - C.look[i])) / 5; C.pos = [C.pos[0] + 0.075 * d * Math.sin(t * 0.8 + o), C.pos[1] + 0.03 * d * Math.sin(t * 1.13 + o * 2), C.pos[2] + 0.05 * d * Math.sin(t * 0.61 + o)]; }
   camera.position.set(...C.pos); camera.up.set(0, 1, 0); camera.lookAt(...C.look); camera.fov = C.fov; setPost({ flash: 0, ...S.post(t, W, s) }); renderScene(S.scene);
   g.drawImage(glCanvas, 0, 0); if (cap) drawCaption(g, PW, PH, t, S.caps(W, s)); return true;
 };

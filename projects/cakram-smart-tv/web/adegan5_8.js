@@ -21,7 +21,7 @@ export function adegan5() {
   const bl = new THREE.Group(); bl.rotation.y = Math.PI; pt.add(bl); const em = emitron(bl); em.position.set(-0.2, 0.075, 0.33); em.rotation.y = -1.25; const kam = new Orang(bl, KAMERAMAN);
   // penerima di dinding, di atas Leo
   const rk = new THREE.Group(); rk.position.set(0.98, 1.84, -1.42); rk.rotation.y = -0.18; room.add(rk); mesh(rbox(0.82, 0.05, 0.52, 0.015), mat('#5a4038'), rk); for (const s of [-1, 1]) mesh(rbox(0.04, 0.2, 0.36, 0.01), mat('#5a4038'), rk, s * 0.3, -0.12, -0.05); const mon = new TVTabung(rk, 1.6); mon.g.position.y = 0.025;
-  const mic = mikrofon(room); mic.position.set(-0.48, 0, 0.14); mic.scale.setScalar(1.0);
+  const mic = mikrofon(room); mic.position.set(-0.57, 0, 0.16); mic.scale.setScalar(1.0);
   // lampu studio berdiri
   { const g = new THREE.Group(); g.position.set(-1.42, 0, -0.9); room.add(g); const m = mat('#33303a'); mesh(cyl(0.014, 0.014, 2.1, 10), m, g, 0, 1.05, 0); mesh(cyl(0.17, 0.18, 0.03, 24), m, g, 0, 0.015, 0); const h = new THREE.Group(); h.position.set(0, 2.12, 0.02); h.rotation.set(0.5, 0.7, 0); g.add(h); mesh(cyl(0.16, 0.1, 0.2, 28), m, h, 0, 0, 0, { rot: [H2, 0, 0] }); mesh(cyl(0.145, 0.145, 0.012, 28), flat('#fff2c4'), h, 0, 0, 0.102, { rot: [H2, 0, 0], cast: false, noink: true }); }
   const pn = new Orang(room, PENYIAR), leo = new Leo(room), book = new BukuWaktu(leo.g);
@@ -32,7 +32,7 @@ export function adegan5() {
     [W('resolusi') + 0.2, 1.5, { pos: [0.2, 2.42, 1.75], look: [0.94, 2.2, -1.3], fov: 39 }],
     [W('Alexandra') - 0.1, 2.0, { pos: [0.26, 2.42, 1.5], look: [0.95, 2.2, -1.3] }],
     [W('Sistem') + 0.3, 1.8, { pos: [0.3, 1.5, 5.1], look: [0.02, 1.36, -0.2], fov: 44 }],
-    [W('Baird,') + 0.2, 3.2, { pos: [-0.25, 1.46, 4.8], look: [0.01, 1.34, -0.2] }],
+    [W('Baird,') + 0.2, 3.2, { pos: [-0.2, 1.46, 4.9], look: [0.05, 1.34, -0.2] }],
     [W('studio,') + 0.2, 1.4, { pos: [0.1, 1.55, 5.0], look: [0.03, 1.43, -0.2], fov: 45 }],
     [s.t1 + 0.4, 2.6, { pos: [0.4, 1.42, 4.7], look: [0.14, 1.34, -0.1], fov: 45 }],
   ]) };

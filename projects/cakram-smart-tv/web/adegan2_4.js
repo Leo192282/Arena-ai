@@ -116,8 +116,9 @@ export function adegan4() {
     [W('Farnsworth') + 0.3, 1.5, { pos: [-0.6, 1.5, 2.75], look: [-0.88, 1.33, -0.9], fov: 42 }],
     [W('dissector,') + 0.4, 2.6, { pos: [-1.15, 1.42, 2.3], look: [-0.86, 1.25, -0.9] }],
     [W('gambar') - 0.1, 1.9, { pos: [-0.5, 1.2, 1.35], look: [-0.62, 1.1, -0.7], fov: 40 }],
-    [W('Sementara') + 0.1, 3.4, { pos: [-0.55, 1.18, 1.1], look: [-0.62, 1.07, -0.7] }],
-    [W('Vladimir') + 0.5, 1.7, { pos: [0.55, 1.5, 2.75], look: [0.86, 1.33, -0.9], fov: 42 }],
+    [W('Sementara') - 0.2, 3.1, { pos: [-0.55, 1.18, 1.1], look: [-0.62, 1.07, -0.7] }],
+    [W('Sementara') + 0.95, 1.2, { pos: [-0.2, 1.46, 4.3], look: [-0.05, 1.3, -0.4], fov: 45 }],
+    [W('Vladimir') + 0.75, 1.35, { pos: [0.75, 1.5, 2.75], look: [0.86, 1.33, -0.9], fov: 42 }],
     [W('penerima') + 0.8, 2.6, { pos: [1.1, 1.4, 2.0], look: [0.93, 1.23, -0.9] }],
     [W('sistem') + 0.7, 1.7, { pos: [0.2, 1.5, 4.85], look: [0, 1.38, -0.3], fov: 48 }],
     [s.t1 + 0.4, 2.0, { pos: [0.0, 1.42, 4.35], look: [0, 1.3, -0.1] }],
@@ -128,12 +129,12 @@ export function adegan4() {
     fa.pose(alive(keys(t, F0, [[W('Philo') + 0.4, 0.5, { head: { yaw: 0.05, roll: 0.05 }, face: { smile: 1, browY: 0.8 }, R: { ...G.kagum, x: -0.34, y: 1.24 } }], [W('kamera') + 0.4, 0.5, { R: { ...G.tunjuk, x: -0.27, y: 1.12, z: 0.36, dir: [-0.1, -0.7, 0.6], idx: 0.3, oth: 0.4 }, head: { yaw: -0.3, pitch: 0.2, roll: 0 }, face: { lookX: -0.4, lookY: -0.5 } }], [W('gambar') + 0.4, 0.4, { head: { yaw: 0.35, pitch: 0.2 }, face: { browY: 1.2, smile: 1, open: 0.5 } }], [W('berupa') + 0.5, 0.6, { face: { open: 0 }, R: { ...G.kagum, x: -0.33, y: 1.22 } }]]), t, env, 2, 0));
     const Z0 = { ...POSE, x: 0.82, z: -1.26, yaw: -0.08, L: cermin(G.pinggang), R: { ...G.tunjuk, ...loc({ x: 0.82, z: -1.26, yaw: -0.08 }, [0.6, 1.14, -0.88]), dir: [-0.1, -0.7, 0.6], idx: 0.3, oth: 0.4 } };
     zw.pose(alive(keys(t, Z0, [[W('Vladimir') + 0.5, 0.5, { head: { yaw: 0.02, roll: -0.04 }, face: { smile: 0.9, browY: 0.7 }, L: { ...cermin(G.kagum), x: 0.34, y: 1.24 } }], [W('tabung') + 0.2, 0.5, { L: cermin(G.pinggang), head: { yaw: -0.25, pitch: 0.2, roll: 0 }, face: { lookX: -0.4, lookY: -0.5 } }], [W('jadi') + 0.4, 0.5, { head: { yaw: 0.05, pitch: 0.02 }, face: { lookX: 0, lookY: 0, smile: 1 } }]]), t, env, 4, 0));
-    const L0 = { ...POSE, x: 0.12, z: 0.45, yaw: 0, R: G.turun };
+    const L0 = { ...POSE, x: t < W('Farnsworth') + 1.2 ? 0.42 : 0, z: 0.45, yaw: -0.2, R: G.turun }; // pindah tempat saat di luar bingkai
     const p = alive(keys(t, L0, [
-      [W('Sistem') + 0.5, 0.5, { x: 0.42, yaw: -0.35, R: G.tunjuk, head: { yaw: 0.2 }, face: { browA: 0.4, smile: 0.4 } }], [W('batas.') + 0.4, 0.4, { R: G.telapak, head: { yaw: 0.34, roll: 0.09 }, face: { browA: 0.8, smile: 0.1 } }],
-      [W('Philo') + 0.1, 0.7, { x: 0.3, yaw: -0.7, R: G.tunjuk, head: { yaw: -0.2, roll: 0 }, face: { browA: 0, browY: 0.8, smile: 1, lookX: -0.4 } }],
-      [W('Vladimir') + 0.1, 1.2, { x: -0.3, yaw: 0.7, R: G.turun, head: { yaw: 0.25 }, face: { lookX: 0.4, browY: 0.9, smile: 1 } }],
-      [W('sistem') + 0.2, 0.8, { x: 0, yaw: 0, R: G.telapak, head: { yaw: 0, pitch: -0.02, roll: 0.04 }, face: { lookX: 0, smile: 1, browY: 0.8 } }],
+      [W('Sistem') + 0.5, 0.5, { yaw: -0.35, R: G.tunjuk, head: { yaw: 0.2 }, face: { browA: 0.4, smile: 0.4 } }], [W('batas.') + 0.4, 0.4, { R: G.telapak, head: { yaw: 0.34, roll: 0.09 }, face: { browA: 0.8, smile: 0.1 } }],
+      [W('Philo') + 0.1, 0.7, { yaw: -0.6, R: G.tunjuk, head: { yaw: -0.2, roll: 0 }, face: { browA: 0, browY: 0.8, smile: 1, lookX: -0.4 } }],
+      [W('Vladimir') + 0.1, 1.0, { yaw: 0.6, R: G.turun, head: { yaw: 0.25 }, face: { lookX: 0.4, browY: 0.9, smile: 1 } }],
+      [W('sistem') + 0.2, 0.8, { yaw: 0, R: G.telapak, head: { yaw: 0, pitch: -0.02, roll: 0.04 }, face: { lookX: 0, smile: 1, browY: 0.8 } }],
     ]), t, env, 1, 1); bawaBuku(book, p, t, s); leo.pose(p); S.cut(cam);
   };
   return { scene: S.scene, update, cams, post: (t, W, s) => ({ flash: kilat(t, s), gain: '#ffffff', vig: 0.36, sat: 1.06 }), caps: (W) => [{ t0: W('Philo'), t1: W('dan') - 0.3, text: 'FARNSWORTH', sub: 'image dissector' }, { t0: W('1927') + 0.25, t1: W('berhasil') - 0.1, text: '1927' }, { t0: W('Vladimir'), t1: W('jadi') - 0.1, text: 'ZWORYKIN', sub: 'tabung kamera & penerima' }, { t0: W('sistem'), t1: W('elektronik.') + 0.75, text: 'SISTEM ELEKTRONIK' }] };
