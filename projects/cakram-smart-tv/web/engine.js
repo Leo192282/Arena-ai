@@ -68,7 +68,7 @@ const blobM = new THREE.MeshBasicMaterial({ map: tex(blobC), transparent: true, 
 export const contact = (parent, x, z, w, d, y = 0.006) => { const m = mesh(new THREE.PlaneGeometry(w, d), blobM, parent, x, y, z, { cast: false, recv: false, noink: true, rot: [-Math.PI / 2, 0, 0] }); m.renderOrder = 1; return m; };
 
 // ---------- pass ----------
-const rtC = new THREE.WebGLRenderTarget(PW, PH, { samples: 4, type: THREE.HalfFloatType });
+export const rtC = new THREE.WebGLRenderTarget(PW, PH, { samples: 4, type: THREE.HalfFloatType });
 const rtN = new THREE.WebGLRenderTarget(PW, PH, { type: THREE.HalfFloatType, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
 const ndMat = new THREE.ShaderMaterial({ side: THREE.DoubleSide, vertexShader: `varying vec3 vN; varying float vD; void main(){ vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.); vD=-mv.z; gl_Position=projectionMatrix*mv; }`, fragmentShader: `varying vec3 vN; varying float vD; void main(){ vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; gl_FragColor=vec4(n,vD); }` });
 const post = { col: { value: rtC.texture }, nd: { value: rtN.texture }, res: { value: new THREE.Vector2(PW, PH) }, px: { value: 2.4 * SC }, gain: { value: new THREE.Color(1, 1, 1) }, sat: { value: 1.06 }, vig: { value: 0.3 }, flash: { value: 0 }, flashCol: { value: new THREE.Color('#fff1cf') } };
@@ -78,7 +78,9 @@ fsS.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
   void main(){
     vec3 c = texture2D(col, vUv).rgb; vec4 p = texture2D(nd, vUv); float d = p.a < .001 ? 1e3 : p.a, e = 0.;
     float r = px * clamp(4.2/d, .55, 1.5);
-    if (p.a > .001) for (int i=0;i<12;i++){ float a = float(i)*.5235988; float k = mod(float(i),2.) < .5 ? 1. : .6;
+    // intip 4 arah dulu; kalau permukaannya rata, 12 sampel penuh dilewati (hemat waktu render)
+    float hot = 0.; if (p.a > .001) for (int i=0;i<4;i++){ float a = float(i)*1.5707963+.26; vec4 s = texture2D(nd, vUv + vec2(cos(a),sin(a))*r*1.25/res); float ds = s.a < .001 ? 1e3 : s.a; if (abs(ds-d)/d > .008 || dot(p.rgb,s.rgb) < .93) hot = 1.; }
+    if (hot > .5) for (int i=0;i<12;i++){ float a = float(i)*.5235988; float k = mod(float(i),2.) < .5 ? 1. : .6;
       vec4 s = texture2D(nd, vUv + vec2(cos(a),sin(a))*r*k/res); float ds = s.a < .001 ? 1e3 : s.a;
       e += smoothstep(.012,.04,(ds-d)/d) * .34;                                  // siluet, sisi dekat saja
       if (abs(ds-d)/d < .05) e += smoothstep(.8,.45,dot(p.rgb,s.rgb)) * .2; }    // lipatan

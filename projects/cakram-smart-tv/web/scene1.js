@@ -5,7 +5,8 @@ import { BukuWaktu, TVModern, TVTabung, table } from './props.js';
 import { clamp, lerp, smooth, back, keys, ramp, rng } from './util.js';
 
 const X = 1.55, Zb = -1.75, Zf = 1.15, Hh = 3.05, TH = 0.16;
-export function build() {
+/** kamar Leo, dipakai adegan 1 dan 8 */
+export function kamar() {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#3a2f3f'); const room = new THREE.Group(); scene.add(room);
   const wall = mat('#ffffff', { map: tex(texWall('#7fb0a6')) }), trim = mat('#f3e6cc'), wood = mat('#ffffff', { map: tex(texPlank(4)) }), fr = mat('#f6ecd6');
   const floorD = 6.4, fl = mesh(box(X * 2 + 4, 0.14, floorD, 1.5), wood, room, 0, -0.07, Zb + floorD / 2 - TH, { cast: false }); fl.name = 'lantai';
@@ -32,6 +33,11 @@ export function build() {
   const sun = new THREE.DirectionalLight('#fff5e4', 2.75); sun.position.set(-3.3, 4.3, 3.7); sun.target.position.set(0, 0.6, -0.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -2.9, right: 2.9, top: 2.9, bottom: -2.9, near: 0.5, far: 12 }); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.018; sun.shadow.radius = 3; scene.add(sun, sun.target);
   const hemi = new THREE.HemisphereLight('#e6edff', '#d8b08c', 1.4); scene.add(hemi); const lamp = new THREE.PointLight('#ffc98a', 1.1, 4.5, 1.6); lamp.position.set(0, 2.35, -0.5); scene.add(lamp);
   const leo = new Leo(room), book = new BukuWaktu(leo.g);
+  const cut = (cam) => { ceil.visible = cam.pos[1] < 2.7; Rw.visible = cam.pos[0] < X; L.visible = cam.pos[0] > -X; };
+  return { scene, room, tv, old, leo, book, cut };
+}
+export function build() {
+  const { scene, tv, old, leo, book, cut } = kamar();
 
   // ---------- akting, dikunci ke kata ----------
   const P0 = { ...POSE, x: 0, y: 0.03, z: 0.42, yaw: 0 };
@@ -70,7 +76,7 @@ export function build() {
     if (t > 0.45 && t < W('Sekarang') - 0.1) { const k = Math.sin((t - 0.45) * 13) * ramp(t, 0.45, 0.75); p.R.dir[0] += 0.42 * k; p.R.x -= 0.025 * k; }
     book.set(b, t); const gr = smooth(ramp(t, W('Ceritanya') + 0.0, W('Ceritanya') + 0.5)), gl = smooth(ramp(t, W('datar.') + 0.55, W('datar.') + 0.72));
     for (const [H, s, k] of [[p.R, -1, gr], [p.L, 1, gl]]) if (k > 0) { const flip = Math.cos(b.ry) < 0 ? -1 : 1, q = book.grip(s * flip), turn = Math.abs(Math.cos(b.ry)); q.x += s * 0.012; H.x = lerp(H.x, q.x, k); H.y = lerp(H.y, q.y, k); H.z = lerp(H.z, q.z, k); H.dir = [lerp(H.dir?.[0] ?? 0, -s * 0.5, k), lerp(H.dir?.[1] ?? 0, 0.55, k), lerp(H.dir?.[2] ?? 1, 0.7, k)]; H.idx = lerp(H.idx, 0.42, k); H.oth = lerp(H.oth, 0.45, k); H.th = lerp(H.th, 0.35, k); H.thumb = [-s * 0.2, 1, 0.2]; H.out = 0.9; H.py = -0.8; H.pz = -0.3; }
-    leo.pose(p); tv.draw(t); old.draw(t); ceil.visible = cam.pos[1] < 2.7; Rw.visible = cam.pos[0] < X; L.visible = cam.pos[0] > -X;
+    leo.pose(p); tv.draw(t); old.draw(t); cut(cam);
   };
   return { scene, update, cams, leo, post: (t, W) => ({ flash: smooth(ramp(t, W('berlubang.') + 0.85, W('berlubang.') + 1.31)), gain: '#ffffff', vig: 0.34, sat: 1.05 }), caps: (W) => [{ t0: W('Sekarang'), t1: W('Tapi') + 2.0, text: 'TV DARI MANA?' }, { t0: W('cakram'), t1: W('berlubang.') + 0.9, text: 'CAKRAM BERLUBANG' }] };
 }
