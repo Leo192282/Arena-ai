@@ -15,6 +15,10 @@ def hening(x):
         else:
             if k >= 14: r.append(((j - k) * n, j * n))
             k = 0
+    i = 0                                                                # letupan napas < 0,1 s di antara dua jeda = bagian dari jeda
+    while i < len(r) - 1:
+        if r[i + 1][0] - r[i][1] < .1 * SR: r[i] = (r[i][0], r[i + 1][1]); r.pop(i + 1)
+        else: i += 1
     return a, b, r
 def pasang(words, T, H):
     """DP: tiap jeda -> batas kata, dari waktu kata DTW (selaras_kata.py) + tanda baca. Koma/titik tanpa jeda juga dihukum."""
