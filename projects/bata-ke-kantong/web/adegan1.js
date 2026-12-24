@@ -5,7 +5,8 @@ import { BukuWaktu, mejaBundar } from './props.js';
 import { HPModern, Bata, Prototipe, diKanan, diKiri } from './ponsel.js';
 import { kamar } from './kamar.js';
 import { kota } from './kota.js';
-import { G, cermin, bawaBuku } from './aksi.js';
+import { G, cermin, bawaBuku, dunia } from './aksi.js';
+import { Debu, Kilau, Uap } from './partikel.js';
 import { lerp, smooth, back, keys, ramp } from './util.js';
 
 const HP = { // pose tangan kiri memegang HP; telapak ke kamera = layar terlihat, telapak ke wajah = Leo membaca
@@ -27,6 +28,8 @@ export function build() {
   diKiri(tangan.L, hp.g); const pas = new THREE.Group(); diKanan(tangan.R, pas); pas.add(bt.g, pr.g);
   hpK.g.position.set(-0.02, 0.1, 0.112); hpK.g.rotation.set(0.25, 0, -0.05); btM.g.position.set(-0.6, 0.807, 0.72); btM.g.rotation.y = 0.12; prM.g.position.set(-0.6, 0.807, 0.72); prM.g.rotation.y = 0.12;
   const NY = kota(), leo2 = new Leo(NY.P), book2 = new BukuWaktu(leo2.g);
+  // partikel tipis: debu di cahaya jendela, percik kecil saat bata berubah dan buku terbuka, uap jalanan
+  const db = new Debu(room, [-1.2, 1.2, 0.4, 2.7, -1.2, 1.0], 38, '#ffe9b8', 0.6, 29), ki = new Kilau(room, 70, '#ffe9a0'), db2 = new Debu(NY.P, [-2.4, 2.4, 0.2, 3.2, -0.6, 2.0], 34, '#fff3cf', 0.42, 3, 1.1), ua = new Uap(NY.P, [-2.2, -0.1, -2.2], 14, 0.42, 2.0, 3), ub = new Uap(NY.P, [1.9, -0.1, -3.9], 12, 0.34, 2.4, 8), ki2 = new Kilau(NY.P, 24, '#ffe9a0');
 
   const P0 = { ...POSE, x: 0, y: 0.03, z: 0.42, yaw: 0, L: { ...HP.tunjuk, x: 0.33, y: 0.92 } };
   const act = (t, W) => keys(t, P0, [
@@ -74,7 +77,7 @@ export function build() {
     atas: pilih(() => ({ pos: [0.6, 3.5, 4.2], look: [0.02, 0.82, 0], fov: 44 }), () => ({ pos: [0.5, 3.6, 4.6], look: [0, 0.95, -0.6], fov: 50 })),
   };
   const update = (t, W, env, cam, s) => {
-    if (t >= tk(W)) { const p = alive(act2(t, W), t, env, 1, 1); bawaBuku(book2, p, t, { t0: tk(W) - 0.1, t1: s.t1 }, { masuk: 1, keluar: 0 }); leo2.pose(p); NY.jalan(t - tk(W), 0); return; }
+    if (t >= tk(W)) { const p = alive(act2(t, W), t, env, 1, 1); bawaBuku(book2, p, t, { t0: tk(W) - 0.1, t1: s.t1 }, { masuk: 1, keluar: 0 }); leo2.pose(p); NY.jalan(t - tk(W), 0); db2.draw(t); ua.draw(t); ub.draw(t); ki2.draw(t, [{ t: tk(W) + 0.1, p: [p.x, 1.0, p.z + 0.35], r: 0.55, n: 18, s: 0.05 }]); return; }
     const b = bookAt(t, W), p = alive(act(t, W), t, env, 1, 1);
     if (t < W('Sekarang') - 0.05 && t > 0.4) { const k = Math.sin((t - 0.4) * 13) * ramp(t, 0.4, 0.7); p.R.dir[0] += 0.42 * k; p.R.x -= 0.025 * k; }
     // bata mentok di mulut kantong: dua kali didorong, dua kali mental
@@ -88,6 +91,7 @@ export function build() {
     book.set(b); const gl = smooth(ramp(t, W('Yuk,') - 0.05, W('Yuk,') + 0.12)), gr = smooth(ramp(t, W('kita') + 0.05, W('kita') + 0.42));
     for (const [H, s1, k] of [[p.R, -1, gr], [p.L, 1, gl]]) if (k > 0) { const q = book.grip(s1); q.x += s1 * 0.012; H.x = lerp(H.x, q.x, k); H.y = lerp(H.y, q.y, k); H.z = lerp(H.z, q.z, k); H.dir = [lerp(H.dir?.[0] ?? 0, -s1 * 0.5, k), lerp(H.dir?.[1] ?? 0, 0.55, k), lerp(H.dir?.[2] ?? 1, 0.7, k)]; H.idx = lerp(H.idx, 0.42, k); H.oth = lerp(H.oth, 0.45, k); H.th = lerp(H.th, 0.35, k); H.thumb = [-s1 * 0.2, 1, 0.2]; H.out = 0.9; H.py = -0.8; H.pz = -0.3; }
     leo.pose(p); cut(cam);
+    db.draw(t); { const o = (q) => dunia(p, q); ki.draw(t, [{ t: W('Sekarang') + 0.5, p: o([0.44, 1.2, 0.3]), r: 0.24, n: 8, s: 0.035 }, { t: tB + 0.24, p: o([BT.pamer.x, 1.16, 0.3]), r: 0.4, n: 18, s: 0.05 }, { t: W('mundur') + 0.5, p: o([0, 1.0, 0.36]), r: 0.34, n: 14, s: 0.032 }, { t: W('jalanan') + 0.25, p: o([0, 1.02, 0.4]), r: 0.3, n: 12, s: 0.026 }]); }
   };
   return { scene, scenes: (t, W) => t < tk(W) ? scene : NY.scene, update, cams, leo, post: (t, W) => ({ flash: Math.max(t < tk(W) ? smooth(ramp(t, tk(W) - 0.42, tk(W))) : 1 - smooth(ramp(t, tk(W), tk(W) + 0.42)), 0), gain: '#ffffff', vig: 0.32, sat: 1.05 }), caps: (W) => [{ t0: W('Sekarang'), t1: W('Bangun') - 0.05, text: 'HP DARI MANA?' }, { t0: W('mirip'), t1: W('Yuk,') + 0.05, text: 'MIRIP BATA' }] };
 }
