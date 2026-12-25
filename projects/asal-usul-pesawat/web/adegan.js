@@ -51,7 +51,7 @@ const cap = (text, t0, t1) => ({ t0, t1, text });
 /** ADEGAN 1 - HOOK: kamar Leo malam hari, miniatur pesawat di meja, Buku Waktu dibuka */
 function adegan1() {
   const { scene, room, cut } = kamar(); const dsk = new THREE.Group(); dsk.position.set(0.55, 0, 0.1); scene.add(dsk);
-  table(dsk, 1.0, 0.75, 0.55, '#8a5530'); const mini = jet(dsk, 0.2); mini.position.set(0.1, 0.8, 0); mini.rotation.y = -0.4;
+  table(dsk, 1.0, 0.75, 0.55, '#8a5530'); const mini = jet(dsk, 0.11); mini.position.set(0.05, 0.78, -0.05); mini.rotation.y = -0.4;
   const buku = new BukuWaktu(dsk); buku.g.position.set(-0.2, 0.77, 0.05); buku.g.rotation.y = 0.1;
   const leo = new Leo(scene);
   const update = (t, W, env, C, s) => {
@@ -92,7 +92,7 @@ function adegan2() {
 /** ADEGAN 3 - KITTY HAWK 1903: pasir, rel kayu, Flyer terangkat, Orville & Wilbur, Leo melompat */
 function adegan3() {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfe6f2'); tanah(scene, '#d9c39a'); cahaya(scene, '#fff3dc', 2.8);
-  const rel = mesh(box(9, 0.06, 0.6), mat('#8a5530'), scene, -1.6, 0.03, 0); const flyerG = flyer(scene); flyerG.position.set(-2, 0.22, 0);
+  const rel = mesh(box(9, 0.06, 0.6), mat('#8a5530'), scene, -1.6, 0.03, 0); const flyerG = flyer(scene); flyerG.scale.setScalar(2.0); flyerG.position.set(-2, 0.22, 0);
   const orv = new Orang(scene, { ...WARGA1, skala: 1 }); label(orv, 'ORVILLE WRIGHT', 2.3);
   const wil = new Orang(scene, { ...MOTO1, skala: 1 }); label(wil, 'WILBUR WRIGHT', 2.3);
   const leo = new Leo(scene); const chg = new Orang(scene, { ...WARGA2, skala: 0.9 }); label(chg, 'CHARLIE TAYLOR', 2.1);
@@ -105,10 +105,10 @@ function adegan3() {
     wil.pose(alive({ ...POSE, x: 0, z: 0, yaw: 0, L: { ...G.jempol, x: 0.2 }, R: { ...G.kagum }, face: { smile: 0.9 } }, t, env, 6, 0));
     chg.g.position.set(-3.2, 0, -0.9); chg.pose(alive({ ...POSE, x: 0, z: 0, yaw: 0.5, L: G.pinggang, R: G.tunjuk, face: { smile: 0.4 } }, t, env, 7, 0));
     const lompat = smooth(ramp(t, 58, 59.5)) * (1 - smooth(ramp(t, 59.5, 61.2)));
-    leo.pose(alive({ ...POSE, x: -0.9, z: 2.0, y: 0.25 * lompat, yaw: 0.4, L: G.kagum, R: G.jempol, face: { smile: 1 } }, t, env, 1, 0));
+    leo.pose(alive({ ...POSE, x: -2.4, z: 2.6, yaw: 0.35, L: G.kagum, R: G.jempol, face: { smile: 1 } }, t, env, 1, 0));
     leo.g && (leo.g.position.y = 0.25 * lompat);
   };
-  const cam = (t) => { const d = smooth(ramp(t, 45, 66)); return { pos: [lerp(-5.5, -2.5, d), 1.6, lerp(7, 5.8, d)], look: [lerp(-2.6, 0.2, d), 0.9, 0], fov: 40 }; };
+  const cam = (t) => { const d = smooth(ramp(t, 45, 66)); return { pos: [lerp(-3.0, -1.2, d), 2.0, lerp(10.5, 9.0, d)], look: [lerp(-2.0, -0.4, d), 0.9, 0], fov: 46 }; };
   return { scene, update, leo, cams: { path: cam }, post: () => ({ gain: '#ffffff', vig: 0.22, sat: 1.06 }),
     caps: (W) => [cap('17 DES 1903', W('Desember'), W('Desember') + 2.0), cap('12 DETIK', W('dua', 1), W('belas', 1) + 2.0), cap('TERBANG!', W('melayang!'), W('melayang!') + 1.6)] };
 }
@@ -142,12 +142,12 @@ function adegan5() {
   const lantai = mesh(box(30, 0.1, 30), mat('#b8bcc2'), scene, 0, -0.05, 0, { cast: false }); cahaya(scene, '#fff8ec', 2.4);
   for (let x = -6; x <= 6; x += 3) mesh(box(0.2, 4.6, 0.2), mat('#6a7480'), scene, x, 2.3, -6);
   mesh(box(16, 0.2, 14), mat('#4a4f5a'), scene, 0, 5.2, -2, { cast: false });
-  const pesawat = jet(scene, 1.6); pesawat.position.set(0, 1.5, 0); pesawat.rotation.y = 0.2;
+  const pesawat = jet(scene, 1.1); pesawat.position.set(0, 0.85, 0); pesawat.rotation.y = 0.2;
   const leo = new Leo(scene);
   const update = (t, W, env, C, s) => {
-    leo.pose(alive({ ...POSE, x: 1.2, z: 3.2, yaw: -0.2, L: G.pinggang, R: G.tunjuk, face: { smile: 0.6 } }, t, env, 1, 0));
+    leo.pose(alive({ ...POSE, x: 3.0, z: 1.6, yaw: 0.45, L: G.pinggang, R: G.tunjuk, face: { smile: 0.6 } }, t, env, 1, 0));
   };
-  const cam = (t) => { const d = smooth(ramp(t, 91, 118)); const a = lerp(0.2, 0.8, d); return { pos: [Math.sin(a) * 10, 3.2, Math.cos(a) * 10], look: [0, 1.4, 0], fov: 42 }; };
+  const cam = (t) => { const d = smooth(ramp(t, 91, 118)); const a = lerp(0.2, 0.6, d); return { pos: [Math.sin(a) * 13, 3.6, Math.cos(a) * 13], look: [0.5, 1.3, 0], fov: 46 }; };
   return { scene, update, leo, cams: { path: cam }, post: () => ({ gain: '#ffffff', vig: 0.3, sat: 1.05 }),
     caps: (W) => [cap('SAYAP: ANGKAT', W('sayap.'), W('sayap.') + 2.2), cap('MESIN: DORONG', W('dorong'), W('dorong') + 2.2), cap('SIRIP: KEMUDI', W('Sirip'), W('Sirip') + 2.2), cap('KABIN NYAMAN', W('kabinnya'), W('kabinnya') + 2.4)] };
 }
@@ -155,10 +155,10 @@ function adegan5() {
 /** ADEGAN 6 - 1970 Boeing 747 di apron dan pesawat modern */
 function adegan6() {
   const scene = new THREE.Scene(); scene.background = new THREE.Color('#bfe0f2'); tanah(scene, '#9aa3ad'); cahaya(scene, '#fff3dc', 2.6);
-  const jumbo = jet(scene, 2.2); jumbo.position.set(-3, 1.8, -10); jumbo.rotation.y = 0.3;
-  const modern = jet(scene, 1.8, '#e8ecef'); modern.position.set(5, 1.6, -15); modern.rotation.y = -0.25;
+  const jumbo = jet(scene, 2.2); jumbo.position.set(-3, 1.1, -10); jumbo.rotation.y = 0.3;
+  const modern = jet(scene, 1.8, '#e8ecef'); modern.position.set(5, 0.9, -15); modern.rotation.y = -0.25;
   const leo = new Leo(scene);
-  const update = (t, W, env, C, s) => { leo.pose(alive({ ...POSE, x: -1.0, z: 2.6, yaw: 0.2, L: G.pinggang, R: G.jempol, face: { smile: 0.9 } }, t, env, 1, 0)); };
+  const update = (t, W, env, C, s) => { leo.pose(alive({ ...POSE, x: -2.2, z: 3.0, yaw: 0.35, L: G.pinggang, R: G.jempol, face: { smile: 0.9 } }, t, env, 1, 0)); };
   const cam = (t) => { const d = smooth(ramp(t, 118, 139)); return { pos: [lerp(-1, 1, d), lerp(1.2, 4.2, d), lerp(7, 9, d)], look: [-1, 2.2, -6], fov: 44 }; };
   return { scene, update, leo, cams: { path: cam }, post: () => ({ gain: '#ffffff', vig: 0.25, sat: 1.05 }),
     caps: (W) => [cap('1970: JUMBO JET', W('1970,'), W('1970,') + 2.2), cap('SERAT KARBON', W('karbon'), W('karbon') + 2.0), cap('PALING AMAN', W('aman'), W('bumi.') + 0.2)] };
