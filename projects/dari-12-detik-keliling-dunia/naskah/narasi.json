@@ -1,0 +1,58 @@
+[
+  {
+    "adegan": 1,
+    "judul": "HOOK",
+    "caption": "KOK BISA TERBANG?, 1799",
+    "narasi": "Hi, gue Leo. Pesawat beratnya bisa ratusan ton, tapi kok bisa terbang? Padahal dulu, orang yang pengen terbang sering diketawain. Yuk, kita buka Buku Waktu dan mundur ke Inggris, tahun 1799.",
+    "kata": 31
+  },
+  {
+    "adegan": 2,
+    "judul": "GEORGE CAYLEY",
+    "caption": "GEORGE CAYLEY, SAYAP TETAP, 1853",
+    "narasi": "Di tahun itu, George Cayley menggambar pesawat dengan sayap tetap, badan, dan ekor. Idenya penting: sayap buat ngangkat, tenaga dorongnya dipisah. Tahun 1853, glider buatannya berhasil bawa orang meluncur melintasi lembah.",
+    "kata": 31
+  },
+  {
+    "adegan": 3,
+    "judul": "OTTO LILIENTHAL",
+    "caption": "LILIENTHAL, 2.000 KALI, 1896",
+    "narasi": "Lalu di Jerman, Otto Lilienthal nggak cuma ngitung, dia lompat sendiri dari bukit pakai sayap buatannya. Sejak 1891, dia meluncur sekitar dua ribu kali. Tahun 1896 dia jatuh dan meninggal, tapi catatannya dipelajari dua bersaudara di Amerika.",
+    "kata": 37
+  },
+  {
+    "adegan": 4,
+    "judul": "WRIGHT BERSAUDARA",
+    "caption": "WRIGHT BERSAUDARA, 1903, 12 DETIK",
+    "narasi": "Mereka Wilbur dan Orville Wright, pemilik toko sepeda. Mereka bikin terowongan angin sendiri, dan mekaniknya, Charlie Taylor, bikin mesinnya. Tanggal 17 Desember 1903, Orville terbang dua belas detik, sejauh tiga puluh enam meter. Itu lebih pendek dari lebar sayap Boeing 747!",
+    "kata": 41
+  },
+  {
+    "adegan": 5,
+    "judul": "MESIN JET",
+    "caption": "1930, MESIN JET, 1939",
+    "narasi": "Baling-baling punya batas kecepatan. Frank Whittle di Inggris mematenkan mesin jet tahun 1930. Di Jerman, Hans von Ohain ngembanginnya sendiri, dan mesinnya menerbangkan Heinkel He 178 tahun 1939. Itu pesawat turbojet pertama yang terbang.",
+    "kata": 34
+  },
+  {
+    "adegan": 6,
+    "judul": "JET PENUMPANG",
+    "caption": "COMET 1952, LEBIH AMAN, 747",
+    "narasi": "Tahun 1952, de Havilland Comet jadi pesawat jet penumpang pertama yang beroperasi. Tapi beberapa Comet hancur di udara karena retakan logam. Dari situ, insinyur belajar bikin badan pesawat lebih aman. Tahun 1970, Boeing 747 mulai terbang bawa ratusan penumpang sekaligus.",
+    "kata": 40
+  },
+  {
+    "adegan": 7,
+    "judul": "KOMPONEN PESAWAT",
+    "caption": "SAYAP, MESIN, AILERON, ELEVATOR, RUDDER",
+    "narasi": "Terus isinya apa aja? Sayap bikin gaya angkat. Mesin ngasih dorongan. Aileron bikin pesawat miring, elevator bikin hidung naik turun, rudder ngarahin hidung kiri kanan. Roda pendarat buat mendarat, dan di kokpit, komputer bantu pilot. Pesawat modern kayak Boeing 787 bahkan banyak pakai serat karbon biar ringan.",
+    "kata": 47
+  },
+  {
+    "adegan": 8,
+    "judul": "PENUTUP",
+    "caption": "JENDELA?, LORONG?, TULIS KOMEN",
+    "narasi": "Jadi, pesawat bukan karya satu orang. Ada yang menggambar, ada yang jatuh, ada yang nyoba lagi. Dari dua belas detik, sekarang kita bisa nyebrang benua dalam sehari. Nah, kalian tim duduk deket jendela atau lorong? Tulis di komen, ya!",
+    "kata": 39
+  }
+]
