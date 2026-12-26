@@ -1,0 +1,14 @@
+paper.jar
+world/
+world_nether/
+world_the_end/
+logs/
+cache/
+plugins/.paper-remapped/
+libraries/
+versions/
+*.log
+usercache.json
+ops.json
+whitelist.json
+banned-*.json
