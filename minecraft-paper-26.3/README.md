@@ -25,6 +25,7 @@ cd minecraft-paper-26.3
 - Run pertama mengunduh kebutuhan dari Mojang/Maven (butuh internet). Di sandbox ini tahap itu sudah dilewati berkat jar vanilla yang disiapkan di `cache/`.
 
 ## Playit (tunnel publik) — script sudah dibuat
+- `setup-playit.sh` — jalan pintas setup agent: memakai `playit` yang sudah terpasang bila ada, jika belum mengunduh binary resmi lewat `tunnel.sh`. Jalankan di terminal Linux mesin servermu.
 - `tunnel.sh` — mengunduh playit agent resmi (Linux x86_64/arm64/armv7, v2.1.1) ke `tools/` bila belum ada, lalu menjalankannya di terminal.
 - `start-with-playit.sh` — menjalankan playit agent di background + server Paper di foreground sekaligus.
 - Log playit tersimpan di `playit.log`.
