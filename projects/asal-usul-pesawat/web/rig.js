@@ -123,6 +123,9 @@ export class Leo extends Dasar {
     const gl = mat('#101014'); this.glasses = new THREE.Group(); this.head.c.add(this.glasses);
     for (const s of [-1, 1]) { mesh(new THREE.TorusGeometry(0.076, 0.0095, 10, 40), gl, this.glasses, s * 0.094, 0.004, 0.2655, { rot: [0, s * 0.36, 0] }); new Tube(this.glasses, gl, 10, 8).set((u) => V(s * lerp(0.166, 0.272, u ** 0.5), 0.02, lerp(0.236, 0.02, u)), () => 0.0075); }
     new Tube(this.glasses, gl, 8, 8).set((u) => V(lerp(-0.022, 0.022, u), 0.012 + 0.01 * Math.sin(Math.PI * u), 0.283), () => 0.0085);
+    // mata: pupil hitam + kilau putih, di bidang yang sama dengan bingkai (biar kelihatan dari depan)
+    const pupil = mat('#050507'), kilau = mat('#ffffff');
+    for (const s of [-1, 1]) { mesh(new THREE.CircleGeometry(0.046, 28), pupil, this.glasses, s * 0.094, 0.004, 0.27, { cast: false, recv: false }); mesh(new THREE.CircleGeometry(0.013, 16), kilau, this.glasses, s * 0.094 + 0.018, 0.02, 0.2715, { cast: false, recv: false }); }
   }
 }
 
@@ -133,7 +136,7 @@ beku(POSE);
 
 /** gerak hidup: napas, ayun halus, kedip, mulut mengikuti energi suara asli */
 export const alive = (p, t, env, seed = 1, talk = 1) => {
-  const o = structuredClone(p), b = Math.sin(t * 2.1 + seed); o.crouch += 0.004 * b; o.sway += 0.006 * Math.sin(t * 0.9 + seed); o.head.roll += 0.018 * Math.sin(t * 1.1 + seed * 2); o.head.pitch += 0.012 * Math.sin(t * 1.7 + seed);
+  const o = structuredClone(p), b = Math.sin(t * 2.1 + seed); o.yaw += 0.07 * Math.sin(t * 0.55 + seed * 1.7); o.head.yaw += 0.09 * Math.sin(t * 0.8 + seed * 0.6); o.x += 0.03 * Math.sin(t * 0.42 + seed); for (const h of ['L', 'R']) if (o[h]) { o[h] = { ...o[h], y: (o[h].y ?? 0) + 0.035 * Math.sin(t * 1.9 + seed + (h === 'L' ? 0 : 1.7)), x: (o[h].x ?? 0) + 0.025 * Math.sin(t * 1.3 + seed * 0.5 + (h === 'L' ? 0.8 : 2.5)) }; } o.crouch += 0.004 * b; o.sway += 0.006 * Math.sin(t * 0.9 + seed); o.head.roll += 0.018 * Math.sin(t * 1.1 + seed * 2); o.head.pitch += 0.012 * Math.sin(t * 1.7 + seed);
   const per = 2.7 + (seed % 3) * 0.5, ph = (t + seed * 0.8) % per; o.face.blink = Math.max(o.face.blink, ph < 0.16 ? Math.sin(ph / 0.16 * Math.PI) : 0);
   if (talk) { const e = env(t); o.face.open = Math.max(o.face.open, e * (0.72 + 0.28 * Math.sin(t * 23)) * talk); o.face.wide += 0.5 * Math.sin(t * 9.3) * e; o.head.pitch -= 0.03 * e * talk; } return o;
 };

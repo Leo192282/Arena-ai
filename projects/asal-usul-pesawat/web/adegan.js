@@ -254,7 +254,7 @@ function adegan7() {
   };
   const cam = (t) => { const d = smooth(ramp(t, 139, 159)); return { pos: [lerp(0.2, 0.2, d), lerp(1.6, 2.2, d), lerp(3.0, 4.2, d)], look: [0.1, 1.05, 0.2], fov: 44 }; };
   return { scene, update, leo, cams: { path: cam }, post: () => ({ gain: '#ffffff', vig: 0.25, sat: 1.04 }),
-    caps: (W) => [cap('MIMPI MELAYANG', W('mimpinya'), W('mimpinya') + 1.8), cap('JENDELA / LORONG?', W('jendela'), W('lorong?') + 0.1), cap('TULIS KOMENTAR', W('Tulis'), W('ya!') + 0.2), cap('ASAL-USUL PESAWAT', W('ya!') + 0.8, 159.2)] };
+    caps: (W) => [cap('MIMPI MELAYANG', W('mimpinya'), W('mimpinya') + 1.8), cap('JENDELA / LORONG?', W('jendela'), W('lorong?') + 0.1), cap('TULIS KOMENTAR', W('Tulis'), W('ya!') + 0.2), cap('123 TAHUN LALU', W('ya!') + 0.3, 159.0), cap('ASAL-USUL PESAWAT', 159.2, 163.0)] };
 }
 
 export const ADEGAN = { 1: adegan1, 2: adegan2, 3: adegan3, 4: adegan4, 5: adegan5, 6: adegan6, 7: adegan7 };
