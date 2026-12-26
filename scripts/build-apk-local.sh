@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build APK ScanHarga di komputer lokal (butuh JDK 21 + Android SDK + Node.js >= 24 untuk cap sync).
+# Build APK ScanHarga di komputer lokal (butuh JDK 21 + Android SDK + Node.js >= 22 untuk cap sync).
 # Jalankan dari root repo:  bash scripts/build-apk-local.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."

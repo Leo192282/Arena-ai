@@ -34,7 +34,7 @@ hematnya, dan perbandingannya antar toko.
 3. Salin ke HP Android, ketuk file-nya, izinkan *install dari sumber tidak dikenal* bila diminta.
 
 ### Cara 2 — Build sendiri di komputer
-Butuh **JDK 21**, **Android SDK** (atau Android Studio), dan **Node.js ≥ 24** (untuk `cap sync`; bila aset `www/` tidak diubah, build Gradle di folder `android/` bisa langsung jalan tanpa Node):
+Butuh **JDK 21**, **Android SDK** (atau Android Studio), dan **Node.js ≥ 22** (untuk `cap sync`; bila aset `www/` tidak diubah, build Gradle di folder `android/` bisa langsung jalan tanpa Node):
 
 ```bash
 bash scripts/build-apk-local.sh
