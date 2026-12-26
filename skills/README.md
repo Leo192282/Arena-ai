@@ -15,11 +15,28 @@ Installed from the shared Google Drive folder *"2D Animation"*.
 2. Upload the voiceover (mp3/wav) when asked; add the script text for exact timing.
 3. Scratch projects are created outside the skill folder (e.g. `~/shorts/<slug>`), so the skill stays read-only.
 
-## Runtime requirements (not installed yet in this sandbox)
+## Runtime (installed)
 
-- **cartoon-audio-short**: Node 22.6+ (have v22.22.3), Python 3 + numpy + Pillow, `ffmpeg`, Playwright Chromium.
-  `kit/tools/setup.sh` fetches three.js r160 and `toon.ts` from GitHub/npm on first run.
-- **reachmora-2d-longform**: `ffmpeg`, `skia-python numpy scipy soundfile sherpa-onnx`, plus a ~460 MB speech
-  model downloaded by `scripts/setup.sh` (falls back to pause detection without it).
+`bash skills/install-runtime.sh` installs everything with GitHub/npm/PyPI only — apt and the Playwright CDN
+are blocked in this sandbox. `bash skills/install-runtime.sh --check` reports the current state.
 
-Missing here: `ffmpeg`, numpy/Pillow/scipy/soundfile/skia-python, Playwright. Install on demand before the first render.
+| Piece | How it got here |
+|---|---|
+| node v22.22.3, npm | pre-installed (needs 22.6+ for `stripTypeScriptTypes`) |
+| numpy, Pillow, scipy, soundfile, **skia-python 144.1**, sherpa-onnx 2.0.4 | pip |
+| **ffmpeg 9.0.2**, **ffprobe** | binaries shipped inside the `imageio-ffmpeg` wheel / `ffprobe-static` npm package, symlinked to `/usr/local/bin` |
+| **Chromium 158** + SwiftShader WebGL | `@sparticuz/chromium` npm bundle (the Playwright CDN is unreachable), copied into Playwright's cache path `~/.cache/ms-playwright/chromium-1260/...` so `chromium.launch()` works unmodified |
+| NSS/nspr + ANGLE `libEGL`/`libGLESv2` + fonts | extracted from the same Chromium bundle into `/usr/lib/x86_64-linux-gnu` and `/usr/share/fonts` (the image has **no fonts**, canvas text would be blank) |
+| `libGL.so.1` | generated no-op shim (skia links desktop GL but raster rendering never calls it) |
+| three.js r160, `toon.ts` | vendored in `cartoon-audio-short/kit/vendor/` |
+
+Verified end-to-end after install: the `cartoon-audio-short` example rendered 10 stills at ~4.5 s/frame
+(1080x1920, ink pass + painted textures + diegetic text correct), and the ReachMora engine rendered
+contact sheets from `examples/marshmallow` with its handwriting fonts.
+
+Notes:
+- The ~460 MB sherpa-onnx Parakeet model is **not** downloadable here (GitHub release assets are blocked).
+  Both skills fall back to pause/energy-based timing, which is less exact — upload the script text with the
+  voiceover so the fallback has something to align to.
+- Installs live outside the repo (system libs, site-packages, `~/.cache`), so they are **not** part of the
+  workspace snapshot. On a fresh sandbox, re-run `bash skills/install-runtime.sh`.
