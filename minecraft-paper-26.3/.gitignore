@@ -1,6 +1,7 @@
 paper.jar
 .venv/
 eula.txt
+server.properties
 world/
 world_nether/
 world_the_end/
@@ -8,7 +9,14 @@ logs/
 cache/
 libraries/
 versions/
-plugins/.paper-remapped/
+plugins/
+config/
+.paper/
+bukkit.yml
+spigot.yml
+commands.yml
+tools/playit-linux-*
+playit.log
 *.log
 usercache.json
 ops.json

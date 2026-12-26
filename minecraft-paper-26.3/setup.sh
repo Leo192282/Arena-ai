@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Setup PaperMC 26.4: siapkan Java 25 (jika belum ada) dan unduh paper.jar terbaru.
+# Setup PaperMC 26.3: siapkan Java 25 (jika belum ada) dan unduh paper.jar terbaru.
 # Jalankan: bash setup.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 
-VERSION="26.4"
+VERSION="26.3"
 API="https://fill.papermc.io/v3/projects/paper/versions/${VERSION}/builds/latest"
 
 # 1. Java 25
@@ -36,4 +36,4 @@ PY
   fi
   echo "Checksum OK."
 fi
-echo "Selesai. Jalankan ./start.sh"
+echo "Selesai. Jalankan ./start.sh (atau ./start-with-playit.sh sekalian tunnel playit)."
