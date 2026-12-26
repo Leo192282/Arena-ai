@@ -1,0 +1,2 @@
+# Java 25 runtime (Temurin) untuk Paper 26.x, dipakai jika Java sistem tidak ada.
+jdk4py==25.0.5.1

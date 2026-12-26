@@ -1,0 +1,5 @@
+# Contoh pengaturan. Server akan membuat server.properties sendiri saat pertama dijalankan.
+server-port=25565
+online-mode=true
+motd=PaperMC 26.4 Server
+max-players=10
