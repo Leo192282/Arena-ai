@@ -1,0 +1,4 @@
+node_modules/
+scene3-test/frames/
+*.mp4
+*.wav

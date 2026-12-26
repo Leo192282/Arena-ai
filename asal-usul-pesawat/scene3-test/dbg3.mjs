@@ -1,0 +1,17 @@
+import { chromium as pw } from 'playwright-core';
+import chromiumPkg from '@sparticuz/chromium';
+import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path';
+const PAGE = '/home/user/Arena-ai/asal-usul-pesawat/scene3';
+process.env.LD_LIBRARY_PATH = '/tmp/al2023/lib:' + (process.env.LD_LIBRARY_PATH ?? '');
+const chromium = chromiumPkg.default ?? chromiumPkg;
+const server = http.createServer((req,res)=>{ console.log('REQ', req.url); let p=decodeURIComponent(req.url.split('?')[0]); if(p==='/')p='/index.html'; const fp=path.join(PAGE,p); if(!fs.existsSync(fp)){console.log('404!', p);res.writeHead(404);res.end();return;} res.writeHead(200,{'Content-Type':'text/javascript'}); fs.createReadStream(fp).pipe(res); });
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser = await pw.launch({ executablePath: await chromium.executablePath(), args:[...chromium.args,'--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'], headless:true });
+const page = await browser.newPage({viewport:{width:540,height:960}});
+page.on('console', m=>console.log('[console]', m.type(), m.text().slice(0,200)));
+page.on('pageerror', e=>console.log('[pageerror]', e.message.slice(0,300)));
+await page.goto(`http://127.0.0.1:${server.address().port}/index.html`, {waitUntil:'networkidle'});
+console.log('scripts in DOM =', await page.evaluate('document.querySelectorAll("script").length'));
+await page.waitForFunction('window.__ready === true', null, {timeout: 30000}).then(()=>console.log('READY TRUE')).catch(()=>console.log('ready timeout'));
+console.log('has renderAt =', await page.evaluate('typeof window.renderAt'));
+await browser.close(); process.exit(0);

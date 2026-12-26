@@ -1,0 +1,19 @@
+{
+  "name": "asal-usul-pesawat",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/archivo-black": "^6.0.0",
+    "@fontsource/inter": "^6.0.0",
+    "@sparticuz/chromium": "^158.0.1",
+    "playwright-core": "^1.66.1",
+    "three": "^0.171.0"
+  }
+}
