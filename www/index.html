@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#047857">
+  <meta name="description" content="ScanHarga — scan barcode barang dan cek harga aslinya, harga termurah, dan perbandingannya antar toko.">
+  <title>ScanHarga — Cek Harga Asli Barang</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M7 8v8M11 8v8M15 8v8M17.5 8v8"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">ScanHarga</div>
+        <div class="brand-tag">Cek harga asli barang</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== TAB: SCAN ===== -->
+    <section id="panel-scan" class="panel active">
+      <div class="hero">
+        <h1>Scan harga barang</h1>
+        <p>Arahkan kamera ke barcode produk. Kami tampilkan <strong>harga aslinya</strong>, harga termurah yang tercatat, dan perbandingannya antar toko.</p>
+      </div>
+
+      <div class="card scanner-card">
+        <div id="reader" class="reader" hidden></div>
+        <div id="scanPlaceholder" class="scan-placeholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M3 12h18"/></svg>
+          <p>Kotak kamera akan muncul di sini</p>
+        </div>
+        <p id="scanStatus" class="scan-status" role="status" aria-live="polite"></p>
+        <div class="btn-row">
+          <button id="btnStartScan" class="btn btn-primary btn-grow" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M3 12h18"/></svg>
+            Mulai Scan Kamera
+          </button>
+          <button id="btnStopScan" class="btn btn-danger" type="button" hidden>Berhenti</button>
+        </div>
+        <div class="btn-row">
+          <label class="btn btn-soft btn-grow" for="inputPhoto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            Foto Barcode
+          </label>
+          <label class="btn btn-soft btn-grow" for="inputGallery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+            Dari Galeri
+          </label>
+        </div>
+        <input id="inputPhoto" type="file" accept="image/*" capture="environment" hidden>
+        <input id="inputGallery" type="file" accept="image/*" hidden>
+      </div>
+
+      <div class="card">
+        <label class="field-label" for="manualBarcode">Atau ketik kode barcode manual</label>
+        <div class="inline-form">
+          <input id="manualBarcode" class="input" inputmode="numeric" autocomplete="off" placeholder="cth. 8994963000011" maxlength="20">
+          <button id="btnManual" class="btn btn-primary" type="button">Cek Harga</button>
+        </div>
+        <p class="hint">Belum punya barcode? Coba contoh cepat di bawah untuk melihat cara kerjanya.</p>
+        <div id="contohChips" class="chips"></div>
+      </div>
+
+      <div id="resultWrap"></div>
+    </section>
+
+    <!-- ===== TAB: CARI ===== -->
+    <section id="panel-cari" class="panel">
+      <div class="hero">
+        <h1>Cari barang</h1>
+        <p>Cari berdasarkan nama, merek, kategori, atau kode barcode dari database lokal dan koleksi kamu.</p>
+      </div>
+      <div class="card">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" class="input input-plain" type="search" autocomplete="off" placeholder="cth. indomie, beras, susu...">
+        </div>
+        <p id="searchMeta" class="hint"></p>
+        <div id="searchResults" class="list"></div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: RIWAYAT ===== -->
+    <section id="panel-riwayat" class="panel">
+      <div class="hero">
+        <h1>Riwayat scan</h1>
+        <p>Barang yang pernah kamu cek harganya di perangkat ini.</p>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <strong>Terakhir dicek</strong>
+          <button id="btnClearHistory" class="btn btn-ghost btn-small" type="button">Hapus semua</button>
+        </div>
+        <div id="historyList" class="list"></div>
+      </div>
+    </section>
+
+    <!-- ===== TAB: KOLEKSI ===== -->
+    <section id="panel-koleksi" class="panel">
+      <div class="hero">
+        <h1>Koleksi harga saya</h1>
+        <p>Simpan harga asli menurut pengamatanmu sendiri. Data ini tersimpan di perangkat dan diprioritaskan saat scan.</p>
+      </div>
+
+      <div id="statsRow" class="stats"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <strong>Tambah barang</strong>
+          <button id="btnToggleAddForm" class="btn btn-soft btn-small" type="button">+ Tambah</button>
+        </div>
+        <form id="addForm" class="form" hidden>
+          <label>Nama barang *
+            <input id="f_nama" class="input" required placeholder="cth. Minyak Goreng 1L">
+          </label>
+          <label>Kode barcode
+            <input id="f_barcode" class="input" inputmode="numeric" placeholder="cth. 8994963000011">
+          </label>
+          <div class="form-grid">
+            <label>Merek
+              <input id="f_brand" class="input" placeholder="cth. Indofood">
+            </label>
+            <label>Satuan
+              <input id="f_unit" class="input" placeholder="cth. 1L / pcs">
+            </label>
+            <label>Harga asli (Rp) *
+              <input id="f_asli" class="input" type="number" min="0" step="1" required placeholder="cth. 17000">
+            </label>
+            <label>Harga termurah (Rp)
+              <input id="f_murah" class="input" type="number" min="0" step="1" placeholder="cth. 15500">
+            </label>
+          </div>
+          <label>Nama toko termurah
+            <input id="f_toko" class="input" placeholder="cth. Warung Bu Tini">
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Simpan ke Koleksi</button>
+        </form>
+        <div id="userList" class="list"></div>
+      </div>
+
+      <div class="card info-card">
+        <strong>Tentang sumber harga</strong>
+        <p>Harga asli adalah harga normal/resmi (atau HET bila ada) dari database bawaan aplikasi. Harga toko bisa berubah — gunakan sebagai referensi awal, lalu simpan pengamatanmu sendiri di tab Koleksi agar makin akurat untuk daerahmu.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== BOTTOM NAV ===== -->
+  <nav class="bottom-nav" aria-label="Navigasi utama">
+    <button class="nav-btn active" data-target="panel-scan" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M3 12h18"/></svg>
+      <span>Scan</span>
+    </button>
+    <button class="nav-btn" data-target="panel-cari" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <span>Cari</span>
+    </button>
+    <button class="nav-btn" data-target="panel-riwayat" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <span>Riwayat</span>
+    </button>
+    <button class="nav-btn" data-target="panel-koleksi" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+      <span>Koleksi</span>
+    </button>
+  </nav>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="vendor/html5-qrcode.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

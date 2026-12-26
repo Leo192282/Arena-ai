@@ -1,0 +1,8 @@
+{
+  "appId": "id.scanharga.app",
+  "appName": "ScanHarga",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
