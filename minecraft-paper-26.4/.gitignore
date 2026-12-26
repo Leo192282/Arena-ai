@@ -1,12 +1,14 @@
 paper.jar
+.venv/
+eula.txt
 world/
 world_nether/
 world_the_end/
 logs/
 cache/
-plugins/.paper-remapped/
 libraries/
 versions/
+plugins/.paper-remapped/
 *.log
 usercache.json
 ops.json
