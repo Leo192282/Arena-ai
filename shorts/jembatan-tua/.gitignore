@@ -1,0 +1,7 @@
+frames/
+stills/
+work/
+node_modules/
+out/
+*.wav
+mix_raw.wav
