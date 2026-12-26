@@ -12,3 +12,26 @@ Voice: voice-02 (male, 20-25, casual Indonesian). Timing: silence-align fallback
 | 6 never | 557-622 | "Karena nggak pernah ada yang nginjak." | empty deck, day | low insert, empty planks + cobweb in the corner | none | dust motes, one leaf lands, sting + drone |
 
 Audio: music (rustic pluck loop) stops on the twist at 18.90 s, low drone after; music locked to voice −6.0 dB (50%), SFX −9.3 dB with peaks capped.
+
+## Voiceover
+`voice.mp3` is generated with `generate_speech` (voice id in `samples/`):
+voice-05 — young male Indonesian, F0 128 Hz, 23% of energy below 200 Hz
+(light, not bassy). Takes that were auditioned are kept in `samples/`
+(`full-voice-00/01/02/03/05.mp3`); `python3 voicestat.py <mp3>` prints pitch
+and low/mid/high balance for any take.
+
+`voice-02-backup.mp3` / `voice-01-backup.mp3` are the two earlier cuts.
+
+## Swapping the voiceover
+1. drop the new take in as `voice.mp3`
+2. `python3 retime.py` — re-runs timing, re-groups the 10 phrases into the 6
+   beats, cuts in the middle of each silent gap, and rewrites `TOTAL` + `WARP`
+   in `web/story.js` and `DUR` + `WARP` in `audio.py`
+3. `python3 audio.py && python3 mix.py voice.mp3 music.wav sfx.wav`
+4. `rm -rf frames && RESUME=1 node render.mjs frames "0-<TOTAL-1>"` — always
+   wipe `frames/`, the old frames belong to the old timing
+5. `bash finish.sh "<title>"`
+
+Nothing in `web/story.js` needs editing when the voice changes: every shot,
+camera key, actor beat and FX cue is authored on the original 623-frame edit
+and is mapped through the piecewise-linear `WARP` at render time.
