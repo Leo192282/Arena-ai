@@ -28,10 +28,10 @@ hematnya, dan perbandingannya antar toko.
 
 ## Cara dapat APK
 
-### Cara 1 — Unduh dari GitHub Actions (paling mudah, tanpa install apa pun)
-1. Buka tab **Actions** → workflow **Build APK ScanHarga** pada push terakhir.
-2. Unduh artifact **`ScanHarga-apk`** (berisi `ScanHarga.apk`).
-3. Salin ke HP Android, ketuk file-nya, izinkan *install dari sumber tidak dikenal* bila diminta.
+### Cara 1 — Unduh file `ScanHarga.apk` dari repo (paling mudah)
+1. File **`ScanHarga.apk`** di root branch ini diperbarui otomatis oleh GitHub Actions setiap build berhasil.
+2. Unduh file tersebut, salin ke HP Android, ketuk file-nya, lalu izinkan *install dari sumber tidak dikenal* bila diminta.
+3. Alternatif: tab **Actions** → workflow **Build APK ScanHarga** → artifact **`ScanHarga-apk`**; atau buat tag `v*` untuk menempelkannya ke GitHub Release.
 
 ### Cara 2 — Build sendiri di komputer
 Butuh **JDK 21**, **Android SDK** (atau Android Studio), dan **Node.js ≥ 22** (untuk `cap sync`; bila aset `www/` tidak diubah, build Gradle di folder `android/` bisa langsung jalan tanpa Node):
