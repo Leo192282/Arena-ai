@@ -3,7 +3,7 @@ Writes music.wav and sfx.wav only; mix.py sets the levels (music at 50% of the v
 import numpy as np, wave
 
 SR = 48000
-DUR = 623 / 30
+DUR = 670 / 30
 N = int(DUR * SR)
 rng = np.random.default_rng(11)
 
@@ -35,6 +35,15 @@ music = np.zeros(N, np.float32)
 BPM = 96; beat = 60 / BPM
 MUSIC_END = 18.90   # "Karena nggak pernah ada yang nginjak." — the bed stops, a drone takes over
 
+# cues below are authored on the old 20.77 s edit; map them onto the new voice timing
+WARP = [(0, 146, 0, 176), (147, 237, 176, 281), (238, 301, 281, 357), (302, 451, 357, 503), (452, 556, 503, 606), (557, 622, 606, 669)]
+def wn(t):  # old seconds -> new seconds
+    f = t * 30
+    for o0, o1, n0, n1 in WARP:
+        if o0 <= f <= o1: return (n0 + (f - o0) * (n1 - n0) / (o1 - o0)) / 30
+    return t
+MUSIC_END_N = wn(MUSIC_END)
+
 def pluck(f, dur=0.5, bright=0.55):
     n = int(dur * SR); t = np.arange(n) / SR
     s = sum((bright ** k) * np.sin(2 * np.pi * f * (k + 1) * t) / (k + 1) for k in range(6))
@@ -54,7 +63,7 @@ def shaker():
 # Am - F - C - G, arpeggiated; no drums, so it stays folk and calm
 prog = [(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [48, 52, 55]), (55, [55, 59, 62])]
 bar = 0; tt = 0.0
-while tt < MUSIC_END:
+while tt < MUSIC_END_N:
     root, ch = prog[bar % 4]
     place(music, pad([midi(m) for m in ch], beat * 4 * 1.02), tt, 0.055)
     for b in range(8):                                   # eighth-note arpeggio
@@ -65,10 +74,11 @@ while tt < MUSIC_END:
         if b % 2 == 1: place(music, shaker(), tb, 0.06)
     place(music, pluck(midi(root - 12), 0.7, 0.35), tt, 0.20)   # bass on the downbeat
     bar += 1; tt += beat * 4
-i0 = int((MUSIC_END - 0.10) * SR); music[i0:] *= np.linspace(1, 0, max(1, N - i0)) ** 6
-dn = int((DUR - MUSIC_END) * SR); td = np.arange(dn) / SR      # low drone under the last line
+MUSIC_END_N = wn(MUSIC_END)
+i0 = int((MUSIC_END_N - 0.10) * SR); music[i0:] *= np.linspace(1, 0, max(1, N - i0)) ** 6
+dn = int((DUR - MUSIC_END_N) * SR); td = np.arange(dn) / SR      # low drone under the last line
 drone = (np.sin(2 * np.pi * 55 * td) + 0.5 * np.sin(2 * np.pi * 82.4 * td)) * np.minimum(1, td / 1.0)
-place(music, lp_fast(drone.astype(np.float32), 500), MUSIC_END, 0.07)
+place(music, lp_fast(drone.astype(np.float32), 500), wn(MUSIC_END), 0.07)
 music[: int(0.25 * SR)] *= np.linspace(0, 1, int(0.25 * SR))    # gentle in
 
 # ---------------- sfx ----------------
@@ -120,20 +130,20 @@ def tick():    # a leaf touching the planks
     n = int(0.09 * SR); t = np.arange(n) / SR
     return (hp_fast(noise(0.09), 2600) * np.exp(-t * 60) * 0.5 + np.sin(2 * np.pi * 900 * t) * np.exp(-t * 80) * 0.2).astype(np.float32)
 
-F = lambda f: f / 30
+F = lambda f: wn(f / 30)
 # the traders walk up and stop at the edge (f34-96)
-for k in range(6): place(sfx, step(), 1.13 + k * 0.55, 0.55 - k * 0.03)
+for k in range(6): place(sfx, step(), wn(1.13) + k * 0.58, 0.55 - k * 0.03)
 place(sfx, whoosh(0.45), F(238), 0.22)                 # settle into the prayer two-shot
-place(sfx, leaves(3.0), 10.45, 0.30)                   # "bertahun-tahun"
-place(sfx, wind(4.6), 10.55, 0.16)
-place(sfx, creak(0.55, 130), 12.90, 0.42)              # he leans in
-place(sfx, creak(0.45, 165), 14.35, 0.30)              # …and loses his nerve
-place(sfx, whoosh(0.8), 15.30, 0.40)                   # crane up over the standing bridge
-place(sfx, water(3.4), 15.45, 0.22)
-place(sfx, thunk(72, 0.55), 18.06, 0.85)               # "Kokoh." — solid as stone
-place(sfx, sting(), 18.90, 0.55)                       # the twist
-place(sfx, tick(), 20.30, 0.35)                        # one leaf lands; nobody else does
+place(sfx, leaves(3.0), wn(10.45), 0.30)                   # "bertahun-tahun"
+place(sfx, wind(4.6), wn(10.55), 0.16)
+place(sfx, creak(0.55, 130), wn(12.90), 0.42)              # he leans in
+place(sfx, creak(0.45, 165), wn(14.35), 0.30)              # …and loses his nerve
+place(sfx, whoosh(0.8), wn(15.30), 0.40)                   # crane up over the standing bridge
+place(sfx, water(3.4), wn(15.45), 0.22)
+place(sfx, thunk(72, 0.55), wn(18.06), 0.85)               # "Kokoh." — solid as stone
+place(sfx, sting(), wn(18.90), 0.55)                       # the twist
+place(sfx, tick(), wn(20.30), 0.35)                        # one leaf lands; nobody else does
 
 save("music.wav", music)
 save("sfx.wav", sfx)
-print("stems ok: music.wav sfx.wav  dur=%.2fs  music_end=%.2fs" % (DUR, MUSIC_END))
+print("stems ok: music.wav sfx.wav  dur=%.2fs  music_end=%.2fs" % (DUR, MUSIC_END_N))

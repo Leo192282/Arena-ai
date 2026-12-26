@@ -4,7 +4,7 @@
 // bareng biar jembatannya kuat." | 10.53-12.13 "Mereka doa bertahun-tahun." | 12.54-15.04 "Nggak ada satu pun
 // yang berani melangkah." | 15.36-17.59 "Jembatannya masih berdiri sampai sekarang." | 18.09-18.55 "Kokoh." |
 // 18.93-20.54 "Karena nggak pernah ada yang nginjak."
-export const FPS = 30, TOTAL = 623, DECK = 6;
+export const FPS = 30, TOTAL = 670, DECK = 6;
 export const SHOTS = [
   { id: 'rule', a: 0, b: 146, light: 'day' },      // the town, the gate, the board that states the one rule
   { id: 'arrive', a: 147, b: 237, light: 'golden' }, // traders walk up and stop at the edge
@@ -13,7 +13,10 @@ export const SHOTS = [
   { id: 'stands', a: 452, b: 556, light: 'day' },   // the bridge, whole and unbothered
   { id: 'never', a: 557, b: 622, light: 'day' },    // insert: clean planks, a cobweb, nobody's footprint
 ];
-export const shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+const WARP = [[0, 146, 0, 176], [147, 237, 176, 281], [238, 301, 281, 357], [302, 451, 357, 503], [452, 556, 503, 606], [557, 622, 606, 669]];
+const warp = (f) => { for (const [o0, o1, n0, n1] of WARP) if (f >= n0 && f <= n1) return o0 + (f - n0) * (o1 - o0) / (n1 - n0); return f; };
+const _shotAt = (f) => SHOTS.find((s) => f >= s.a && f <= s.b) || SHOTS[SHOTS.length - 1];
+export const shotAt = (f) => _shotAt(warp(f));
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 export const smooth = (t) => { t = clamp(t); return t * t * t * (t * (t * 6 - 15) + 10); };
@@ -29,7 +32,7 @@ export const LIGHTS = {
     skyTop: '#6f6eb0', skyHor: '#ffc27e', sunDisc: '#fff0c8', sunSize: 0.0035, sat: 1.12, gain: '#fff2e2', waterDeep: '#3d5a86', waterShal: '#d99a6e',
     glint: '#ffe2a8', vig: 0.26, shadowExt: 18 },
 };
-export const lightFor = (S, f) => {
+const _lightFor = (S, f) => {
   const L = { ...LIGHTS[S.light] };
   if (S.id === 'rule') L.shadowExt = lerp(26, 16, smooth(ramp(f, 0, 146)));
   if (S.id === 'pray') { L.sunI = 2.5; L.hemi = 1.15; }        // softer, church-like
@@ -38,6 +41,7 @@ export const lightFor = (S, f) => {
   if (S.id === 'never') { L.shadowExt = 10; L.hemi = 1.25; }    // tight insert, even light
   return L;
 };
+export const lightFor = (S, f) => _lightFor(S, warp(f));
 
 // ---------- cameras ----------
 // keys: { f, pos, look, fov, roll }. Smootherstep glides between keys; every hold creeps.
@@ -72,8 +76,8 @@ const CAMS = {
   ],
 };
 const KICKS = [{ f: 542, a: 1.6 }]; // "Kokoh." — a small, solid accent
-export const camAt = (f) => {
-  const S = shotAt(f), K = CAMS[S.id];
+const _camAt = (f) => {
+  const S = _shotAt(f), K = CAMS[S.id];
   let c;
   if (f <= K[0].f) c = { ...K[0] };
   else if (f >= K[K.length - 1].f) c = { ...K[K.length - 1] };
@@ -85,11 +89,12 @@ export const camAt = (f) => {
   c.flash = f >= 302 && f < 309 ? (1 - (f - 302) / 7) * 0.45 : 0;  // the years pass
   return c;
 };
+export const camAt = (f) => _camAt(warp(f));
 
 // ---------- lens ----------
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-export const dofAt = (f) => {
-  const S = shotAt(f), C = camAt(f);
+const _dofAt = (f) => {
+  const S = _shotAt(f), C = _camAt(f);
   switch (S.id) {
     case 'rule': return { focus: lerp(dist(C.pos, [-24.6, 7.4, 2.0]), dist(C.pos, [-22.1, 7.5, 3.35]), smooth(ramp(f, 40, 120))), cinf: lerp(0, 12, smooth(ramp(f, 50, 110))) };
     case 'arrive': return { focus: dist(C.pos, [-22.8, 7.1, 0.4]), cinf: 10 };
@@ -100,12 +105,14 @@ export const dofAt = (f) => {
   }
   return { focus: 10, cinf: 0 };
 };
+export const dofAt = (f) => _dofAt(warp(f));
 
 // ---------- world state ----------
-export const worldAt = (f) => {
+const _worldAt = (f) => {
   const W = { collapse: 0, banner: 'up', bannerFall: 0, old: f > 392, braceFall: 0, helmet: null };
   return W; // nothing ever breaks here — that is the whole joke
 };
+export const worldAt = (f) => _worldAt(warp(f));
 
 // ---------- actors (2D cards) ----------
 const PRAY = { L: 'belly', R: 'belly' };
@@ -113,8 +120,8 @@ const R = (T, who, o, pos, extra = {}) => ({ key: who + JSON.stringify(o), draw:
 const q = (x, n = 2) => Math.round(x * 10 ** n) / 10 ** n;
 const breathe = (f, seed) => q(0.006 * Math.sin(f * 0.11 + seed), 3);
 
-export const actorsAt = (f, T) => {
-  const S = shotAt(f), out = [];
+const _actorsAt = (f, T) => {
+  const S = _shotAt(f), out = [];
   const tint = S.light === 'golden' ? '#ffe2c8' : '#ffffff';
   const blink = (s) => { const per = 38 + (s * 17) % 31, ph = (f + s * 13) % per; return ph < 2 ? 0.5 : ph < 4 ? 1 : 0; };
   const C = (who, o, pos, extra = {}) => out.push(R(T, who, { seed: 11, blink: blink(11), ...o }, pos, { tint, ...extra }));
@@ -164,12 +171,13 @@ export const actorsAt = (f, T) => {
   }
   return out;
 };
+export const actorsAt = (f, T) => _actorsAt(warp(f), T);
 
 // ---------- 2D effects ----------
 const FX = (key, draw, pos, s, extra = {}) => ({ key, draw, x: pos[0], y: pos[1], z: pos[2], s, blob: false, shadow: false, order: 5, ...extra });
 const LEAF_COLS = ['#d9822b', '#c4452c', '#e6b13a'];
-export const fxAt = (f, T) => {
-  const S = shotAt(f), out = [];
+const _fxAt = (f, T) => {
+  const S = _shotAt(f), out = [];
   const leaves = (n, from, spread, speed) => {
     for (let i = 0; i < n; i++) {
       const t = (((f - from) * speed + i / n) % 1);
@@ -225,3 +233,4 @@ export const fxAt = (f, T) => {
   }
   return out;
 };
+export const fxAt = (f, T) => _fxAt(warp(f), T);

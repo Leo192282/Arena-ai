@@ -35,3 +35,9 @@ and low/mid/high balance for any take.
 Nothing in `web/story.js` needs editing when the voice changes: every shot,
 camera key, actor beat and FX cue is authored on the original 623-frame edit
 and is mapped through the piecewise-linear `WARP` at render time.
+
+## Delivered cut (voice-05)
+`jembatan-tua.mp4` — 22.33 s, 670 frames, 1080×1920 @30 fps, h264 crf 17
+(5.15 Mbps) + aac 192k, 14.9 MB, **−14.0 LUFS**, true peak −3.0 dBFS, LRA 2.2 LU,
+no black or frozen spans. Shot cuts (30 fps): rule 0–176, arrive 176–281,
+pray 281–357, years 357–503, stands 503–606, never 606–669.
