@@ -1,4 +1,4 @@
 node_modules/
 scene3-test/frames/
-*.mp4
+scene3-test/scene3-silent.mp4
 *.wav
