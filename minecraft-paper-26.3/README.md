@@ -37,6 +37,15 @@ cd minecraft-paper-26.3
 4. Salin alamat publik dari panel (formatnya `xxxx.playit.gg:port`) — itulah alamat yang dibagikan ke teman untuk join di Minecraft Java Edition.
 5. Setelah itu agent akan langsung terhubung setiap kali `tunnel.sh`/`start-with-playit.sh` dijalankan (tidak perlu klaim ulang).
 
+### Alternatif 100% browser: GitHub Codespaces (trial, bukan permanen)
+Repo ini punya `.devcontainer/` di root. Di browser: buka repo GitHub → **Code → Codespaces → Create a new codespace**. Devcontainer akan otomatis memasang `python3`/`curl` dan menjalankan `setup.sh` (Java 25 via `jdk4py` + unduh `paper.jar` 26.3 resmi dari PaperMC). Lalu di terminal VS Code web:
+```bash
+cd minecraft-paper-26.3
+./setup-playit.sh
+```
+Buka link claim yang muncul (kamu sudah login playit) → **Add Agent**. Terakhir buat tunnel **Minecraft Java** ke `127.0.0.1:25565` di dashboard playit, lalu jalankan server: `XMS=1G XMX=2G ./start.sh`.
+Catatan jujur: Codespaces mati saat idle dan kuotanya terbatas (±60 jam/bulan free untuk 2-core), dan memang bukan diperuntukkan jadi hosting permanen — ini jalur trial lewat browser saja. Untuk online terus, pakai hosting panel web (daftar via browser; server dapat alamat publik langsung dari host, playit tidak wajib).
+
 > Kenapa tunnelnya belum aktif dari sandbox ini? Unduhan agent (`release-assets.githubusercontent.com` / `playit.gg`) diblokir jaringan sandbox, dan proses klaim mengharuskan login akun playit.gg milikmu di browser. Scriptnya sudah siap — jalankan sekali di komputermu/VPS untuk mengaktifkan tunnelnya. Server Minecraft + preview port 25565 di sandbox bukan alamat publik yang bisa di-join dari Minecraft, jadi playit-lah jalan masuk publiknya.
 
 ## Catatan
