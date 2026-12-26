@@ -1,0 +1,19 @@
+# Snapshot build Paper terakhir yang dicek (dipakai kalau API PaperMC tidak bisa dihubungi).
+# Diperbarui: 2026-12-26
+PAPER_VERSION=26.4
+PAPER_CHANNEL=ALPHA
+PAPER_BUILD=71
+PAPER_NAME=paper-26.4-71.jar
+PAPER_SIZE=55686025
+PAPER_SHA256=78efd34434bddbce82c796b2a5829ecebe1a7ef96260ecb66d380e0da5c69ddd
+PAPER_URL=https://fill-data.papermc.io/v1/objects/78efd34434bddbce82c796b2a5829ecebe1a7ef96260ecb66d380e0da5c69ddd/paper-26.4-71.jar
+
+# Alternatif yang lebih baru (channel BETA, 2026-12-24).
+# Untuk memakainya: salin 6 baris di bawah ini menimpa baris PAPER_* di atas.
+# PAPER_VERSION=26.4.1
+# PAPER_CHANNEL=BETA
+# PAPER_BUILD=90
+# PAPER_NAME=paper-26.4.1-90.jar
+# PAPER_SIZE=55763721
+# PAPER_SHA256=4fe63c65668d856c61fb827bdeaaad4388b3ef42a5ee7be0b49bf7aebe0dc52d
+# PAPER_URL=https://fill-data.papermc.io/v1/objects/4fe63c65668d856c61fb827bdeaaad4388b3ef42a5ee7be0b49bf7aebe0dc52d/paper-26.4.1-90.jar
