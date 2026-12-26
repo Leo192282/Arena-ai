@@ -1,0 +1,17 @@
+# Override performa Paper (manual mode).
+# Sengaja MINIMAL & aman: Paper menggabungkan file ini dengan default-nya,
+# jadi hanya kunci yang ditulis di sini yang Anda ubah.
+# Jangan menebak nama kunci — bila ragu, hapus barisnya.
+chunk-system:
+  io-progress-step: 1
+  worker-threads: 4
+collisions:
+  max-entity-collisions: 8
+  max-entity-collisions-absolute: 10
+# Aktifkan hanya bila server terasa berat menangani banyak entity.
+# entities:
+#   activation-range:
+#     wake-up-inactive:
+#       animals-max: 8
+#       monsters-max: 32
+#       villagers: 64

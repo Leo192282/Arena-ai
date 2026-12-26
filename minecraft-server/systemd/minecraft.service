@@ -1,0 +1,24 @@
+# Contoh systemd unit untuk mode MANUAL (tanpa Docker) di VPS Linux.
+# Pasang:
+#   sudo cp minecraft.service /etc/systemd/system/
+#   sudo nano /etc/systemd/system/minecraft.service   # sesuaikan User & WorkingDirectory & Memory
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now minecraft
+#   sudo journalctl -u minecraft -f   # lihat console/log
+[Unit]
+Description=Minecraft Server (PaperMC manual)
+After=network.target
+
+[Service]
+Type=simple
+User=minecraft
+WorkingDirectory=/home/minecraft/minecraft-server/manual
+ExecStart=/usr/bin/java -Xms2G -Xmx2G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -jar paper.jar nogui
+ExecStop=/bin/echo "stop"
+Restart=on-failure
+RestartSec=10
+SuccessExitStatus=0
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

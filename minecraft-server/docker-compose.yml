@@ -1,0 +1,69 @@
+# Minecraft Server — PaperMC via itzg/docker-minecraft-server
+# Docs image: https://github.com/itzg/docker-minecraft-server
+#
+# Cara pakai:
+#   cp .env.example .env   # lalu edit .env (terutama RCON_PASSWORD & OPS)
+#   docker compose up -d
+#   docker compose logs -f
+#
+# Masuk ke server dari Minecraft Java Edition:
+#   Multiplayer -> Add Server -> <IP-server>:25565
+
+services:
+  minecraft:
+    image: itzg/docker-minecraft-server:latest
+    container_name: minecraft-server
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    ports:
+      # Port utama Minecraft (Java Edition)
+      - "${SERVER_PORT:-25565}:25565"
+      # RCON HANYA dari localhost server — jangan dibuka ke publik!
+      - "127.0.0.1:${RCON_PORT:-25575}:25575"
+    environment:
+      # --- inti ---
+      EULA: "${EULA:-TRUE}"
+      TYPE: "${TYPE:-PAPER}"
+      VERSION: "${MC_VERSION:-LATEST}"
+      MEMORY: "${MEMORY:-2G}"
+      MAX_MEMORY: "${MAX_MEMORY:-2G}"
+      # --- gameplay ---
+      GAMEMODE: "${GAMEMODE:-survival}"
+      DIFFICULTY: "${DIFFICULTY:-normal}"
+      PVP: "${PVP:-true}"
+      MAX_PLAYERS: "${MAX_PLAYERS:-20}"
+      VIEW_DISTANCE: "${VIEW_DISTANCE:-8}"
+      SERVER_PORT: "25565"
+      MOTD: "${MOTD:-Selamat datang di Server Minecraft!}"
+      # --- akun & keamanan ---
+      ONLINE_MODE: "${ONLINE_MODE:-TRUE}"
+      OPS: "${OPS:-}"
+      WHITELIST: "${WHITELIST:-}"
+      ENABLE_WHITELIST: "${ENABLE_WHITELIST:-false}"
+      # --- RCON (manajemen jarak jauh dari server itu sendiri) ---
+      ENABLE_RCON: "${ENABLE_RCON:-true}"
+      RCON_PORT: "25575"
+      RCON_PASSWORD: "${RCON_PASSWORD:-ganti-password-rcon-ini}"
+      # --- timezone agar log & jadwal sesuai Indonesia (WITA Makassar) ---
+      TZ: "${TZ:-Asia/Makassar}"
+      # --- plugin opsional (pisahkan koma). Contoh di .env.example ---
+      PLUGINS: "${PLUGINS:-}"
+      # --- JVM tuning (flag performa yang umum dipakai Paper) ---
+      # -Xms/-Xmx ditangani image lewat MEMORY & MAX_MEMORY di atas, jadi tidak ditulis ulang di sini.
+      JVM_OPTS: >-
+        -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200
+        -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC
+        -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40
+        -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5
+        -Dusing.aikars.flags=https://mcflags.emc.gs
+    volumes:
+      # Semua data world, config, plugin, log tersimpan di ./data
+      - ./data:/data
+    # Batasi resource (opsional, aktifkan bila perlu di VPS kecil)
+    # deploy:
+    #   resources:
+    #     limits:
+    #       memory: 3G
+    #     reservations:
+    #       memory: 1G

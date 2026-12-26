@@ -1,0 +1,13 @@
+# Minecraft server — jangan ikut ter-commit
+minecraft-server/.env
+minecraft-server/data/*
+!minecraft-server/data/.gitkeep
+minecraft-server/backups/
+minecraft-server/manual/*.jar
+minecraft-server/manual/paper.jar
+minecraft-server/manual/world*/
+minecraft-server/manual/logs/
+minecraft-server/manual/plugins/*.jar
+minecraft-server/manual/cache/
+minecraft-server/manual/config/plugins/
+*.log

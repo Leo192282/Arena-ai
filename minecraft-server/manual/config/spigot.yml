@@ -1,0 +1,33 @@
+# Override performa Spigot/Paper (manual mode)
+# Paper akan menggabungkan file ini dengan default-nya.
+settings:
+  save-user-cache-on-stop-only: true
+players:
+  disable-saving: false
+world-settings:
+  default:
+    entity-activation-range:
+      animals: 24
+      monsters: 32
+      raiders: 48
+      misc: 8
+    ticks-per:
+      animal-spawns: 400
+      monster-spawns: 1
+    merge-radius:
+      item: 3.0
+      exp: 3.0
+    nerf-spawner-mobs: true
+    max-tnt-per-tick: 100
+    hopper-check: 8
+    hopper-amount: 1
+    despawn-ranges:
+      soft: 24
+      hard: 128
+messages:
+  whitelist: You are not whitelisted on this server!
+  unknown-command: Unknown command. Type "/help" for help.
+  server-full: The server is full!
+  outdated-client: Outdated client! Please use {version}
+  outdated-server: Outdated server! I'm still on {version}
+  restart: Server is restarting
