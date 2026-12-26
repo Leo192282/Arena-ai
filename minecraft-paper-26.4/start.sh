@@ -11,4 +11,9 @@ if [ ! -f eula.txt ] || ! grep -q "eula=true" eula.txt; then
   [ -f eula.txt ] || echo "eula=false" > eula.txt
   exit 1
 fi
-exec "$JAVA" -Xms4G -Xmx4G --add-modules=jdk.incubator.vector -XX:+UseG1GC -jar paper.jar --nogui
+ARGS=(-Xms4G -Xmx4G -XX:+UseG1GC)
+# jdk.incubator.vector hanya ada di JDK penuh; runtime jdk4py di .venv tidak memilikinya.
+if "$JAVA" --list-modules 2>/dev/null | grep -q '^jdk\.incubator\.vector'; then
+  ARGS+=(--add-modules=jdk.incubator.vector)
+fi
+exec "$JAVA" "${ARGS[@]}" -jar paper.jar --nogui
