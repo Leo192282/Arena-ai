@@ -1,0 +1,8 @@
+stills/
+frames/
+out/
+work/
+samples/
+node_modules/
+*.wav
+vo.raw

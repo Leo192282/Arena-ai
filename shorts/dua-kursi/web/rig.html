@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#d9d3c6}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="760"></canvas>
+<script>window.addEventListener('error',e=>{window.err=String(e.message);console.log('ERR '+e.message)});</script>
+<script type="module">
+import { Pen } from './toon.js';
+import { stick } from './stick.js';
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+g.fillStyle = '#d9d3c6'; g.fillRect(0, 0, 1080, 760);
+const shot = (who, o, x, y, s) => {
+  const c = document.createElement('canvas'); c.width = 520; c.height = 700;
+  const p = new Pen(c.getContext('2d'));
+  stick(p, who, o);
+  g.drawImage(c, x, y, 520 * s, 700 * s);
+};
+const cast = [['leo', { expr: 'warm' }], ['darmo', { expr: 'tense' }], ['bagus', { expr: 'neutral', armR: 'hang' }], ['aris', { expr: 'curious' }]];
+cast.forEach(([w, o], i) => shot(w, o, 8 + i * 268, 6, 0.5));
+const ex = ['neutral', 'curious', 'tense', 'sad', 'warm', 'challenge', 'shock'];
+ex.forEach((e, i) => shot('leo', { expr: e, armR: i % 2 ? 'grab' : 'point' }, 6 + i * 152, 360, 0.28));
+shot('leo', { expr: 'warm', walk: 0.25 }, 980, 360, 0.28);
+window.ready = 1;
+</script></body></html>
