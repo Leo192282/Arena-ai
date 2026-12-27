@@ -3,49 +3,49 @@
     "adegan": 1,
     "judul": "HOOK: LOTENG DAN AMPLOP 1926",
     "caption": "AMPLOP 1926, BELUM SAMPAI",
-    "narasi": "Di loteng rumah nenek ada kardus tua. Di dalamnya, sebuah amplop cokelat dengan cap pos yang sudah pudar. Alamatnya ditulis tangan, dan tanggalnya: 1926. Surat ini belum pernah sampai.",
-    "kata": 29
+    "narasi": "Di loteng rumah nenek ada kardus tua. Di dalamnya, sebuah amplop cokelat dengan cap pos yang sudah pudar. Alamatnya ditulis tangan, dan tanggalnya: 1926. Di pojok amplop ada satu nama: untuk Hasan. Surat ini belum pernah sampai.",
+    "kata": 37
   },
   {
     "adegan": 2,
     "judul": "ISI SURAT",
     "caption": "SIAPA PENGIRIM?, KENAPA HILANG?",
-    "narasi": "Isinya cuma satu kalimat: \"Kalau kamu baca ini, aku sudah pulang.\" Leo langsung penasaran. Siapa pengirimnya? Dan kenapa surat ini tidak pernah dibuka?",
-    "kata": 23
+    "narasi": "Isinya cuma satu kalimat: \"Kalau kamu baca ini, aku sudah pulang.\" Leo langsung penasaran. Siapa pengirimnya? Kenapa surat ini tidak pernah dibuka? Dan kenapa Hasan, yang namanya tertulis di amplop, tidak pernah tahu soal surat ini?",
+    "kata": 36
   },
   {
     "adegan": 3,
     "judul": "KANTOR POS LAMA",
     "caption": "KANTOR POS LAMA, NAMA DITEMUKAN",
-    "narasi": "Di kantor pos lama, petugas bilang ada karung arsip tahun dua puluhan yang rusak karena banjir. Banyak surat tidak terbaca lagi. Tapi satu nama masih jelas: Daeng Rahman, Makassar.",
-    "kata": 29
+    "narasi": "Di kantor pos lama, petugas bilang ada karung arsip tahun dua puluhan yang rusak karena banjir. Banyak surat tidak terbaca lagi. Tapi satu nama masih jelas di selembar daftar: Daeng Rahman, Makassar. Pengirimnya ternyata seorang pelaut.",
+    "kata": 36
   },
   {
     "adegan": 4,
     "judul": "1926: PELABUHAN",
     "caption": "1926: PELABUHAN, UNTUK ANAKNYA",
-    "narasi": "Tahun 1926, Rahman menulis surat dari pelabuhan. Dia harus berlayar setahun untuk bekerja, dan surat itu untuk anaknya yang baru lahir. Dia berjanji akan kembali.",
-    "kata": 25
+    "narasi": "Tahun 1926, Rahman menulis surat dari pelabuhan. Kapal yang dia naiki akan berlayar setahun untuk bekerja. Surat itu untuk Hasan, anaknya yang baru lahir. Dia berjanji akan kembali, lalu menitipkan surat itu ke kantor pos sebelum kapal berangkat. Di kapal, dia menulis setiap malam sambil melihat bintang.",
+    "kata": 47
   },
   {
     "adegan": 5,
     "judul": "KELUARGA YANG MENUNGGU",
     "caption": "TIDAK KEMBALI, ANAKNYA TUMBUH",
-    "narasi": "Leo menelusuri catatan keluarga. Rahman ternyata tidak pernah kembali. Anaknya tumbuh tanpa pernah tahu isi surat itu, dan tidak pernah tahu apa yang ditulis ayahnya.",
-    "kata": 25
+    "narasi": "Leo menelusuri catatan keluarga. Rahman ternyata tidak pernah kembali. Hasan tumbuh besar tanpa pernah tahu isi surat itu, dan tidak pernah tahu apa yang ditulis ayahnya. Yang dia tahu cuma satu hal: ayahnya pergi ke laut dan tidak pulang. Di kampung, orang-orang masih ingat Rahman sebagai pelaut yang suka bercerita soal bintang.",
+    "kata": 52
   },
   {
     "adegan": 6,
     "judul": "PLOT TWIST: SURAT DIBUKA",
-    "caption": "ISINYA JANJI, SURAT SAMPAI",
-    "narasi": "Akhirnya surat itu dibuka bersama. Isinya bukan kata perpisahan, tapi rencana: \"Aku akan pulang bulan depan, dan kita akan ke pasar bersama.\" Keluarga itu tertawa, lalu menangis.",
-    "kata": 27
+    "caption": "ISINYA JANJI, 100 TAHUN TELAT",
+    "narasi": "Akhirnya surat itu dibuka bersama. Isinya bukan kata perpisahan, tapi rencana: \"Aku akan pulang bulan depan, dan kita akan ke pasar bersama.\" Keluarga itu tertawa, lalu menangis. Surat itu sampai, cuma seratus tahun telat.",
+    "kata": 34
   },
   {
     "adegan": 7,
     "judul": "PENUTUP DAN AJAKAN KOMENTAR",
     "caption": "SURAT PALING BERHARGA?, TULIS KOMENTAR",
-    "narasi": "Ada surat yang sampai lebih lambat dari hidup orang yang menulisnya. Menurut lu, surat paling berharga itu yang seperti apa? Tulis di kolom komentar.",
-    "kata": 24
+    "narasi": "Ada surat yang sampai lebih lambat dari hidup orang yang menulisnya. Menurut lu, surat paling berharga itu yang seperti apa? Tulis di kolom komentar. Surat sepanjang apa pun, kalau ditulis dengan jujur, selalu punya pembaca.",
+    "kata": 35
   }
 ]
