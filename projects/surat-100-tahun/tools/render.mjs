@@ -1,0 +1,13 @@
+// node tools/render.mjs <folder> <"a-b" | "f,f,..."> [langkah] [kamera] [skala] [tanpa-caption]
+import http from 'http'; import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { fileURLToPath } from 'url';
+const { chromium } = createRequire(process.env.PW_DIR || '/tmp/t/n/')('playwright');
+const [,, dir, spec, step = '1', cam = 'path', sc = '1', nocap] = process.argv; fs.mkdirSync(dir, { recursive: true });
+const fr = []; for (const p of spec.split(',')) { if (p.includes('-')) { const [a, b] = p.split('-').map(Number); for (let f = a; f <= b; f += +step) fr.push(f); } else fr.push(+p); }
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web'), MT = { js: 'text/javascript', html: 'text/html', json: 'application/json', ttf: 'font/ttf' };
+const srv = http.createServer((q, s) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': MT[p.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(p).pipe(s); }).listen(0, '127.0.0.1'); await new Promise((r) => srv.on('listening', r));
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM || '/tmp/chromium', args: ['--no-sandbox', '--headless=new', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const pg = await b.newPage({ viewport: { width: 540, height: 960 } }); pg.on('console', (m) => { if (!/GPU stall|swiftshader/i.test(m.text())) console.log('PAGE', m.text()); }); pg.on('pageerror', (e) => console.log('ERR', e.message));
+await pg.goto(`http://127.0.0.1:${srv.address().port}/index.html?s=${sc}`); await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 120000 }); if (await pg.evaluate(() => window.err)) { console.log('gagal memuat'); process.exit(1); }
+if (process.env.INFO) console.log(JSON.stringify(await pg.evaluate(() => window.info()), null, 1));
+const t0 = Date.now(); let n = 0; for (const f of fr) { const out = path.join(dir, `f${String(f).padStart(5, '0')}.jpg`); if (process.env.RESUME && fs.existsSync(out)) continue; const d = await pg.evaluate(([f, c, k]) => { window.renderFrame(f, c, k); return document.getElementById('out').toDataURL('image/jpeg', 0.95); }, [f, cam, !nocap]); fs.writeFileSync(out + '.tmp', Buffer.from(d.split(',')[1], 'base64')); fs.renameSync(out + '.tmp', out); n++; if (n % 100 === 0) console.log(`${n}/${fr.length} ${((Date.now() - t0) / n / 1000).toFixed(2)} s/frame`); }
+console.log(`selesai ${n} frame, ${((Date.now() - t0) / Math.max(1, n) / 1000).toFixed(2)} s/frame`); await b.close(); srv.close();
