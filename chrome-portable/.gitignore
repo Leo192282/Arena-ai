@@ -1,0 +1,15 @@
+# Downloaded browser binary (~200 MB) and portable profile: jangan di-commit
+app/
+app-staging/
+app.zip
+User Data/
+*.log
+*.pdb
+*.ilk
+*.exp
+*.lib
+app.res
+
+# Hasil build: hanya Chrome.exe yang di-commit sebagai deliverable
+dist/*
+!dist/Chrome.exe
