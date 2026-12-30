@@ -1,12 +1,12 @@
-S01 Tengah malem perut bunyi, iseng buka kulkas... eh lampunya nyala kayak dia ketauan lagi ngemil diam-diam! Padahal tiap detik dia nyuri panas dari makananmu, bro!
-S02 Di freezer ada evaporator, koil dingin yang kerjanya nyedot panas terus-terusan. Udara dinginnya muter nggak kenal capek, makanya es krimmu nggak meleleh.
-S03 Ada thermostat yang ngatur suhu, biasanya tiga sampai empat derajat aja. Terus ada lampu kecil di dalam, nyala tiap pintu dibuka... bukan buat ngemil, buat pamer isi kulkas.
-S04 Di belakang bawah ada kompresor, tabung item gede yang jadi jantung kulkas. Dia nekan freon lewat pipa, muterin satu putaran penuh tanpa henti.
-S05 Panasnya dibuang ke kondensor, koil anget di belakang kulkas. Makanya pantat kulkas panas... itu panasnya makananmu yang lagi dibuang diam-diam!
-S06 Abis itu freon lewat pipa kapiler yang sempit banget, nyemprot sampai dingin lagi. Balik deh ke evaporator, nyuri panas lagi, muter terus tanpa libur.
-S07 Jadi kulkas bukan bikin dingin, bro! Dia mindahin panas dari makananmu ke udara dapur. Pencuri panas profesional yang nggak pernah ketauan!
-S08 Buktinya, dinding dalam kulkas sering ngembun. Itu udara lembab yang didingin paksa sampai netes jadi air. Dinginnya kulkas ada harganya, bro.
-S09 Makanya jangan buka tutup pintu mulu kalau lagi pengen ngemil tengah malem. Atur suhunya pas, isi secukupnya aja, kulkas seneng, listrik aman.
-S10 Evaporator, thermostat, kompresor, kondensor, sama pipa kapiler... semuanya kerja bareng dua puluh empat jam nonstop. Nggak tidur, nggak libur, nggak gajian!
-S11 Kalo kamu... isi kulkasmu apa yang paling cepet habis duluan? Tulis di komen dong!
-S12 Like dan subscribe ya buat cerita lucu berikutnya. Besok kita bongkar microwave, kotak ajaib yang bisa masak tanpa api!
+S01|Tengah malem perut bunyi, iseng buka kulkas... eh lampunya nyala kayak dia ketauan lagi ngemil diam-diam! Padahal tiap detik dia nyuri panas dari makananmu, bro!
+S02|Di freezer ada evaporator, koil dingin yang kerjanya nyedot panas terus-terusan. Udara dinginnya muter nggak kenal capek, makanya es krimmu nggak meleleh.
+S03|Ada thermostat yang ngatur suhu, biasanya tiga sampai empat derajat aja. Terus ada lampu kecil di dalam, nyala tiap pintu dibuka... bukan buat ngemil, buat pamer isi kulkas.
+S04|Di belakang bawah ada kompresor, tabung item gede yang jadi jantung kulkas. Dia nekan freon lewat pipa, muterin satu putaran penuh tanpa henti.
+S05|Panasnya dibuang ke kondensor, koil anget di belakang kulkas. Makanya pantat kulkas panas... itu panasnya makananmu yang lagi dibuang diam-diam!
+S06|Abis itu freon lewat pipa kapiler yang sempit banget, nyemprot sampai dingin lagi. Balik deh ke evaporator, nyuri panas lagi, muter terus tanpa libur.
+S07|Jadi kulkas bukan bikin dingin, bro! Dia mindahin panas dari makananmu ke udara dapur. Pencuri panas profesional yang nggak pernah ketauan!
+S08|Buktinya, dinding dalam kulkas sering ngembun. Itu udara lembab yang didingin paksa sampai netes jadi air. Dinginnya kulkas ada harganya, bro.
+S09|Makanya jangan buka tutup pintu mulu kalau lagi pengen ngemil tengah malem. Atur suhunya pas, isi secukupnya aja, kulkas seneng, listrik aman.
+S10|Evaporator, thermostat, kompresor, kondensor, sama pipa kapiler... semuanya kerja bareng dua puluh empat jam nonstop. Nggak tidur, nggak libur, nggak gajian!
+S11|Kalo kamu... isi kulkasmu apa yang paling cepet habis duluan? Tulis di komen dong!
+S12|Like dan subscribe ya buat cerita lucu berikutnya. Besok kita bongkar microwave, kotak ajaib yang bisa masak tanpa api!
