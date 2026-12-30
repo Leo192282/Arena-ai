@@ -1,0 +1,16 @@
+{
+  "name": "kunci-ajaib-film",
+  "private": true,
+  "scripts": {
+    "film": "remotion render src/Film.jsx Film ../kunci-ajaib-final.mp4 --gl=swangle --concurrency=1 --timeout=240000"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^8.18.0",
+    "@remotion/cli": "^4.0.551",
+    "@remotion/three": "^4.0.551",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.551",
+    "three": "^0.170.0"
+  }
+}
