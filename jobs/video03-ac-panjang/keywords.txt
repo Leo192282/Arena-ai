@@ -1,0 +1,4 @@
+S01 oven
+S05 dibuang
+S07 mindahin
+S12 subscribe
