@@ -7,11 +7,11 @@ Indonesian narration for TikTok/YouTube Shorts.
 ## Result (this job)
 
 - `septic_gaul.mp4` — final with burned-in `cards` captions + narration.
-  1080x1920, 12 fps (preview), 28.5 s, h264/yuv420p/bt709, -13.4 LUFS.
-  md5 `0ae44d6b85c5872619d8f35c270e1605`.
+  1080x1920, 12 fps (preview), 27.1 s, h264/yuv420p/bt709, -13.4 LUFS.
+  md5 `16ff8b200785be524327ed18a264f43c`.
 - `septic_gaul_clean_master.mp4` — same picture, no captions, no sound
-  (for music/SFX later). md5 `7ac433756a78bebc07a9b7e12670d727`.
-- QA: `COLOUR OK`, 342/342 frames analysed, 3 scan suspects (single-frame
+  (for music/SFX later). md5 `2a813ed02fe5234fb0f71b11913e09de`.
+- QA: `COLOUR OK`, 325/325 frames analysed, 4 scan suspects (single-frame
   pop artefacts), contact sheets in `qa/final_*.jpg`.
 
 ## How it was made
