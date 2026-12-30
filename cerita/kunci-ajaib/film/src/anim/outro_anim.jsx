@@ -10,6 +10,7 @@ import {CEWEK,COWOK,tokoh} from '../gen/tokoh.jsx';
 import {busana,adeganDari} from '../gen/busana.js';
 import {buatKunci} from '../gen/tambahan.js';
 import {ss,kf,kf3,jendela,omong,kedip,ransel,netral,wajahCached} from './pose.js';
+import {Ajakan} from './overlay.jsx';
 
 const h=delayRender('font');
 new FontFace('F',`url(${staticFile('f.woff2')})`,{weight:'700'}).load().then(f=>{document.fonts.add(f);continueRender(h)});
@@ -125,12 +126,13 @@ function atur(S,cam,t){
 function Isi({frame}){
   const {gl,scene,camera}=useThree();
   useMemo(()=>{gl.toneMapping=THREE.NeutralToneMapping;gl.toneMappingExposure=1.0;gl.shadowMap.enabled=false;bangun(scene,camera);},[]);
-  atur(scene,camera,frame/15);
+  atur(scene,camera,frame/30);
   return null;
 }
 const Outro=()=>{const f=useCurrentFrame();return <AbsoluteFill>
   <div style={{width:648,height:1152,transform:'scale(1.66667)',transformOrigin:'0 0'}}>
     <ThreeCanvas width={648} height={1152} shadows={false} gl={{antialias:false,preserveDrawingBuffer:true}}><Isi frame={f}/></ThreeCanvas>
   </div>
-  <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(40,18,0,.26))'}}/></AbsoluteFill>;};
-registerRoot(()=><Composition id="OutroAnim" component={Outro} durationInFrames={Math.round(DUR*15)} fps={15} width={1080} height={1920}/>);
+  <Ajakan t={f/30} t0={.3}/>
+</AbsoluteFill>;};
+registerRoot(()=><Composition id="OutroAnim" component={Outro} durationInFrames={Math.round(DUR*30)} fps={30} width={1080} height={1920}/>);

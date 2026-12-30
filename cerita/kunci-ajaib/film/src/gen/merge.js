@@ -54,6 +54,7 @@ export function mergeAnak(parent,skipFn){
     if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh)continue;
     if(o.children.length)continue;
     if(skipFn&&skipFn(o))continue;
+    if(o.material&&(o.material.map||o.material.__dinamis))continue; // material ber-texture bisa berubah per frame → jangan di-merge
     const key=sigMaterial(o.material)+'|'+(o.geometry.attributes.uv?'u':'-')+'|'+(o.geometry.index?'i':'n')+'|1'+'|'+(o.frustumCulled?1:0);
     if(!buckets.has(key))buckets.set(key,[]);
     buckets.get(key).push(o);
@@ -90,4 +91,14 @@ export function mergeAnak(parent,skipFn){
     }catch(e){/* bucket bermasalah → biarkan */ }
   }
   return removed;
+}
+
+// Merge mesh polos di dalam grup karakter (rambut, kancing, dsb) → hemat draw call.
+// Tidak menyentuh mesh ber-texture (wajah) dan tidak menyentuh grup (anak punya.children>0).
+export function mergeTokoh(c){
+  let n=0;
+  for(const g of [c.h,c.badan,c.kepala]){
+    if(g&&g.children)n+=mergeAnak(g);
+  }
+  return n;
 }

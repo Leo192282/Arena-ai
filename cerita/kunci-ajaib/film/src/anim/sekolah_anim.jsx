@@ -11,6 +11,7 @@ import {CEWEK,COWOK,tokoh} from '../gen/tokoh.jsx';
 import {busana,adeganDari} from '../gen/busana.js';
 import {buatKunci} from '../gen/tambahan.js';
 import {ss,kf,kf3,jendela,omong,kedip,ransel,netral,wajahCached} from './pose.js';
+import {NamaChip} from './overlay.jsx';
 
 const h=delayRender('font');
 new FontFace('F',`url(${staticFile('f.woff2')})`,{weight:'700'}).load().then(f=>{document.fonts.add(f);continueRender(h)});
@@ -28,10 +29,10 @@ function bangun(S,cam){
   const vina=tokoh(busana(CEWEK[0],adeganDari('sekolah'),{hari:'senin',jenjang:'sma'}));
   ransel(rio,'#2b6f8f');ransel(vina,'#e0659a',false);
   S.add(rio.G);S.add(vina.G);
-  // daun-daun beterbangan (deterministik)
+  // daun kecil beterbangan jauh di belakang (deterministik) — tidak menutupi karakter
   const warna=['#d9912f','#8fae3c','#c8622c','#e3b83e'],daun=[];
-  for(let i=0;i<26;i++){const g=mesh(new THREE.SphereGeometry(.06,6,4),M(warna[i%4],{roughness:.85}),S);g.scale.set(1,.13,.52);
-    daun.push({g,fase:i*1.7,kecepatan:.55+(i%5)*.11,x0:-2.8+(i*37%10)*.62,y0:.25+(i*13%9)*.26,z0:1.8-(i*29%12)*.34});}
+  for(let i=0;i<30;i++){const g=mesh(new THREE.PlaneGeometry(.085,.05),M(warna[i%4],{roughness:.85,side:THREE.DoubleSide}),S);
+    g.rotation.x=-Math.PI/2;daun.push({g,fase:i*1.7,kecepatan:.55+(i%5)*.11,x0:-4.2+(i*37%12)*.72,y0:.5+(i*13%7)*.12,z0:2.2-(i*29%9)*.42});}
   // kunci
   const kunci=buatKunci();kunci.scale.setScalar(1.6);S.add(kunci);
   const kunciM=[];
@@ -41,48 +42,45 @@ function bangun(S,cam){
   cam.fov=38;cam.updateProjectionMatrix();
 }
 
-// lintasan: maju 3.0 m sampai t=4.7, berhenti 4.7→9.35, lalu lari lagi sampai DUR
-const majuDari=t=>kf(t,[[0,0],[4.55,3.0],[9.3,3.0],[DUR,7.7]]);
-const LARI=1; // 0 = lari, 1 = jalan
-const RIORT=(t)=>{ // posisi Rio: [x, z]
-  const m=majuDari(t);
-  return [-.55+.22*Math.sin(t*.8), 1.75-m];
-};
-const VINAT=(t)=>{
-  const m=majuDari(t);
-  return [-1.28+.16*Math.sin(t*.8+.6), 2.35-m];
+// lintasan: lari mendekat (0→4.7, z 2.1→-0.9), berhenti (4.7→9.35), lalu berbalik lari menjauh (9.35→DUR, z→-6.2)
+const posisi=t=>{
+  const z = t<9.3 ? kf(t,[[0,2.1],[4.55,-.9]]) : kf(t,[[9.3,-.9],[DUR,-6.2]]);
+  const xR=-.5+.16*Math.sin(t*.8);
+  return {xR, zR:z, xV:xR-.72, zV:z+.52};
 };
 
 function kamera(cam,t,xR,zR,xV,zV){
-  // kamera mengikuti karakter: 3 segmen (cut) dengan gerak dolly halus
+  // kamera selalu di DEPAN mereka (z lebih besar), gedung sekolah jadi latar belakang
   const mx=(xR+xV)/2, mz=(zR+zV)/2;
-  let p,l;
-  if(t<4.75){ // seg 1: tracking lari dari samping-depan
-    const k=ss(0,4.75,t);
-    p=[xR+2.35-.5*k, 1.62-.12*k, zR+5.0-.55*k];
-    l=[mx-.1, 1.16, mz+.25];
-  } else if(t<9.4){ // seg 2: berhenti — dorong perlahan ke kunci yang menyala
+  let p,l,fov=42;
+  if(t<4.72){            // seg1: mereka berlari mendekat → kamera mundur pelan (tracking)
+    const k=ss(0,4.72,t);
+    p=[mx+.85-.25*k, 1.58-.1*k, zR+4.75+.5*k];
+    l=[mx-.05,1.14,mz+.25];fov=42;
+  } else if(t<9.4){      // seg2: berhenti, kunci menyala → dorong pelan ke arah kunci
     const k=ss(4.75,9.4,t);
-    p=[.72-.14*k, 1.44-.06*k, 3.5-.3*k];
-    l=[-.3, 1.24+.02*k, .2];
-  } else { // seg 3: lari lagi — kamera mengejar dari samping-belakang, lalu naik
+    p=[xR+1.25-.25*k, 1.44-.04*k, zR+3.9-.55*k];
+    l=[xR+.1,1.26,zR+.05];fov=36;
+  } else {               // seg3: berbalik & lari ke kantin → kamera di depan mereka, ikut mundur
     const k=ss(9.4,DUR,t);
-    p=[xR+2.25-.35*k, 1.74+.3*k, zR+4.5-.35*k];
-    l=[xR-.1, 1.16+.05*k, zR-.5];
+    p=[mx-.8+.3*k, 1.62+.28*k, zR+5.2-.35*k];
+    l=[mx-.05,1.16+.06*k,mz+.2];fov=42;
   }
   cam.position.set(p[0],p[1],p[2]);cam.lookAt(l[0],l[1],l[2]);
-  cam.fov=t<4.75?38:(t<9.4?36:38);cam.updateProjectionMatrix();
+  cam.fov=fov;cam.updateProjectionMatrix();
 }
 
 function atur(S,cam,t){
   const {rio,vina,kunci,lampu,daun,kunciM}=S.userData;
-  const maju=majuDari(t);
-  const jalan=1-ss(4.35,4.7,t)+ss(9.22,9.55,t); // 1 = sedang lari/jalan, 0 = berhenti
-  const [xR,zR]=RIORT(t),[xV,zV]=VINAT(t);
-  rio.G.position.set(xR,0,zR);rio.G.rotation.y=.02+.05*Math.sin(t*.5);
-  vina.G.position.set(xV,0,zV);vina.G.rotation.y=.04+.04*Math.sin(t*.5+.9);
+  const {xR,zR,xV,zV}=posisi(t);
+  const jarak = t<9.3 ? kf(t,[[0,0],[4.55,3.0]]) : kf(t,[[9.3,3.0],[DUR,8.3]]); // total jarak tempuh (m)
+  const jalan=1-ss(4.3,4.6,t)+ss(9.25,9.5,t); // 1 = lari, 0 = berhenti
+  // hadap: 0 = menghadap kamera (+z, saat berlari mendekat) → PI = membelakangi kamera (saat berlari menjauh)
+  const hadap = kf(t,[[0,0],[9.2,0],[9.75,Math.PI],[DUR,Math.PI]]);
+  rio.G.position.set(xR,0,zR);rio.G.rotation.y=hadap+.06*Math.sin(t*.7);
+  vina.G.position.set(xV,0,zV);vina.G.rotation.y=hadap+.05*Math.sin(t*.7+.8);
   // siklus langkah sebanding jarak tempuh (tidak sliding): L per siklus
-  const sikR=maju/.54+0.02, sikV=maju/.50+0.31;
+  const sikR=jarak/.54+0.02, sikV=jarak/.50+0.31;
   if(jalan>.02){
     jalanHidup(rio,sikR,.86,t,{ayun:1.15,condong:.085+.03*jalan,goyang:1.05,fase:.2,gerak:1},.54);
     jalanHidup(vina,sikV,.63,t,{ayun:.95,condong:.06,goyang:1.1,fase:.7,gerak:1},.50);
@@ -116,8 +114,8 @@ function atur(S,cam,t){
   vina['siku-1'].rotation.x=mix(vina['siku-1'].rotation.x,-.18,tunjuk*.85);
 
   // --- wajah: ceria; tidak ada yang bicara (VO narator) → mulut tertutup
-  wajahCached(rio,{senyum:1.28,lebar:1.05,buka:lihatK*.12,lebar:1.05,bulat:lihatK>.25,gy:.16,gx:.22,pipi:.18,tutup:kedip(t,[1.2,3.9,6.1,8.0,10.4,12.6])});
-  wajahCached(vina,{senyum:1.36,lebar:1.05,buka:lihatK*.22,gy:.16,gx:.2,pipi:.26,tutup:kedip(t,[.9,3.2,5.4,7.6,10.0,11.9,13.4])});
+  wajahCached(rio,{senyum:1.28,lebar:1.05,buka:lihatK*.12,bulat:lihatK>.25,gy:.16,gx:.22,pipi:.18,tutup:kedip(t,[1.2,3.9,6.1,8.0,10.4,12.6])});
+  wajahCached(vina,{senyum:1.36,lebar:1.05,buka:lihatK*.18,gy:.16,gx:.2,pipi:.26,tutup:kedip(t,[.9,3.2,5.4,7.6,10.0,11.9,13.4])});
 
   // --- KUNCI: di tangan kanan Rio; memanas 4.85→9.3 lalu menunjuk arah
   rio.G.updateMatrixWorld(true);
@@ -133,12 +131,12 @@ function atur(S,cam,t){
   if(arah>.01){kunci.rotation.x=mix(kunci.rotation.x,1.3,arah);kunci.rotation.z=mix(kunci.rotation.z,0,arah);}
 
   // --- daun terbang ditiup angin (kencang saat 4.9–9.3)
-  const hembus=.3+.85*jendela(t,4.8,9.5);
+  const hembus=.35+.85*jendela(t,4.8,9.5);
   for(const d of daun){
-    const u=(t*d.kecepatan*hembus+d.fase*3.1)%9;
-    d.g.position.set(d.x0+u*(-.85+.35*Math.sin(t*2+d.fase)), d.y0+.22*Math.sin(t*3.1+d.fase)+u*.05, d.z0+.6*Math.sin(t*1.3+d.fase)+u*.12);
-    d.g.rotation.set(t*4+d.fase,t*3+d.fase*2,t*5);
-    d.g.visible=u<6.4;
+    const u=(t*d.kecepatan*hembus+d.fase*3.1)%10;
+    d.g.position.set(d.x0+u*.9-.2, d.y0+.10*Math.sin(t*3.1+d.fase), 1.6+d.z0*.35+.25*Math.sin(t*1.3+d.fase));
+    d.g.rotation.set(-Math.PI/2+.5*Math.sin(t*2.4+d.fase),.5*Math.sin(t*1.9+d.fase),t*3+d.fase);
+    d.g.visible=u<9.2;
   }
   kamera(cam,t,xR,zR,xV,zV);
 }
@@ -153,12 +151,13 @@ function blendJalanRingan(c,w){
 function Isi({frame}){
   const {gl,scene,camera}=useThree();
   useMemo(()=>{gl.toneMapping=THREE.NeutralToneMapping;gl.toneMappingExposure=1.0;gl.shadowMap.enabled=false;bangun(scene,camera);},[]);
-  atur(scene,camera,frame/15);
+  atur(scene,camera,frame/30);
   return null;
 }
 const Sekolah=()=>{const f=useCurrentFrame();return <AbsoluteFill>
   <div style={{width:648,height:1152,transform:'scale(1.66667)',transformOrigin:'0 0'}}>
     <ThreeCanvas width={648} height={1152} shadows={false} gl={{antialias:false,preserveDrawingBuffer:true}}><Isi frame={f}/></ThreeCanvas>
   </div>
-  <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(40,18,0,.22))'}}/></AbsoluteFill>;};
-registerRoot(()=><Composition id="SekolahAnim" component={Sekolah} durationInFrames={Math.round(DUR*15)} fps={15} width={1080} height={1920}/>);
+  <NamaChip t={f/30} items={[]}/>
+</AbsoluteFill>;};
+registerRoot(()=><Composition id="SekolahAnim" component={Sekolah} durationInFrames={Math.round(DUR*30)} fps={30} width={1080} height={1920}/>);

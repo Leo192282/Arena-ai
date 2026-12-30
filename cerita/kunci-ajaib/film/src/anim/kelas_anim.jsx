@@ -8,6 +8,7 @@ import {CEWEK,COWOK,tokoh} from '../gen/tokoh.jsx';
 import {busana,adeganDari} from '../gen/busana.js';
 import {buatKunci} from '../gen/tambahan.js';
 import {ss,kf,kf3,jendela,omong,kedip,netral,wajahBicara,wajahDiam,wajahCached} from './pose.js';
+import {Judul,NamaChip} from './overlay.jsx';
 
 const h=delayRender('font');
 new FontFace('F',`url(${staticFile('f.woff2')})`,{weight:'700'}).load().then(f=>{document.fonts.add(f);continueRender(h)});
@@ -92,7 +93,7 @@ function bangun(S,cam,gl){
   const f=new THREE.DirectionalLight('#eef3ff',.5);f.position.set(2.5,2,5);S.add(f);
   ruang(S);
   // meja-meja: meja utama (tempat kunci jatuh) + baris belakang
-  meja(S,.25,.0);meja(S,-1.15,-.15);meja(S,1.5,-.25);
+  meja(S,.25,.0);meja(S,-1.62,-.42);meja(S,1.5,-.25);
   meja(S,-.9,-2.1);meja(S,1.1,-2.2);
 
   const oRio=busana(COWOK[0],adeganDari('sekolah'),{hari:'senin',jenjang:'sma'});
@@ -119,10 +120,10 @@ const KAM=[
   // [t0, t1, keys: [t,[x,y,z]], lookKeys]
   {a:0,   b:13.3, p:[[0,[1.5,2.6,7.6]],[4.5,[.9,2.1,6.0]],[9.5,[.2,1.85,4.9]],[13.3,[-.35,1.7,4.4]]],
                   l:[[0,[-.1,1.15,-.6]],[4.5,[-.35,1.2,-.2]],[9.5,[-.55,1.1,.3]],[13.3,[-.55,1.2,.4]]]},
-  {a:13.4, b:20.85, p:[[13.4,[.95,.75,3.35]],[16.2,[.7,.62,3.0]],[20.85,[.3,1.25,3.2]]],
-                  l:[[13.4,[-.35,.55,1.0]],[16.2,[-.42,.5,.98]],[20.85,[-.35,1.25,.5]]]},
-  {a:20.95,b:DUR,  p:[[20.95,[.05,1.68,4.35]],[26.2,[-.3,1.62,4.15]],[DUR,[-.6,1.58,3.95]]],
-                  l:[[20.95,[-.7,1.3,.4]],[26.2,[-.8,1.3,.35]],[DUR,[-.9,1.32,.3]]]},
+  {a:13.4, b:20.85, p:[[13.4,[1.45,1.05,4.35]],[16.2,[1.05,.92,3.85]],[20.85,[.55,1.55,4.0]]],
+                  l:[[13.4,[-.35,.55,.95]],[16.2,[-.42,.5,.95]],[20.85,[-.30,1.25,.55]]]},
+  {a:20.95,b:DUR,  p:[[20.95,[.35,1.68,4.4]],[26.2,[.02,1.62,4.2]],[DUR,[-.22,1.58,4.0]]],
+                  l:[[20.95,[-.55,1.3,.4]],[26.2,[-.66,1.3,.36]],[DUR,[-.78,1.32,.3]]]},
 ];
 
 function kamera(cam,t){
@@ -133,7 +134,7 @@ function kamera(cam,t){
   cam.fov=40;cam.updateProjectionMatrix();
 }
 
-const TEMPAT_VINA_A=[-1.5,.5], TEMPAT_VINA_B=[-1.28,.42]; // posisi awal → setelah mendekat
+const TEMPAT_VINA_A=[-1.62,1.30], TEMPAT_VINA_B=[-1.05,1.05]; // depan meja → dekat Rio (bebas meja)
 function atur(S,cam,t){
   const {rio,vina,kunci}=S.userData;
   // ---------- RIO ----------
@@ -167,12 +168,13 @@ function atur(S,cam,t){
 
   // ---------- VINA ----------
   netral(vina,t);
-  const kedekat=ss(25.7,27.5,t); // jalan mendekat 2 langkah
+  const kedekat=ss(25.55,27.45,t); // jalan mendekat 2 langkah
   vina.G.position.set(mix(TEMPAT_VINA_A[0],TEMPAT_VINA_B[0],kedekat),0,mix(TEMPAT_VINA_A[1],TEMPAT_VINA_B[1],kedekat));
-  vina.G.rotation.y=kf(t,[[0,-.06],[14,-.06],[20.9,-.04],[25.4,-.12],[27.5,.05],[DUR,.05]]);
+  // hadap Rio saat diam → hadap arah jalan (1.98) → menghadap kamera saat bicara (0.62)
+  vina.G.rotation.y=kf(t,[[0,2.15],[25.3,2.15],[25.85,1.98],[27.3,1.98],[27.95,.62],[DUR,.62]]);
   // jalan: 2 langkah pendek
-  const wJalan=jendela(t,25.75,27.45);
-  const fase=(t-25.75)/.86; // 2 siklus dalam 1.7s? -> ~0.85s per siklus
+  const wJalan=jendela(t,25.6,27.4);
+  const fase=(t-25.6)/.88; // 2 siklus langkah dalam 1.8 dtk
   langkah(vina,wJalan,fase,t);
   // lihat Rio / lihat kunci
   const lihatK=kf(t,[[0,0],[4.8,0],[6.6,1],[13.3,1],[20.9,.2],[25.5,.4],[27.9,.9],[DUR,.9]]);
@@ -208,15 +210,19 @@ function atur(S,cam,t){
   kamera(cam,t);
 }
 
+let __dbg=false;
 function Isi({frame}){
   const {gl,scene,camera}=useThree();
   useMemo(()=>{gl.toneMapping=THREE.NeutralToneMapping;gl.toneMappingExposure=1.0;
     gl.shadowMap.enabled=false;gl.shadowMap.type=THREE.BasicShadowMap;
     bangun(scene,camera,gl);},[]);
-  atur(scene,camera,frame/15);
+  atur(scene,camera,frame/30);
+  if(frame===31){let n=0,tr=0,tr2=0;scene.traverse(o=>{if(o.isMesh){n++;const g=o.geometry;const t=(g.index?g.index.count:g.attributes.position.count)/3;tr+=t;if(o.frustumCulled)tr2+=t;}});const info=gl.info;console.warn('FASTDBG meshes',n,'tris',Math.round(tr),'culledTris',Math.round(tr2),'calls',info.render.calls,'trisRend',info.render.triangles);}
   return null;
 }
 const Kelas=()=>{const f=useCurrentFrame();return <AbsoluteFill>
   <div style={{width:648,height:1152,transform:'scale(1.66667)',transformOrigin:'0 0'}}><ThreeCanvas width={648} height={1152} shadows={false} gl={{antialias:false,preserveDrawingBuffer:true}}><Isi frame={f}/></ThreeCanvas></div>
-  <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(40,18,0,.26))'}}/></AbsoluteFill>;};
-registerRoot(()=><Composition id="KelasAnim" component={Kelas} durationInFrames={Math.round(DUR*15)} fps={15} width={1080} height={1920}/>);
+  <Judul t={f/30} l1="KUNCI AJAIB" l2="KANTIN"/>
+  <NamaChip t={f/30} items={[{t0:20.97,t1:27.50,txt:'RIO',c:'#2b6f8f'},{t0:27.90,t1:30.76,txt:'VINA',c:'#c84a7a'}]}/>
+</AbsoluteFill>;};
+registerRoot(()=><Composition id="KelasAnim" component={Kelas} durationInFrames={Math.round(DUR*30)} fps={30} width={1080} height={1920}/>);

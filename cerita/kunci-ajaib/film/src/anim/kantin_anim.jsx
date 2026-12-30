@@ -9,6 +9,7 @@ import {jalanHidup} from '../gen/manusia.js';
 import {CEWEK,COWOK,tokoh} from '../gen/tokoh.jsx';
 import {busana,adeganDari} from '../gen/busana.js';
 import {ss,kf,kf3,jendela,omong,kedip,netral,wajahCached} from './pose.js';
+import {NamaChip} from './overlay.jsx';
 
 const h=delayRender('font');
 new FontFace('F',`url(${staticFile('f.woff2')})`,{weight:'700'}).load().then(f=>{document.fonts.add(f);continueRender(h)});
@@ -137,16 +138,21 @@ function atur(S,cam,t){
   const mbu=omong(t,T_BU[0],T_BU[1]);
   wajahCached(bu,{senyum:1.4,lebar:1.04,gy:.1,gx:.3*tunjukA+.05,pipi:.24,alis:.01,buka:mbu*.9,tutup:kedip(t,[2.4,5.1,8.3,11.2,13.6,18.4,21.6,25.2])});
 
-  // ---------- RIO & VINA: masuk kantin 0→1.9, berdiri, kaget senang saat lemari terbuka ----------
-  const masuk=ss(0,1.95,t);
-  const xR=mix(-2.64,-1.08,masuk), zR=mix(2.5,1.12,masuk);
-  const xV=mix(-3.18,-1.84,masuk), zV=mix(2.72,1.38,masuk);
-  rio.G.position.set(xR,0,zR);rio.G.rotation.y=mix(.1,.44,ss(0,1.2,t));
-  vina.G.position.set(xV,0,zV);vina.G.rotation.y=mix(.12,.5,ss(0,1.2,t));
-  const jalan=1-ss(1.75,2.0,t);
+  // ---------- RIO & VINA: masuk kantin lewat pintu (0→1.9 dtk), lalu berdiri menghadap lemari ----------
+  const masuk=ss(0,2.35,t);
+  // datang dari kanan-depan (pintu di x=+2.4, z=+3.1) → berjalan diagonal ke posisi
+  const xR=mix(2.35,-1.08,masuk), zR=mix(3.15,1.12,masuk);
+  const xV=mix(2.8,-1.84,masuk), zV=mix(3.35,1.38,masuk);
+  rio.G.position.set(xR,0,zR);vina.G.position.set(xV,0,zV);
+  // arah hadap = arah gerak (diagonal ke kiri-belakang) → lalu berputar menghadap lemari/Bu Kantin
+  const hadapJalan=Math.atan2(-1.08-2.35,1.12-3.15); // yaw = atan2(dx,dz) → menghadap arah gerak (bukan mundur)
+  rio.G.rotation.y=mix(hadapJalan,.44,ss(1.25,2.15,t));
+  vina.G.rotation.y=mix(hadapJalan,.5,ss(1.3,2.2,t));
+  const jalan=1-ss(2.1,2.4,t);
   if(jalan>.02){
-    jalanHidup(rio,mix(-.95,0,masuk),.86,t,{ayun:.85,condong:.05,goyang:1,fase:.1,gerak:1},.54);
-    jalanHidup(vina,mix(-.9,0,masuk)+.27,.63,t,{ayun:.8,condong:.04,goyang:1,fase:.6,gerak:1},.5);
+    const L=3.85/2.3; // panjang lintasan (m) per detik
+    jalanHidup(rio,mix(0,2.3,masuk)/L/.54*1.0,.86,t,{ayun:.85,condong:.05,goyang:1,fase:.1,gerak:1},.54);
+    jalanHidup(vina,mix(0,2.3,masuk)/L/.5*1.0+.27,.63,t,{ayun:.8,condong:.04,goyang:1,fase:.6,gerak:1},.5);
     if(jalan<.999){for(const c of [rio,vina]){const D={'kaki-1':[0,0],'kaki1':[0,0],'lengan-1':[.04,0],'lengan1':[.04,0],'siku-1':[-.2,0],'siku1':[-.2,0],'tangan-1':[0,0],'tangan1':[0,0]};
       for(const k in D){const r=c[k].rotation;r.x=mix(D[k][0],r.x,jalan);r.z=mix(D[k][1],r.z,jalan);}c.badan.position.y=mix(.72,c.badan.position.y,jalan);}}
   } else {setPoseDiam(rio,t);setPoseDiam(vina,t);}
@@ -181,13 +187,13 @@ function atur(S,cam,t){
 
   const mv=omong(t,T_VINA[0],T_VINA[1]);
   wajahCached(rio,{senyum:mix(1.2,1.45,kagum),lebar:1.05,buka:0,gy:mix(.16,.05,kagum),gx:mix(.2,.05,kagum),pipi:.2,tutup:kedip(t,[1.4,4.0,7.2,10.4,13.1,17.2,20.4,24.9,26.8])});
-  wajahCached(vina,{senyum:mix(1.24,1.5,kagum),lebar:1.05,buka:mv*.85,mix:0,gy:mix(.15,.02,kagum),gx:mix(.2,.1,kagum),pipi:.26,bulat:kagum>.35,alis:.01*bV,tutup:kedip(t,[1.1,3.6,6.8,9.9,12.4,16.8,19.6,22.2,25.4,27.0])});
+  wajahCached(vina,{senyum:mix(1.24,1.5,kagum),lebar:1.05,buka:mv*.85,gy:mix(.15,.02,kagum),gx:mix(.2,.1,kagum),pipi:.26,bulat:kagum>.35,alis:.01*bV,tutup:kedip(t,[1.1,3.6,6.8,9.9,12.4,16.8,19.6,22.2,25.4,27.0])});
 
   // ---------- KAMERA (4 segmen, cut antar shot, dolly halus di dalam shot) ----------
   let p,l,fov=40;
   if(t<6.38){                      // seg1: wide establishing, dolly masuk pelan
     const k=ss(0,6.3,t);
-    p=[-2.85+.55*k,2.02-.1*k,5.05-.72*k]; l=[.12-.06*k,1.4,-1.5]; fov=43;
+    p=[-.15+.1*k,2.0-.08*k,6.15-.72*k]; l=[-.3,1.38,-1.5]; fov=46;
   } else if(t<14.86){              // seg2: medium Bu Kantin bicara, dorong pelan
     const k=ss(6.45,14.75,t);
     p=[.16-.08*k,1.94-.06*k,2.72-.42*k]; l=[.16,1.66,-1.28]; fov=33;
@@ -211,12 +217,13 @@ function atur(S,cam,t){
 function Isi({frame}){
   const {gl,scene,camera}=useThree();
   useMemo(()=>{gl.toneMapping=THREE.NeutralToneMapping;gl.toneMappingExposure=.98;gl.shadowMap.enabled=false;bangun(scene,camera);},[]);
-  atur(scene,camera,frame/15);
+  atur(scene,camera,frame/30);
   return null;
 }
 const Kantin=()=>{const f=useCurrentFrame();return <AbsoluteFill>
   <div style={{width:648,height:1152,transform:'scale(1.66667)',transformOrigin:'0 0'}}>
     <ThreeCanvas width={648} height={1152} shadows={false} gl={{antialias:false,preserveDrawingBuffer:true}}><Isi frame={f}/></ThreeCanvas>
   </div>
-  <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(40,18,0,.22))'}}/></AbsoluteFill>;};
-registerRoot(()=><Composition id="KantinAnim" component={Kantin} durationInFrames={Math.round(DUR*15)} fps={15} width={1080} height={1920}/>);
+  <NamaChip t={f/30} items={[{t0:T_BU[0],t1:T_BU[1],txt:'BU KANTIN',c:'#8a4fb0'},{t0:T_VINA[0],t1:T_VINA[1],txt:'VINA',c:'#c84a7a'}]}/>
+</AbsoluteFill>;};
+registerRoot(()=><Composition id="KantinAnim" component={Kantin} durationInFrames={Math.round(DUR*30)} fps={30} width={1080} height={1920}/>);
