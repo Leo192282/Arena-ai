@@ -18,6 +18,7 @@ Reply to the user in the language they write in. English and Indonesian narratio
 > - Di sandbox Arena repo ada di `~/Arena-ai`. Symlink `~/Arena-ai/kit` -> `~/kit` dan `~/Arena-ai` -> `~/3dv-repo` supaya perintah di bawah jalan apa adanya.
 > - `python3` sistem di sini 3.11 dan tidak bisa menjalankan `bpy==5.3.0`. Pakai venv Python 3.13 dari uv di `~/.venvs/3dv` (lihat `SKILL_INSTALL.md` di root repo) dan taruh `python` + `ffmpeg` dari venv itu di depan `PATH`.
 > - Higgsfield itu MCP connector di Claude, bukan connected-app Arena. Cek daftar connector sesi ini dulu. Kalau tool Higgsfield (`generate_audio`, `sandbox_exec`, `media_upload`, `gpu_list_gpus`, `gpu_rent`) tidak ada: katakan itu dan berhenti sebelum langkah kredit di §2/§3. §1A (naskah, fact-check, rencana visual) tetap bisa dikerjakan; §4 (scene + preview CPU) bisa setelah runtime lokal di atas terpasang. Jangan diam-diam mengganti voice/GPU service lain — usulkan dulu dan minta approval.
+> - **Adaptasi lokal Arena (dipilih pengguna, 2026-12-29):** Higgsfield sudah dicek ke connector Arena dan statusnya `unsupported`, jadi §3 dijalankan lokal: voice Arena satu klip per baris naskah (gabung, jeda ≥0,3 dtk) → `vo_prep.py` lokal → `local-runtime/arena_align.py` → `align.py` kit untuk `words.json` (timing kalimat terjangkar pause; timing kata estimasi suku kata — laporkan sebagai estimasi) → scene/preview CPU lokal (§4). Tidak ada langkah kredit/GPU di jalur ini. Detail dan alasan (bobot ASR tak terjangkau dari sandbox): `SKILL_INSTALL.md`.
 >
 
 ## 0. Set up the workspace

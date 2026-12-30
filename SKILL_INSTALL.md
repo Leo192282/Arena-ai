@@ -76,6 +76,11 @@ export LD_LIBRARY_PATH=$HOME/.venvs/3dv/xstubs
 export PY=$HOME/.venvs/3dv/bin/python
 ```
 
+Penting: home sandbox Arena ke-reset antar-turn — venv, stub, dan font di
+luar repo ikut hilang. Di awal sesi baru jalankan
+`bash local-runtime/setup_runtime.sh` (±1 menit, idempoten) untuk membangun
+ulang semuanya, lalu export ketiga variabel env di atas.
+
 Verifikasi 2026-12-29: `bash ~/kit/selftest.sh` → **`SELFTEST PASSED`**
 (±430 detik; satu proses render mati lebih awal kena limit memori lalu
 dilanjutkan otomatis sesuai desain selftest). Output demo
@@ -83,38 +88,58 @@ dilanjutkan otomatis sesuai desain selftest). Output demo
 contact sheet diperiksa visual — teks caption ("Tandon", "rumah", "naik
 lalu") dan scene tandon air tampil benar.
 
-Belum terpasang (baru dibutuhkan belakangan): `faster-whisper` untuk ASR
-lokal (di upstream ini jalan di sandbox Higgsfield), dan
-`tesseract` + `scipy` + `pytesseract` untuk OCR caption di teardown.
+ASR lokal (`faster-whisper`) **tidak** dipasang: bobot modelnya tidak
+terjangkau dari sandbox (lihat bagian adaptasi di bawah). Penggantinya
+`local-runtime/arena_align.py` (timing dari pause + suku kata). Belum
+terpasang juga: `tesseract` + `scipy` + `pytesseract` untuk OCR caption
+di teardown (butuh binary eksternal).
 
-## Blocker: Higgsfield belum terhubung (pipeline kredit belum bisa jalan)
+## Higgsfield tidak tersedia di Arena — jalur adaptasi lokal
 
-Skill upstream dirancang untuk Claude app dengan **MCP connector Higgsfield**
-(akun berbayar + credits). Tool yang diasumsikan ada:
-`generate_audio` (voice ElevenLabs v4), `sandbox_exec` (audio processing +
-ASR), `media_upload`, `gpu_list_gpus`, `gpu_rent`, `gpu_rental_stop`,
-`estimate_audio_cost`, `transactions`.
+Status pengecekan (2026-12-29): `list_connector_tools("higgsfield")` →
+**unsupported**. Arena memang tidak menawarkan connector Higgsfield, jadi
+tidak ada yang bisa dihubungkan dari sesi ini (dan tidak perlu token atau
+password apa pun). Skill upstream mensyaratkan berhenti sebelum langkah
+kredit bila tool Higgsfield tidak ada; pengguna memilih jalur adaptasi
+lokal Arena pada tanggal yang sama. Jalur ini mengganti §3 skill utama:
 
-Di sesi Arena ini connector yang aktif hanya Figma, Google Drive, dan
-Supabase — Higgsfield **belum** terhubung. Konsekuensinya skill-nya sendiri
-memerintahkan: berhenti sebelum langkah voice/render, katakan apa yang
-kurang. Yang tetap bisa dikerjakan sekarang: pengerjaan naskah + fact-check +
-rencana visual (langkah 1A), teardown referensi (dengan keterbatasan OCR di
-atas), serta menulis scene dan preview sampai still CPU.
+1. **Voice**: voice Arena sendiri (`add_voice` untuk audisi/pilih suara →
+   `generate_speech`), **satu klip per baris naskah** (S01, S02, …) supaya
+   batas kalimat diketahui persis dari durasi tiap klip.
+2. **Gabung + proses lokal**: klip digabung dengan jeda ≥0,3 dtk →
+   `kit/audio/vo_prep.py` lokal (ffmpeg) → `vo_proc.wav`.
+3. **Timing kata tanpa ASR**: `local-runtime/arena_align.py` →
+   `asr_proc.json` → `kit/audio/align.py` (tidak diubah) → `words.json`.
+   Aligner lokal menempatkan tiap baris pada run suaranya dan membagi kata
+   per suku kata; `align.py` lalu men-snap batas kalimat ke pause nyata.
+   Akurasi: level kalimat akurat (terjangkar pause), level kata dalam
+   kalimat adalah estimasi suku kata (±0,1–0,3 dtk pada kalimat panjang) —
+   laporkan ini apa adanya. Terverifikasi pada audio uji 2026-12-29: batas
+   3 kalimat tepat pada run suaranya, tidak ada kata yang melewati pause.
+4. **Scene/preview**: CPU lokal seperti sebelumnya (langkah §4 skill).
+   Render final GPU **tidak** ada di jalur ini; render CPU penuh
+   1080×1920×30fps akan sangat lambat, jadi perlakukan preview/still
+   sebagai gerbang review — render final tetap butuh Claude + Higgsfield
+   atau mesin GPU lain.
 
-Untuk menjalankan pipeline penuh, salah satu dari:
+Kenapa bukan faster-whisper asli? Bobot modelnya dicoba dari semua jalur
+yang terjangkau sandbox dan semuanya buntu (egress hanya ke
+github.com/codeload/api.github.com/npm/PyPI): huggingface.co, CDN-LFS-nya,
+hf-mirror.com, modelscope.cn, distfiles MacPorts, SourceForge — semuanya
+diblokir proxy. Di GitHub, semua salinan `ggml-*.bin` yang ditemukan
+(termasuk small/base/q5_1/q8_0/tiny) ternyata Git LFS pointer 134 byte;
+host objek LFS (`media.githubusercontent.com`) juga diblokir, dan tarball
+codeload berisi pointer yang sama. npm/PyPI tidak membundel bobot.
+SHA-256 resmi (dari indeks publik): ggml-small.bin `1be3a9b2…`,
+ggml-base.bin `60ed5bc3…` — bila pengguna menyediakan file modelnya
+(upload), ASR asli bisa menggantikan `arena_align.py` tanpa mengubah
+`align.py`.
 
-1. Hubungkan Higgsfield sebagai MCP/connector di Arena (akun Higgsfield
-   berbayar; setup: <https://higgsfield.ai/mcp>). Setelah terhubung,
-   `higgsfield-blender-render` bisa dipakai apa adanya.
-2. Atau putuskan adaptasi sadar: voice dari layanan lain (mis. voice Arena
-   sendiri) + ASR lokal untuk `words.json`, dan render CPU lokal (lambat:
-   ±2000 frame). Ini mengubah langkah 3 skill dan harus disetujui dulu —
-   jangan diam-diam mengganti layanan.
-
-Perkiraan biaya versi upstream (Nov 2026, dari README upstream): video
-±70 detik tanpa rework ≈ 75–85 kredit GPU (L40S) + ±6 kredit per take voice;
-set limit ±1,6× estimasi karena rework parsial itu normal.
+Jalur alternatif tetap terbuka kapan pun: jalankan skill ini di Claude app
+(ZIP dari `dist/` + connector Higgsfield di higgsfield.ai/mcp, akun
+berbayar) untuk pipeline persis seperti desain upstream. Perkiraan biaya
+upstream (Nov 2026): video ±70 dtk tanpa rework ≈ 75–85 kredit GPU (L40S)
++ ±6 kredit per take voice; set limit ±1,6× estimasi.
 
 ## Keamanan
 
