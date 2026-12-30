@@ -1,0 +1,306 @@
+{
+  "title": "Kenapa Jantung Berdetak Kencang Pas Lari?",
+  "voice": "id-ID",
+  "captions": true,
+  "sfx": true,
+  "lines": [
+    {
+      "text": "Halo semuanya, selamat datang lagi! Pernah baru lari semenit, jantung langsung dug dug dug kencang banget? Tenang, itu bukan jantung mau lepas, ada alasannya!",
+      "shots": [
+        {
+          "move": "pullBack",
+          "on": "park",
+          "span": [
+            0,
+            0.45
+          ],
+          "cam": {
+            "from": {
+              "fill": 1.05
+            },
+            "to": {
+              "fill": 0.55
+            }
+          }
+        },
+        {
+          "move": "slowPush",
+          "on": "host",
+          "span": [
+            0.45,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "thud",
+          "word": "dug",
+          "gain": 0.16
+        },
+        {
+          "type": "chime",
+          "word": "alasannya"
+        }
+      ]
+    },
+    {
+      "text": "Coba bayangin kamu lagi jogging pagi di taman, bareng teman. Baru satu menit lari, napas mulai ngos-ngosan, dan jantungmu bunyinya makin kencang, dug dug dug!",
+      "shots": [
+        {
+          "move": "follow",
+          "on": "hostFull",
+          "span": [
+            0,
+            0.55
+          ]
+        },
+        {
+          "move": "slowPush",
+          "on": "friendFull",
+          "span": [
+            0.55,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "word": "jogging",
+          "gain": 0.12
+        },
+        {
+          "type": "thud",
+          "word": "dug",
+          "gain": 0.18
+        }
+      ]
+    },
+    {
+      "text": "Pertama, kenalan dulu sama bosnya tubuh kamu: jantung! Dia itu pompa kecil sebesar kepalan tangan, yang kerjanya nonstop seumur hidupmu.",
+      "shots": [
+        {
+          "move": "flip",
+          "on": "heartBig",
+          "span": [
+            0,
+            0.55
+          ]
+        },
+        {
+          "move": "orbit",
+          "on": "heartBig",
+          "span": [
+            0.55,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "word": "pompa"
+        },
+        {
+          "type": "thud",
+          "at": 0.45,
+          "gain": 0.12
+        }
+      ]
+    },
+    {
+      "text": "Nah, pas ototmu lari, mereka teriak minta oksigen! Daripada bengong, jantung langsung ngebut memompa darah ke seluruh tubuh.",
+      "shots": [
+        {
+          "move": "macroPush",
+          "on": "flow",
+          "span": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "move": "slowPush",
+          "on": "heartBig",
+          "span": [
+            0.5,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "word": "oksigen",
+          "gain": 0.13
+        },
+        {
+          "type": "thud",
+          "word": "ngebut",
+          "gain": 0.1
+        }
+      ]
+    },
+    {
+      "text": "Semakin kencang kamu lari, semakin besar oksigen yang diminta ototmu. Jadi detak jantung naik supaya darah segar cepat sampai ke otot yang haus energi.",
+      "shots": [
+        {
+          "move": "flip",
+          "on": "hostFull",
+          "span": [
+            0,
+            0.55
+          ]
+        },
+        {
+          "move": "follow",
+          "on": "hostFull",
+          "span": [
+            0.55,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "word": "oksigen"
+        },
+        {
+          "type": "thud",
+          "word": "jantung",
+          "gain": 0.1
+        }
+      ]
+    },
+    {
+      "text": "Makanya setelah berhenti, kamu masih ngos-ngosan sambil bertopang lutut. Tubuhmu lagi bayar utang oksigen sambil jantungmu pelan-pelan balik santai.",
+      "shots": [
+        {
+          "move": "whip",
+          "on": "chest",
+          "span": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "move": "slowPush",
+          "on": "host",
+          "span": [
+            0.5,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "whoosh",
+          "at": 0.3,
+          "gain": 0.12
+        },
+        {
+          "type": "thud",
+          "word": "jantungmu",
+          "gain": 0.1
+        }
+      ]
+    },
+    {
+      "text": "Kalau jantung sehat, dia itu adaptif banget: naik saat dikebut, turun saat santai. Kayak driver ojek online yang tahu kapan harus ngebut!",
+      "shots": [
+        {
+          "move": "follow",
+          "on": "host",
+          "span": [
+            0,
+            0.45
+          ]
+        },
+        {
+          "move": "slowPush",
+          "on": "host",
+          "span": [
+            0.45,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "word": "adaptif"
+        },
+        {
+          "type": "whoosh",
+          "word": "ngebut",
+          "gain": 0.1
+        }
+      ]
+    },
+    {
+      "text": "Jadi kesimpulannya: jantung kencang pas lari itu bukan rusak, dia lagi jadi kurir oksigen dadakan. Beda cerita kalau disertai pusing, nyeri dada, atau sesak berat ya!",
+      "shots": [
+        {
+          "move": "slowPush",
+          "on": "host",
+          "span": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "move": "orbit",
+          "on": "host",
+          "span": [
+            0.5,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "chime",
+          "word": "kurir"
+        },
+        {
+          "type": "tick",
+          "at": 0.72,
+          "gain": 0.12
+        }
+      ]
+    },
+    {
+      "text": "Sekarang giliran kamu: kapan jantungmu paling kencang, pas lari, pas ketemu gebetan, atau pas ditagih orang tua? Tulis di komentar ya! Like dan subscribe, (episode berikutnya kita bedah kenapa cegukan nggak mau berhenti berhenti!)",
+      "shots": [
+        {
+          "move": "pushIn",
+          "on": "host",
+          "span": [
+            0,
+            0.55
+          ]
+        },
+        {
+          "move": "slowPush",
+          "on": "host",
+          "span": [
+            0.55,
+            1
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "type": "clink",
+          "at": 0.08
+        },
+        {
+          "type": "chime",
+          "word": "subscribe"
+        }
+      ]
+    }
+  ]
+}
