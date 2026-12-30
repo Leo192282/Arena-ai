@@ -5,7 +5,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {THREE,M,mesh,blok,mix,cl} from '../gen/util.js';
 import {duniaSekolah} from '../gen/dunia_sekolah.js';
-import {mergeAnak} from '../gen/merge.js';
+import {mergeAnak,mergeTokoh} from '../gen/merge.js';
 import {jalanHidup} from '../gen/manusia.js';
 import {CEWEK,COWOK,tokoh} from '../gen/tokoh.jsx';
 import {busana,adeganDari} from '../gen/busana.js';
@@ -28,6 +28,7 @@ function bangun(S,cam){
   const rio=tokoh(busana(COWOK[0],adeganDari('sekolah'),{hari:'senin',jenjang:'sma'}));
   const vina=tokoh(busana(CEWEK[0],adeganDari('sekolah'),{hari:'senin',jenjang:'sma'}));
   ransel(rio,'#2b6f8f');ransel(vina,'#e0659a',false);
+  try{mergeTokoh(rio);mergeTokoh(vina);}catch(e){}
   S.add(rio.G);S.add(vina.G);
   // daun kecil beterbangan jauh di belakang (deterministik) — tidak menutupi karakter
   const warna=['#d9912f','#8fae3c','#c8622c','#e3b83e'],daun=[];
@@ -44,9 +45,9 @@ function bangun(S,cam){
 
 // lintasan: lari mendekat (0→4.7, z 2.1→-0.9), berhenti (4.7→9.35), lalu berbalik lari menjauh (9.35→DUR, z→-6.2)
 const posisi=t=>{
-  const z = t<9.3 ? kf(t,[[0,2.1],[4.55,-.9]]) : kf(t,[[9.3,-.9],[DUR,-9.4]]);
-  const xR=-.5+.16*Math.sin(t*.8);
-  return {xR, zR:z, xV:xR-.72, zV:z+.52};
+  const z = t<9.3 ? kf(t,[[0,2.1],[4.55,-.9]]) : kf(t,[[9.3,-.9],[DUR,-4.7]]);
+  const xR=-.5+.16*Math.sin(t*.8)+ (t<9.3?0:kf(t,[[9.3,0],[DUR,3.1]]));
+  return {xR, zR:z, xV:xR-.62, zV:z+.48};
 };
 
 function kamera(cam,t,xR,zR,xV,zV){
@@ -63,8 +64,8 @@ function kamera(cam,t,xR,zR,xV,zV){
     l=[xR+.1,1.26,zR+.05];fov=36;
   } else {               // seg3: berbalik & lari ke kantin → kamera di depan mereka, ikut mundur
     const k=ss(9.4,DUR,t);
-    p=[mx-.8+.3*k, 1.62+.28*k, zR+5.2-.2*k];
-    l=[mx-.05,1.16+.06*k,mz+.2];fov=42;
+    p=[mx+1.75-.25*k, 1.62+.24*k, zR+4.4];
+    l=[mx-.05,1.16+.06*k,mz+.15];fov=43;
   }
   cam.position.set(p[0],p[1],p[2]);cam.lookAt(l[0],l[1],l[2]);
   cam.fov=fov;cam.updateProjectionMatrix();
@@ -73,10 +74,10 @@ function kamera(cam,t,xR,zR,xV,zV){
 function atur(S,cam,t){
   const {rio,vina,kunci,lampu,daun,kunciM}=S.userData;
   const {xR,zR,xV,zV}=posisi(t);
-  const jarak = t<9.3 ? kf(t,[[0,0],[4.55,3.0]]) : kf(t,[[9.3,3.0],[DUR,11.5]]); // total jarak tempuh (m)
+  const jarak = t<9.3 ? kf(t,[[0,0],[4.55,3.0]]) : kf(t,[[9.3,3.0],[DUR,8.0]]); // total jarak tempuh (m)
   const jalan=1-ss(4.3,4.6,t)+ss(9.25,9.5,t); // 1 = lari, 0 = berhenti
   // hadap: 0 = menghadap kamera (+z, saat berlari mendekat) → PI = membelakangi kamera (saat berlari menjauh)
-  const hadap = kf(t,[[0,0],[9.2,0],[9.75,Math.PI],[DUR,Math.PI]]);
+  const hadap = kf(t,[[0,0],[9.2,0],[9.8,2.45],[DUR,2.45]]);
   rio.G.position.set(xR,0,zR);rio.G.rotation.y=hadap+.06*Math.sin(t*.7);
   vina.G.position.set(xV,0,zV);vina.G.rotation.y=hadap+.05*Math.sin(t*.7+.8);
   // siklus langkah sebanding jarak tempuh (tidak sliding): L per siklus

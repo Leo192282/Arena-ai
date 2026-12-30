@@ -46,12 +46,28 @@ export function NamaChip({t,items}){
   );
 }
 
+// Kartu teks besar (pertanyaan / spoiler) — tampil t0..t1 (detik lokal)
+export function Kartu({t,t0,t1,txt,label='PERTANYAAN',c='#ffd45c',c2='#2b6f8f'}){
+  if(t<t0||t>t1)return null;
+  const kin=pop(t,t0), kout=1-ss(t1-0.35,t1,t);
+  const op=Math.min(Math.min(1,kin),kout);
+  const y=(1-kin)*70;
+  return (
+    <AbsoluteFill style={{justifyContent:'center',alignItems:'center',opacity:op}}>
+      <div style={{transform:`translateY(${y}px) scale(${.85+.15*kin})`,textAlign:'center',padding:'0 54px'}}>
+        <div style={{display:'inline-block',background:c2,color:'#fff',fontFamily:'system-ui,sans-serif',fontWeight:900,fontSize:30,letterSpacing:4,padding:'8px 24px',borderRadius:999,marginBottom:18}}>{label}</div>
+        <div style={{fontFamily:'system-ui,sans-serif',fontWeight:900,fontSize:64,lineHeight:1.08,color:'#fff',textShadow:'0 6px 0 rgba(0,0,0,.45), 0 12px 24px rgba(0,0,0,.5)'}}>{txt}</div>
+      </div>
+    </AbsoluteFill>
+  );
+}
+
 // Ajakan penutup: LIKE / SUBSCRIBE / KOMENTAR — mulai t0 (default 0.3 dtk)
-export function Ajakan({t,t0=0.3}){
+export function Ajakan({t,t0=0.3,at=[6.2,6.6,7.0]}){
   const lt=t-t0;
   if(lt<0)return null;
   const a=Math.max(0,Math.min(1,lt/0.5));const e=1-Math.pow(1-a,3);
-  const items=[['LIKE','#e5533f',6.2],['SUBSCRIBE','#c0392b',6.6],['KOMENTAR','#2b6f8f',7.0]];
+  const items=[['LIKE','#e5533f',at[0]],['SUBSCRIBE','#c0392b',at[1]],['KOMENTAR','#2b6f8f',at[2]]];
   return (
     <AbsoluteFill style={{justifyContent:'flex-end',alignItems:'center',paddingBottom:150,opacity:e}}>
       <div style={{fontFamily:'system-ui,sans-serif',fontWeight:900,fontSize:36,color:'#fff',letterSpacing:4,textShadow:'0 2px 8px #000',marginBottom:20}}>JANGAN LUPA YA!</div>

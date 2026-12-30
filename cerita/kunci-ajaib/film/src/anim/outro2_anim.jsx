@@ -5,17 +5,17 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {THREE,M,mesh,blok,mix,cl} from '../gen/util.js';
 import {duniaSekolah} from '../gen/dunia_sekolah.js';
-import {mergeAnak} from '../gen/merge.js';
+import {mergeAnak,mergeTokoh} from '../gen/merge.js';
 import {CEWEK,COWOK,tokoh} from '../gen/tokoh.jsx';
 import {busana,adeganDari} from '../gen/busana.js';
 import {buatKunci} from '../gen/tambahan.js';
 import {ss,kf,kf3,jendela,omong,kedip,ransel,netral,wajahCached} from './pose.js';
-import {Ajakan} from './overlay.jsx';
+import {Ajakan,Kartu} from './overlay.jsx';
 
 const h=delayRender('font');
 new FontFace('F',`url(${staticFile('f.woff2')})`,{weight:'700'}).load().then(f=>{document.fonts.add(f);continueRender(h)});
 
-const DUR=20.7; // ep2 outro: S9 outro (19.10 dtk) + jeda + ekor (sama dengan ep1)
+const DUR=18.4; // ep2 outro: S9 outro 17.21 dtk + jeda + ekor
 
 function bangun(S,cam){
   S.background=new THREE.Color('#aed6f4');S.fog=new THREE.Fog('#d9e6ee',22,74);
@@ -29,6 +29,7 @@ function bangun(S,cam){
   const vina=tokoh(busana(CEWEK[0],adeganDari('sekolah'),{hari:'senin',jenjang:'sma'}));
   const bu=tokoh(busana({...CEWEK[5],peran:'penjual'},'sekolah',{hari:'senin',jenjang:'sma'}));
   ransel(rio,'#2b6f8f');ransel(vina,'#e0659a',false);
+  try{mergeTokoh(rio);mergeTokoh(vina);mergeTokoh(bu);}catch(e){}
   S.add(rio.G);S.add(vina.G);S.add(bu.G);
 
   // kunci besar di tangan Rio (bersinar hangat, makin terang di akhir)
@@ -142,10 +143,10 @@ function atur(S,cam,t){
   }
   // ---------- kamera: dolly mundur sinematik + naik pelan, fov melebar ----------
   const k=ss(0,DUR,t);
-  const pz=5.15+2.15*k, py=1.55+.5*k, px=-.15+.5*k;
+  const pz=5.85+2.05*k, py=1.58+.48*k, px=-.15+.5*k;
   cam.position.set(px,py,pz);
-  cam.lookAt(-.02+.06*k,1.14+.1*k,-.05);
-  cam.fov=36+8*k;cam.updateProjectionMatrix();
+  cam.lookAt(-.02+.06*k,1.21+.09*k,-.05);
+  cam.fov=38+7*k;cam.updateProjectionMatrix();
 }
 
 function Isi({frame}){
@@ -158,6 +159,8 @@ const Outro=()=>{const f=useCurrentFrame();return <AbsoluteFill>
   <div style={{width:648,height:1152,transform:'scale(1.66667)',transformOrigin:'0 0'}}>
     <ThreeCanvas width={648} height={1152} shadows={false} gl={{antialias:false,preserveDrawingBuffer:true}}><Isi frame={f}/></ThreeCanvas>
   </div>
-  <Ajakan t={f/30} t0={.3}/>
+  <Kartu t={f/30} t0={4.85} t1={7.22} label="PERTANYAAN" txt="Mau dibawa ke mana sepeda terbang itu?" c2="#2b6f8f"/>
+  <Kartu t={f/30} t0={14.10} t1={16.48} label="SPOILER EPISODE 3" txt="Kunci ketiga bikin langit sekolah heboh!" c2="#b03020"/>
+  <Ajakan t={f/30} t0={.3} at={[8.45,8.95,9.45]}/>
 </AbsoluteFill>;};
 registerRoot(()=><Composition id="Outro2Anim" component={Outro} durationInFrames={Math.round(DUR*30)} fps={30} width={1080} height={1920}/>);

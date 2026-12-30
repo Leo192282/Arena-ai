@@ -5,7 +5,7 @@ import {registerRoot,Composition,AbsoluteFill,staticFile,delayRender,continueRen
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {THREE,M,mesh,tex,blok,rnd,reseed,mix,cl} from '../gen/util.js';
-import {mergeAnak} from '../gen/merge.js';
+import {mergeAnak,mergeTokoh} from '../gen/merge.js';
 import {jalanHidup} from '../gen/manusia.js';
 import {CEWEK,COWOK,tokoh} from '../gen/tokoh.jsx';
 import {busana,adeganDari} from '../gen/busana.js';
@@ -169,6 +169,7 @@ function bangun(S,cam){
   const lampu=new THREE.PointLight('#ffcf6a',0,5.2);lampu.position.set(.1,1.25,-2.5);S.add(lampu);
 
   mergeAnak(S);
+  try{mergeTokoh(rio);mergeTokoh(vina);mergeTokoh(bu);}catch(e){}
   Object.assign(S.userData,{bu,rio,vina,sp,lampu});
   cam.fov=44;cam.updateProjectionMatrix();
 }
@@ -176,7 +177,7 @@ function bangun(S,cam){
 // ---------------- ADEGAN ----------------
 // waktu lokal: S5 0.30–7.67 | S6 (Bu Kantin bicara) 8.07–18.17 | S7 (pintu buka + reveal) 18.57–28.07 | S8 (Vina) 28.47–34.28
 const DUR=34.38;
-const T_BU=[7.77,17.87], T_VINA=[28.17,33.98];
+const T_BU=[8.07,18.17], T_VINA=[28.47,34.28];
 const X_DOOR=[0,0], Z_DOOR=-1.3;
 
 function atur(S,cam,t){
@@ -202,7 +203,7 @@ function atur(S,cam,t){
     bu.kepala.rotation.y=.07*Math.sin(t*1.8)*bB;
   }
   // saat reveal: kaget senang, tangan ke pipi lalu tepuk
-  const kagumB=jendela(t,20.2,27.4);
+  const kagumB=jendela(t,20.4,27.6);
   bu.badan.rotation.x-=.04*kagumB;
   bu.kepala.rotation.x=-.12*kagumB+.03*Math.sin(t*2.1);
   if(kagumB>.001){bu['lengan1'].rotation.x=mix(bu['lengan1'].rotation.x,-.95,kagumB);bu['siku1'].rotation.x=mix(bu['siku1'].rotation.x,-1.3,kagumB);}
@@ -225,22 +226,22 @@ function atur(S,cam,t){
   } else {netral(rio,t);netral(vina,t);}
 
   // lihat gudang & Bu Kantin saat dengan Bu Kantin bicara
-  const dengar=jendela(t,7.4,18.0);
+  const dengar=jendela(t,7.7,18.3);
   rio.kepala.rotation.y+=.18*dengar;vina.kepala.rotation.y+=.2*dengar;
   rio.badan.rotation.x=.015+.01*Math.sin(t*1.6);
   vina.badan.rotation.x=.014+.01*Math.sin(t*1.7+.5);
 
   // ---------- REVEAL: pintu kebuka (18.75→20.5), sepeda terbang melayang keluar ----
-  const buka=ss(18.45,20.15,t);
+  const buka=ss(18.75,20.45,t);
   if(S.userData.pintuK)S.userData.pintuK.rotation.y=-1.95*buka;
   if(S.userData.pintuR)S.userData.pintuR.rotation.y=1.95*buka;
-  if(S.userData.gembok){S.userData.gembok.position.y=1.28-1.15*ss(18.4,19.05,t);S.userData.gembok.rotation.z=2.2*ss(18.4,19.2,t);}
+  if(S.userData.gembok){S.userData.gembok.position.y=1.28-1.15*ss(18.7,19.35,t);S.userData.gembok.rotation.z=2.2*ss(18.7,19.5,t);}
   // sepeda: naik-turun pelan, keluar dari gudang setelah pintu terbuka
-  const keluar=ss(20.3,23.3,t);
+  const keluar=ss(20.6,23.6,t);
   sp.g.position.set(mix(.1,.15,keluar), mix(1.18,1.30,keluar)+.09*Math.sin(t*1.9)+ .06*Math.sin(t*3.1), mix(-3.05,-.75,keluar));
   sp.g.rotation.set(.06*Math.sin(t*1.5),mix(.35,.5,keluar)+.22*Math.sin(t*.9),.05*Math.sin(t*1.3));
   sp.wr.rotation.x=t*3.2;sp.wf.rotation.x=t*3.2;
-  const nyala=jendela(t,19.7,28.1)*(.62+.38*Math.abs(Math.sin(t*3.2)));
+  const nyala=jendela(t,20.0,28.4)*(.62+.38*Math.abs(Math.sin(t*3.2)));
   sp.mKil.emissiveIntensity=1.1+1.7*nyala;
   lampu.intensity=1.1+2.2*nyala;
   lampu.position.set(sp.g.position.x,sp.g.position.y+.15,sp.g.position.z+.5);
@@ -250,7 +251,7 @@ function atur(S,cam,t){
     sp.kilau[i].scale.setScalar(.5+.8*nyala*Math.abs(Math.sin(t*2.6+i)));}
 
   // ---------- reaksi kaget senang Rio & Vina saat sepeda muncul (20.2→28.4) ----------
-  const kagum=jendela(t,20.0,28.1);
+  const kagum=jendela(t,20.2,28.35);
   for(const [c,s] of [[rio,1],[vina,-1]]){
     c.badan.rotation.x-=.06*kagum;
     c.kepala.rotation.x=mix(c.kepala.rotation.x,-.22,kagum)+.02*Math.sin(t*1.4+(s>0?0:.8));
@@ -282,21 +283,21 @@ function atur(S,cam,t){
 
   // ---------- KAMERA (5 segmen, cut antar shot) ----------
   let p,l,fov=44;
-  if(t<7.7){                      // seg1: wide establishing gudang, mereka lari masuk
+  if(t<8.0){                      // seg1: wide establishing gudang, mereka lari masuk
     const k=ss(0,7.9,t);
     p=[1.35-.55*k,1.95-.14*k,5.15-1.05*k]; l=[-.25,1.28,-1.15]; fov=46;
-  } else if(t<18.15){             // seg2: medium Bu Kantin bicara
+  } else if(t<18.45){             // seg2: medium Bu Kantin bicara
     const k=ss(8.05,18.3,t);
     p=[1.05-.12*k,1.62-.04*k,2.55-.42*k]; l=[.95,1.45,-.72]; fov=36;
-  } else if(t<23.0){              // seg3: pintu kebuka → dorong masuk, sepeda terbang muncul
-    const k=ss(18.3,23.0,t);
+  } else if(t<23.4){              // seg3: pintu kebuka → dorong masuk, sepeda terbang muncul
+    const k=ss(18.6,23.3,t);
     p=[mix(1.0,-.25,k),mix(1.62,1.55,k),mix(4.1,3.05,k)];
     l=[mix(.5,.14,k),mix(1.35,1.34,k),mix(-1.2,-1.65,k)]; fov=mix(44,42,k);
-  } else if(t<28.1){              // seg4: reaksi kaget senang (Rio-Vina) dengan sepeda di belakang
-    const k=ss(23.1,28.0,t);
+  } else if(t<28.4){              // seg4: reaksi kaget senang (Rio-Vina) dengan sepeda di belakang
+    const k=ss(23.5,28.3,t);
     p=[-1.05+.3*k,1.78-.06*k,4.9-.5*k]; l=[-.55,1.22+.04*k,-.4]; fov=48;
   } else {                        // seg5: Vina bicara — medium
-    const k=ss(28.15,DUR,t);
+    const k=ss(28.4,DUR,t);
     const ry=.42, d=3.45-.25*k;
     p=[vina.G.position.x+Math.sin(ry)*d, 1.44+.03*k, vina.G.position.z+Math.cos(ry)*d];
     l=[vina.G.position.x,1.36,vina.G.position.z]; fov=35;
