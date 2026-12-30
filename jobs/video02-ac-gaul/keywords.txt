@@ -1,0 +1,5 @@
+S01 oven
+S02 nyuri
+S03 dibuang
+S03 mindahin
+S05 subscribe
