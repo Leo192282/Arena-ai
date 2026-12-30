@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venvs/
+
+# macOS
+.DS_Store
+
+# Secrets and one-time upload URLs made during a production: never commit these
+urls.sh
+.env
+*.pem
+*.key
+
+# Media and render output of a job (large; keep them outside the repo)
+*.wav
+*.mp3
+*.mp4
+*.mov
+*.blend
+*.blend1
+*.npy
+frames/
+st/
+stills/
+logs/
+qa/
+job.zip
+sheets.zip
+trips.zip
+
+# Fonts downloaded/instantiated locally for the kit runtime (see SKILL_INSTALL.md)
+Baloo2.ttf
+Inter-Bold.ttf
+Inter-SemiBold.ttf
+kit/Baloo2.ttf
+kit/Inter-Bold.ttf
+kit/Inter-SemiBold.ttf
+
+# Local sandbox runtime build artifacts
+local-runtime/*.so
+local-runtime/*.so.*
+local-runtime/*.c
