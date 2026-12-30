@@ -1,0 +1,79 @@
+import React,{useMemo} from 'react';
+import {registerRoot,Composition,useCurrentFrame,AbsoluteFill,staticFile,delayRender,continueRender} from 'remotion';
+import {ThreeCanvas} from '@remotion/three';
+import {useThree} from '@react-three/fiber';
+import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+import {THREE,M,mesh,tex,blok,rnd,reseed,mix,cl} from './util';
+import {Sinar,bayanganWajah} from './sinar';
+import {pohon,pot,rimbun} from './world';
+import {CEWEK,COWOK,tokoh} from './tokoh';
+import {busana,adeganDari} from './busana';
+const h=delayRender('font');new FontFace('F',`url(${staticFile('f.woff2')})`,{weight:'700'}).load().then(f=>{document.fonts.add(f);continueRender(h)});
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const ss=(a,b,t)=>{const k=cl((t-a)/(b-a));return k*k*(3-2*k)};
+const kf=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0])return mix(k[i-1][1],k[i][1],ss(k[i-1][0],k[i][0],t));return k[k.length-1][1];};
+const LANGKAH=1.3; // jarak satu siklus (dua langkah)
+function jalan(c,jarak,w=1){const PI=Math.PI;let jangkau=0;
+ for(const k of[-1,1]){const fi=(((jarak/LANGKAH+(k>0?.5:0))%1+1)%1)*2*PI;
+  const pinggul=-.48*Math.cos(fi)*w;
+  const lutut=(fi<PI?.2*Math.sin(Math.min(fi*2,PI)):1.15*Math.pow(Math.sin(fi-PI),1.3)+.05*(fi-PI)/PI*0)*w;
+  const telapak=kf(fi,[[0,-.32],[.5,0],[2.3,0],[PI,.55],[PI*1.45,.12],[PI*2,-.32]])*w;
+  c['kaki'+k].rotation.x=pinggul;c['betis'+k].rotation.x=lutut;c['engkel'+k].rotation.x=telapak-pinggul-lutut;
+  jangkau=Math.max(jangkau,.32*Math.cos(pinggul)+.27*Math.cos(pinggul+lutut)+.118+.11*Math.max(0,Math.sin(telapak))-.008);}
+ const naik=(jangkau-.70)*w,f=jarak/LANGKAH*2*PI,ayun=Math.cos(f);
+ for(const k of[-1,1])c['kaki'+k].position.y=.7+naik;
+ c.badan.position.set(-Math.sin(f)*.022*w,.72+naik,0);c.badan.rotation.set(.07*w,-ayun*.11*w,Math.sin(f)*.035*w);
+ // tangan kiri berayun berlawanan dengan kaki, siku & pergelangan menyusul
+ c['lengan-1'].rotation.x=-ayun*.58*w;c['lengan-1'].rotation.z=-.13;c['siku-1'].rotation.x=-.22-Math.max(0,Math.cos(f-.5))*.55*w;
+ c['tangan-1'].rotation.x=-Math.cos(f-1.0)*.32*w;c['tangan-1'].rotation.z=Math.sin(f-1)*.06*w;c.genggam(-1,.3);
+ c['lengan1'].rotation.x=Math.cos(f)*.14*w;c['lengan1'].rotation.z=.2;c['siku1'].rotation.x=-.2;c.genggam(1,.95);
+ c.kepala.rotation.set((Math.abs(Math.sin(f))*.035-.045)*w,ayun*.08*w,-Math.sin(f)*.03*w);}
+
+const B=(S,w,hh,d,c,x,y,z,r=.015)=>blok(S,w,hh,d,r,typeof c==='string'?M(c,{roughness:.8}):c,x,y,z);
+const butir=(dasar,a,b,n,rx,ry)=>tex(512,512,(g)=>{g.fillStyle=dasar;g.fillRect(0,0,512,512);for(let i=0;i<n;i++){g.fillStyle=rnd()<.5?a:b;g.fillRect(rnd()*512,rnd()*512,2+rnd()*3,2+rnd()*3);}},rx,ry);
+function bidang(S,w,d,t,x,y,z){const m=mesh(new THREE.PlaneGeometry(w,d),M('#fff',{map:t,roughness:.95}),S,x,y,z);m.rotation.x=-Math.PI/2;return m;}
+function halaman(S){reseed(8);
+ bidang(S,40,40,butir('#6f9a4a','rgba(40,80,25,.45)','rgba(170,200,110,.4)',9000,14,14),0,-.01,0);
+ bidang(S,4.6,22,tex(512,512,(g)=>{g.fillStyle='#a79e90';g.fillRect(0,0,512,512);for(let j=0;j<8;j++)for(let i=0;i<5;i++){const v=188+rnd()*30;g.fillStyle=`rgb(${v},${v-8},${v-20})`;g.fillRect(i*128-(j%2)*64+3,j*64+3,122,58);}},2,9),0,0,1);
+ const Z=-6.2,cream='#f1e3c3',hijau='#2f7a64';
+ B(S,13,5.6,.4,cream,0,2.8,Z-1.6);
+ for(const y of[0,2.75]){
+  for(let x=-5.2;x<=5.3;x+=2.6){B(S,.95,1.95,.08,'#8a5a32',x-.55,y+1.05,Z-1.37);B(S,.04,1.9,.02,'#5e3a1e',x-.55,y+1.05,Z-1.31,.004);
+   B(S,1.05,1.05,.08,hijau,x+.62,y+1.45,Z-1.37);B(S,.9,.9,.02,M('#bfe0ef',{roughness:.15,metalness:.3}),x+.62,y+1.45,Z-1.31);B(S,.05,.92,.03,hijau,x+.62,y+1.45,Z-1.29,.005);}
+  for(let x=-6.5;x<=6.6;x+=2.6){B(S,.2,2.75,.2,hijau,x,y+1.37,Z);}}
+ B(S,13.3,.22,2.1,'#e4d6b6',0,2.72,Z-.7);B(S,13,.05,.06,hijau,0,3.62,Z+.05);for(let x=-6.4;x<6.5;x+=.3)B(S,.04,.8,.04,hijau,x,3.22,Z+.05,.008);
+ const papan=tex(1024,160,(g,w,hh)=>{g.fillStyle='#1f5c4b';g.fillRect(0,0,w,hh);g.fillStyle='#fff7df';g.font='bold 92px F, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('SMA HARAPAN BANGSA',w/2,hh/2+4);});
+ mesh(new THREE.PlaneGeometry(3.4,.53),M('#fff',{map:papan,roughness:.8}),S,0,4.45,Z+.4);
+ for(const[y,z,d]of[[5.62,Z-.55,2.8]]){const a=B(S,13.8,.14,d,'#b9533a',0,y,z);a.rotation.x=.3;for(let x=-6.8;x<=6.8;x+=.24){const r=mesh(new THREE.CylinderGeometry(.06,.06,d,8),M('#a9452f'),S,x,y+.08,z);r.rotation.x=Math.PI/2+.3;}}
+ // tiang bendera
+ mesh(new THREE.CylinderGeometry(.035,.05,4.4,12),M('#d7dade',{metalness:.7,roughness:.3}),S,-2.32,2.2,-2.6);
+ B(S,.8,.26,.02,'#d63a32',-2.74,4.2,-2.6);B(S,.8,.26,.02,'#f7f4ee',-2.74,3.94,-2.6);B(S,.7,.18,.7,'#b8ae9c',-2.32,.09,-2.6);
+ pohon(S,-4.3,-3.4,1);pohon(S,4.1,-3.0,1.05);
+ for(const s of[-1,1])for(let z=-4.6;z<3;z+=.55)rimbun(S,s*2.55,.2,z,.3,.24,.34,45,.07,['#3c7a35','#69a24a']);
+ for(const x of[-3.4,-1.6,1.6,3.4])pot(S,x,-5.3,1.1);}
+function ransel(c,warna){const b=c.badan,m=M(warna,{roughness:.85}),t=M(new THREE.Color(warna).multiplyScalar(.7),{roughness:.85});
+ blok(b,.46,.5,.2,.09,m,0,.37,-.27);blok(b,.34,.2,.07,.03,t,0,.25,-.39);
+ for(const s of[-1,1]){blok(b,.062,.4,.03,.012,m,s*.185,.45,.19);blok(b,.062,.05,.36,.02,m,s*.185,.665,.01);}}
+// jalan melingkar: satu putaran penuh tepat 5 detik (bisa diulang mulus)
+const R=.85,KEC=2*Math.PI*R/5,SIKLUS=5,LAKU=[];
+const kedip=(t,daftar)=>Math.max(...daftar.map(k=>Math.max(0,1-Math.abs(t-k)/.08)));
+function gerakkan(cam,t){
+ for(const{c}of LAKU){const sik=SIKLUS*t/5,f=sik*2*Math.PI,sudut=t*KEC/R;
+  jalan(c,sik*LANGKAH,1);
+  for(const s of[-1,1]){const a=s*Math.cos(f)*.45;c['lengan'+s].rotation.set(a,0,s*.14);c['siku'+s].rotation.x=-.24-Math.max(0,-a)*.5;c['tangan'+s].rotation.set(-a*.3,0,0);c.genggam(s,.3);}
+  c.G.position.x=Math.cos(sudut)*R;c.G.position.z=Math.sin(sudut)*R;c.G.rotation.y=-sudut;c.kepala.rotation.y+=.82*Math.sin(sudut);
+  c.wajah({buka:0,senyum:1.25,pipi:.16,tutup:kedip(t,[1.2,3.4])});}}
+function orang(S,asli){const o=busana(asli,adeganDari('jalan di sekolah'),{hari:'senin',jenjang:'sma'}),c=tokoh(o);ransel(c,'#2b6f8f');S.add(c.G);bayanganWajah(c);LAKU.push({c});return c;}
+function bangun(S,cam,gl){const pm=new THREE.PMREMGenerator(gl);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.16;S.background=new THREE.Color('#aed6f4');S.fog=new THREE.Fog('#cfe4f2',14,34);
+ S.add(new THREE.HemisphereLight('#bcd2ff','#b59a84',.62));
+ const d=new THREE.DirectionalLight('#ffdfae',4.1);d.position.set(-5.6,5.4,3.0);d.castShadow=true;d.shadow.mapSize.set(3072,3072);Object.assign(d.shadow.camera,{left:-7,right:7,top:8,bottom:-7,near:.5,far:30});d.shadow.bias=-.00025;d.shadow.normalBias=.018;d.shadow.radius=3;S.add(d);
+ const f=new THREE.DirectionalLight('#dce8ff',.32);f.position.set(3,2,6);S.add(f);const r=new THREE.DirectionalLight('#ffdca0',1.8);r.position.set(4,4,-3);S.add(r);
+ halaman(S);
+ orang(S,COWOK[0]);
+ cam.fov=34;cam.position.set(0,2.7,7.5);cam.lookAt(0,1.7,0);cam.updateProjectionMatrix();}
+function Isi({frame}){const {gl,scene,camera}=useThree();useMemo(()=>{gl.toneMapping=THREE.NeutralToneMapping;gl.toneMappingExposure=.98;gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;bangun(scene,camera,gl);},[]);
+ gerakkan(camera,frame/30);return null;}
+const Jalan=()=>{const f=useCurrentFrame();return <AbsoluteFill><ThreeCanvas width={1080} height={1920} shadows gl={{antialias:true,preserveDrawingBuffer:true}}><Isi frame={f}/></ThreeCanvas>
+ <Sinar/>
+ <AbsoluteFill style={{background:'radial-gradient(ellipse at 50% 45%,transparent 62%,rgba(40,18,0,.24))'}}/></AbsoluteFill>};
+registerRoot(()=><Composition id="Lingkar" component={Jalan} durationInFrames={150} fps={30} width={1080} height={1920}/>);
