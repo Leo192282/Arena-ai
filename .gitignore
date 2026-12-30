@@ -1,0 +1,6 @@
+# Local toolchain binaries installed for the video skill (ffmpeg, ffprobe, Chrome)
+.tools/
+
+# Generated video deliverable
+perut-keruk-short.mp4
+perut-keruk-preview.mp4

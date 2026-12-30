@@ -1,0 +1,27 @@
+ZACK D STYLE SKILL - install
+
+Works inside Claude (the Claude app's own workspace) or in Claude Code on your Mac or Windows PC.
+
+In Claude:
+1. Add Zack-D-Style-SKILL.zip as a skill in your Claude skills settings.
+2. Start a chat and type:   /zack-d-style-skill   (or say "make a Zack D style video")
+
+In Claude Code:
+1. Unzip. You get a folder called  zack-d-style-skill
+2. Move that folder into your Claude skills folder:
+     Mac:      ~/.claude/skills/zack-d-style-skill
+     Windows:  C:\Users\<you>\.claude\skills\zack-d-style-skill
+3. Open Claude Code and type:   /zack-d-style-skill
+
+What happens:
+1. You start the skill. It asks nothing: you get 10 fresh viral ideas straight away (new ones every run).
+2. You reply with the number of the idea you like.
+3. Claude asks for the video length, then sends the US English voiceover script in
+   a box you can copy in one click, with ElevenLabs tips.
+4. You record it in ElevenLabs and upload the audio.
+5. Claude builds the full 1080x1920 video with captions and sends it to you along with ready-to-post YouTube Shorts
+   packaging (viral titles, description, tags, and thumbnail prompt). It never posts anything.
+
+Render time inside Claude: about 13 minutes for a 30-second video. In Claude Code on a recent laptop: 3-5 minutes.
+
+Good luck with your videos!
