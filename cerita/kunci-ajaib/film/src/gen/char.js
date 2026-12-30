@@ -50,7 +50,7 @@ function wajah(h,o,E){const w=1024,hh=Math.round(FH*PX);
  };
  const t=tex(w,hh,(x)=>gambar(x,E));
  t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;
- const g=new THREE.PlaneGeometry(FW,FH,72,64),p=g.attributes.position;
+ const g=new THREE.PlaneGeometry(FW,FH,40,32),p=g.attributes.position;
  for(let i=0;i<p.count;i++){const vx=p.getX(i),vy=cl(p.getY(i)+FY,-HY+.004,HY);p.setXYZ(i,vx,vy,depan(vx,vy,...BENTUK[o.bentuk||'asli'])+.0025);}g.computeVertexNormals();
  const m=mesh(g,new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:.55,depthWrite:false}),h);m.castShadow=m.receiveShadow=false;
  return(E2)=>{gambar(t.image.getContext('2d'),E2);t.needsUpdate=true;};}
@@ -61,7 +61,7 @@ const kain=()=>KAIN||(KAIN=tex(256,256,(x,w,h)=>{reseed(33);x.fillStyle='#ececec
 export const kainMat=(c,o={})=>{const m=M(c,{roughness:.9,...o});m.map=kain();m.bumpMap=kain();m.bumpScale=.6;return m;};
 // tabung berpenampang kotak membulat yang ditekuk dua tulang: sendi mulus tanpa sambungan
 function lentur(induk,mat,tulangA,tulangB,y0,y1,yS,w0,d0,w1,d1,geser){
- const L=y0-y1,g=new THREE.CylinderGeometry(1,1,L,48,56,false),p=g.attributes.position,n=p.count,idx=[],bw=[];
+ const L=y0-y1,g=new THREE.CylinderGeometry(1,1,L,14,8,false),p=g.attributes.position,n=p.count,idx=[],bw=[];
  for(let i=0;i<n;i++){const vx=p.getX(i),vz=p.getZ(i),r=Math.hypot(vx,vz),a=Math.atan2(vx,vz),y=p.getY(i)+(y0+y1)/2,k=cl((y0-y)/L);
   const c=Math.cos(a),sn=Math.sin(a),e=.62;const atas=Math.max(0,y0-y),bawah=Math.max(0,y-y1),bul=atas<.08?.3+.7*Math.sqrt(1-Math.pow(1-atas/.08,2)):bawah<.03?.7+.3*Math.sqrt(1-Math.pow(1-bawah/.03,2)):1;
   p.setXYZ(i,Math.sign(sn)*Math.pow(Math.abs(sn),e)*mix(w0,w1,k)/2*r*bul,y,Math.sign(c)*Math.pow(Math.abs(c),e)*mix(d0,d1,k)/2*r*bul);
@@ -96,16 +96,16 @@ export function buatChar(o){
    const lipat=Math.exp(-Math.pow((y+.2)/.07,2))*Math.sin(y*85+x*22)*.0022+Math.exp(-Math.pow((Math.abs(x)-.2)/.05,2))*Math.exp(-Math.pow((y-.05)/.12,2))*Math.sin((y+Math.abs(x))*60)*.002;
    p.setXYZ(i,x*(1+lipat/.27),y,z+Math.sign(z)*lipat);}g.computeVertexNormals();}
  const hem=kainMat(new THREE.Color(o.baju).multiplyScalar(.85));
- mesh(new THREE.CylinderGeometry(.083,.09,.16,32),skin,badan,0,.705,0);
+ mesh(new THREE.CylinderGeometry(.083,.09,.16,16),skin,badan,0,.705,0);
  // kerah polo
  const km=M(o.kerahLipat||o.kerah,{side:THREE.DoubleSide});
  const lingkar=mesh(new THREE.TorusGeometry(.1,.022,12,40),km,badan,0,.662,0);lingkar.rotation.x=Math.PI/2;
  for(const s of[-1,1]){const sh=new THREE.Shape();sh.moveTo(0,0);sh.lineTo(s*.13,.012);sh.lineTo(s*.105,-.085);sh.lineTo(s*.012,-.04);
   const f=mesh(new THREE.ExtrudeGeometry(sh,{depth:.014,bevelEnabled:true,bevelSize:.006,bevelThickness:.006,bevelSegments:2}),km,badan,s*.01,.655,.162);f.rotation.x=-.16;}
- blok(badan,.05,.16,.02,.008,km,0,.535,.17);for(const y of[.575,.51])mesh(new THREE.SphereGeometry(.011,12,8),putih,badan,0,y,.183);
+ blok(badan,.05,.16,.02,.008,km,0,.535,.17);for(const y of[.575,.51])mesh(new THREE.SphereGeometry(.011,8,6),putih,badan,0,y,.183);
  if(o.kardigan){const tri=(w,y0,y1,z,m,d=.012)=>{const sh=new THREE.Shape();sh.moveTo(-w,y1);sh.lineTo(w,y1);sh.lineTo(0,y0);sh.closePath();mesh(new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.004,bevelSize:.006,bevelSegments:2}),m,badan,0,0,z);};
   const aksen=M(o.kerah,{roughness:.8});tri(.125,.36,.655,.166,aksen);tri(.098,.39,.65,.172,M('#f7f3ea',{roughness:.85}));
-  blok(badan,.022,.33,.016,.006,aksen,0,.21,.176);for(const y of[.31,.22,.13])mesh(new THREE.SphereGeometry(.015,14,10),putih,badan,0,y,.19);
+  blok(badan,.022,.33,.016,.006,aksen,0,.21,.176);for(const y of[.31,.22,.13])mesh(new THREE.SphereGeometry(.015,8,6),putih,badan,0,y,.19);
   for(const s of[-1,1]){blok(badan,.11,.016,.012,.005,aksen,s*.15,.19,.174);}}
  if(o.dasi){const dm=kainMat(o.dasi);blok(badan,.05,.045,.025,.012,dm,0,.625,.188);const sh=new THREE.Shape();sh.moveTo(-.018,.605);sh.lineTo(.018,.605);sh.lineTo(.038,.34);sh.lineTo(0,.29);sh.lineTo(-.038,.34);sh.closePath();mesh(new THREE.ExtrudeGeometry(sh,{depth:.012,bevelEnabled:true,bevelThickness:.004,bevelSize:.004,bevelSegments:2}),dm,badan,0,0,.182);}
  if(o.saku){blok(badan,.12,.11,.012,.005,bajuBadan.clone(),.14,.42,.176);blok(badan,.122,.014,.016,.005,hem,.14,.478,.178);blok(badan,.045,.035,.01,.004,M(o.saku,{roughness:.7}),.14,.43,.187);}
@@ -115,22 +115,22 @@ export function buatChar(o){
  if(o.celemek){const cm=kainMat(o.celemek);blok(badan,.36,.34,.03,.012,cm,0,.3,.182);blok(badan,.4,.05,.04,.015,cm,0,.14,.18);if(o.tulisan){const t=tex(512,128,(x,w,h)=>{x.fillStyle=o.celemek;x.fillRect(0,0,w,h);x.fillStyle='#6a3414';x.font='bold 96px F, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(o.tulisan,w/2,h/2);});mesh(new THREE.PlaneGeometry(.24,.06),M('#fff',{map:t,roughness:.85}),badan,0,.385,.204);}
   blok(badan,.18,.11,.02,.01,kainMat(new THREE.Color(o.celemek).multiplyScalar(.85)),0,.22,.204);for(const s of[-1,1]){const t=blok(badan,.045,.24,.02,.008,cm,s*.14,.55,.185);t.rotation.z=s*.22;}}
  if(o.handuk)for(const s of[-1,1]){const m=M('#e6dfcf',{roughness:1});blok(badan,.1,.4,.045,.02,m,s*.15,.47,.175);blok(badan,.11,.06,.2,.028,m,s*.15,.665,.07);for(const y of[.31,.35])blok(badan,.104,.017,.05,.006,M('#41537a'),s*.15,y,.176);}
- if(o.celemek){const g=new THREE.CylinderGeometry(1,1,.36,40,6,true,-1,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=Math.atan2(p.getX(i),p.getZ(i)),k=.5-p.getY(i)/.36;p.setX(i,Math.sin(a)*mix(.3,.39,k));p.setZ(i,Math.cos(a)*mix(.212,.29,k));}g.computeVertexNormals();const cm=kainMat(o.celemek);cm.side=THREE.DoubleSide;mesh(g,cm,G,0,.63,0);}
- if(o.rok){const rm=kainMat(o.rok),bawah=o.rokPanjang?.13:.38,atas=.79,g=new THREE.CylinderGeometry(1,1,atas-bawah,72,24,true),p=g.attributes.position;
+ if(o.celemek){const g=new THREE.CylinderGeometry(1,1,.36,26,4,true,-1,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const a=Math.atan2(p.getX(i),p.getZ(i)),k=.5-p.getY(i)/.36;p.setX(i,Math.sin(a)*mix(.3,.39,k));p.setZ(i,Math.cos(a)*mix(.212,.29,k));}g.computeVertexNormals();const cm=kainMat(o.celemek);cm.side=THREE.DoubleSide;mesh(g,cm,G,0,.63,0);}
+ if(o.rok){const rm=kainMat(o.rok),bawah=o.rokPanjang?.13:.38,atas=.79,g=new THREE.CylinderGeometry(1,1,atas-bawah,44,12,true),p=g.attributes.position;
   for(let i=0;i<p.count;i++){const a=Math.atan2(p.getX(i),p.getZ(i)),k=.5-p.getY(i)/(atas-bawah),lip=1+.05*Math.sin(a*11)*Math.pow(cl(k),1.4);
    p.setX(i,Math.sin(a)*mix(.258,o.rokPanjang?.33:.375,k)*lip);p.setZ(i,Math.cos(a)*mix(.172,o.rokPanjang?.235:.275,k)*lip);}
   g.computeVertexNormals();rm.side=THREE.DoubleSide;mesh(g,rm,G,0,(atas+bawah)/2,0).name='rok';}
  // lengan
  for(const s of[-1,1]){const u=new THREE.Group();u.position.set(s*.315,.57,0);u.rotation.z=s*.1;badan.add(u);P['lengan'+s]=u;
   const f=new THREE.Group();f.position.set(0,-.29,0);u.add(f);P['siku'+s]=f;u.updateMatrix();const M4=u.matrix.clone();
-  if(o.panjang){lentur(badan,lbaju,u,f,.06,-.485,-.29,.18,.2,.13,.14,M4);blok(f,.14,.045,.15,.02,hem,0,-.19,0);mesh(new THREE.CylinderGeometry(.053,.05,.08,28),skin,f,0,-.22,0);}
+  if(o.panjang){lentur(badan,lbaju,u,f,.06,-.485,-.29,.18,.2,.13,.14,M4);blok(f,.14,.045,.15,.02,hem,0,-.19,0);mesh(new THREE.CylinderGeometry(.053,.05,.08,16),skin,f,0,-.22,0);}
   else{lentur(badan,skin,u,f,-.1,-.525,-.29,.16,.166,.126,.13,M4);
    lentur(badan,lbaju,u,f,.085,-.2,-.29,.225,.255,.19,.215,M4);
-   mesh(new THREE.SphereGeometry(.112,28,20),lbaju,u,s*.004,-.02,0).scale.set(1,.92,1.08);
-   mesh(kotak(.098,.016,.111,()=>.015,()=>1,32),kainMat(o.lis||o.kerah),u,0,-.19,0);}
+   mesh(new THREE.SphereGeometry(.112,14,10),lbaju,u,s*.004,-.02,0).scale.set(1,.92,1.08);
+   mesh(kotak(.098,.016,.111,()=>.015,()=>1,16),kainMat(o.lis||o.kerah),u,0,-.19,0);}
   const t=new THREE.Group();t.position.y=-.235;t.scale.setScalar(1.2);f.add(t);P['tangan'+s]=t;
   const tp=new THREE.Group();tp.rotation.y=s*Math.PI/2;t.add(tp);
-  mesh(new THREE.SphereGeometry(.05,20,14),skin,t,0,0,0);
+  mesh(new THREE.SphereGeometry(.05,12,8),skin,t,0,0,0);
   blok(tp,.115,.12,.07,.033,skin,0,-.055,0);
   const jari=[];for(let i=0;i<4;i++){const p1=new THREE.Group();p1.position.set(-.04+i*.0267,-.108,0);tp.add(p1);kapsul(p1,.0155,.028,skin,0,-.018,0);
    const p2=new THREE.Group();p2.position.y=-.036;p1.add(p2);kapsul(p2,.0145,.024,skin,0,-.016,0);jari.push([p1,p2]);}
@@ -138,7 +138,7 @@ export function buatChar(o){
   const jm=new THREE.Group();jm.position.set(-s*.052,-.035,-.004);jm.rotation.z=-s*.5;tp.add(jm);kapsul(jm,.02,.05,skin,0,-.03,0);P['jempol'+s]=jm;}
  // kepala
  const kep=new THREE.Group();kep.position.y=.74;badan.add(kep);P.kepala=kep;const h=new THREE.Group();const bk=o.besarKepala||1.15;h.scale.setScalar(bk);h.position.y=(HY-.005)*bk-.012;kep.add(h);P.h=h;
- mesh(kotak(HX,HY,HZ,...BENTUK[o.bentuk||'asli'],90),skin,h).receiveShadow=false;
+ mesh(kotak(HX,HY,HZ,...BENTUK[o.bentuk||'asli'],22),skin,h).receiveShadow=false;
  for(const s of[-1,1]){blok(h,.072,.165,.11,.036,skin,s*(HX+.012),Y_MATA-.035,-.03);blok(h,.02,.085,.05,.009,M(new THREE.Color(o.skin).multiplyScalar(.72)),s*(HX+.045),Y_MATA-.035,-.022);}
  const muka=wajah(h,o,E);P.wajah=(x)=>muka({...E,...x});
  {const hs=o.hidungS||(o.cewek?.74:1);blok(h,.1,.084,.096,.038,skin,0,Y_HIDUNG,HZ+.024*hs).scale.setScalar(hs);}

@@ -16,7 +16,7 @@ function dasarCewek(h,o,mat,B,{juntai=-.17,belah=0}={}){
   untai(h,mat,[[belah+s*(.012+i*.045),.37,.19],[x*.96,.33,.27],[x,bawah,.282]],.072,.8);}
  for(const s of[-1,1]){untai(h,mat,[[s*.24,.35,.2],[s*.31,.25,.235],[s*.322,.07,.2],[s*.305,juntai,.19]],.072,.72);
   untai(h,mat,[[s*.27,.33,.08],[s*.335,.2,.11],[s*.34,-.03,.08],[s*.33,juntai+.07,.08]],.076,.75);}}
-function ikatRambut(h,x,y,z,warna,rx=0,rz=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.set(rx,0,rz);h.add(g);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;mesh(new THREE.SphereGeometry(.034,12,10),M(warna,{roughness:.8}),g,Math.cos(a)*.098,(i%2)*.012,Math.sin(a)*.098);}}
+function ikatRambut(h,x,y,z,warna,rx=0,rz=0){const g=new THREE.Group();g.position.set(x,y,z);g.rotation.set(rx,0,rz);h.add(g);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;mesh(new THREE.SphereGeometry(.034,7,5),M(warna,{roughness:.8}),g,Math.cos(a)*.098,(i%2)*.012,Math.sin(a)*.098);}}
 function pita(h,warna,x,y,z){const m=M(warna,{roughness:.55}),g=new THREE.Group();g.position.set(x,y,z);h.add(g);for(const s of[-1,1]){const a=blok(g,.15,.095,.055,.03,m,s*.09,0,0);a.rotation.z=s*.32;const t=blok(g,.05,.11,.03,.012,m,s*.045,-.075,0);t.rotation.z=s*.45;}blok(g,.062,.062,.07,.024,m,0,0,.004);}
 export function rambutGaya(h,o,[rad,tap]){reseed(9);const G=o.gaya||'ikal';
  const mat=M(o.rambut,{roughness:.78,envMapIntensity:.45,bumpMap:serat(),bumpScale:.5});
@@ -68,14 +68,14 @@ export function rambutGaya(h,o,[rad,tap]){reseed(9);const G=o.gaya||'ikal';
   const tc=tex(256,128,(x,w,hh)=>{x.fillStyle=o.topiKain||'#e8502f';x.fillRect(0,0,w,hh);x.fillStyle='#ffe9c8';for(let r=0;r<6;r++)for(let c=0;c<14;c++){x.beginPath();x.arc(c*19+(r%2)*9,10+r*21,3.6,0,7);x.fill();}});
   const km=M('#fff',{map:tc,roughness:.85});B(.65,.2,.59,.07,0,.292,-.008,0,0,0,km);B(.665,.045,.61,.02,0,.205,-.006,0,0,0,M('#f2b632'));anting(h);}
  else if(G==='kepang'){atas(.15);belakang(-.1);samping(false);poni(7,{y:.232,r:.044,l:.045});
-  for(const s of[-1,1]){for(let i=0;i<7;i++){const m=mesh(new THREE.SphereGeometry(.064-i*.003,18,12),mat,h,s*(.34+.006*i)+(i%2?.011:-.011),-.02-i*.07,-.02+.018*i);m.scale.set(.92,.8,.9);m.rotation.z=(i%2?.55:-.55);}
+  for(const s of[-1,1]){for(let i=0;i<7;i++){const m=mesh(new THREE.SphereGeometry(.064-i*.003,7,5),mat,h,s*(.34+.006*i)+(i%2?.011:-.011),-.02-i*.07,-.02+.018*i);m.scale.set(.92,.8,.9);m.rotation.z=(i%2?.55:-.55);}
    mesh(new THREE.TorusGeometry(.036,.017,10,22),M(o.pita||'#4aa3df'),h,s*.38,-.49,.105).rotation.x=Math.PI/2;J(s*.385,-.55,.11,.038,.05);bunga(h,o.pita||'#4aa3df',s*.32,.2,.15);}}
  else if(G==='cepol'){atas(.14);belakang(-.12);samping(false);B(.3,.24,.22,.105,0,.34,-.3);
   sapu(.19,0,.295,.19);for(const s of[-1,1]){J(s*.29,.17,.19,.048,.12,-.1,-s*.25);}anting(h);}
  else if(G==='hijab'){hijab(h,o,rad,tap);}
 }
-function bunga(h,warna,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);g.lookAt(x*3,y*1.3,z*3);h.add(g);for(let i=0;i<5;i++){const a=i*1.2566;mesh(new THREE.SphereGeometry(.032,16,10),M(warna,{roughness:.45}),g,Math.cos(a)*.036,Math.sin(a)*.036,.012).scale.z=.5;}mesh(new THREE.SphereGeometry(.023,14,10),M('#ffd45c'),g,0,0,.026);}
-function anting(h){for(const s of[-1,1])mesh(new THREE.SphereGeometry(.02,12,10),M('#f2c14e',{metalness:.8,roughness:.25}),h,s*(HX+.04),-.13,-.015);}
+function bunga(h,warna,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);g.lookAt(x*3,y*1.3,z*3);h.add(g);for(let i=0;i<5;i++){const a=i*1.2566;mesh(new THREE.SphereGeometry(.032,7,5),M(warna,{roughness:.45}),g,Math.cos(a)*.036,Math.sin(a)*.036,.012).scale.z=.5;}mesh(new THREE.SphereGeometry(.023,7,5),M('#ffd45c'),g,0,0,.026);}
+function anting(h){for(const s of[-1,1])mesh(new THREE.SphereGeometry(.02,7,5),M('#f2c14e',{metalness:.8,roughness:.25}),h,s*(HX+.04),-.13,-.015);}
 function hijab(h,o,rad,tap){const km=kainMat(o.hijab);km.side=THREE.DoubleSide;const dalam=kainMat(o.ciput||o.hijab);
  // kerudung kepala dengan bukaan wajah oval
  const g=new THREE.BoxGeometry(2,2,2,120,120,120),p=g.attributes.position,rr=(u)=>mix(.23,.15,cl((u+.55)/.9)),satu=()=>1;

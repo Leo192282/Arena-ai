@@ -12,7 +12,7 @@ function pohon(S,x,z,s){const batang=M('#6a4a31',{roughness:1});
  mesh(new THREE.CylinderGeometry(.11*s,.2*s,2.6*s,10),batang,S,x,1.3*s,z);
  for(const[a,p]of[[.6,0],[-.55,1.2],[.3,-1.6],[-.4,3]]){const c=mesh(new THREE.CylinderGeometry(.04*s,.085*s,1.3*s,8),batang,S,x+Math.sin(a)*.4*s,2.75*s,z+Math.sin(p)*.2);c.rotation.z=-a;}
  const gumpal=[[0,3.7,0,1],[-.85,3.3,.2,.72],[.85,3.35,-.1,.75],[.25,4.3,.1,.65],[-.45,4.05,-.3,.6],[.5,3.0,.45,.55]];
- const N=520,warna=['#2f5d22','#44782c','#5d9238','#7aab45'].map(c=>new THREE.Color(c)),daun=new THREE.InstancedMesh(new THREE.SphereGeometry(.11*s,5,4),M('#ffffff',{roughness:.85}),gumpal.length*N),o=new THREE.Object3D();let i=0;
+ const N=300,warna=['#2f5d22','#44782c','#5d9238','#7aab45'].map(c=>new THREE.Color(c)),daun=new THREE.InstancedMesh(new THREE.SphereGeometry(.13*s,4,3),M('#ffffff',{roughness:.85}),gumpal.length*N),o=new THREE.Object3D();let i=0;
  for(const[gx,gy,gz,r]of gumpal)for(let n=0;n<N;n++){const u=rnd()*2-1,a=rnd()*6.283,q=Math.sqrt(1-u*u),jar=r*s*(.62+rnd()*.42);
   o.position.set(x+gx*s+Math.cos(a)*q*jar,gy*s+u*jar*.82,z+gz*s+Math.sin(a)*q*jar);o.rotation.set(rnd()*3,rnd()*6,rnd()*3);o.scale.set(1,.32,.62);o.updateMatrix();daun.setMatrixAt(i,o.matrix);
   daun.setColorAt(i++,warna[Math.min(3,Math.max(0,Math.floor((u+1)*1.6+rnd()*1.4-.4)))]);}
@@ -40,8 +40,8 @@ function gedung(S,cx,Z,lebar){const krem='#efe3c6',hijau='#2c6b55';
  genteng(S,cx,2.95,Z+.5,lebar+.5,2.6,1.15);B(S,lebar,.85,.15,krem,cx,3.3,Z-1.75);}
 function langit(S){const t=tex(2048,1024,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h*.56);gr.addColorStop(0,'#5b9bdc');gr.addColorStop(.62,'#9cc8ee');gr.addColorStop(1,'#e6eff3');g.fillStyle=gr;g.fillRect(0,0,w,h);
  for(let n=0;n<70;n++){const x=rnd()*w,y=h*(.22+rnd()*.25),besar=25+rnd()*75;for(let k=0;k<22;k++){const r=besar*(.3+rnd()*.55),px=x+(rnd()-.5)*besar*3,py=y+(rnd()-.5)*besar*.55,rg=g.createRadialGradient(px,py,0,px,py,r);rg.addColorStop(0,'rgba(255,255,255,.55)');rg.addColorStop(.6,'rgba(255,255,255,.28)');rg.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=rg;g.beginPath();g.arc(px,py,r,0,7);g.fill();}}});
- const m=mesh(new THREE.SphereGeometry(60,64,32),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,toneMapped:false}),S);m.castShadow=m.receiveShadow=false;
- for(const[x,z,r,hh,c]of[[-14,-48,15,8,'#8fabc0'],[8,-50,19,11,'#9ab4c8'],[28,-46,13,6.5,'#8ba9bd']]){const g=mesh(new THREE.ConeGeometry(r,hh,40,1),new THREE.MeshBasicMaterial({color:c,fog:false}),S,x,hh/2-1,z);g.scale.z=.3;g.castShadow=false;}}
+ const m=mesh(new THREE.SphereGeometry(60,24,12),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false,toneMapped:false}),S);m.castShadow=m.receiveShadow=false;
+ for(const[x,z,r,hh,c]of[[-14,-48,15,8,'#8fabc0'],[8,-50,19,11,'#9ab4c8'],[28,-46,13,6.5,'#8ba9bd']]){const g=mesh(new THREE.ConeGeometry(r,hh,14,1),new THREE.MeshBasicMaterial({color:c,fog:false}),S,x,hh/2-1,z);g.scale.z=.3;g.castShadow=false;}}
 export function duniaSekolah(S){reseed(8);langit(S);
  datar(S,60,60,M('#6f9148',{roughness:1}),0,-.02,0);
  datar(S,13,22,M('#fff',{map:segiEnam(),roughness:.86}),-.6,0,-1);
