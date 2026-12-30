@@ -1,0 +1,4 @@
+S01 nyuri
+S05 dibuang
+S07 mindahin
+S12 subscribe
