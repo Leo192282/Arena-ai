@@ -1,0 +1,22 @@
+RANTAI JANJI — video fiksi 3D vertikal (1080×1920, 30 fps, Bahasa Indonesia)
+Cerita: "Di dunia ini, jika setiap janji menjadi rantai, maka kota ini akan terikat."
+
+SUARA (sintesis neural Bahasa Indonesia lokal PiVo-ID 1.4M + pengolahan pitch/EQ per tokoh;
+semua peran sesuai jenis kelamin; narator bukan rekaman asli Prabowo, melainkan
+bariton dalam, berat, dan terukur untuk mendekati kesan pidatonya):
+
+  Narator  : laki-laki — bariton dalam (-3 semitone, tempo terukur, kompresi & kehangatan)
+  Raka     : laki-laki — muda, cerah (+1.8 semitone, pahlawan hoodie biru hijau)
+  Pak Bagas: laki-laki — tua, hangat (+1.0 semitone, lowpass lembut, peci)
+  Nadia    : perempuan — muda, cerah (+2.5 semitone)
+  Ibu Ratna: perempuan — tua, hangat (-2.5 semitone, lowpass lembut)
+
+NASKAH:
+0.00– 5.38 Narator : Di dunia ini, jika setiap janji menjadi rantai, maka kota ini akan terikat.
+6.02– 9.13 Nadia   : Raka, kau janji pulang sebelum magrib. Sudah lewat.
+9.45–11.88 Raka    : Aku tahu, Nadia. Aku akan menepatinya.
+12.20–15.39 Narator: Setiap kata yang terucap, menggantung menjadi belenggu.
+15.71–19.06 Bagas  : Nak, janji bukan sekadar kata. Ia beban bersama.
+19.38–22.78 Ratna  : Janji pada anak yang tak kembali, masih menggantung di sini.
+23.10–25.17 Raka   : Maka aku akan menepatinya, sekarang.
+25.17–30.71 Narator: Dan saat janji ditepati, rantai itu runtuh menjadi cahaya. Kota pun bernapas lagi.
