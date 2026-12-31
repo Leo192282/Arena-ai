@@ -1,22 +1,36 @@
-RANTAI JANJI — video fiksi 3D vertikal (1080×1920, 30 fps, Bahasa Indonesia)
-Cerita: "Di dunia ini, jika setiap janji menjadi rantai, maka kota ini akan terikat."
+RANTAI JANJI — VERSI GAUL / 1 MENIT 58 DETIK
 
-SUARA (sintesis neural Bahasa Indonesia lokal PiVo-ID 1.4M + pengolahan pitch/EQ per tokoh;
-semua peran sesuai jenis kelamin; narator bukan rekaman asli Prabowo, melainkan
-bariton dalam, berat, dan terukur untuk mendekati kesan pidatonya):
+[00:00–00:14] NARATOR
+Di dunia ini, kalau setiap janji jadi rantai, kota ini sudah lama lumpuh... Rantai paling tebal di kota ini bahkan punya nama: RAKA.
 
-  Narator  : laki-laki — bariton dalam (-3 semitone, tempo terukur, kompresi & kehangatan)
-  Raka     : laki-laki — muda, cerah (+1.8 semitone, pahlawan hoodie biru hijau)
-  Pak Bagas: laki-laki — tua, hangat (+1.0 semitone, lowpass lembut, peci)
-  Nadia    : perempuan — muda, cerah (+2.5 semitone)
-  Ibu Ratna: perempuan — tua, hangat (-2.5 semitone, lowpass lembut)
+[00:14–00:22] NADIA
+Raka, serius? Sudah dua jam lewat!
 
-NASKAH:
-0.00– 5.38 Narator : Di dunia ini, jika setiap janji menjadi rantai, maka kota ini akan terikat.
-6.02– 9.13 Nadia   : Raka, kau janji pulang sebelum magrib. Sudah lewat.
-9.45–11.88 Raka    : Aku tahu, Nadia. Aku akan menepatinya.
-12.20–15.39 Narator: Setiap kata yang terucap, menggantung menjadi belenggu.
-15.71–19.06 Bagas  : Nak, janji bukan sekadar kata. Ia beban bersama.
-19.38–22.78 Ratna  : Janji pada anak yang tak kembali, masih menggantung di sini.
-23.10–25.17 Raka   : Maka aku akan menepatinya, sekarang.
-25.17–30.71 Narator: Dan saat janji ditepati, rantai itu runtuh menjadi cahaya. Kota pun bernapas lagi.
+[00:22–00:35] RAKA
+Sabar, Nad. Aku nyari siapa yang mulai semua ini.
+
+[00:35–00:47] PAK BAGAS
+Nak, dulu kota ini bebas. Tapi sejak pertama kali ada janji yang diingkarin, kata-kata jadi berat. Sekarang, setiap janji punya rantai sendiri.
+
+[00:47–01:01] IBU RATNA
+Aku jualan kopi di sini dua belas tahun. Dulu ada anak kecil yang pernah pesan kopi sambil bilang, "Besok aku bayar." Lalu dia nggak kembali-kembali.
+
+[01:01–01:09] RAKA
+Tunggu... itu aku, kan?
+
+[01:09–01:18] NARATOR
+Lonceng kota berdentang tiga kali. Rantai-rantai itu menunjuk ke satu pintu di gang yang tadi tidak ada...
+
+[01:18–01:28] NADIA
+Raka, rantai di lehermu jadi kunci! Pintu itu cuma bisa dibuka kalau kamu jujur.
+
+[01:28–01:38] RAKA
+Aku buka. Bukan besok. Sekarang.
+
+[01:38–01:57] NARATOR
+Pintu terbuka... Kursi kosong, kopi yang masih hangat, dan satu amplop dengan nama RAKA. Siapa yang menulisnya? Comment, like, dan subscribe, ya! Cerita lanjutannya di bagian 2.
+
+CATATAN CTA DI LAYAR:
+SIAPA YANG MENULISNYA?
+COMMENT • LIKE • SUBSCRIBE
+LANJUT KE BAGIAN 2
