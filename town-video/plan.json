@@ -1,0 +1,2010 @@
+{
+ "cast": {
+  "rafi": "red",
+  "dimas": "jax",
+  "ibu": "mom",
+  "guru": "teacher"
+ },
+ "beats": [
+  {
+   "text": "Di kota ini, setiap kali kamu bilang nanti, kamu tenggelam selangkah.",
+   "set": "school_front",
+   "place": {
+    "rafi": [
+     -10,
+     0.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "run",
+     "to": [
+      1,
+      0.5
+     ],
+     "at": 0,
+     "stop": true
+    },
+    {
+     "who": "rafi",
+     "do": "sink",
+     "to": 1.1,
+     "dur": 0.5,
+     "at": "w7",
+     "slam": true
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "shock",
+     "at": "w8"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "rafi",
+     "do": "run",
+     "to": [
+      4,
+      0.5
+     ],
+     "at": "w8",
+     "stop": true
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "key": [
+    "nanti"
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w7",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w8",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Pagi ini aku berlari ke sekolah sambil dikejar teman-temanku. Dimas melambaikan tangan dan memanggil namaku keras-keras.",
+   "set": "school_front",
+   "place": {
+    "rafi": [
+     1,
+     0.5,
+     -90,
+     1.1
+    ],
+    "dimas": [
+     10,
+     -1.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "run",
+     "to": [
+      6,
+      0.5
+     ],
+     "at": 0,
+     "stop": true
+    },
+    {
+     "who": "dimas",
+     "do": "wave",
+     "at": "w10"
+    },
+    {
+     "who": "dimas",
+     "do": "face",
+     "face": "happy",
+     "at": "w10"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "worried",
+     "at": "w14"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w0",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w7",
+     "on": "dimas",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w12",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Aku bilang nanti dulu, lalu kakiku langsung masuk ke trotoar.",
+   "set": "school_front",
+   "place": {
+    "rafi": [
+     6.5,
+     0.8,
+     20,
+     1.1
+    ],
+    "dimas": [
+     11,
+     -1.8,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "sink",
+     "to": 1.9,
+     "dur": 0.5,
+     "at": "w2",
+     "slam": true
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "dimas",
+     "do": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "dimas",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "nanti"
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "dimas",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w8",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Pak Guru bilang nanti memeriksa PR kami di lorong. Ia tenggelam sampai lutut sebelum sempat membuka bukunya.",
+   "set": "school_hall",
+   "place": {
+    "guru": [
+     1,
+     -0.5,
+     0
+    ],
+    "rafi": [
+     -4.5,
+     1.2,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "guru",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "guru",
+     "do": "sink",
+     "to": 1.8,
+     "dur": 0.6,
+     "at": "w3",
+     "slam": true
+    },
+    {
+     "who": "guru",
+     "do": "face",
+     "face": "shock",
+     "at": "w10"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "worried",
+     "at": "w12"
+    },
+    {
+     "who": "rafi",
+     "do": "shock",
+     "at": "w10"
+    },
+    {
+     "who": "rafi",
+     "do": "nod",
+     "at": "w14"
+    }
+   ],
+   "life": [
+    3,
+    0
+   ],
+   "key": [
+    "nanti"
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w3",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "guru",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w13",
+     "on": "guru",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Dimas bilang nanti, nanti, dan nanti lagi di taman. Kini hanya kepalanya yang terlihat di atas rumput.",
+   "set": "park",
+   "place": {
+    "dimas": [
+     0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dimas",
+     "do": "sink",
+     "to": 1.1,
+     "dur": 0.35,
+     "at": "w2"
+    },
+    {
+     "who": "dimas",
+     "do": "sink",
+     "to": 2.1,
+     "dur": 0.35,
+     "at": "w3"
+    },
+    {
+     "who": "dimas",
+     "do": "sink",
+     "to": 3.1,
+     "dur": 0.4,
+     "at": "w5",
+     "slam": true
+    },
+    {
+     "who": "dimas",
+     "do": "face",
+     "face": "shock",
+     "at": "w11"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "key": [
+    "nanti"
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w3",
+     0.5
+    ],
+    [
+     "thud",
+     "w5",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w7",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w13",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Aku Rafi, dan aku juara bilang nanti setiap pagi.",
+   "set": "driveway",
+   "place": {
+    "rafi": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "smug",
+     "at": "w4"
+    },
+    {
+     "who": "rafi",
+     "do": "sink",
+     "to": 1.2,
+     "dur": 0.5,
+     "at": "w6",
+     "slam": true
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "nanti"
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w6",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w7",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Ibu datang ke sekolah membawakan bekalku yang tertinggal.",
+   "set": "school_front",
+   "place": {
+    "ibu": [
+     -8,
+     -0.5,
+     -70
+    ],
+    "rafi": [
+     -1.5,
+     4.5,
+     20,
+     1.2
+    ]
+   },
+   "do": [
+    {
+     "who": "ibu",
+     "do": "walk",
+     "to": [
+      -0.5,
+      -0.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "ibu",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "ibu",
+     "do": "hold",
+     "item": "sandwich",
+     "at": 0
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "happy",
+     "at": "w5"
+    },
+    {
+     "who": "rafi",
+     "do": "wave",
+     "at": "w3"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w2",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "ibu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w6",
+     "on": "ibu",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Ibuku tersenyum, lalu bilang nanti saja bicara di rumah.",
+   "set": "school_front",
+   "place": {
+    "ibu": [
+     -1.5,
+     -1.2,
+     15
+    ],
+    "rafi": [
+     3.5,
+     1.0,
+     -25,
+     1.2
+    ]
+   },
+   "do": [
+    {
+     "who": "ibu",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "ibu",
+     "do": "sink",
+     "to": 2.4,
+     "dur": 0.6,
+     "at": "w4",
+     "slam": true
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "rafi",
+     "do": "shock",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "key": [
+    "nanti"
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w4",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "ibu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w7",
+     "on": "ibu",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Aku tahu ada aturan kedua yang diajarkan guru sekolah. Bilang sekarang membuat orang yang tenggelam muncul lagi.",
+   "set": "school_hall",
+   "place": {
+    "rafi": [
+     -3.5,
+     1.0,
+     25,
+     1.8
+    ],
+    "guru": [
+     4,
+     -1.0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "guru",
+     "do": "hold",
+     "item": "homework",
+     "at": 0
+    },
+    {
+     "who": "rafi",
+     "do": "pop",
+     "at": "w10"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "happy",
+     "at": "w11"
+    },
+    {
+     "who": "guru",
+     "do": "face",
+     "face": "happy",
+     "at": "w12"
+    },
+    {
+     "who": "guru",
+     "do": "nod",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "key": [
+    "sekarang"
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w10",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "guru",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w13",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Aku berlari kepada Ibu, tetapi aku tidak sengaja bilang nanti.",
+   "set": "school_front",
+   "place": {
+    "rafi": [
+     -8,
+     1.2,
+     -80
+    ],
+    "ibu": [
+     -2.0,
+     -1.8,
+     15,
+     2.4
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "run",
+     "to": [
+      0.5,
+      1.2
+     ],
+     "at": 0,
+     "stop": true
+    },
+    {
+     "who": "rafi",
+     "do": "sink",
+     "to": 1.9,
+     "dur": 0.5,
+     "at": "w9",
+     "slam": true
+    },
+    {
+     "who": "ibu",
+     "do": "sink",
+     "to": 3.1,
+     "dur": 0.6,
+     "at": "w9"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "ibu",
+     "do": "face",
+     "face": "worried",
+     "at": "w9"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "nanti"
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w0",
+     0.4
+    ],
+    [
+     "thud",
+     "w9",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "ibu",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w8",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Aku bilang sekarang sekarang sekarang, lalu aku muncul lagi.",
+   "set": "school_front",
+   "place": {
+    "rafi": [
+     2.5,
+     1.0,
+     -25,
+     1.9
+    ],
+    "ibu": [
+     -2.5,
+     -1.8,
+     15,
+     3.1
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "pop",
+     "at": "w2"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    },
+    {
+     "who": "ibu",
+     "do": "face",
+     "face": "worried",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "sekarang"
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w2",
+     0.6
+    ],
+    [
+     "boing",
+     "w2",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "ibu",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w7",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Dimas menarik tanganku, tetapi ia ikut tenggelam perlahan.",
+   "set": "school_front",
+   "place": {
+    "dimas": [
+     6.2,
+     -2.5,
+     -40
+    ],
+    "rafi": [
+     2.5,
+     1.0,
+     35,
+     0
+    ],
+    "ibu": [
+     -2.5,
+     -1.8,
+     15,
+     3.1
+    ]
+   },
+   "do": [
+    {
+     "who": "dimas",
+     "do": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "dimas",
+     "do": "sink",
+     "to": 1.6,
+     "dur": 0.7,
+     "at": "w6"
+    },
+    {
+     "who": "dimas",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "worried",
+     "at": "w7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w6",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w6",
+     "on": "ibu",
+     "size": "wide",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Satu kelas di lorong mulai tenggelam bergantian sambil tertawa.",
+   "set": "school_hall",
+   "place": {
+    "rafi": [
+     -5,
+     1.2,
+     30,
+     0.8
+    ],
+    "dimas": [
+     0,
+     0.5,
+     0,
+     1.0
+    ],
+    "guru": [
+     5,
+     -1.2,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "guru",
+     "do": "sink",
+     "to": 1.7,
+     "dur": 0.5,
+     "at": "w5",
+     "slam": true
+    },
+    {
+     "who": "rafi",
+     "do": "sink",
+     "to": 2.2,
+     "dur": 0.5,
+     "at": "w6"
+    },
+    {
+     "who": "dimas",
+     "do": "sink",
+     "to": 2.4,
+     "dur": 0.5,
+     "at": "w8"
+    },
+    {
+     "who": "guru",
+     "do": "face",
+     "face": "happy",
+     "at": "w7"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "worried",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    4,
+    1
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w6",
+     0.5
+    ],
+    [
+     "thud",
+     "w8",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "dimas",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w7",
+     "on": "guru",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Pak Guru menyuruh kami mengantre sebelum bel pulang berbunyi.",
+   "set": "school_hall",
+   "place": {
+    "guru": [
+     5,
+     -1.2,
+     -20,
+     1.7
+    ],
+    "rafi": [
+     -3.5,
+     0.8,
+     25,
+     2.2
+    ],
+    "dimas": [
+     0.5,
+     1.2,
+     0,
+     2.4
+    ]
+   },
+   "do": [
+    {
+     "who": "guru",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "guru",
+     "do": "face",
+     "face": "angry",
+     "at": "w4"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "signs": [
+    {
+     "text": "BEL PULANG",
+     "over": "guru",
+     "show": "w6",
+     "color": "#facc15"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w6",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "guru",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w7",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Aku melihat Ibu hampir hilang sepenuhnya di depan sekolah.",
+   "set": "school_front",
+   "place": {
+    "rafi": [
+     -7,
+     1.0,
+     -80,
+     2.0
+    ],
+    "ibu": [
+     1.5,
+     -1.5,
+     0,
+     3.1
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "run",
+     "to": [
+      -2.5,
+      1.0
+     ],
+     "at": 0,
+     "stop": true
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "ibu",
+     "do": "sink",
+     "to": 3.8,
+     "dur": 0.8,
+     "at": "w4"
+    },
+    {
+     "who": "ibu",
+     "do": "face",
+     "face": "cry",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sad",
+     "w4",
+     0.5
+    ],
+    [
+     "thud",
+     "w4",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "ibu",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w7",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Saat itulah aku sadar, Ibu tenggelam karena menungguku.",
+   "set": "school_front",
+   "place": {
+    "rafi": [
+     -2.5,
+     1.0,
+     -50,
+     2.0
+    ],
+    "ibu": [
+     1.5,
+     -1.5,
+     0,
+     3.8
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "rafi",
+     "do": "look",
+     "turn": 20,
+     "at": "w4"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "cry",
+     "at": "w7"
+    },
+    {
+     "who": "ibu",
+     "do": "face",
+     "face": "worried",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w3",
+     0.35
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "ibu",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w6",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Aku berlari ke lorong dan berteriak sekeras-kerasnya.",
+   "set": "school_hall",
+   "place": {
+    "rafi": [
+     -7,
+     0.8,
+     -90,
+     2.2
+    ],
+    "dimas": [
+     5,
+     -1.2,
+     0,
+     2.4
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "run",
+     "to": [
+      -1,
+      0.8
+     ],
+     "at": 0,
+     "stop": true
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "angry",
+     "at": "w6"
+    },
+    {
+     "who": "dimas",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w0",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w3",
+     "on": "dimas",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w5",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Sekarang sekarang sekarang, kataku sambil melompat tinggi.",
+   "set": "school_hall",
+   "place": {
+    "rafi": [
+     -1,
+     0.8,
+     0,
+     2.2
+    ],
+    "dimas": [
+     5,
+     -1.2,
+     -15,
+     2.4
+    ],
+    "guru": [
+     -5.5,
+     -1.8,
+     30,
+     1.7
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "pop",
+     "at": "w0"
+    },
+    {
+     "who": "rafi",
+     "do": "jump",
+     "at": "w5",
+     "height": 3.5
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    },
+    {
+     "who": "dimas",
+     "do": "face",
+     "face": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "guru",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "key": [
+    "sekarang"
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w0",
+     0.8
+    ],
+    [
+     "boing",
+     "w0",
+     0.6
+    ],
+    [
+     "rise",
+     "w5",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "dimas",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w5",
+     "on": "guru",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Dimas ikut berteriak sekarang sampai kepalanya muncul lagi.",
+   "set": "school_hall",
+   "place": {
+    "dimas": [
+     5,
+     -1.2,
+     -15,
+     2.4
+    ],
+    "rafi": [
+     -1,
+     0.8,
+     35,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "dimas",
+     "do": "face",
+     "face": "angry",
+     "at": "w3"
+    },
+    {
+     "who": "dimas",
+     "do": "pop",
+     "at": "w4"
+    },
+    {
+     "who": "dimas",
+     "do": "face",
+     "face": "happy",
+     "at": "w6"
+    },
+    {
+     "who": "rafi",
+     "do": "wave",
+     "at": "w3"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "happy",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "key": [
+    "sekarang"
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w4",
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w6",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Kami menarik Ibu bersama-sama hingga ia muncul kembali.",
+   "set": "school_front",
+   "place": {
+    "ibu": [
+     0,
+     -1.8,
+     0,
+     3.8
+    ],
+    "rafi": [
+     -4.5,
+     3.2,
+     -50,
+     0
+    ],
+    "dimas": [
+     4.5,
+     1.2,
+     50,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "walk",
+     "to": [
+      -3.2,
+      3.0
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "dimas",
+     "do": "walk",
+     "to": [
+      3.2,
+      1.0
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "ibu",
+     "do": "pop",
+     "at": "w6"
+    },
+    {
+     "who": "ibu",
+     "do": "face",
+     "face": "happy",
+     "at": "w7"
+    },
+    {
+     "who": "rafi",
+     "do": "jump",
+     "at": "w7",
+     "height": 2.5
+    },
+    {
+     "who": "dimas",
+     "do": "jump",
+     "at": "w7",
+     "height": 2.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w6",
+     0.8
+    ],
+    [
+     "boing",
+     "w6",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "ibu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w6",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Pak Guru pun muncul lagi sambil membawa buku-bukuku.",
+   "set": "school_hall",
+   "place": {
+    "guru": [
+     0.5,
+     -0.5,
+     0,
+     1.7
+    ],
+    "rafi": [
+     -4,
+     1.0,
+     35,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "guru",
+     "do": "pop",
+     "at": "w3"
+    },
+    {
+     "who": "guru",
+     "do": "hold",
+     "item": "homework",
+     "at": "w4"
+    },
+    {
+     "who": "guru",
+     "do": "face",
+     "face": "happy",
+     "at": "w5"
+    },
+    {
+     "who": "rafi",
+     "do": "wave",
+     "at": "w5"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "happy",
+     "at": "w4"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w3",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "guru",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w6",
+     "on": "guru",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Ibu tertawa dan bilang nanti kita makan es krim.",
+   "set": "driveway",
+   "place": {
+    "ibu": [
+     0,
+     -1.2,
+     0
+    ],
+    "rafi": [
+     -4,
+     1.0,
+     30,
+     0
+    ],
+    "dimas": [
+     4,
+     1.0,
+     -30,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ibu",
+     "do": "face",
+     "face": "happy",
+     "at": "w1"
+    },
+    {
+     "who": "ibu",
+     "do": "sink",
+     "to": 0.8,
+     "dur": 0.5,
+     "at": "w4",
+     "slam": true
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "dimas",
+     "do": "face",
+     "face": "happy",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "nanti"
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w4",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "ibu",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "rafi",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w7",
+     "on": "dimas",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  },
+  {
+   "text": "Aku tenggelam selangkah, lalu langsung bilang sekarang.",
+   "set": "driveway",
+   "place": {
+    "rafi": [
+     -4,
+     1.0,
+     20,
+     0
+    ],
+    "ibu": [
+     1.0,
+     -1.8,
+     -10,
+     0.8
+    ]
+   },
+   "do": [
+    {
+     "who": "rafi",
+     "do": "sink",
+     "to": 0.9,
+     "dur": 0.45,
+     "at": "w1",
+     "slam": true
+    },
+    {
+     "who": "rafi",
+     "do": "pop",
+     "at": "w6"
+    },
+    {
+     "who": "rafi",
+     "do": "face",
+     "face": "smug",
+     "at": "w7"
+    },
+    {
+     "who": "ibu",
+     "do": "face",
+     "face": "happy",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "sekarang",
+    "nanti"
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w1",
+     0.4
+    ],
+    [
+     "boing",
+     "w6",
+     0.6
+    ],
+    [
+     "sparkle",
+     "w6",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "ibu",
+     "size": "wide",
+     "height": "chest",
+     "az": -15
+    },
+    {
+     "at": "w5",
+     "on": "rafi",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ]
+  }
+ ]
+}
