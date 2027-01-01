@@ -35,6 +35,11 @@
     },
     {
      "who": "bimo",
+     "do": "nod",
+     "at": 11.17
+    },
+    {
+     "who": "bimo",
      "do": "look",
      "at": "w26",
      "turn": 45
@@ -46,42 +51,60 @@
      "on": "bimo",
      "size": "wide",
      "height": "chest",
-     "az": 0
+     "az": 0,
+     "move": "push",
+     "amount": 0.18,
+     "follow": true
     },
     {
-     "at": "w7",
+     "at": "w6",
      "on": "bimo",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
-     "az": 10
+     "az": 7,
+     "move": "push",
+     "amount": 0.18,
+     "follow": true
     },
     {
-     "at": "w11",
+     "at": "w12",
      "on": "bimo",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
-     "az": 10
+     "az": 7,
+     "move": "push",
+     "amount": 0.18,
+     "follow": true
     },
     {
      "at": "w16",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -10
+     "az": 14,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     },
     {
      "at": "w21",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -12
+     "az": -12,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     },
     {
-     "at": "w24",
+     "at": "w25",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 12
+     "az": -19,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     }
    ],
    "life": [
@@ -135,6 +158,17 @@
     },
     {
      "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 7.33
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 7.33
+    },
+    {
+     "who": "bimo",
      "do": "look",
      "at": "w17",
      "turn": -30
@@ -144,6 +178,12 @@
      "do": "face",
      "at": "w18",
      "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 7.79
     }
    ],
    "shots": [
@@ -152,35 +192,52 @@
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 8
+     "az": 8,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     },
     {
      "at": "w5",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -8
+     "az": 15,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     },
     {
      "at": "w9",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -8
+     "az": 15,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     },
     {
      "at": "w13",
      "on": "bimo",
-     "size": "medium",
+     "size": "close",
      "height": "chest",
-     "az": 8
+     "az": 22,
+     "move": "push",
+     "amount": 0.45,
+     "follow": true,
+     "punch": "w16",
+     "punch_amount": 0.16
     },
     {
      "at": "w17",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -14
+     "az": -14,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     }
    ],
    "life": [
@@ -209,6 +266,11 @@
    "do": [
     {
      "who": "bimo",
+     "do": "nod",
+     "at": 0.0
+    },
+    {
+     "who": "bimo",
      "do": "look",
      "at": "w1",
      "turn": 120
@@ -221,14 +283,50 @@
     },
     {
      "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 3.09
+    },
+    {
+     "who": "bimo",
      "do": "nod",
      "at": "w7"
     },
     {
      "who": "bimo",
      "do": "face",
+     "face": "shock",
+     "at": 3.32
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 4.09
+    },
+    {
+     "who": "bimo",
+     "do": "face",
      "at": "w12",
      "face": "happy"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 5.86
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 6.11
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 6.42
     }
    ],
    "shots": [
@@ -237,28 +335,40 @@
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 0
+     "az": 0,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w4",
+     "at": "w3",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 10
+     "az": 7,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w7",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 12
+     "az": 12,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w11",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -12
+     "az": 19,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     }
    ],
    "life": [
@@ -302,12 +412,60 @@
     },
     {
      "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 5.83
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 5.99
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 6.69
+    },
+    {
+     "who": "bimo",
      "do": "point",
      "at": "w15",
      "xy": [
       9,
       0.5
      ]
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 6.99
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 7.56
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 8.21
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 8.46
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 8.7
     }
    ],
    "shots": [
@@ -316,35 +474,50 @@
      "on": "bimo",
      "size": "wide",
      "height": "chest",
-     "az": -6
+     "az": -6,
+     "move": "push",
+     "amount": 0.18,
+     "follow": true
     },
     {
-     "at": "w5",
+     "at": "w6",
      "on": "bimo",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
-     "az": 6
+     "az": -13,
+     "move": "push",
+     "amount": 0.18,
+     "follow": true
     },
     {
      "at": "w10",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 6
+     "az": 6,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     },
     {
      "at": "w13",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -12
+     "az": -12,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     },
     {
      "at": "w17",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 12
+     "az": -19,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     }
    ],
    "life": [
@@ -389,6 +562,11 @@
     },
     {
      "who": "bimo",
+     "do": "nod",
+     "at": 1.14
+    },
+    {
+     "who": "bimo",
      "do": "look",
      "at": "w2",
      "nod": 28
@@ -429,28 +607,30 @@
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 6
+     "az": 6,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w3",
+     "at": "w4",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -6
+     "az": 13,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w8",
      "on": "bimo",
      "size": "wide",
      "height": "chest",
-     "az": -8
-    },
-    {
-     "at": "w12",
-     "on": "bimo",
-     "size": "medium",
-     "height": "chest",
-     "az": 8
+     "az": -8,
+     "move": "push",
+     "amount": 0.18,
+     "follow": false
     }
    ],
    "life": [
@@ -495,10 +675,92 @@
      "item": "phone"
     },
     {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "sad",
+     "at": 0.39
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 0.9
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 1.82
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "sad",
+     "at": 1.87
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 2.32
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "sad",
+     "at": 3.05
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 3.3
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "sad",
+     "at": 3.48
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 4.06
+    },
+    {
      "who": "bimo",
      "do": "face",
      "at": "w12",
      "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 5.71
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 5.98
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 6.07
     }
    ],
    "shots": [
@@ -507,21 +769,30 @@
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": -8
+     "az": -8,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w3",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 8
+     "az": -15,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w7",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 10
+     "az": 10,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     }
    ],
    "life": [
@@ -548,15 +819,79 @@
    "do": [
     {
      "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "shock",
+     "at": 0.22
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 0.82
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "shock",
+     "at": 1.62
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 2.16
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 3.41
+    },
+    {
+     "who": "nenek",
      "do": "face",
      "at": "w5",
      "face": "shock"
     },
     {
      "who": "nenek",
-     "do": "hold",
-     "at": "w0",
-     "item": "phone"
+     "do": "face",
+     "face": "shock",
+     "at": 3.73
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 4.22
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "shock",
+     "at": 4.91
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 5.42
     },
     {
      "who": "nenek",
@@ -565,10 +900,34 @@
      "turn": -35
     },
     {
+     "who": "nenek",
+     "do": "face",
+     "face": "shock",
+     "at": 6.46
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 6.91
+    },
+    {
      "who": "bimo",
      "do": "face",
      "at": "w12",
      "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 7.72
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 8.18
     },
     {
      "who": "bimo",
@@ -578,6 +937,12 @@
       2,
       0.5
      ]
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 9.68
     }
    ],
    "shots": [
@@ -586,42 +951,60 @@
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 6
+     "az": 6,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w3",
+     "at": "w2",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": -6
+     "az": 13,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w5",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": -6
+     "az": 13,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w9",
+     "at": "w8",
      "on": "nenek",
-     "size": "medium",
+     "size": "close",
      "height": "chest",
-     "az": 6
+     "az": 20,
+     "move": "push",
+     "amount": 0.45,
+     "follow": false
     },
     {
      "at": "w12",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": -14
+     "az": -14,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w16",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 14
+     "az": -21,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     }
    ],
    "life": [
@@ -651,15 +1034,85 @@
    "do": [
     {
      "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "sad",
+     "at": 2.6
+    },
+    {
+     "who": "nenek",
      "do": "face",
      "at": "w5",
      "face": "sad"
     },
     {
      "who": "nenek",
-     "do": "hold",
-     "at": "w0",
-     "item": "phone"
+     "do": "face",
+     "face": "talk",
+     "at": 3.37
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "sad",
+     "at": 3.7
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 3.89
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "sad",
+     "at": 4.09
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 4.13
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 4.39
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "sad",
+     "at": 6.25
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 6.83
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w14",
+     "face": "shock"
     },
     {
      "who": "nenek",
@@ -668,10 +1121,10 @@
      "turn": 25
     },
     {
-     "who": "bimo",
+     "who": "nenek",
      "do": "face",
-     "at": "w14",
-     "face": "shock"
+     "face": "sad",
+     "at": 7.72
     }
    ],
    "shots": [
@@ -680,35 +1133,50 @@
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": -6
+     "az": -6,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w3",
+     "at": "w4",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 6
+     "az": -13,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w6",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 6
+     "az": -13,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w10",
+     "at": "w11",
      "on": "nenek",
-     "size": "medium",
+     "size": "close",
      "height": "chest",
-     "az": -6
+     "az": -20,
+     "move": "push",
+     "amount": 0.45,
+     "follow": false
     },
     {
      "at": "w14",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 12
+     "az": 12,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     }
    ],
    "life": [
@@ -752,10 +1220,44 @@
      "face": "shock"
     },
     {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": 1.23
+    },
+    {
      "who": "bimo",
      "do": "look",
      "at": "w5",
      "turn": 140
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 4.92
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 4.92
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 5.13
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 5.64
     },
     {
      "who": "bimo",
@@ -764,15 +1266,27 @@
     },
     {
      "who": "nenek",
-     "do": "hold",
-     "at": "w0",
-     "item": "phone"
-    },
-    {
-     "who": "nenek",
      "do": "face",
      "at": "w13",
      "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 6.36
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 6.54
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "shock",
+     "at": 6.73
     }
    ],
    "shots": [
@@ -781,21 +1295,32 @@
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 8
+     "az": 8,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w5",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -16
+     "az": -16,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w10",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 16
+     "az": -23,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false,
+     "punch": "w13",
+     "punch_amount": 0.15
     }
    ],
    "life": [
@@ -854,15 +1379,56 @@
     },
     {
      "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "shock",
+     "at": 1.03
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 1.51
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "shock",
+     "at": 2.72
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 3.44
+    },
+    {
+     "who": "nenek",
      "do": "face",
      "at": "w7",
      "face": "shock"
     },
     {
      "who": "nenek",
-     "do": "hold",
-     "at": "w0",
-     "item": "phone"
+     "do": "face",
+     "face": "shock",
+     "at": 4.19
     }
    ],
    "shots": [
@@ -871,21 +1437,30 @@
      "on": "bimo",
      "size": "wide",
      "height": "chest",
-     "az": 0
+     "az": 0,
+     "move": "push",
+     "amount": 0.18,
+     "follow": true
     },
     {
      "at": "w4",
      "on": "bimo",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
-     "az": 10
+     "az": 7,
+     "move": "push",
+     "amount": 0.18,
+     "follow": true
     },
     {
      "at": "w7",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -10
+     "az": -10,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     }
    ],
    "life": [
@@ -943,6 +1518,12 @@
     },
     {
      "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
      "do": "walk",
      "at": "w5",
      "to": [
@@ -950,12 +1531,6 @@
       0.5
      ],
      "stop": true
-    },
-    {
-     "who": "nenek",
-     "do": "hold",
-     "at": "w0",
-     "item": "phone"
     },
     {
      "who": "bimo",
@@ -970,21 +1545,30 @@
      "on": "bimo",
      "size": "wide",
      "height": "chest",
-     "az": -6
+     "az": -6,
+     "move": "push",
+     "amount": 0.18,
+     "follow": true
     },
     {
      "at": "w4",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 8
+     "az": 8,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     },
     {
-     "at": "w8",
+     "at": "w9",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -8
+     "az": 15,
+     "move": "push",
+     "amount": 0.35,
+     "follow": true
     }
    ],
    "life": [
@@ -1037,10 +1621,63 @@
    },
    "do": [
     {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 0.0
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "happy",
+     "at": 0.42
+    },
+    {
      "who": "bimo",
      "do": "face",
      "at": "w1",
      "face": "happy"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 1.11
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "happy",
+     "at": 1.21
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 1.45
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": 1.97
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "happy",
+     "at": 3.26
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "talk",
+     "at": 3.88
     },
     {
      "who": "bimo",
@@ -1049,15 +1686,15 @@
     },
     {
      "who": "nenek",
-     "do": "hold",
-     "at": "w0",
-     "item": "phone"
-    },
-    {
-     "who": "nenek",
      "do": "face",
      "at": "w8",
      "face": "happy"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "face": "happy",
+     "at": 5.38
     }
    ],
    "shots": [
@@ -1066,21 +1703,30 @@
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 10
+     "az": 10,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w4",
+     "at": "w5",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -10
+     "az": 17,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w8",
      "on": "bimo",
      "size": "wide",
      "height": "chest",
-     "az": -8
+     "az": -8,
+     "move": "push",
+     "amount": 0.18,
+     "follow": false
     }
    ],
    "life": [
@@ -1125,15 +1771,73 @@
      "item": "phone"
     },
     {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "happy",
+     "at": 0.87
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 1.28
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 1.41
+    },
+    {
      "who": "bimo",
      "do": "face",
      "at": "w6",
      "face": "happy"
     },
     {
+     "who": "nenek",
+     "do": "face",
+     "face": "happy",
+     "at": 2.82
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 3.33
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "happy",
+     "at": 3.72
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 3.88
+    },
+    {
      "who": "bimo",
      "do": "nod",
      "at": "w10"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "happy",
+     "at": 4.86
     }
    ],
    "shots": [
@@ -1142,21 +1846,30 @@
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": -8
+     "az": -8,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w5",
+     "at": "w6",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 8
+     "az": -15,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w10",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 12
+     "az": 12,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     }
    ],
    "life": [
@@ -1183,9 +1896,24 @@
    "do": [
     {
      "who": "nenek",
+     "do": "nod",
+     "at": 0.0
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 1.42
+    },
+    {
+     "who": "nenek",
      "do": "face",
      "at": "w5",
      "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": "w5"
     },
     {
      "who": "nenek",
@@ -1209,11 +1937,6 @@
      "who": "bimo",
      "do": "shock",
      "at": "w8"
-    },
-    {
-     "who": "bimo",
-     "do": "nod",
-     "at": "w5"
     }
    ],
    "shots": [
@@ -1222,21 +1945,30 @@
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 0
+     "az": 0,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w5",
+     "at": "w4",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 10
+     "az": 7,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w8",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 16
+     "az": 16,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     }
    ],
    "life": [
@@ -1278,9 +2010,26 @@
     },
     {
      "who": "nenek",
-     "do": "look",
-     "at": "w5",
-     "nod": 20
+     "do": "face",
+     "face": "talk",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "shock",
+     "at": 0.53
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 1.03
     },
     {
      "who": "bimo",
@@ -1290,7 +2039,36 @@
     {
      "who": "bimo",
      "do": "nod",
+     "at": 1.81
+    },
+    {
+     "who": "nenek",
+     "do": "look",
+     "at": "w5",
+     "nod": 20
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "shock",
+     "at": 2.73
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "talk",
+     "at": 3.39
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
      "at": "w9"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "face": "shock",
+     "at": 4.52
     }
    ],
    "shots": [
@@ -1299,14 +2077,32 @@
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": -12
+     "az": -12,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w5",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 14
+     "az": 14,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
+    },
+    {
+     "at": "w7",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 21,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false,
+     "punch": "w7",
+     "punch_amount": 0.2
     }
    ],
    "life": [
@@ -1341,15 +2137,26 @@
      "face": "terror"
     },
     {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 0.0
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": 1.42
+    },
+    {
      "who": "bimo",
      "do": "look",
      "at": "w6",
      "turn": 150
-    },
-    {
-     "who": "bimo",
-     "do": "shock",
-     "at": "w8"
     },
     {
      "who": "nenek",
@@ -1358,10 +2165,9 @@
      "face": "shock"
     },
     {
-     "who": "nenek",
-     "do": "hold",
-     "at": "w0",
-     "item": "phone"
+     "who": "bimo",
+     "do": "shock",
+     "at": "w8"
     }
    ],
    "shots": [
@@ -1370,21 +2176,30 @@
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -8
+     "az": -8,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
-     "at": "w3",
+     "at": "w4",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 8
+     "az": -15,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w8",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 14
+     "az": 14,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     }
    ],
    "life": [
@@ -1472,6 +2287,11 @@
      "do": "hold",
      "at": "w0",
      "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": "w0"
     }
    ],
    "shots": [
@@ -1480,21 +2300,22 @@
      "on": "bimo",
      "size": "wide",
      "height": "chest",
-     "az": 0
-    },
-    {
-     "at": "w3",
-     "on": "bimo",
-     "size": "medium",
-     "height": "chest",
-     "az": 10
+     "az": 0,
+     "move": "push",
+     "amount": 0.18,
+     "follow": false,
+     "punch": "w0",
+     "punch_amount": 0.18
     },
     {
      "at": "w6",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -6
+     "az": -6,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     }
    ],
    "life": [
@@ -1543,18 +2364,6 @@
    },
    "do": [
     {
-     "who": "nenek",
-     "do": "look",
-     "at": "w7",
-     "turn": 40
-    },
-    {
-     "who": "nenek",
-     "do": "face",
-     "at": "w7",
-     "face": "shock"
-    },
-    {
      "who": "hantu",
      "do": "face",
      "at": "w0",
@@ -1572,10 +2381,32 @@
      "at": "w3"
     },
     {
+     "who": "nenek",
+     "do": "nod",
+     "at": 2.66
+    },
+    {
+     "who": "nenek",
+     "do": "look",
+     "at": "w7",
+     "turn": 40
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w7",
+     "face": "shock"
+    },
+    {
      "who": "bimo",
      "do": "look",
      "at": "w7",
      "turn": 30
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 5.75
     }
    ],
    "shots": [
@@ -1584,35 +2415,50 @@
      "on": "bimo",
      "size": "wide",
      "height": "chest",
-     "az": -6
+     "az": -6,
+     "move": "push",
+     "amount": 0.18,
+     "follow": false
     },
     {
-     "at": "w4",
+     "at": "w3",
      "on": "bimo",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
-     "az": 6
+     "az": -13,
+     "move": "push",
+     "amount": 0.18,
+     "follow": false
     },
     {
      "at": "w7",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": 12
+     "az": 12,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w10",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
-     "az": -12
+     "az": 19,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w16",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -14
+     "az": -14,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     }
    ],
    "life": [
@@ -1649,6 +2495,12 @@
    },
    "do": [
     {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
      "who": "bimo",
      "do": "face",
      "at": "w2",
@@ -1671,12 +2523,6 @@
     },
     {
      "who": "nenek",
-     "do": "hold",
-     "at": "w0",
-     "item": "phone"
-    },
-    {
-     "who": "nenek",
      "do": "nod",
      "at": "w26"
     }
@@ -1687,42 +2533,60 @@
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": 6
+     "az": 6,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w5",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -6
+     "az": 13,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w8",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
-     "az": -6
+     "az": 13,
+     "move": "push",
+     "amount": 0.35,
+     "follow": false
     },
     {
      "at": "w12",
      "on": "bimo",
-     "size": "medium",
+     "size": "close",
      "height": "chest",
-     "az": 6
+     "az": 20,
+     "move": "push",
+     "amount": 0.45,
+     "follow": false
     },
     {
      "at": "w18",
      "on": "bimo",
      "size": "wide",
      "height": "chest",
-     "az": -10
+     "az": -10,
+     "move": "push",
+     "amount": 0.18,
+     "follow": false
     },
     {
      "at": "w23",
      "on": "bimo",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
-     "az": 10
+     "az": -17,
+     "move": "push",
+     "amount": 0.18,
+     "follow": false
     }
    ],
    "life": [
