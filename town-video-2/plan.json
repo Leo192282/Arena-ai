@@ -1,0 +1,1737 @@
+{
+ "cast": {
+  "bimo": "ben",
+  "nenek": "grandma",
+  "hantu": "milo"
+ },
+ "beats": [
+  {
+   "text": "Di kota ini, ada satu aturan aneh yang diceritakan semua nenek. Kalau kamu pulang malam dan mendengar langkah kaki mengikuti di belakangmu, jangan nengok ke belakang. Apa pun yang terjadi.",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     -8,
+     0.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "walk",
+     "at": "w0",
+     "to": [
+      0,
+      0.5
+     ],
+     "stop": true
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w21",
+     "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w26",
+     "turn": 45
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w11",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w16",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w21",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -12
+    },
+    {
+     "at": "w24",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     "w3",
+     0.22
+    ],
+    [
+     "step_concrete",
+     "w12",
+     0.22
+    ],
+    [
+     "step_concrete",
+     "w24",
+     0.22
+    ]
+   ],
+   "key": [
+    "nengok"
+   ]
+  },
+  {
+   "text": "Malam itu Bimo pulang les lebih lambat dari biasanya. Jalan sepi. Di tengah jalan, dia mendengar sesuatu. Hah? Siapa itu?",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     0,
+     0.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w15",
+     "turn": 130
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w16",
+     "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w17",
+     "turn": -30
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w18",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    },
+    {
+     "at": "w5",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -8
+    },
+    {
+     "at": "w9",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -8
+    },
+    {
+     "at": "w13",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    },
+    {
+     "at": "w17",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -14
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     "w15",
+     0.18
+    ]
+   ]
+  },
+  {
+   "text": "Bimo berhenti. Langkah di belakangnya ikut berhenti. Ah, mungkin cuma suara sepatuku sendiri.",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w1",
+     "turn": 120
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w1",
+     "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": "w7"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w12",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w7",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    },
+    {
+     "at": "w11",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -12
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Dia jalan lagi pelan-pelan. Dan langkah itu ikut jalan lagi. Persis di belakangnya. Siapa di situ?! Keluar! Aku nggak takut!",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     0,
+     0.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "walk",
+     "at": "w0",
+     "to": [
+      5,
+      0.5
+     ],
+     "stop": true
+    },
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w2",
+     "turn": 50
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w13",
+     "face": "scream"
+    },
+    {
+     "who": "bimo",
+     "do": "point",
+     "at": "w15",
+     "xy": [
+      9,
+      0.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w5",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w10",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w13",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -12
+    },
+    {
+     "at": "w17",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     "w4",
+     0.22
+    ],
+    [
+     "step_concrete",
+     "w11",
+     0.22
+    ]
+   ]
+  },
+  {
+   "text": "Bohong. Kakinya gemetar. Dia hampir lari, saat dari belokan Nenek Sari muncul membawa senter.",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     5,
+     0.5,
+     0
+    ],
+    "nenek": [
+     11,
+     0.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w2",
+     "nod": 28
+    },
+    {
+     "who": "bimo",
+     "do": "backwards",
+     "at": "w5",
+     "dist": 0.7,
+     "dur": 0.5
+    },
+    {
+     "who": "nenek",
+     "do": "walk",
+     "at": "w8",
+     "to": [
+      8.5,
+      0.5
+     ],
+     "stop": true
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w13",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w13",
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w3",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w8",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": -8
+    },
+    {
+     "at": "w12",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     "w8",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Bimo? Kamu kenapa, Nak? Kok pucat begitu? Nek... dari tadi ada yang ngikutin Bimo.",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     4,
+     -1.8,
+     -30
+    ],
+    "nenek": [
+     9.5,
+     1.8,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w12",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": -8
+    },
+    {
+     "at": "w3",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    },
+    {
+     "at": "w7",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Dengarkan Nenek. Jalan terus pelan-pelan. Jangan lari, dan jangan nengok ke belakang. Kenapa, Nek? Memang ada apa di belakang?",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     4,
+     -1.8,
+     -30
+    ],
+    "nenek": [
+     9.5,
+     1.8,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "look",
+     "at": "w11",
+     "turn": -35
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w12",
+     "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "point",
+     "at": "w18",
+     "xy": [
+      2,
+      0.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w3",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w5",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w9",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w12",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": -14
+    },
+    {
+     "at": "w16",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 14
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "belakang"
+   ]
+  },
+  {
+   "text": "Dulu ada anak seumuranmu yang menengok. Sejak itu, setiap malam dia jalan pulang sendirian. Mencari teman.",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     4.5,
+     -1.8,
+     -30
+    ],
+    "nenek": [
+     9.5,
+     1.8,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w5",
+     "face": "sad"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "look",
+     "at": "w15",
+     "turn": 25
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w14",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w3",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w6",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w10",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w14",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     "w2",
+     0.15
+    ],
+    [
+     "step_concrete",
+     "w15",
+     0.15
+    ]
+   ]
+  },
+  {
+   "text": "Bimo menelan ludah. Langkah itu terdengar lagi. Kali ini lebih dekat. Nek... langkahnya makin dekat...",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     4.5,
+     1.2,
+     -15
+    ],
+    "nenek": [
+     10,
+     -1.2,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w5",
+     "turn": 140
+    },
+    {
+     "who": "bimo",
+     "do": "shock",
+     "at": "w13"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w13",
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    },
+    {
+     "at": "w5",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -16
+    },
+    {
+     "at": "w10",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     "w5",
+     0.35
+    ],
+    [
+     "step_concrete",
+     "w13",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Jalan terus, Nak. Sedikit lagi sampai rumahmu. Jangan nengok.",
+   "set": "park",
+   "look": "night",
+   "place": {
+    "bimo": [
+     4,
+     1.2,
+     -90
+    ],
+    "nenek": [
+     1.5,
+     -1.2,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "walk",
+     "at": "w0",
+     "to": [
+      8,
+      1.2
+     ],
+     "stop": true
+    },
+    {
+     "who": "nenek",
+     "do": "walk",
+     "at": "w0",
+     "to": [
+      5,
+      -1.2
+     ],
+     "stop": true
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w7",
+     "face": "shock"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w7",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     "w1",
+     0.3
+    ],
+    [
+     "step_concrete",
+     "w5",
+     0.3
+    ]
+   ],
+   "footprints": [
+    {
+     "who": "bimo",
+     "color": "#ff4444",
+     "from": "w0",
+     "to": "w9",
+     "every": 1.2
+    }
+   ]
+  },
+  {
+   "text": "Akhirnya rumah Bimo terlihat. Pintu terbuka. Bimo masuk dengan selamat dan tertawa lega.",
+   "set": "driveway",
+   "look": "night",
+   "place": {
+    "bimo": [
+     -7,
+     0.5,
+     -90
+    ],
+    "nenek": [
+     -10.5,
+     0.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "run",
+     "at": "w0",
+     "to": [
+      2,
+      0.5
+     ],
+     "stop": true
+    },
+    {
+     "who": "nenek",
+     "do": "walk",
+     "at": "w5",
+     "to": [
+      -3,
+      0.5
+     ],
+     "stop": true
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w9",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w4",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    },
+    {
+     "at": "w8",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -8
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w1",
+     0.5
+    ],
+    [
+     "wood_knock",
+     "w1+0.35",
+     0.5
+    ],
+    [
+     "wood_knock",
+     "w1+0.7",
+     0.5
+    ],
+    [
+     "door_open",
+     "w5",
+     0.6
+    ],
+    [
+     "step_concrete",
+     "w2",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Huh... ternyata cuma Nenek yang jalan di belakangku. Pantas langkahnya pelan.",
+   "set": "driveway",
+   "look": "night",
+   "place": {
+    "bimo": [
+     2.5,
+     0.8,
+     0
+    ],
+    "nenek": [
+     -2,
+     -0.8,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w1",
+     "face": "happy"
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": "w8"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w8",
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w4",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w8",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": -8
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "door_close",
+     "w0",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Iya, Nak. Nenek memang jalan di belakangmu. Nenek takut kamu kenapa-kenapa.",
+   "set": "driveway",
+   "look": "night",
+   "place": {
+    "nenek": [
+     -0.5,
+     -0.8,
+     0
+    ],
+    "bimo": [
+     4,
+     1.2,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w0",
+     "face": "happy"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w6",
+     "face": "happy"
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": "w10"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": -8
+    },
+    {
+     "at": "w5",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    },
+    {
+     "at": "w10",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Tapi lalu Nenek Sari menatap melewati Bimo. Wajahnya berubah.",
+   "set": "driveway",
+   "look": "spooky",
+   "place": {
+    "nenek": [
+     -0.5,
+     -0.8,
+     0
+    ],
+    "bimo": [
+     4,
+     1.2,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "nenek",
+     "do": "look",
+     "at": "w8",
+     "turn": -55
+    },
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w8",
+     "turn": 30
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w8",
+     "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "shock",
+     "at": "w8"
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": "w5"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w8",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "berubah"
+   ]
+  },
+  {
+   "text": "Bimo... langkah yang kamu dengar sedari tadi... bukan langkahnya Nenek.",
+   "set": "driveway",
+   "look": "spooky",
+   "place": {
+    "nenek": [
+     -0.5,
+     -0.8,
+     0
+    ],
+    "bimo": [
+     4,
+     1.2,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "look",
+     "at": "w5",
+     "nod": 20
+    },
+    {
+     "who": "bimo",
+     "do": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": -12
+    },
+    {
+     "at": "w5",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 14
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "bukan"
+   ]
+  },
+  {
+   "text": "Dari belakang Bimo, terdengar langkah kecil mendekat, lalu berhenti tepat di belakangnya.",
+   "set": "driveway",
+   "look": "spooky",
+   "place": {
+    "bimo": [
+     2,
+     0.8,
+     0
+    ],
+    "nenek": [
+     -2.5,
+     -0.8,
+     15
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w0",
+     "face": "terror"
+    },
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w6",
+     "turn": 150
+    },
+    {
+     "who": "bimo",
+     "do": "shock",
+     "at": "w8"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -8
+    },
+    {
+     "at": "w3",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 8
+    },
+    {
+     "at": "w8",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 14
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     "w6",
+     0.35
+    ],
+    [
+     "step_concrete",
+     "w8",
+     0.45
+    ]
+   ],
+   "eyes": [
+    {
+     "pos": [
+      2.9,
+      -1.6,
+      3.2
+     ],
+     "yaw": 0,
+     "size": 1.3,
+     "color": "#ff2a2a",
+     "at": "w8"
+    }
+   ]
+  },
+  {
+   "text": "Kak... jangan nengok ya. Temani aku pulang pelan-pelan.",
+   "set": "driveway",
+   "look": "spooky",
+   "place": {
+    "bimo": [
+     0,
+     0.5,
+     0
+    ],
+    "nenek": [
+     -4,
+     0.8,
+     20
+    ],
+    "hantu": [
+     -2.0,
+     -2.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "hantu",
+     "do": "pop",
+     "at": "w0"
+    },
+    {
+     "who": "hantu",
+     "do": "face",
+     "at": "w0",
+     "face": "evil"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w0",
+     "face": "terror"
+    },
+    {
+     "who": "bimo",
+     "do": "hop",
+     "at": "w0"
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w3",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    },
+    {
+     "at": "w6",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w0",
+     0.3
+    ]
+   ],
+   "key": [
+    "nengok"
+   ],
+   "eyes": [
+    {
+     "who": "hantu",
+     "color": "#ff2a2a",
+     "at": "w0",
+     "silhouette": true
+    }
+   ]
+  },
+  {
+   "text": "Bimo tidak jadi menoleh. Malam itu dia mengerti kenapa semua nenek selalu bilang: jangan nengok ke belakang.",
+   "set": "driveway",
+   "look": "spooky",
+   "place": {
+    "bimo": [
+     0,
+     0.5,
+     0
+    ],
+    "nenek": [
+     -4,
+     0.8,
+     20
+    ],
+    "hantu": [
+     -2.0,
+     -2.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nenek",
+     "do": "look",
+     "at": "w7",
+     "turn": 40
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w7",
+     "face": "shock"
+    },
+    {
+     "who": "hantu",
+     "do": "face",
+     "at": "w0",
+     "face": "evil"
+    },
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": "w3"
+    },
+    {
+     "who": "bimo",
+     "do": "look",
+     "at": "w7",
+     "turn": 30
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w4",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w7",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": 12
+    },
+    {
+     "at": "w10",
+     "on": "nenek",
+     "size": "medium",
+     "height": "chest",
+     "az": -12
+    },
+    {
+     "at": "w16",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -14
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "belakang"
+   ],
+   "eyes": [
+    {
+     "who": "hantu",
+     "color": "#ff2a2a",
+     "at": "w0",
+     "silhouette": true
+    }
+   ]
+  },
+  {
+   "text": "Nah, giliran kalian. Kalau dengar langkah di belakang pas pulang malam, kalian nengok, diam, atau lari? Tulis di komentar ya. Dan jangan lupa cek belakang kalian sekarang.",
+   "set": "driveway",
+   "look": "night",
+   "place": {
+    "bimo": [
+     0,
+     0.5,
+     0
+    ],
+    "nenek": [
+     -4.2,
+     0.8,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "bimo",
+     "do": "face",
+     "at": "w2",
+     "face": "happy"
+    },
+    {
+     "who": "bimo",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      0,
+      4
+     ]
+    },
+    {
+     "who": "nenek",
+     "do": "face",
+     "at": "w18",
+     "face": "happy"
+    },
+    {
+     "who": "nenek",
+     "do": "hold",
+     "at": "w0",
+     "item": "phone"
+    },
+    {
+     "who": "nenek",
+     "do": "nod",
+     "at": "w26"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w5",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w8",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": -6
+    },
+    {
+     "at": "w12",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 6
+    },
+    {
+     "at": "w18",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": -10
+    },
+    {
+     "at": "w23",
+     "on": "bimo",
+     "size": "medium",
+     "height": "chest",
+     "az": 10
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "key": [
+    "belakang"
+   ]
+  }
+ ]
+}
