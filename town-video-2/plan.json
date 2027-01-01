@@ -36,7 +36,7 @@
     {
      "who": "bimo",
      "do": "nod",
-     "at": 11.17
+     "at": 10.89
     },
     {
      "who": "bimo",
@@ -52,18 +52,16 @@
      "size": "wide",
      "height": "chest",
      "az": 0,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": true
     },
     {
-     "at": "w6",
+     "at": "w8",
      "on": "bimo",
      "size": "wide",
      "height": "chest",
      "az": 7,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": true
     },
     {
@@ -72,18 +70,16 @@
      "size": "wide",
      "height": "chest",
      "az": 7,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": true
     },
     {
-     "at": "w16",
+     "at": "w17",
      "on": "bimo",
-     "size": "medium",
+     "size": "wide",
      "height": "chest",
      "az": 14,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": true
     },
     {
@@ -92,8 +88,7 @@
      "size": "medium",
      "height": "chest",
      "az": -12,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": true
     },
     {
@@ -102,8 +97,7 @@
      "size": "medium",
      "height": "chest",
      "az": -19,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": true
     }
    ],
@@ -193,9 +187,8 @@
      "size": "medium",
      "height": "chest",
      "az": 8,
-     "move": "push",
-     "amount": 0.35,
-     "follow": true
+     "move": "hold",
+     "follow": false
     },
     {
      "at": "w5",
@@ -203,9 +196,8 @@
      "size": "medium",
      "height": "chest",
      "az": 15,
-     "move": "push",
-     "amount": 0.35,
-     "follow": true
+     "move": "hold",
+     "follow": false
     },
     {
      "at": "w9",
@@ -213,21 +205,17 @@
      "size": "medium",
      "height": "chest",
      "az": 15,
-     "move": "push",
-     "amount": 0.35,
-     "follow": true
+     "move": "hold",
+     "follow": false
     },
     {
      "at": "w13",
      "on": "bimo",
-     "size": "close",
+     "size": "medium",
      "height": "chest",
      "az": 22,
-     "move": "push",
-     "amount": 0.45,
-     "follow": true,
-     "punch": "w16",
-     "punch_amount": 0.16
+     "move": "hold",
+     "follow": false
     },
     {
      "at": "w17",
@@ -235,9 +223,8 @@
      "size": "medium",
      "height": "chest",
      "az": -14,
-     "move": "push",
-     "amount": 0.35,
-     "follow": true
+     "move": "hold",
+     "follow": false
     }
    ],
    "life": [
@@ -336,18 +323,16 @@
      "size": "medium",
      "height": "chest",
      "az": 0,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w3",
+     "at": "w4",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
      "az": 7,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -356,8 +341,7 @@
      "size": "medium",
      "height": "chest",
      "az": 12,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -366,8 +350,7 @@
      "size": "medium",
      "height": "chest",
      "az": 19,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -475,18 +458,16 @@
      "size": "wide",
      "height": "chest",
      "az": -6,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": true
     },
     {
-     "at": "w6",
+     "at": "w5",
      "on": "bimo",
      "size": "wide",
      "height": "chest",
      "az": -13,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": true
     },
     {
@@ -495,8 +476,7 @@
      "size": "medium",
      "height": "chest",
      "az": 6,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": true
     },
     {
@@ -505,18 +485,16 @@
      "size": "medium",
      "height": "chest",
      "az": -12,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": true
     },
     {
-     "at": "w17",
+     "at": "w16",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
      "az": -19,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": true
     }
    ],
@@ -563,7 +541,7 @@
     {
      "who": "bimo",
      "do": "nod",
-     "at": 1.14
+     "at": 0.43
     },
     {
      "who": "bimo",
@@ -608,18 +586,16 @@
      "size": "medium",
      "height": "chest",
      "az": 6,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w4",
+     "at": "w3",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
      "az": 13,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -628,8 +604,16 @@
      "size": "wide",
      "height": "chest",
      "az": -8,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
+     "follow": false
+    },
+    {
+     "at": "w11",
+     "on": "bimo",
+     "size": "wide",
+     "height": "chest",
+     "az": -15,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -700,7 +684,7 @@
     {
      "who": "bimo",
      "do": "nod",
-     "at": 1.82
+     "at": 1.62
     },
     {
      "who": "nenek",
@@ -770,8 +754,7 @@
      "size": "medium",
      "height": "chest",
      "az": -8,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -780,8 +763,7 @@
      "size": "medium",
      "height": "chest",
      "az": -15,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -790,8 +772,7 @@
      "size": "medium",
      "height": "chest",
      "az": 10,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -859,15 +840,15 @@
      "at": 2.16
     },
     {
-     "who": "bimo",
-     "do": "nod",
-     "at": 3.41
-    },
-    {
      "who": "nenek",
      "do": "face",
      "at": "w5",
      "face": "shock"
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 3.43
     },
     {
      "who": "nenek",
@@ -952,18 +933,16 @@
      "size": "medium",
      "height": "chest",
      "az": 6,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w2",
+     "at": "w3",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
      "az": 13,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -972,18 +951,16 @@
      "size": "medium",
      "height": "chest",
      "az": 13,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w8",
+     "at": "w9",
      "on": "nenek",
-     "size": "close",
+     "size": "medium",
      "height": "chest",
      "az": 20,
-     "move": "push",
-     "amount": 0.45,
+     "move": "hold",
      "follow": false
     },
     {
@@ -992,18 +969,16 @@
      "size": "medium",
      "height": "chest",
      "az": -14,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w16",
+     "at": "w15",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
      "az": -21,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -1052,14 +1027,14 @@
     {
      "who": "nenek",
      "do": "face",
-     "face": "sad",
-     "at": 2.6
+     "at": "w5",
+     "face": "sad"
     },
     {
      "who": "nenek",
      "do": "face",
-     "at": "w5",
-     "face": "sad"
+     "face": "sad",
+     "at": 2.6
     },
     {
      "who": "nenek",
@@ -1088,7 +1063,7 @@
     {
      "who": "bimo",
      "do": "nod",
-     "at": 4.13
+     "at": 4.38
     },
     {
      "who": "nenek",
@@ -1134,18 +1109,16 @@
      "size": "medium",
      "height": "chest",
      "az": -6,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w4",
+     "at": "w3",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
      "az": -13,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -1154,18 +1127,16 @@
      "size": "medium",
      "height": "chest",
      "az": -13,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w11",
+     "at": "w10",
      "on": "nenek",
-     "size": "close",
+     "size": "medium",
      "height": "chest",
      "az": -20,
-     "move": "push",
-     "amount": 0.45,
+     "move": "hold",
      "follow": false
     },
     {
@@ -1174,8 +1145,7 @@
      "size": "medium",
      "height": "chest",
      "az": 12,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -1228,7 +1198,7 @@
     {
      "who": "nenek",
      "do": "nod",
-     "at": 1.23
+     "at": 1.0
     },
     {
      "who": "bimo",
@@ -1296,8 +1266,7 @@
      "size": "medium",
      "height": "chest",
      "az": 8,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -1306,8 +1275,7 @@
      "size": "medium",
      "height": "chest",
      "az": -16,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -1316,8 +1284,7 @@
      "size": "medium",
      "height": "chest",
      "az": -23,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false,
      "punch": "w13",
      "punch_amount": 0.15
@@ -1438,9 +1405,8 @@
      "size": "wide",
      "height": "chest",
      "az": 0,
-     "move": "push",
-     "amount": 0.18,
-     "follow": true
+     "move": "hold",
+     "follow": false
     },
     {
      "at": "w4",
@@ -1448,9 +1414,8 @@
      "size": "wide",
      "height": "chest",
      "az": 7,
-     "move": "push",
-     "amount": 0.18,
-     "follow": true
+     "move": "hold",
+     "follow": false
     },
     {
      "at": "w7",
@@ -1458,9 +1423,8 @@
      "size": "medium",
      "height": "chest",
      "az": -10,
-     "move": "push",
-     "amount": 0.35,
-     "follow": true
+     "move": "hold",
+     "follow": false
     }
    ],
    "life": [
@@ -1546,9 +1510,8 @@
      "size": "wide",
      "height": "chest",
      "az": -6,
-     "move": "push",
-     "amount": 0.18,
-     "follow": true
+     "move": "hold",
+     "follow": false
     },
     {
      "at": "w4",
@@ -1556,19 +1519,17 @@
      "size": "medium",
      "height": "chest",
      "az": 8,
-     "move": "push",
-     "amount": 0.35,
-     "follow": true
+     "move": "hold",
+     "follow": false
     },
     {
-     "at": "w9",
+     "at": "w8",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
      "az": 15,
-     "move": "push",
-     "amount": 0.35,
-     "follow": true
+     "move": "hold",
+     "follow": false
     }
    ],
    "life": [
@@ -1635,14 +1596,14 @@
     {
      "who": "bimo",
      "do": "face",
-     "face": "happy",
-     "at": 0.42
+     "at": "w1",
+     "face": "happy"
     },
     {
      "who": "bimo",
      "do": "face",
-     "at": "w1",
-     "face": "happy"
+     "face": "happy",
+     "at": 0.42
     },
     {
      "who": "bimo",
@@ -1665,7 +1626,7 @@
     {
      "who": "nenek",
      "do": "nod",
-     "at": 1.97
+     "at": 2.21
     },
     {
      "who": "bimo",
@@ -1704,18 +1665,16 @@
      "size": "medium",
      "height": "chest",
      "az": 10,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w5",
+     "at": "w4",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
      "az": 17,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -1724,8 +1683,7 @@
      "size": "wide",
      "height": "chest",
      "az": -8,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -1796,7 +1754,7 @@
     {
      "who": "bimo",
      "do": "nod",
-     "at": 1.41
+     "at": 1.45
     },
     {
      "who": "bimo",
@@ -1847,8 +1805,7 @@
      "size": "medium",
      "height": "chest",
      "az": -8,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -1857,8 +1814,7 @@
      "size": "medium",
      "height": "chest",
      "az": -15,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -1867,8 +1823,7 @@
      "size": "medium",
      "height": "chest",
      "az": 12,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -1902,7 +1857,7 @@
     {
      "who": "bimo",
      "do": "nod",
-     "at": 1.42
+     "at": 1.36
     },
     {
      "who": "nenek",
@@ -1946,18 +1901,16 @@
      "size": "medium",
      "height": "chest",
      "az": 0,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w4",
+     "at": "w5",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
      "az": 7,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -1966,8 +1919,7 @@
      "size": "medium",
      "height": "chest",
      "az": 16,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -2020,6 +1972,11 @@
      "at": 0.0
     },
     {
+     "who": "bimo",
+     "do": "shock",
+     "at": "w1"
+    },
+    {
      "who": "nenek",
      "do": "face",
      "face": "shock",
@@ -2032,20 +1989,15 @@
      "at": 1.03
     },
     {
-     "who": "bimo",
-     "do": "shock",
-     "at": "w1"
-    },
-    {
-     "who": "bimo",
-     "do": "nod",
-     "at": 1.81
-    },
-    {
      "who": "nenek",
      "do": "look",
      "at": "w5",
      "nod": 20
+    },
+    {
+     "who": "bimo",
+     "do": "nod",
+     "at": 2.28
     },
     {
      "who": "nenek",
@@ -2078,8 +2030,7 @@
      "size": "medium",
      "height": "chest",
      "az": -12,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -2088,18 +2039,7 @@
      "size": "medium",
      "height": "chest",
      "az": 14,
-     "move": "push",
-     "amount": 0.35,
-     "follow": false
-    },
-    {
-     "at": "w7",
-     "on": "bimo",
-     "size": "medium",
-     "height": "chest",
-     "az": 21,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false,
      "punch": "w7",
      "punch_amount": 0.2
@@ -2150,7 +2090,7 @@
     {
      "who": "nenek",
      "do": "nod",
-     "at": 1.42
+     "at": 1.31
     },
     {
      "who": "bimo",
@@ -2177,8 +2117,7 @@
      "size": "medium",
      "height": "chest",
      "az": -8,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -2187,8 +2126,7 @@
      "size": "medium",
      "height": "chest",
      "az": -15,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -2197,9 +2135,10 @@
      "size": "medium",
      "height": "chest",
      "az": 14,
-     "move": "push",
-     "amount": 0.35,
-     "follow": false
+     "move": "hold",
+     "follow": false,
+     "punch": "w8",
+     "punch_amount": 0.18
     }
    ],
    "life": [
@@ -2302,10 +2241,8 @@
      "height": "chest",
      "az": 0,
      "move": "push",
-     "amount": 0.18,
      "follow": false,
-     "punch": "w0",
-     "punch_amount": 0.18
+     "amount": 0.22
     },
     {
      "at": "w6",
@@ -2313,8 +2250,7 @@
      "size": "medium",
      "height": "chest",
      "az": -6,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -2383,7 +2319,7 @@
     {
      "who": "nenek",
      "do": "nod",
-     "at": 2.66
+     "at": 3.18
     },
     {
      "who": "nenek",
@@ -2406,7 +2342,7 @@
     {
      "who": "bimo",
      "do": "nod",
-     "at": 5.75
+     "at": 5.3
     }
    ],
    "shots": [
@@ -2416,8 +2352,7 @@
      "size": "wide",
      "height": "chest",
      "az": -6,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": false
     },
     {
@@ -2426,8 +2361,7 @@
      "size": "wide",
      "height": "chest",
      "az": -13,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": false
     },
     {
@@ -2436,18 +2370,16 @@
      "size": "medium",
      "height": "chest",
      "az": 12,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w10",
+     "at": "w11",
      "on": "nenek",
      "size": "medium",
      "height": "chest",
      "az": 19,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
@@ -2456,8 +2388,7 @@
      "size": "medium",
      "height": "chest",
      "az": -14,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     }
    ],
@@ -2534,38 +2465,34 @@
      "size": "medium",
      "height": "chest",
      "az": 6,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w5",
+     "at": "w4",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
      "az": 13,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w8",
+     "at": "w9",
      "on": "bimo",
      "size": "medium",
      "height": "chest",
      "az": 13,
-     "move": "push",
-     "amount": 0.35,
+     "move": "hold",
      "follow": false
     },
     {
-     "at": "w12",
+     "at": "w13",
      "on": "bimo",
-     "size": "close",
+     "size": "medium",
      "height": "chest",
      "az": 20,
-     "move": "push",
-     "amount": 0.45,
+     "move": "hold",
      "follow": false
     },
     {
@@ -2574,8 +2501,7 @@
      "size": "wide",
      "height": "chest",
      "az": -10,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": false
     },
     {
@@ -2584,8 +2510,7 @@
      "size": "wide",
      "height": "chest",
      "az": -17,
-     "move": "push",
-     "amount": 0.18,
+     "move": "hold",
      "follow": false
     }
    ],
