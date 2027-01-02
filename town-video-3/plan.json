@@ -1,0 +1,2151 @@
+{
+ "cast": {
+  "leo": "leo",
+  "mira": "mira",
+  "kevin": "kevin",
+  "kek": "kakek",
+  "kekbos": "kakekbos"
+ },
+ "beats": [
+  {
+   "text": "Woi, Kek! Jalannya pakai mata dong! Sepatu mahal gue kotor gara-gara lo!",
+   "set": "school_front",
+   "place": {
+    "kek": [
+     0.5,
+     0.4,
+     8
+    ],
+    "kevin": [
+     -6.4,
+     -2.8,
+     -15
+    ]
+   },
+   "do": [
+    {
+     "who": "kevin",
+     "do": "run",
+     "at": "w0",
+     "to": [
+      -3.4,
+      0.4
+     ]
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": "w0",
+     "face": "angry"
+    },
+    {
+     "who": "kek",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 0.18,
+     "face": "talk"
+    },
+    {
+     "who": "kek",
+     "do": "fall_back",
+     "at": "w1"
+    },
+    {
+     "who": "kek",
+     "do": "face",
+     "at": "w1",
+     "face": "shock"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 0.7,
+     "face": "angry"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 1.1,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "turn",
+     "at": "w3",
+     "yaw": -12
+    },
+    {
+     "who": "kevin",
+     "do": "pose",
+     "at": "w4",
+     "pose": "point"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 2.99,
+     "face": "angry"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 3.21,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "nod",
+     "at": "w8"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 5.5,
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "kevin",
+      "kek"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.05,
+     "drift": 0.11
+    },
+    {
+     "at": "w4",
+     "on": "kevin",
+     "size": "close",
+     "height": "chest",
+     "az": -14,
+     "move": "push",
+     "amount": 0.04,
+     "drift": 0.09,
+     "punch": "w6",
+     "punch_amount": 0.13,
+     "pose_at": 5.09
+    },
+    {
+     "at": 5.09,
+     "on": "kevin",
+     "size": 1.0204,
+     "height": "chest",
+     "az": -14.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.09,
+     "orbit": 0.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sandwich",
+     "pos": [
+      0.2,
+      1.9,
+      0
+     ],
+     "yaw": 35,
+     "scale": 0.5
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.15,
+     0.5
+    ],
+    [
+     "step_concrete",
+     0.45,
+     0.5
+    ],
+    [
+     "step_concrete",
+     0.75,
+     0.45
+    ],
+    [
+     "hit_soft",
+     "w1",
+     0.8
+    ],
+    [
+     "cloth",
+     "w6",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Udah, Kevin! Lo yang nabrak, lo yang harusnya minta maaf!",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     -5.4,
+     1.8,
+     20
+    ],
+    "kevin": [
+     -0.2,
+     -1.8,
+     -15
+    ],
+    "kek": [
+     5.2,
+     -1.2,
+     6
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w0",
+     "face": "angry"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": "w0",
+     "face": "smug"
+    },
+    {
+     "who": "kevin",
+     "do": "pose",
+     "at": "w0",
+     "pose": "arms_crossed"
+    },
+    {
+     "who": "kek",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane"
+    },
+    {
+     "who": "kek",
+     "do": "fall_back",
+     "at": "w0"
+    },
+    {
+     "who": "kek",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0.02,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0.47,
+     "face": "angry"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w2",
+     "pose": "point"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 1.29,
+     "face": "talk"
+    },
+    {
+     "who": "kek",
+     "do": "get_up",
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 3.03,
+     "face": "angry"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w7"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 3.89,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 4.5,
+     "face": "angry"
+    },
+    {
+     "who": "kek",
+     "do": "nod",
+     "at": 5.21
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "leo",
+     "size": "medium",
+     "height": "ground",
+     "az": 12,
+     "move": "push",
+     "amount": 0.06,
+     "drift": 0.1
+    },
+    {
+     "at": "w6",
+     "on": "kevin",
+     "size": "medium",
+     "height": "chest",
+     "az": -10,
+     "move": "orbit",
+     "amount": 0,
+     "drift": 0.05,
+     "orbit": 8,
+     "orbit_drift": 0.055,
+     "pose_at": 5.46
+    },
+    {
+     "at": 5.46,
+     "on": "kevin",
+     "size": 0.4982,
+     "height": "chest",
+     "az": -5.298,
+     "move": "orbit",
+     "amount": 0.0,
+     "drift": 0.05,
+     "orbit": 0.0,
+     "orbit_drift": 0.055
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w2",
+     0.35
+    ],
+    [
+     "cloth",
+     "w4",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Hahaha! Lihat diri lo, Leo! Anak miskin kayak lo kok belain orang susah sih!",
+   "set": "school_front",
+   "place": {
+    "kevin": [
+     0.4,
+     0.8,
+     -10
+    ],
+    "leo": [
+     -7.4,
+     3.6,
+     18
+    ],
+    "kek": [
+     4.6,
+     2.0,
+     8
+    ]
+   },
+   "do": [
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": "w0",
+     "face": "smug"
+    },
+    {
+     "who": "kek",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane"
+    },
+    {
+     "who": "kek",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 0.03,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": "w1",
+     "face": "grin"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 0.71,
+     "face": "grin"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 0.9,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 1.04,
+     "face": "grin"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 1.23,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "pose",
+     "at": "w3",
+     "pose": "point"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w6",
+     "face": "sad"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 2.8,
+     "face": "grin"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 3.07,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w10",
+     "face": "shock"
+    },
+    {
+     "who": "kek",
+     "do": "nod",
+     "at": "w11"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w12"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 6.0,
+     "face": "grin"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kevin",
+     "size": "medium",
+     "height": "chest",
+     "az": 16,
+     "move": "orbit",
+     "amount": 0,
+     "drift": 0.05,
+     "orbit": 8,
+     "orbit_drift": 0.055
+    },
+    {
+     "at": "w5",
+     "on": "kevin",
+     "size": "close",
+     "height": "chest",
+     "az": 4,
+     "move": "push",
+     "amount": 0.04,
+     "drift": 0.09,
+     "punch": "w11",
+     "punch_amount": 0.12,
+     "pose_at": 4.98
+    },
+    {
+     "at": 4.98,
+     "on": "kevin",
+     "size": 1.0041,
+     "height": "chest",
+     "az": 4.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.09,
+     "orbit": 0.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w3",
+     0.3
+    ],
+    [
+     "hit_soft_light",
+     "w11",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Leo... itu kan uang terakhir kamu buat makan hari ini?",
+   "set": "school_front",
+   "place": {
+    "mira": [
+     -4.8,
+     -1.6,
+     12
+    ],
+    "leo": [
+     0.8,
+     1.0,
+     -10
+    ],
+    "kevin": [
+     5.4,
+     -2.0,
+     130
+    ]
+   },
+   "do": [
+    {
+     "who": "mira",
+     "do": "walk",
+     "at": "w0",
+     "to": [
+      -4.4,
+      0.6
+     ]
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": "w0",
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": "w0",
+     "item": "sandwich",
+     "arm": "down"
+    },
+    {
+     "who": "kevin",
+     "do": "walk",
+     "at": "w0",
+     "to": [
+      8.5,
+      -2.4
+     ]
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": "w0",
+     "face": "neutral"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": 0.01,
+     "face": "talk"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": 0.5,
+     "face": "worried"
+    },
+    {
+     "who": "mira",
+     "do": "pose",
+     "at": "w2",
+     "pose": "point"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": 1.04,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w8"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": 3.42,
+     "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "mira",
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.05,
+     "drift": 0.09,
+     "follow": true
+    },
+    {
+     "at": "w7",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "move": "push",
+     "amount": 0.04,
+     "drift": 0.08
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.2,
+     0.45
+    ],
+    [
+     "step_concrete",
+     0.5,
+     0.45
+    ],
+    [
+     "step_concrete",
+     0.8,
+     0.4
+    ],
+    [
+     "step_concrete",
+     1.1,
+     0.4
+    ],
+    [
+     "cloth",
+     "w2",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Nggak apa-apa, Mir. Kakek ini lebih butuh. Aku masih bisa nahan lapar, tenang aja.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     -1.4,
+     0.8,
+     10
+    ],
+    "mira": [
+     -5.6,
+     -0.8,
+     -8
+    ],
+    "kek": [
+     2.4,
+     2.4,
+     -120
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w0",
+     "face": "happy"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": "w0",
+     "face": "worried"
+    },
+    {
+     "who": "kek",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane"
+    },
+    {
+     "who": "kek",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0.03,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0.79,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "give",
+     "at": "w3",
+     "to": "kek",
+     "item": "sandwich"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 1.45,
+     "face": "talk"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": "w5",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 3.02,
+     "face": "happy"
+    },
+    {
+     "who": "mira",
+     "do": "nod",
+     "at": "w9"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w10"
+    },
+    {
+     "who": "kek",
+     "do": "nod",
+     "at": "w10"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 3.81,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 3.96,
+     "face": "happy"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 4.38,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 5.25,
+     "face": "happy"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "move": "push",
+     "amount": 0.05,
+     "drift": 0.09
+    },
+    {
+     "at": "w5",
+     "on": "kek",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "move": "orbit",
+     "amount": 0,
+     "drift": 0.03,
+     "orbit": 6,
+     "orbit_drift": 0.03,
+     "pose_at": 4.97
+    },
+    {
+     "at": 4.97,
+     "on": "kek",
+     "size": 0.5068,
+     "height": "chest",
+     "az": 2.565,
+     "move": "orbit",
+     "amount": 0.0,
+     "drift": 0.03,
+     "orbit": 0.0,
+     "orbit_drift": 0.03
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w3",
+     0.5
+    ],
+    [
+     "hit_soft_light",
+     "w3",
+     0.25
+    ]
+   ]
+  },
+  {
+   "text": "Hah?! Kek yang kemarin...? Kenapa mobil mewah datang ke rumahku?",
+   "set": "driveway",
+   "place": {
+    "kekbos": [
+     2.4,
+     -1.6,
+     -8
+    ],
+    "leo": [
+     -2.2,
+     1.2,
+     10
+    ],
+    "mira": [
+     -5.6,
+     -0.6,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "who": "kekbos",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane_gold"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0.03,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w3",
+     "pose": "point"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 1.82,
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 2.25,
+     "face": "talk"
+    },
+    {
+     "who": "mira",
+     "do": "nod",
+     "at": "w8"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 3.75,
+     "face": "shock"
+    },
+    {
+     "who": "kekbos",
+     "do": "nod",
+     "at": 4.56
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kekbos",
+     "size": "medium",
+     "height": "ground",
+     "az": 12,
+     "move": "push",
+     "amount": 0.06,
+     "drift": 0.1
+    },
+    {
+     "at": "w4",
+     "on": "kekbos",
+     "size": "medium",
+     "height": "chest",
+     "az": 4,
+     "move": "orbit",
+     "amount": 0,
+     "drift": 0.04,
+     "orbit": 8,
+     "orbit_drift": 0.05
+    },
+    {
+     "at": "w7",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -10,
+     "move": "push",
+     "amount": 0.04,
+     "drift": 0.09,
+     "punch": "w8",
+     "punch_amount": 0.14,
+     "pose_at": 5.38
+    },
+    {
+     "at": 5.38,
+     "on": "leo",
+     "size": 1.0295,
+     "height": "chest",
+     "az": -10.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.09,
+     "orbit": 0.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "door_open",
+     0.9,
+     0.7
+    ],
+    [
+     "door_close",
+     1.7,
+     0.5
+    ],
+    [
+     "wood_knock",
+     "w0",
+     0.45
+    ],
+    [
+     "wood_knock",
+     "w4",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Ampun, Kek... ampun! Aku nggak tahu kalau Kakek pemilik kota ini! Tolong... jangan hancurkan keluargaku!",
+   "set": "driveway",
+   "place": {
+    "kekbos": [
+     4.2,
+     -2.2,
+     -30
+    ],
+    "kevin": [
+     0.2,
+     1.7,
+     -8
+    ],
+    "leo": [
+     -4.8,
+     2.4,
+     16
+    ]
+   },
+   "do": [
+    {
+     "who": "kekbos",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane_gold"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": "w0",
+     "face": "angry"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 0.03,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "fall_back",
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 1.42,
+     "face": "shock"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 1.72,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "pose",
+     "at": "w4",
+     "pose": "cover"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 2.59,
+     "face": "shock"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 3.0,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w6",
+     "pose": "point"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 3.37,
+     "face": "shock"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 3.54,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "nod",
+     "at": "w9"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w10"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 5.68,
+     "face": "shock"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 6.31,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 6.65,
+     "face": "shock"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 7.01,
+     "face": "talk"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": 9.06,
+     "face": "shock"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "kevin",
+      "kekbos"
+     ],
+     "size": "wide",
+     "height": "high",
+     "az": 0,
+     "move": "pull",
+     "amount": 0.04,
+     "drift": 0.07
+    },
+    {
+     "at": "w5",
+     "on": "kevin",
+     "size": "close",
+     "height": "chest",
+     "az": 12,
+     "move": "orbit",
+     "amount": 0,
+     "drift": 0.05,
+     "orbit": 8,
+     "orbit_drift": 0.06,
+     "punch": "w9",
+     "punch_amount": 0.12,
+     "pose_at": 5.51
+    },
+    {
+     "at": 5.51,
+     "on": "kevin",
+     "size": 0.9121,
+     "height": "chest",
+     "az": 17.13,
+     "move": "orbit",
+     "amount": 0.0,
+     "drift": 0.05,
+     "orbit": 0.0,
+     "orbit_drift": 0.06,
+     "pose_at": 8.36
+    },
+    {
+     "at": 8.36,
+     "on": "kevin",
+     "size": 0.874,
+     "height": "chest",
+     "az": 22.26,
+     "move": "orbit",
+     "amount": 0.0,
+     "drift": 0.05,
+     "orbit": 0.0,
+     "orbit_drift": 0.06
+    }
+   ],
+   "life": [
+    3,
+    2
+   ],
+   "sfx": [
+    [
+     "hit_soft",
+     "w1",
+     0.75
+    ],
+    [
+     "cloth",
+     "w4",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Kamu menghina orang saat susah... lalu menyembah saat kaya. Pergi dari sini!",
+   "set": "driveway",
+   "place": {
+    "kekbos": [
+     0.2,
+     0.4,
+     10
+    ],
+    "kevin": [
+     4.8,
+     2.6,
+     140
+    ],
+    "leo": [
+     -3.6,
+     1.6,
+     12
+    ],
+    "mira": [
+     -6.2,
+     -1.8,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "who": "kekbos",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane_gold"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": "w0",
+     "face": "angry"
+    },
+    {
+     "who": "kevin",
+     "do": "fall_back",
+     "at": "w0"
+    },
+    {
+     "who": "kevin",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": "w0",
+     "face": "worried"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 0.03,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 1.89,
+     "face": "angry"
+    },
+    {
+     "who": "kevin",
+     "do": "pose",
+     "at": "w3",
+     "pose": "cover"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 2.72,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 4.34,
+     "face": "angry"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w8"
+    },
+    {
+     "who": "mira",
+     "do": "nod",
+     "at": "w9"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 5.33,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "nod",
+     "at": "w11"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 6.24,
+     "face": "angry"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kekbos",
+     "size": "medium",
+     "height": "ground",
+     "az": -8,
+     "move": "push",
+     "amount": 0.05,
+     "drift": 0.1,
+     "pose_at": 2.85
+    },
+    {
+     "at": 2.85,
+     "on": "kekbos",
+     "size": 0.5558,
+     "height": "ground",
+     "az": -8.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.1,
+     "orbit": 0.0
+    },
+    {
+     "at": "w6",
+     "on": "kekbos",
+     "size": "close",
+     "height": "chest",
+     "az": 4,
+     "move": "orbit",
+     "amount": 0,
+     "drift": 0.04,
+     "orbit": 8,
+     "orbit_drift": 0.05,
+     "punch": "w9",
+     "punch_amount": 0.13,
+     "pose_at": 6.38
+    },
+    {
+     "at": 6.38,
+     "on": "kekbos",
+     "size": 0.9282,
+     "height": "chest",
+     "az": 8.275,
+     "move": "orbit",
+     "amount": 0.0,
+     "drift": 0.04,
+     "orbit": 0.0,
+     "orbit_drift": 0.05
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w0",
+     0.5
+    ],
+    [
+     "cloth",
+     "w3",
+     0.35
+    ]
+   ]
+  },
+  {
+   "text": "Leo... maafkan Kakek. Dulu Kakek mengusir ibumu... karena kesombongan Kakek. Kamu... cucu kandung Kakek.",
+   "set": "driveway",
+   "place": {
+    "kekbos": [
+     1.2,
+     0.8,
+     20
+    ],
+    "leo": [
+     -1.6,
+     -2.6,
+     -10
+    ],
+    "mira": [
+     -5.8,
+     -1.0,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "who": "kekbos",
+     "do": "hold",
+     "at": "w0",
+     "item": "ticket",
+     "until": "w9"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": "w0",
+     "face": "worried"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 0.02,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 0.43,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 1.08,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 1.93,
+     "face": "sad"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 2.84,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "pose",
+     "at": "w7",
+     "pose": "point"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 4.61,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w9",
+     "face": "sad"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 5.35,
+     "face": "talk"
+    },
+    {
+     "who": "mira",
+     "do": "nod",
+     "at": "w10"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 5.84,
+     "face": "sad"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 6.47,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w12"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 7.5,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": 8.1
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "kekbos",
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "orbit",
+     "amount": 0,
+     "drift": 0.04,
+     "orbit": 8,
+     "orbit_drift": 0.055,
+     "pose_at": 2.85
+    },
+    {
+     "at": 2.85,
+     "on": "kekbos",
+     "size": 0.5025,
+     "height": "chest",
+     "az": 18.702,
+     "move": "orbit",
+     "amount": 0.0,
+     "drift": 0.04,
+     "orbit": 0.0,
+     "orbit_drift": 0.055
+    },
+    {
+     "at": "w7",
+     "on": "kekbos",
+     "size": "close",
+     "height": "chest",
+     "az": 4,
+     "move": "push",
+     "amount": 0.04,
+     "drift": 0.08,
+     "punch": "w11",
+     "punch_amount": 0.15,
+     "pose_at": 6.5
+    },
+    {
+     "at": 6.5,
+     "on": "kekbos",
+     "size": 1.0308,
+     "height": "chest",
+     "az": 4.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.08,
+     "orbit": 0.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w0",
+     0.4
+    ],
+    [
+     "whoosh",
+     "w7",
+     0.45
+    ],
+    [
+     "punch",
+     "w11",
+     0.75
+    ],
+    [
+     "metal_heavy",
+     "w11",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Kenapa baru sekarang datangnya, Kek...? Ibu nungguin Kakek sambil nangis... sampai akhir hayatnya...",
+   "set": "driveway",
+   "place": {
+    "leo": [
+     -1.2,
+     1.4,
+     10
+    ],
+    "kekbos": [
+     2.8,
+     0.4,
+     16
+    ],
+    "mira": [
+     -5.4,
+     -0.6,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": "w0",
+     "item": "ticket",
+     "arm": "down"
+    },
+    {
+     "who": "leo",
+     "do": "backwards",
+     "at": "w0",
+     "dist": 1.1,
+     "dur": 1.2
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "kekbos",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane_gold"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "mira",
+     "do": "face",
+     "at": "w0",
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0.02,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "nod",
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 2.58,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w9",
+     "face": "cry"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 3.0,
+     "face": "talk"
+    },
+    {
+     "who": "mira",
+     "do": "nod",
+     "at": "w11"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 4.56,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -12,
+     "move": "push",
+     "amount": 0.05,
+     "drift": 0.09,
+     "punch": "w2",
+     "punch_amount": 0.15,
+     "pose_at": 2.85
+    },
+    {
+     "at": 2.85,
+     "on": "leo",
+     "size": 1.0373,
+     "height": "chest",
+     "az": -12.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.09,
+     "orbit": 0.0,
+     "pose_at": 5.7
+    },
+    {
+     "at": 5.7,
+     "on": "leo",
+     "size": 1.1202,
+     "height": "chest",
+     "az": -12.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.09,
+     "orbit": 0.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.05,
+     0.45
+    ],
+    [
+     "cloth",
+     "w2",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Penyakit Kakek sudah parah... waktu Kakek tinggal sedikit... Sebelum pergi, Kakek cuma mau dengar satu kata maaf darimu.",
+   "set": "park",
+   "place": {
+    "kekbos": [
+     -6,
+     -4.6,
+     0
+    ],
+    "leo": [
+     -2.0,
+     -4.3,
+     -35
+    ]
+   },
+   "do": [
+    {
+     "who": "kekbos",
+     "do": "sit",
+     "at": "w0",
+     "on": "bench2"
+    },
+    {
+     "who": "kekbos",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane_gold"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 0.03,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 0.46,
+     "face": "sad"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 0.98,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 1.86,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w4",
+     "pose": "point"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 2.52,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 3.95,
+     "face": "sad"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 4.52,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 5.98,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "nod",
+     "at": "w10"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 6.56,
+     "face": "talk"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 7.28,
+     "face": "sad"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 7.47,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w15",
+     "face": "cry"
+    },
+    {
+     "who": "kekbos",
+     "do": "face",
+     "at": 9.77,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "kekbos",
+      "leo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -18,
+     "move": "orbit",
+     "amount": 0,
+     "drift": 0.03,
+     "orbit": 14,
+     "orbit_drift": 0.06
+    },
+    {
+     "at": "w4",
+     "on": "kekbos",
+     "size": "close",
+     "height": "chest",
+     "az": 10,
+     "move": "push",
+     "amount": 0.05,
+     "drift": 0.08,
+     "punch": "w7",
+     "punch_amount": 0.1
+    },
+    {
+     "at": "w8",
+     "on": [
+      "kekbos",
+      "leo"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": -14,
+     "move": "orbit",
+     "amount": 0,
+     "drift": 0.03,
+     "orbit": 10,
+     "orbit_drift": 0.05
+    },
+    {
+     "at": "w12",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -12,
+     "move": "push",
+     "amount": 0.05,
+     "drift": 0.07,
+     "punch": "w16",
+     "punch_amount": 0.12,
+     "pose_at": 9.86
+    },
+    {
+     "at": 9.86,
+     "on": "leo",
+     "size": 0.9959,
+     "height": "chest",
+     "az": -12.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.07,
+     "orbit": 0.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "dusk",
+   "sfx": [
+    [
+     "wood_knock",
+     "w0",
+     0.35
+    ],
+    [
+     "cloth",
+     "w4",
+     0.3
+    ]
+   ]
+  },
+  {
+   "text": "Kalau kalian ada di posisiku... kalian bakal maafin Kakek, atau pergi?",
+   "set": "park",
+   "place": {
+    "leo": [
+     -6,
+     -4.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "sit",
+     "at": "w0",
+     "on": "bench2"
+    },
+    {
+     "who": "leo",
+     "do": "hold",
+     "at": "w0",
+     "item": "cane_gold"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w0",
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 0.02,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 2.05,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 2.47,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 3.93,
+     "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w9",
+     "face": "cry"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 4.34,
+     "face": "talk"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": 5.01,
+     "face": "sad"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -6,
+     "move": "push",
+     "amount": 0.06,
+     "drift": 0.11,
+     "pose_at": 2.85
+    },
+    {
+     "at": 2.85,
+     "on": "leo",
+     "size": 0.9141,
+     "height": "chest",
+     "az": -6.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.11,
+     "orbit": 0.0,
+     "pose_at": 5.7
+    },
+    {
+     "at": 5.7,
+     "on": "leo",
+     "size": 1.0042,
+     "height": "chest",
+     "az": -6.0,
+     "move": "push",
+     "amount": 0.0,
+     "drift": 0.11,
+     "orbit": 0.0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "sfx": [
+    [
+     "wood_knock",
+     0.1,
+     0.3
+    ],
+    [
+     "cloth",
+     "w9",
+     0.25
+    ]
+   ]
+  }
+ ]
+}
