@@ -1,0 +1,2397 @@
+{
+  "cast": {
+    "leo": "leo",
+    "mira": "mira",
+    "kevin": "kevin",
+    "penjaga": "penjaga",
+    "pak": "red"
+  },
+  "beats": [
+    {
+      "text": "Wkwk! Nol?! Sampah aja lebih berharga dari lo!",
+      "set": "school_front",
+      "start": 0,
+      "life": [
+        2,
+        1
+      ],
+      "place": {
+        "kevin": [
+          -3.6,
+          2.8,
+          185
+        ],
+        "leo": [
+          1.8,
+          -0.6,
+          175
+        ]
+      },
+      "do": [
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": "hands_on_head",
+          "keep": true,
+          "face": "worried",
+          "at": 0.3
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "terror",
+          "at": "w1"
+        },
+        {
+          "who": "kevin",
+          "do": "point",
+          "xy": [
+            1.8,
+            -0.6
+          ],
+          "face": "smug",
+          "at": 0
+        },
+        {
+          "who": "kevin",
+          "do": "point",
+          "xy": [
+            1.8,
+            -0.6
+          ],
+          "face": "smug",
+          "at": "w3"
+        },
+        {
+          "who": "kevin",
+          "do": "point",
+          "xy": [
+            1.8,
+            -0.6
+          ],
+          "face": "smug",
+          "at": "w6"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "size": "wide"
+        },
+        {
+          "at": 2.0,
+          "on": "kevin",
+          "size": "close"
+        },
+        {
+          "at": 4.6,
+          "on": "leo",
+          "size": "close"
+        },
+        {
+          "at": 6.8,
+          "size": "wide"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        },
+        {
+          "text": "999",
+          "over": "kevin",
+          "show": 0,
+          "color": "#facc15",
+          "size": 1.6
+        }
+      ],
+      "sfx": [
+        [
+          "ui_pop",
+          0.2,
+          0.4
+        ]
+      ]
+    },
+    {
+      "text": "Leo, gawat! Lo bakal diusir malam ini!",
+      "set": "school_front",
+      "start": 9,
+      "life": [
+        2,
+        1
+      ],
+      "place": {
+        "mira": [
+          -3.4,
+          -0.4,
+          185
+        ],
+        "leo": [
+          2.6,
+          -0.2,
+          175
+        ]
+      },
+      "do": [
+        {
+          "who": "mira",
+          "do": "point",
+          "xy": [
+            2.6,
+            -0.2
+          ],
+          "face": "worried",
+          "at": 0
+        },
+        {
+          "who": "mira",
+          "do": "point",
+          "xy": [
+            2.6,
+            -0.2
+          ],
+          "face": "worried",
+          "at": "w2"
+        },
+        {
+          "who": "mira",
+          "do": "point",
+          "xy": [
+            2.6,
+            -0.2
+          ],
+          "face": "worried",
+          "at": "w5"
+        },
+        {
+          "who": "leo",
+          "do": "shock",
+          "at": 0.4
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": "hands_on_head",
+          "keep": true,
+          "face": "terror",
+          "at": "w2"
+        }
+      ],
+      "props": [
+        {
+          "name": "papan",
+          "pos": [
+            0,
+            7.5,
+            0
+          ],
+          "size": [
+            15,
+            0.8,
+            11
+          ],
+          "color": "#1e293b"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "size": "wide"
+        },
+        {
+          "at": 2.2,
+          "on": "mira",
+          "size": "close"
+        },
+        {
+          "at": 4.6,
+          "on": "leo",
+          "size": "close"
+        },
+        {
+          "at": 6.9,
+          "size": "wide"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        },
+        {
+          "text": "0",
+          "pos": [
+            0,
+            7.0,
+            9.5
+          ],
+          "show": "w2",
+          "color": "#f87171",
+          "size": 3.2,
+          "sfx": "fire_alarm"
+        }
+      ],
+      "sfx": [
+        [
+          "fire_alarm",
+          "w2",
+          0.45
+        ]
+      ]
+    },
+    {
+      "text": "Gue cuma mau beli roti, Pak... Duit gue ada, kok.",
+      "set": "school_front",
+      "start": 18,
+      "life": [
+        1,
+        1
+      ],
+      "place": {
+        "leo": [
+          0,
+          -1.2,
+          180
+        ],
+        "pak": [
+          0.5,
+          3.6,
+          180
+        ]
+      },
+      "do": [
+        {
+          "who": "pak",
+          "do": "walk",
+          "to": [
+            11,
+            3.8
+          ],
+          "at": 0.4
+        },
+        {
+          "who": "leo",
+          "do": "hold",
+          "item": "bread",
+          "until": "w9",
+          "at": 0.5,
+          "arm": "down"
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "sad",
+          "at": "w4"
+        },
+        {
+          "who": "leo",
+          "do": "point",
+          "xy": [
+            0,
+            3.2
+          ],
+          "face": "worried",
+          "at": "w6"
+        },
+        {
+          "who": "pak",
+          "do": "turn",
+          "yaw": 195,
+          "at": 1.7
+        }
+      ],
+      "props": [
+        {
+          "name": "toko",
+          "pos": [
+            -4.2,
+            4.4,
+            0
+          ],
+          "size": [
+            7.5,
+            2.4,
+            6.5
+          ],
+          "color": "#b45309"
+        },
+        {
+          "name": "pintu",
+          "pos": [
+            2.6,
+            3.2,
+            0
+          ],
+          "size": [
+            2.8,
+            0.35,
+            4.6
+          ],
+          "color": "#92400e",
+          "path": [
+            [
+              0,
+              2.6,
+              3.2,
+              0
+            ],
+            [
+              1.1,
+              2.6,
+              3.2,
+              0
+            ],
+            [
+              2.4,
+              0.1,
+              3.2,
+              0
+            ],
+            [
+              9,
+              0.1,
+              3.2,
+              0
+            ]
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": "leo",
+          "size": "medium"
+        },
+        {
+          "at": 1.9,
+          "size": "wide"
+        },
+        {
+          "at": 4.4,
+          "on": "leo",
+          "size": "close"
+        },
+        {
+          "at": 6.7,
+          "on": "leo",
+          "size": "medium"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        }
+      ],
+      "sfx": [
+        [
+          "door_close",
+          2.4,
+          0.9
+        ],
+        [
+          "cloth",
+          0.5,
+          0.3
+        ]
+      ]
+    },
+    {
+      "text": "Sini, kecil. Tenang, gue nggak bakal ninggalin lo.",
+      "set": "driveway",
+      "start": 27,
+      "life": [
+        3,
+        2
+      ],
+      "place": {
+        "leo": [
+          -1.8,
+          0.5,
+          205
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            3.5,
+            -0.9,
+            175
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z_keys": [
+            [
+              0,
+              0
+            ],
+            [
+              "w5",
+              1.3
+            ],
+            [
+              9,
+              1.3
+            ]
+          ],
+          "walk": [
+            [
+              "w5",
+              4.2,
+              -1.2
+            ]
+          ]
+        }
+      ],
+      "do": [
+        {
+          "who": "leo",
+          "do": "walk",
+          "to": [
+            0.4,
+            0.25
+          ],
+          "at": 0.2
+        },
+        {
+          "who": "leo",
+          "do": "sink",
+          "to": 0.85,
+          "dur": 0.7,
+          "at": 1.4
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 16,
+            "head.nod": 12,
+            "larm.swing": 45,
+            "rarm.swing": 45,
+            "larm.raise": -15,
+            "rarm.raise": -15,
+            "torso.twist": -18
+          },
+          "keep": true,
+          "at": 1.4
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "happy",
+          "at": "w2"
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": "hold_forward",
+          "keep": true,
+          "at": "w5"
+        },
+        {
+          "who": "leo",
+          "do": "turn",
+          "yaw": 205,
+          "at": 1.3
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 16,
+            "torso.twist": -18,
+            "head.nod": 12
+          },
+          "keep": true,
+          "at": "w5"
+        }
+      ],
+      "props": [
+        {
+          "name": "selokan",
+          "pos": [
+            3.5,
+            -0.9,
+            0.02
+          ],
+          "size": [
+            3.4,
+            2.4,
+            0.1
+          ],
+          "color": "#2563eb"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "size": "wide"
+        },
+        {
+          "at": 1.6,
+          "on": "leo",
+          "size": "wide"
+        },
+        {
+          "at": 3.2,
+          "on": {
+            "x": 3.5,
+            "y": -0.9
+          },
+          "size": "medium"
+        },
+        {
+          "at": 5.2,
+          "on": "leo",
+          "size": "close"
+        },
+        {
+          "at": 7.0,
+          "size": "wide"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        }
+      ],
+      "sfx": [
+        [
+          "meow",
+          0.3,
+          0.6
+        ],
+        [
+          "meow",
+          "w2",
+          0.5
+        ],
+        [
+          "cloth",
+          1.4,
+          0.3
+        ]
+      ]
+    },
+    {
+      "text": "Lo udah nolong, tapi angka lo nggak naik...",
+      "set": "driveway",
+      "start": 36,
+      "life": [
+        2,
+        1
+      ],
+      "place": {
+        "leo": [
+          0.2,
+          0.3,
+          205
+        ],
+        "mira": [
+          -4.6,
+          0.6,
+          180
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            3.3,
+            -0.55,
+            190
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z": 1.05
+        }
+      ],
+      "do": [
+        {
+          "who": "leo",
+          "do": "sink",
+          "to": 0.85,
+          "dur": 0.8,
+          "at": 0
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 16,
+            "head.nod": 12,
+            "larm.swing": 45,
+            "rarm.swing": 45,
+            "larm.raise": -15,
+            "rarm.raise": -15,
+            "torso.twist": -18
+          },
+          "keep": true,
+          "at": 0
+        },
+        {
+          "who": "leo",
+          "do": "hold",
+          "item": "bread",
+          "until": "w5",
+          "at": 0.2,
+          "arm": "down"
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": "hold_forward",
+          "keep": true,
+          "face": "happy",
+          "at": "w5"
+        },
+        {
+          "who": "mira",
+          "do": "walk",
+          "to": [
+            -4.2,
+            0.5
+          ],
+          "at": 0
+        },
+        {
+          "who": "mira",
+          "do": "pose",
+          "pose": "hands_on_face",
+          "keep": true,
+          "face": "sad",
+          "at": "w3"
+        },
+        {
+          "who": "mira",
+          "do": "turn",
+          "yaw": 180,
+          "at": 1.2
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "torso.twist": -22
+          },
+          "keep": true,
+          "at": "w5"
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 16,
+            "torso.twist": -18,
+            "head.nod": 12
+          },
+          "keep": true,
+          "at": "w5"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": "leo",
+          "size": "medium"
+        },
+        {
+          "at": 2.2,
+          "on": {
+            "x": 3.3,
+            "y": -0.55
+          },
+          "size": "close",
+          "az": 180
+        },
+        {
+          "at": 4.6,
+          "on": "mira",
+          "size": "close"
+        },
+        {
+          "at": 6.8,
+          "on": "leo",
+          "size": "medium"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        }
+      ],
+      "sfx": [
+        [
+          "hit_soft",
+          "w5",
+          0.5
+        ],
+        [
+          "meow",
+          0.8,
+          0.4
+        ]
+      ]
+    },
+    {
+      "text": "Biarin, Mir. Gue nolong bukan biar dapat angka.",
+      "set": "driveway",
+      "start": 45,
+      "life": [
+        1,
+        1
+      ],
+      "place": {
+        "leo": [
+          0.2,
+          0.3,
+          205
+        ],
+        "mira": [
+          -4.2,
+          0.5,
+          180
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            3.3,
+            -0.55,
+            185
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z_keys": [
+            [
+              0,
+              1.15
+            ],
+            [
+              "w3",
+              1.3
+            ],
+            [
+              9,
+              1.3
+            ]
+          ]
+        }
+      ],
+      "do": [
+        {
+          "who": "leo",
+          "do": "sink",
+          "to": 0.85,
+          "dur": 0.8,
+          "at": 0
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 16,
+            "head.nod": 12,
+            "larm.swing": 45,
+            "rarm.swing": 45,
+            "larm.raise": -15,
+            "rarm.raise": -15,
+            "torso.twist": -18
+          },
+          "keep": true,
+          "at": 0
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "arms.swing": [
+              70,
+              70
+            ],
+            "arms.raise": [
+              -25,
+              -25
+            ],
+            "head.tilt": 10,
+            "torso.pitch": 10,
+            "torso.twist": -15
+          },
+          "keep": true,
+          "face": "happy",
+          "at": "w2"
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "happy",
+          "at": "w2"
+        },
+        {
+          "who": "mira",
+          "do": "nod",
+          "at": "w4"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "happy",
+          "at": "w4"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": "leo",
+          "size": "close"
+        },
+        {
+          "at": 2.4,
+          "on": {
+            "x": 3.3,
+            "y": -0.55
+          },
+          "size": "close",
+          "az": 180
+        },
+        {
+          "at": 4.8,
+          "on": [
+            "leo",
+            "mira"
+          ],
+          "size": "medium"
+        },
+        {
+          "at": 7.0,
+          "on": "leo",
+          "size": "close"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        }
+      ],
+      "sfx": [
+        [
+          "meow",
+          "w2",
+          0.4
+        ]
+      ]
+    },
+    {
+      "text": "Temen lo cuma kucing! Minggat sana dari kota gue!",
+      "set": "school_front",
+      "start": 54,
+      "life": [
+        3,
+        2
+      ],
+      "place": {
+        "leo": [
+          -2.6,
+          0.5,
+          205
+        ],
+        "kevin": [
+          4.6,
+          1.8,
+          190
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            0.4,
+            -0.5,
+            180
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z": 1.1
+        }
+      ],
+      "do": [
+        {
+          "who": "leo",
+          "do": "sink",
+          "to": 0.85,
+          "dur": 0.8,
+          "at": 0
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 16,
+            "head.nod": 12,
+            "larm.swing": 45,
+            "rarm.swing": 45,
+            "larm.raise": -15,
+            "rarm.raise": -15,
+            "torso.twist": -18
+          },
+          "keep": true,
+          "face": "happy",
+          "at": 0
+        },
+        {
+          "who": "kevin",
+          "do": "walk",
+          "to": [
+            3.4,
+            0.6
+          ],
+          "at": 0.1
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": 75,
+            "torso.twist": -15
+          },
+          "at": 1.05
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": "neutral",
+          "at": 1.5
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "terror",
+          "at": 1.05
+        },
+        {
+          "who": "kevin",
+          "do": "point",
+          "xy": [
+            -2.6,
+            0.5
+          ],
+          "face": "smug",
+          "at": "w4"
+        },
+        {
+          "who": "kevin",
+          "do": "point",
+          "xy": [
+            -2.6,
+            0.5
+          ],
+          "face": "smug",
+          "at": "w7"
+        },
+        {
+          "who": "kevin",
+          "do": "turn",
+          "yaw": 215,
+          "at": 0.9
+        }
+      ],
+      "props": [
+        {
+          "prop": "bag",
+          "name": "tas",
+          "pos": [
+            1.5,
+            0.3,
+            0
+          ],
+          "path": [
+            [
+              0,
+              1.5,
+              0.3,
+              15
+            ],
+            [
+              1.05,
+              1.5,
+              0.3,
+              15
+            ],
+            [
+              1.6,
+              3.6,
+              -0.4,
+              150,
+              1.9,
+              55
+            ],
+            [
+              2.15,
+              5.4,
+              -1.3,
+              280,
+              0.55,
+              130
+            ],
+            [
+              9,
+              5.4,
+              -1.3,
+              280,
+              0.55,
+              130
+            ]
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "size": "wide"
+        },
+        {
+          "at": 1.3,
+          "size": "wide"
+        },
+        {
+          "at": 2.8,
+          "on": "kevin",
+          "size": "close"
+        },
+        {
+          "at": 5.0,
+          "on": "leo",
+          "size": "close"
+        },
+        {
+          "at": 7.2,
+          "size": "wide"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        },
+        {
+          "text": "999",
+          "over": "kevin",
+          "show": 0,
+          "color": "#facc15",
+          "size": 1.6
+        }
+      ],
+      "sfx": [
+        [
+          "hit_soft",
+          1.05,
+          0.8
+        ],
+        [
+          "bodyfall",
+          1.5,
+          0.5
+        ]
+      ]
+    },
+    {
+      "text": "Jangan usir dia! Dia orang paling baik yang gue kenal!",
+      "set": "baseplate_night",
+      "start": 63,
+      "life": [
+        0,
+        0
+      ],
+      "place": {
+        "mira": [
+          -3.2,
+          -0.6,
+          182
+        ],
+        "leo": [
+          1.2,
+          -0.9,
+          172
+        ],
+        "kevin": [
+          4.6,
+          1.6,
+          192
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            4.3,
+            -1.9,
+            180
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z": 1.1
+        }
+      ],
+      "do": [
+        {
+          "who": "mira",
+          "do": "pose",
+          "pose": "hands_on_face",
+          "keep": true,
+          "face": "cry",
+          "at": 0
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "sob",
+          "at": "w5"
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "sad",
+          "at": 0
+        },
+        {
+          "who": "leo",
+          "do": "look",
+          "turn": -35,
+          "at": "w3"
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": "arms_crossed",
+          "keep": true,
+          "face": "smug",
+          "at": 0
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "larm.swing": 50,
+            "rarm.swing": 35,
+            "torso.twist": -15
+          },
+          "keep": true,
+          "at": 0
+        }
+      ],
+      "props": [
+        {
+          "name": "pilar1",
+          "pos": [
+            -3.6,
+            4.5,
+            0
+          ],
+          "size": [
+            1.6,
+            1.6,
+            7
+          ],
+          "color": "#475569"
+        },
+        {
+          "name": "pilar2",
+          "pos": [
+            3.6,
+            4.5,
+            0
+          ],
+          "size": [
+            1.6,
+            1.6,
+            7
+          ],
+          "color": "#475569"
+        },
+        {
+          "name": "gerbang",
+          "pos": [
+            -3.6,
+            4.5,
+            0
+          ],
+          "size": [
+            5.2,
+            0.5,
+            5.4
+          ],
+          "color": "#64748b",
+          "path": [
+            [
+              0,
+              -3.6,
+              4.5,
+              0
+            ],
+            [
+              1.2,
+              -3.6,
+              4.5,
+              0
+            ],
+            [
+              2.6,
+              0,
+              4.5,
+              0
+            ],
+            [
+              9,
+              0,
+              4.5,
+              0
+            ]
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "size": "wide"
+        },
+        {
+          "at": 2.2,
+          "on": "mira",
+          "size": "close"
+        },
+        {
+          "at": 4.6,
+          "on": "leo",
+          "size": "medium"
+        },
+        {
+          "at": 6.9,
+          "size": "wide"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        }
+      ],
+      "sfx": [
+        [
+          "metal",
+          0.3,
+          0.4
+        ],
+        [
+          "metal",
+          0.8,
+          0.4
+        ],
+        [
+          "metal",
+          1.3,
+          0.4
+        ],
+        [
+          "metal_heavy",
+          2.6,
+          0.8
+        ]
+      ]
+    },
+    {
+      "text": "Jaga diri ya, Mir. Makasih udah mau temenan sama si nol.",
+      "set": "baseplate_night",
+      "start": 72,
+      "life": [
+        0,
+        0
+      ],
+      "place": {
+        "leo": [
+          2.4,
+          1.4,
+          180
+        ],
+        "mira": [
+          -3.0,
+          -0.4,
+          180
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            5.2,
+            0.1,
+            180
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z": 1.1,
+          "speed": 2.2,
+          "walk": [
+            [
+              "w1",
+              -1.6,
+              1.2
+            ]
+          ],
+          "z_keys": [
+            [
+              0,
+              1.1
+            ],
+            [
+              "w3",
+              1.1
+            ],
+            [
+              "w6",
+              0
+            ]
+          ]
+        }
+      ],
+      "do": [
+        {
+          "who": "leo",
+          "do": "backwards",
+          "dist": 2.94,
+          "dur": 1.6,
+          "at": 0.2
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "sad",
+          "at": 0
+        },
+        {
+          "who": "mira",
+          "do": "pose",
+          "pose": "hands_on_face",
+          "keep": true,
+          "face": "sob",
+          "at": "w4"
+        }
+      ],
+      "props": [
+        {
+          "name": "pilar1",
+          "pos": [
+            -3.6,
+            4.5,
+            0
+          ],
+          "size": [
+            1.6,
+            1.6,
+            7
+          ],
+          "color": "#475569"
+        },
+        {
+          "name": "pilar2",
+          "pos": [
+            3.6,
+            4.5,
+            0
+          ],
+          "size": [
+            1.6,
+            1.6,
+            7
+          ],
+          "color": "#475569"
+        },
+        {
+          "name": "gerbang",
+          "pos": [
+            0,
+            4.5,
+            0
+          ],
+          "size": [
+            5.2,
+            0.5,
+            5.4
+          ],
+          "color": "#64748b"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "size": "wide",
+          "follow": true
+        },
+        {
+          "at": 2.4,
+          "on": "leo",
+          "size": "close"
+        },
+        {
+          "at": 4.8,
+          "on": "mira",
+          "size": "close"
+        },
+        {
+          "at": 7.0,
+          "size": "wide"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        }
+      ],
+      "sfx": [
+        [
+          "cloth",
+          0.2,
+          0.35
+        ]
+      ]
+    },
+    {
+      "text": "Berhenti! Kalian mengusir hati paling berharga di kota ini.",
+      "set": "baseplate_night",
+      "start": 81,
+      "life": [
+        0,
+        0
+      ],
+      "place": {
+        "leo": [
+          -1.4,
+          0.8,
+          175
+        ],
+        "mira": [
+          -5.0,
+          -0.4,
+          180
+        ],
+        "kevin": [
+          4.8,
+          -0.6,
+          195
+        ],
+        "penjaga": [
+          1.2,
+          2.6,
+          185
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            1.2,
+            0.2,
+            180
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "hide": "w1",
+          "hover": 0.15,
+          "z_keys": [
+            [
+              0,
+              1.05
+            ],
+            [
+              "w1",
+              1.9
+            ]
+          ]
+        }
+      ],
+      "do": [
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": "hands_on_head",
+          "keep": true,
+          "face": "shock",
+          "at": 0.3
+        },
+        {
+          "who": "mira",
+          "do": "pose",
+          "pose": "hands_on_face",
+          "keep": true,
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "penjaga",
+          "do": "hide",
+          "at": 0
+        },
+        {
+          "who": "penjaga",
+          "do": "show",
+          "at": "w1"
+        },
+        {
+          "who": "penjaga",
+          "do": "pose",
+          "pose": "both_arms_up",
+          "keep": true,
+          "face": "furious",
+          "at": "w1"
+        },
+        {
+          "who": "kevin",
+          "do": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "kevin",
+          "do": "face",
+          "face": "terror",
+          "at": "w1"
+        }
+      ],
+      "props": [
+        {
+          "name": "pilar1",
+          "pos": [
+            -3.6,
+            4.5,
+            0
+          ],
+          "size": [
+            1.6,
+            1.6,
+            7
+          ],
+          "color": "#475569"
+        },
+        {
+          "name": "pilar2",
+          "pos": [
+            3.6,
+            4.5,
+            0
+          ],
+          "size": [
+            1.6,
+            1.6,
+            7
+          ],
+          "color": "#475569"
+        },
+        {
+          "name": "gerbang",
+          "pos": [
+            0,
+            4.5,
+            0
+          ],
+          "size": [
+            5.2,
+            0.5,
+            5.4
+          ],
+          "color": "#64748b"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": "leo",
+          "size": "medium"
+        },
+        {
+          "at": 2.8,
+          "on": {
+            "x": 1.2,
+            "y": 0.2
+          },
+          "size": "medium",
+          "az": 180
+        },
+        {
+          "at": 4.4,
+          "on": "penjaga",
+          "size": "close"
+        },
+        {
+          "at": 6.8,
+          "size": "wide"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3
+        },
+        {
+          "text": "999",
+          "over": "kevin",
+          "show": 0,
+          "color": "#facc15",
+          "size": 1.6
+        }
+      ],
+      "sfx": [
+        [
+          "whoosh",
+          "w0",
+          0.6
+        ],
+        [
+          "metal",
+          "w1",
+          0.5
+        ]
+      ]
+    },
+    {
+      "text": "Ya ampun... Leo! Angka lo jadi tak terhingga!",
+      "set": "baseplate_night",
+      "start": 90,
+      "life": [
+        0,
+        0
+      ],
+      "place": {
+        "mira": [
+          -7.5,
+          0.2,
+          180
+        ],
+        "kevin": [
+          -2.5,
+          0.6,
+          200
+        ],
+        "leo": [
+          2.5,
+          0.2,
+          180
+        ],
+        "penjaga": [
+          7.5,
+          0.8,
+          190
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            5.0,
+            -1.8,
+            180
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z": 1.15
+        }
+      ],
+      "do": [
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": "hands_on_head",
+          "keep": true,
+          "face": "shock",
+          "at": 0
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "joy",
+          "at": "w5"
+        },
+        {
+          "who": "mira",
+          "do": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "shock",
+          "at": "w1"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "joy",
+          "at": "w6"
+        },
+        {
+          "who": "mira",
+          "do": "jump",
+          "dx": 0,
+          "dy": 0,
+          "height": 1.2,
+          "at": "w6"
+        },
+        {
+          "who": "penjaga",
+          "do": "pose",
+          "pose": "both_arms_up",
+          "keep": true,
+          "face": "happy",
+          "at": 0
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": "cover",
+          "keep": true,
+          "face": "terror",
+          "at": 0
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": "leo",
+          "size": "close"
+        },
+        {
+          "at": 2.2,
+          "on": [
+            "leo",
+            "mira"
+          ],
+          "size": "medium"
+        },
+        {
+          "at": 4.6,
+          "on": "mira",
+          "size": "close"
+        },
+        {
+          "at": 6.8,
+          "on": [
+            "leo",
+            "penjaga"
+          ],
+          "size": "medium"
+        }
+      ],
+      "signs": [
+        {
+          "text": "0",
+          "over": "leo",
+          "show": 0,
+          "color": "#e2e8f0",
+          "size": 1.3,
+          "hide": "w3"
+        },
+        {
+          "text": "∞",
+          "over": "leo",
+          "show": "w3",
+          "color": "#4ade80",
+          "size": 1.7
+        },
+        {
+          "text": "999",
+          "over": "kevin",
+          "show": 0,
+          "color": "#facc15",
+          "size": 1.6
+        }
+      ],
+      "sfx": [
+        [
+          "metal",
+          "w3",
+          0.7
+        ],
+        [
+          "whoosh",
+          "w3",
+          0.6
+        ]
+      ]
+    },
+    {
+      "text": "Nggak! Angka gue! Leo, tolongin gue, gue mohon!",
+      "set": "baseplate_night",
+      "start": 99,
+      "life": [
+        0,
+        0
+      ],
+      "place": {
+        "mira": [
+          -7.6,
+          0.8,
+          180
+        ],
+        "leo": [
+          -2.6,
+          0.6,
+          185
+        ],
+        "kevin": [
+          2.6,
+          0.6,
+          195
+        ],
+        "penjaga": [
+          7.4,
+          1.4,
+          180
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            -5.1,
+            -1.2,
+            185
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z": 1.15
+        }
+      ],
+      "do": [
+        {
+          "who": "kevin",
+          "do": "sink",
+          "to": 1.15,
+          "dur": 1.4,
+          "at": 0.2
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 20,
+            "head.nod": 18
+          },
+          "keep": true,
+          "face": "cry",
+          "at": 0.3
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": "hands_on_face",
+          "keep": true,
+          "face": "sob",
+          "at": "w3"
+        },
+        {
+          "who": "leo",
+          "do": "walk",
+          "to": [
+            -2.2,
+            0.55
+          ],
+          "at": "w4"
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "worried",
+          "at": "w4"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        },
+        {
+          "who": "leo",
+          "do": "turn",
+          "yaw": 200,
+          "at": "w6"
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 20,
+            "head.nod": 18
+          },
+          "keep": true,
+          "at": "w3"
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": "kevin",
+          "size": "close"
+        },
+        {
+          "at": 2.2,
+          "on": "kevin",
+          "size": "medium"
+        },
+        {
+          "at": 4.6,
+          "on": "kevin",
+          "size": "close"
+        },
+        {
+          "at": 6.8,
+          "on": [
+            "leo",
+            "penjaga"
+          ],
+          "size": "medium",
+          "az": -35
+        }
+      ],
+      "signs": [
+        {
+          "text": "999",
+          "over": "kevin",
+          "show": 0,
+          "color": "#facc15",
+          "size": 1.6,
+          "hide": "w1"
+        },
+        {
+          "text": "0",
+          "over": "kevin",
+          "show": "w1",
+          "color": "#f87171",
+          "size": 1.4
+        },
+        {
+          "text": "∞",
+          "over": "leo",
+          "show": 0,
+          "color": "#4ade80",
+          "size": 1.7
+        }
+      ],
+      "sfx": [
+        [
+          "fire_alarm",
+          "w1",
+          0.4
+        ],
+        [
+          "whoosh",
+          "w1+0.3",
+          0.5
+        ]
+      ]
+    },
+    {
+      "text": "Usir dia, atau beri kesempatan. Pilihlah, Nak.",
+      "set": "baseplate_night",
+      "start": 108,
+      "life": [
+        0,
+        0
+      ],
+      "place": {
+        "penjaga": [
+          0.4,
+          4.6,
+          180
+        ],
+        "leo": [
+          2.6,
+          0.2,
+          185
+        ],
+        "kevin": [
+          -2.6,
+          0.4,
+          175
+        ],
+        "mira": [
+          6.2,
+          1.0,
+          185
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            5.7,
+            -0.95,
+            180
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z": 1.15
+        }
+      ],
+      "do": [
+        {
+          "who": "kevin",
+          "do": "sink",
+          "to": 1.15,
+          "dur": 1.0,
+          "at": 0
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 20,
+            "head.nod": 18
+          },
+          "keep": true,
+          "face": "sob",
+          "at": 0
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": "hands_on_face",
+          "keep": true,
+          "at": 0.2
+        },
+        {
+          "who": "penjaga",
+          "do": "face",
+          "face": "neutral",
+          "at": 0
+        },
+        {
+          "who": "penjaga",
+          "do": "pose",
+          "pose": {
+            "rarm.swing": 85,
+            "rarm.raise": -10,
+            "head.turn": -10
+          },
+          "keep": true,
+          "at": "w2"
+        },
+        {
+          "who": "penjaga",
+          "do": "look",
+          "turn": 18,
+          "nod": -6,
+          "at": "w5"
+        },
+        {
+          "who": "leo",
+          "do": "face",
+          "face": "worried",
+          "at": "w2"
+        },
+        {
+          "who": "leo",
+          "do": "look",
+          "turn": -20,
+          "at": "w5"
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 20,
+            "head.nod": 18
+          },
+          "keep": true,
+          "at": 0.25
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "size": "wide"
+        },
+        {
+          "at": 2.2,
+          "on": "penjaga",
+          "size": "close"
+        },
+        {
+          "at": 4.6,
+          "on": [
+            "leo",
+            "kevin"
+          ],
+          "size": "medium"
+        },
+        {
+          "at": 6.8,
+          "on": [
+            "leo",
+            "kevin"
+          ],
+          "size": "medium"
+        }
+      ],
+      "signs": [
+        {
+          "text": "∞",
+          "over": "leo",
+          "show": 0,
+          "color": "#4ade80",
+          "size": 1.7
+        },
+        {
+          "text": "0",
+          "over": "kevin",
+          "show": 0,
+          "color": "#f87171",
+          "size": 1.4
+        }
+      ],
+      "sfx": [
+        [
+          "whoosh",
+          "w2",
+          0.35
+        ]
+      ]
+    },
+    {
+      "text": "Guys, Kevin diusir atau dimaafin? Tulis di komen!",
+      "set": "baseplate_night",
+      "start": 117,
+      "life": [
+        0,
+        0
+      ],
+      "place": {
+        "mira": [
+          -7.6,
+          1.0,
+          180
+        ],
+        "kevin": [
+          -2.6,
+          0.5,
+          175
+        ],
+        "leo": [
+          2.4,
+          0.4,
+          185
+        ],
+        "penjaga": [
+          7.4,
+          1.2,
+          180
+        ]
+      },
+      "turkeys": [
+        {
+          "id": "t1",
+          "at": [
+            5.2,
+            -1.0,
+            180
+          ],
+          "style": "cat",
+          "scale": 0.85,
+          "z": 1.15
+        }
+      ],
+      "do": [
+        {
+          "who": "kevin",
+          "do": "sink",
+          "to": 1.15,
+          "dur": 1.0,
+          "at": 0
+        },
+        {
+          "who": "kevin",
+          "do": "pose",
+          "pose": {
+            "rleg.swing": -58,
+            "lleg.swing": -48,
+            "torso.pitch": 20,
+            "head.nod": 18
+          },
+          "keep": true,
+          "face": "cry",
+          "at": 0
+        },
+        {
+          "who": "leo",
+          "do": "walk",
+          "to": [
+            1.2,
+            0.45
+          ],
+          "at": 1.0
+        },
+        {
+          "who": "leo",
+          "do": "pose",
+          "pose": {
+            "rarm.swing": 80,
+            "rarm.raise": -8,
+            "torso.pitch": 7,
+            "head.nod": -4,
+            "torso.twist": 18,
+            "rarm.twist": -30
+          },
+          "keep": true,
+          "face": "happy",
+          "at": "w1"
+        },
+        {
+          "who": "leo",
+          "do": "point",
+          "xy": [
+            1.2,
+            -5
+          ],
+          "face": "grin",
+          "at": "w5"
+        },
+        {
+          "who": "mira",
+          "do": "face",
+          "face": "joy",
+          "at": "w5"
+        },
+        {
+          "who": "mira",
+          "do": "jump",
+          "dx": 0,
+          "dy": 0,
+          "height": 1.0,
+          "at": "w5"
+        },
+        {
+          "who": "leo",
+          "do": "turn",
+          "yaw": 200,
+          "at": 1.7
+        }
+      ],
+      "shots": [
+        {
+          "at": 0,
+          "on": [
+            "leo",
+            "kevin"
+          ],
+          "size": "medium"
+        },
+        {
+          "at": 1.8,
+          "on": [
+            "leo",
+            "kevin"
+          ],
+          "size": "medium"
+        },
+        {
+          "at": 4.4,
+          "on": "leo",
+          "size": "close"
+        },
+        {
+          "at": 6.9,
+          "on": [
+            "leo",
+            "kevin"
+          ],
+          "size": "medium",
+          "move": "push",
+          "amount": 0.4
+        }
+      ],
+      "signs": [
+        {
+          "text": "∞",
+          "over": "leo",
+          "show": 0,
+          "color": "#4ade80",
+          "size": 1.7
+        },
+        {
+          "text": "0",
+          "over": "kevin",
+          "show": 0,
+          "color": "#f87171",
+          "size": 1.4
+        }
+      ],
+      "sfx": [
+        [
+          "ui_pop",
+          "w5",
+          0.5
+        ]
+      ]
+    }
+  ]
+}
